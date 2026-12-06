@@ -7,10 +7,10 @@ import { cx } from "@/components/ui";
 export type VenueTab = { href: string; label: string; count?: number };
 
 /** The tabs across the top of a venue's pages. */
-export function VenueNav({ tabs, base }: { tabs: VenueTab[]; base: string }) {
+export function VenueNav({ tabs, base, label = "Venue" }: { tabs: VenueTab[]; base: string; label?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Venue" className="-mx-4 mb-6 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0">
+    <nav aria-label={label} className="-mx-4 mb-6 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0">
       <ul className="flex min-w-max gap-1">
         {tabs.map((tab) => {
           const active = tab.href === base ? pathname === base || pathname.startsWith(`${base}/opportunities`) : pathname.startsWith(tab.href);

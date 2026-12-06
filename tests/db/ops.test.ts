@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createDb, createUser, createVenue, openMarket, publish, submit, tick, type Db, type Market, type Venue } from "./helpers";
+import { createDb, createUser, createVenue, openMarket, publish, submit, tick, uniq, type Db, type Market, type Venue } from "./helpers";
 
 const SECRET = "a-long-random-job-secret-for-tests";
 
@@ -264,5 +264,37 @@ describe("operations: jobs, email outbox, billing events, time zones", () => {
     // Confirming again returns the same booking rather than a second one.
     const again = await db.rpc<{ booking_id: string; duplicate: boolean }>(venue.owner, "confirm_selection", { p_selection_id: selection_id, p_venue_reference: "R-1", p_deposit_status: "waived", p_payment_verification: null, p_payment_note: null });
     expect(again).toMatchObject({ booking_id: booking.booking_id, duplicate: true });
+  });
+
+  it("the database asks the web app to send email only when it has been told where", async () => {
+    // Nothing installed (plain Postgres, local development): a quiet no-op.
+    const [{ r: bare }] = await db.sql<{ r: string }>("select private.call_web_tick() as r");
+    expect(bare).toContain("skipped");
+
+    // Stand-ins for Supabase's Vault and pg_net that record the call.
+    await db.sql(`
+      create schema vault;
+      create table vault.decrypted_secrets (name text primary key, decrypted_secret text);
+      create schema net;
+      create table net.calls (url text, headers jsonb);
+      create function net.http_get(url text, headers jsonb default '{}', timeout_milliseconds integer default 5000)
+      returns bigint language sql as $f$ insert into net.calls values (url, headers) returning 1::bigint $f$;
+    `);
+    const [{ r: unset }] = await db.sql<{ r: string }>("select private.call_web_tick() as r");
+    expect(unset).toContain("not set");
+
+    await db.sql("insert into vault.decrypted_secrets values ('pvf_tick_url', 'http://insecure.example/api/jobs/tick'), ('pvf_cron_secret', 's3cret')");
+    const [{ r: insecure }] = await db.sql<{ r: string }>("select private.call_web_tick() as r");
+    expect(insecure).toContain("https");
+
+    await db.sql("update vault.decrypted_secrets set decrypted_secret = 'https://site.example/api/jobs/tick' where name = 'pvf_tick_url'");
+    const [{ r: called }] = await db.sql<{ r: string }>("select private.call_web_tick() as r");
+    expect(called).toBe("called");
+    const calls = await db.sql<{ url: string; headers: Record<string, string> }>("select * from net.calls");
+    expect(calls).toEqual([{ url: "https://site.example/api/jobs/tick", headers: { Authorization: "Bearer s3cret" } }]);
+
+    // Signed-in users can never trigger it or read the secret.
+    const user = await createUser(db, `tick-${uniq()}@example.test`);
+    await expect(db.as(user, (q) => q("select private.call_web_tick()"))).rejects.toThrow(/permission denied/);
   });
 });

@@ -354,6 +354,7 @@ begin
   update public.platform_settings x set
     billing_mode = coalesce(p_payload ->> 'billing_mode', x.billing_mode),
     free_proposals_per_period = coalesce((p_payload ->> 'free_proposals_per_period')::integer, x.free_proposals_per_period),
+    subscription_price_cents = coalesce((p_payload ->> 'subscription_price_cents')::integer, x.subscription_price_cents),
     wave_size = coalesce((p_payload ->> 'wave_size')::integer, x.wave_size),
     max_offers = coalesce((p_payload ->> 'max_offers')::integer, x.max_offers),
     response_window_hours = coalesce((p_payload ->> 'response_window_hours')::integer, x.response_window_hours),
