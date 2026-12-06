@@ -306,7 +306,11 @@ begin
   if v_today < v_anchor then
     return v_anchor;
   end if;
-  v_months := (extract(year from age(v_today, v_anchor)) * 12 + extract(month from age(v_today, v_anchor)))::integer;
+  -- Count calendar months, then step back one if this month's anniversary has
+  -- not arrived yet. Adding months clamps to the month's last day, so a venue
+  -- anchored on the 31st renews on 28 February, 31 March, 30 April and so on.
+  v_months := ((extract(year from v_today) - extract(year from v_anchor)) * 12
+    + extract(month from v_today) - extract(month from v_anchor))::integer;
   v_start := (v_anchor + make_interval(months => v_months))::date;
   if v_start > v_today then
     v_start := (v_anchor + make_interval(months => v_months - 1))::date;

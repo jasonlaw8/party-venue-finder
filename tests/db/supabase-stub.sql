@@ -16,11 +16,32 @@ create extension if not exists pgcrypto with schema extensions;
 
 create schema if not exists auth;
 create table if not exists auth.users (
+  instance_id uuid,
   id uuid primary key default gen_random_uuid(),
+  aud text,
+  role text,
   email text unique,
+  encrypted_password text,
   email_confirmed_at timestamptz,
+  raw_app_meta_data jsonb,
   raw_user_meta_data jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now()
+  confirmation_token text,
+  recovery_token text,
+  email_change_token_new text,
+  email_change text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz
+);
+create table if not exists auth.identities (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  provider_id text not null,
+  identity_data jsonb not null,
+  provider text not null,
+  last_sign_in_at timestamptz,
+  created_at timestamptz,
+  updated_at timestamptz,
+  unique (provider_id, provider)
 );
 
 create or replace function auth.uid() returns uuid language sql stable as $$

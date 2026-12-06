@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createDb, createUser, createVenue, invitationFor, openMarket, publish, submit, tick, uniq, type Db, type Market, type Venue } from "./helpers";
+import { createDb, createUser, createVenue, invitationFor, openMarket, publish, submit, tick, type Db, type Market, type Venue } from "./helpers";
 
 /** Row-level security and permission boundaries (HANDOFF section 7). */
 describe("access boundaries", () => {
@@ -191,6 +191,5 @@ describe("access boundaries", () => {
     await expect(db.rpc(organizerA, "outbox_claim", { p_secret: "", p_limit: 5 })).rejects.toThrow("not_allowed");
     const result = await db.rpc<Record<string, any>>(null, "job_tick", { p_secret: "a-long-random-job-secret-for-tests" });
     expect(result).toHaveProperty("jobs");
-    void uniq;
   });
 });
