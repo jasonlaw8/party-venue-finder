@@ -45,9 +45,29 @@ export function isCompetitorUrl(url) {
 function cleanFacing(url, website) {
   const value = (url || "").trim();
   if (!value) return "";
-  if (!isCompetitorUrl(value)) return value;
+  if (!isCompetitorUrl(value)) return stripEventectiveTracking(value);
   if (website && !isCompetitorUrl(website)) return website;
   return "";
+}
+
+// Venue sites sometimes keep Eventective's campaign params. Drop utm_source=eventective
+// and the utm_medium and utm_campaign that rode along with it.
+export function stripEventectiveTracking(url) {
+  const value = (url || "").trim();
+  if (!value || !/eventective/i.test(value)) return value;
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return value;
+  }
+  if ((parsed.searchParams.get("utm_source") || "").toLowerCase() !== "eventective")
+    return value;
+  parsed.searchParams.delete("utm_source");
+  parsed.searchParams.delete("utm_medium");
+  parsed.searchParams.delete("utm_campaign");
+  const next = parsed.toString();
+  return next.endsWith("?") ? next.slice(0, -1) : next;
 }
 
 export function cleanName(name, id = "") {
@@ -67,7 +87,9 @@ export function cleanName(name, id = "") {
 
 export function cleanVenueRow(row) {
   const next = { ...row };
-  const website = isCompetitorUrl(row.website_url) ? "" : (row.website_url || "").trim();
+  const website = isCompetitorUrl(row.website_url)
+    ? ""
+    : stripEventectiveTracking((row.website_url || "").trim());
   next.website_url = website;
   for (const field of ["inquiry_url", "events_page_url", "gallery_url"]) {
     next[field] = cleanFacing(row[field], website);

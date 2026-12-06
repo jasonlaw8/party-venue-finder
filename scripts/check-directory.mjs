@@ -55,6 +55,23 @@ check(
   "no competitor inquiry pages",
   seed.listings.every((row) => !/eventective\.com|honeybook\.com/i.test(row.inquiry_url || "")),
 );
+check(
+  "no eventective in venue urls",
+  seed.listings.every(
+    (row) =>
+      !/eventective/i.test(
+        [row.website_url, row.inquiry_url, row.events_page_url].filter(Boolean).join(" "),
+      ),
+  ),
+);
+check(
+  "eventective tracking stripped",
+  seed.listings.find((row) => row.id === "lax-0160")?.website_url ===
+    "https://events.social.restaurant/socialite" &&
+    seed.listings.find((row) => row.id === "lax-1280")?.website_url ===
+      "https://wearedarkroom.com/private-events" &&
+    seed.listings.find((row) => row.id === "sfo-0386")?.website_url === "https://stakspace.com/",
+);
 
 const files = renderSeedFiles(seed);
 const doc = renderApplyDoc(files, {
