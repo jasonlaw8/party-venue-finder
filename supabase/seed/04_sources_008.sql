@@ -1872,7 +1872,7 @@ insert into pvf.listing_sources (
   ('src-sfo-01533', 'sfo-0385', 'venue_site', 'https://skylineucc.org/rentals/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-01534', 'sfo-0385', 'eventective_listing', 'https://www.eventective.com/oakland-ca/skyline-community-church-95153.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-01535', 'sfo-0385', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Skyline+Community+Church+Oakland', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-01536', 'sfo-0386', 'venue_site', 'https://stakspace.com/?utm_source=eventective&utm_medium=listing&utm_campaign=listing-sites', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-01536', 'sfo-0386', 'venue_site', 'https://stakspace.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-01537', 'sfo-0386', 'venue_site', 'https://stakspace.com/stak-event-center/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-01538', 'sfo-0386', 'eventective_listing', 'https://www.eventective.com/oakland-ca/stak-space-776939.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-01539', 'sfo-0386', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=STAK+Space+Oakland', 'neighborhood,city_fallback', date '2026-12-05'),

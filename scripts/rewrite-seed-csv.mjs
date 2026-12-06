@@ -1,6 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cleanImageRow, cleanOrganizationRow, cleanVenueRow } from "./lib/clean.mjs";
+import {
+  cleanImageRow,
+  cleanOrganizationRow,
+  cleanSourceRow,
+  cleanSpaceRow,
+  cleanVenueRow,
+} from "./lib/clean.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 
 const dir = path.resolve(import.meta.dirname, "../data/seed");
@@ -47,4 +53,17 @@ const images = parseCsv(fs.readFileSync(imageFile, "utf8"))
     return true;
   });
 writeCsv(imageFile, imageColumns, images);
+
+const spaceFile = path.join(dir, "spaces.csv");
+writeCsv(
+  spaceFile,
+  headerOf(spaceFile),
+  parseCsv(fs.readFileSync(spaceFile, "utf8")).map(cleanSpaceRow),
+);
+const sourceFile = path.join(dir, "sources.csv");
+writeCsv(
+  sourceFile,
+  headerOf(sourceFile),
+  parseCsv(fs.readFileSync(sourceFile, "utf8")).map(cleanSourceRow),
+);
 console.log(`Rewrote ${venues.length} venues and ${images.length} images.`);

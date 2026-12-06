@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { METROS } from "./lib/format.mjs";
+import { assertPublicFilesClean } from "./lib/public-guard.mjs";
 import {
   catalogRecord,
   renderMetroPage,
@@ -24,7 +25,7 @@ const doc = renderApplyDoc(expected, {
 const seedDir = path.join(root, "supabase/seed");
 const committed = fs
   .readdirSync(seedDir)
-  .filter((name) => name.endsWith(".sql"))
+  .filter((name) => name.endsWith(".sql") && name !== "sync-hide-competitors.sql")
   .sort();
 const names = expected.map((file) => file.name);
 if (committed.join() !== names.join()) {
@@ -71,4 +72,5 @@ for (const [id] of METROS) {
 }
 fs.writeFileSync(path.join(publicDir, "robots.txt"), renderRobots());
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), renderSitemap(seed.listings));
+assertPublicFilesClean(publicDir);
 console.log(`Built ${catalog.length} venue pages.`);

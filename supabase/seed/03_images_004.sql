@@ -2,9 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sea-0442', 'https://www.spaceneedle.com/assets/_1200x675_crop_center-center_none/SN-White-Tall-Rounds.jpg', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05'),
-  ('sea-0442', 'https://www.spaceneedle.com/assets/_800x1100_crop_center-center_none/SN-White-Tall-Rounds.jpg', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05'),
-  ('sea-0442', 'https://www.spaceneedle.com/img/needle1.png', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05'),
   ('sea-0443', 'https://images.getbento.com/accounts/87749259e8fad7671553cd80a4f24258/media/images/25852white-clock.png', 'https://www.thenestseattle.com/plan-an-event/', 'events_page', date '2026-12-05'),
   ('sea-0443', 'https://images.getbento.com/accounts/87749259e8fad7671553cd80a4f24258/media/images/25852white-clock.png?w=1200&fit=fill&auto=compress,format&cs=origin&h=600&bg=EDEDF1&pad=100', 'https://www.thenestseattle.com/', 'og_image', date '2026-12-05'),
   ('sea-0444', 'https://images.squarespace-cdn.com/content/v1/59ce7d1c29f1875fd4041366/1b7dbffa-c8e0-4a58-9c10-c271ace3f3a9/Bar+Interior.png', 'https://www.pineboxbar.com/partybooking', 'events_page', date '2026-12-05'),
@@ -2132,7 +2129,9 @@ insert into pvf.listing_images (
   ('sfo-0287', 'https://images.ctfassets.net/6gvyj3hhelpa/3TEm83WmmkomuVRye2pMH8/fabab774dafab7ebe10533756d4ba982/teen-party-with-confetti-optimized.webp?w=3840&q=50&fm=webp', 'https://www.luckystrikeent.com/location/lucky-strike-milpitas/booking/event-booking', 'events_page', date '2026-12-05'),
   ('sfo-0287', 'https://images.ctfassets.net/6gvyj3hhelpa/3UGFbGyt49iVmIrihp5VN2/37441a5f1ac3938f227d3d454e44e108/corporate-events.jpg?w=3840&q=50&fm=webp', 'https://www.luckystrikeent.com/location/lucky-strike-milpitas/booking/event-booking', 'events_page', date '2026-12-05'),
   ('sfo-0288', 'https://images.squarespace-cdn.com/content/v1/602b49c86e2e5511b4c48b7b/1613449862251-ARN19RN7SMO8O839FS46/bvacademy.png?format=1500w', 'https://www.playbayview.com/events', 'events_page', date '2026-12-05'),
-  ('sfo-0288', 'https://images.squarespace-cdn.com/content/v1/602b49c86e2e5511b4c48b7b/1696541912459-OOLA96UXNGMVOKICRFZU/PXL_20230903_204248368+%281%29.jpg', 'https://www.playbayview.com/events', 'events_page', date '2026-12-05')
+  ('sfo-0288', 'https://images.squarespace-cdn.com/content/v1/602b49c86e2e5511b4c48b7b/1696541912459-OOLA96UXNGMVOKICRFZU/PXL_20230903_204248368+%281%29.jpg', 'https://www.playbayview.com/events', 'events_page', date '2026-12-05'),
+  ('sfo-0288', 'https://images.squarespace-cdn.com/content/v1/602b49c86e2e5511b4c48b7b/8bcedc75-24a5-4b6b-bbba-8b4abcef6950/bg_course.png', 'https://www.playbayview.com/events', 'events_page', date '2026-12-05'),
+  ('sfo-0288', 'https://static1.squarespace.com/static/602b49c86e2e5511b4c48b7b/t/682cb4c98eacb66260afddbb/1747760329297/bayview_logo_white.png?format=1500w', 'https://www.playbayview.com/', 'og_image', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

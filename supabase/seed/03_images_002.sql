@@ -2,7 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('lax-1369', 'https://static.spotapps.co/spots/0f/ccf4660c0a4f97a105418ebc91331b/wide_full', 'https://thelobster.com/-party?source=pop_up&spot_id=35154&destination=private_parties&promotion=private_parties', 'events_page', date '2026-12-06'),
   ('lax-1369', 'https://static.spotapps.co/spots/9b/271d1255bc4769adbcc2e013899f81/wide_full', 'https://thelobster.com/-party?source=pop_up&spot_id=35154&destination=private_parties&promotion=private_parties', 'events_page', date '2026-12-06'),
   ('lax-1369', 'https://static.spotapps.co/spots/ce/58c8fc6e964a2fbe282305e4657a5b/wide_full', 'https://thelobster.com/-party?source=pop_up&spot_id=35154&destination=private_parties&promotion=private_parties', 'events_page', date '2026-12-06'),
   ('lax-1369', 'https://static.spotapps.co/website_images/ab_websites/35154_website_v1/social.jpg', 'https://thelobster.com/', 'og_image', date '2026-12-06'),
@@ -1957,7 +1956,6 @@ insert into pvf.listing_images (
   ('sac-0068', 'https://vtrattoria.wpengine.com/wp-content/uploads/2022/02/Vaiano-Trattoria.png', 'https://vaianotrattoria.com/reservation/', 'events_page', date '2026-12-06'),
   ('sac-0068', 'https://vtrattoria.wpengine.com/wp-content/uploads/2022/03/Vaiano-Trattoria_Granite-Bay.jpg', 'https://vaianotrattoria.com/catering/', 'events_page', date '2026-12-06'),
   ('sac-0068', 'https://vtrattoria.wpengine.com/wp-content/uploads/2022/03/Vaiano-Trattoria_Granite-Bay.jpg', 'https://vaianotrattoria.com/reservation/', 'events_page', date '2026-12-06'),
-  ('sac-0069', 'https://www.honeybook.com/p.png?pid=645d8d8a297d291b50eb161b', 'https://www.trwinery.com/event-request', 'events_page', date '2026-12-06'),
   ('sac-0070', 'https://cms11-prod.invitedclubs.com/globalassets/.invited-corporate-site/_images/2026-refresh/1f3a1797-copy-3.jpg/', 'https://www.invitedclubs.com/', 'og_image', date '2026-12-06'),
   ('sac-0070', 'https://www.invitedclubs.com/globalassets/.invited-corporate-site/_images/photoshelter-2023/firestone_golf_bb.frigolf89_1920_1200.png', 'https://www.invitedclubs.com/experiences/host-an-event', 'events_page', date '2026-12-06'),
   ('sac-0070', 'https://www.invitedclubs.com/globalassets/.invited-corporate-site/_images/photoshelter-2023/weddings_eneastroraphotographystephaniegustavoindianweddingceremony-531_1920_1200.jpg', 'https://www.invitedclubs.com/experiences/host-an-event', 'events_page', date '2026-12-06'),
@@ -2081,7 +2079,6 @@ insert into pvf.listing_images (
   ('sac-0159', 'https://static.spotapps.co/website_images/ab_websites/78182_website_v1/contact_decoration.png', 'https://alarobrewing.com/-party?source=pop_up&spot_id=78182&destination=private_parties&promotion=private_parties', 'events_page', date '2026-12-06'),
   ('sac-0159', 'https://static.spotapps.co/website_images/ab_websites/78182_website_v1/social_share.jpg', 'https://alarobrewing.com/', 'og_image', date '2026-12-06'),
   ('sac-0161', 'https://static.wixstatic.com/media/0aece0_f2f548d64a1f454988f8e7863541d3a7~mv2.jpg/v1/fill/w_708,h_708,al_c/0aece0_f2f548d64a1f454988f8e7863541d3a7~mv2.jpg', 'https://www.newhelvetiabrew.com/', 'og_image', date '2026-12-06'),
-  ('sac-0162', 'https://www.honeybook.com/p.png?pid=623119bbee82a4000779ee8a', 'https://1442ontheblvd.com/contact/', 'events_page', date '2026-12-06'),
   ('sac-0165', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/Day-Time-Meetings.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
   ('sac-0165', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/First-Light-Image-Corporate.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
   ('sac-0165', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/The-Epic-Event-Corporate-MarcNader.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
@@ -2188,7 +2185,9 @@ insert into pvf.listing_images (
   ('sac-0236', 'https://www.parks.ca.gov/pages/886/images/Donna', 'https://www.parks.ca.gov/?page_id=911', 'events_page', date '2026-12-06'),
   ('sac-0236', 'https://www.parks.ca.gov/pages/886/images/Gail_MillertonLake_Camphost_2.JPG', 'https://www.parks.ca.gov/?page_id=911', 'events_page', date '2026-12-06'),
   ('sac-0236', 'https://www.parks.ca.gov/pages/886/images/Monterey', 'https://www.parks.ca.gov/?page_id=911', 'events_page', date '2026-12-06'),
-  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_0e1273972134434bad0bf083b0846bc2~mv2.jpg/v1/fill/w_980,h_143,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Event%20Venue%20Grid%20Top_edited.jpg', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06')
+  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_0e1273972134434bad0bf083b0846bc2~mv2.jpg/v1/fill/w_980,h_143,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Event%20Venue%20Grid%20Top_edited.jpg', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06'),
+  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_c7b2ed6f73524e90be322532787e8542~mv2.png/v1/fill/w_980,h_456,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/62698F2E-740A-44BA-A4CB-984C7AF75F3C_edi.png', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06'),
+  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_f22048a546ee4e76aff25c4dcb69b867~mv2.jpg/v1/fill/w_991,h_601,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Event%20Venue%20Hero_edited.jpg', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

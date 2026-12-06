@@ -1,6 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { cleanImageRow, cleanOrganizationRow, cleanVenueRow } from "./clean.mjs";
+import {
+  cleanImageRow,
+  cleanOrganizationRow,
+  cleanSourceRow,
+  cleanSpaceRow,
+  cleanVenueRow,
+} from "./clean.mjs";
 import { parseCsv } from "./csv.mjs";
 import { METROS } from "./format.mjs";
 
@@ -141,7 +147,9 @@ export function loadSeed(dir) {
 
   const spaces = mapRows(
     "spaces.csv",
-    (row) => ({
+    (raw) => {
+      const row = cleanSpaceRow(raw);
+      return {
       id: row.space_id,
       listing_id: row.venue_id,
       name: row.name.trim() || "Room name not published",
@@ -154,7 +162,8 @@ export function loadSeed(dir) {
       source_type: blank(row.source_type),
       source_url: blank(row.source_url),
       date_checked: day(row.date_checked, row.space_id),
-    }),
+    };
+    },
     (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
   const images = read("images.csv")
@@ -179,14 +188,17 @@ export function loadSeed(dir) {
     );
   const sources = mapRows(
     "sources.csv",
-    (row) => ({
+    (raw) => {
+      const row = cleanSourceRow(raw);
+      return {
       id: row.source_id,
       listing_id: row.venue_id,
       source_type: row.source_type.trim(),
       url: row.url.trim(),
       fields_supported: blank(row.fields_supported),
       date_checked: day(row.date_checked, row.source_id),
-    }),
+    };
+    },
     (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
 

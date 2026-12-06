@@ -2,8 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_c7b2ed6f73524e90be322532787e8542~mv2.png/v1/fill/w_980,h_456,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/62698F2E-740A-44BA-A4CB-984C7AF75F3C_edi.png', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06'),
-  ('sac-0242', 'https://static.wixstatic.com/media/3d38ba_f22048a546ee4e76aff25c4dcb69b867~mv2.jpg/v1/fill/w_991,h_601,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Event%20Venue%20Hero_edited.jpg', 'https://www.thespareroom.rent/event-space', 'events_page', date '2026-12-06'),
   ('sac-0243', 'https://tomswatchbar.com/wp-content/uploads/2024/11/golden-balloons.png', 'https://tomswatchbar.com/sacramento/private-events/', 'events_page', date '2026-12-06'),
   ('sac-0243', 'https://tomswatchbar.com/wp-content/uploads/2024/11/toms-watch-bar-white_442x237.png', 'https://tomswatchbar.com/sacramento/private-events/', 'events_page', date '2026-12-06'),
   ('sac-0243', 'https://tomswatchbar.com/wp-content/uploads/2026/11/toms-watch-bar-holiday-event-offer-banner-desktop-scaled.webp', 'https://tomswatchbar.com/sacramento/private-events/', 'events_page', date '2026-12-06'),
@@ -2197,7 +2195,10 @@ insert into pvf.listing_images (
   ('sea-0439', 'https://static.spotapps.co/website_images/ab_websites/95822_website_v1/rooftop.png', 'https://thefremontsocial.com/private-events?source=pop_up&spot_id=95822&destination=private_parties&promotion=holiday_party', 'events_page', date '2026-12-05'),
   ('sea-0440', 'https://images.squarespace-cdn.com/content/v1/67f71056a2bbbb4039af5217/12fd13bc-9eab-4dbb-8cf6-3603c3c59c9b/FINAL-BallardBookCrawl-Poster+2025+%282%29.pdf+%28Real+Estate+Flyer%29+%286%29.png', 'https://www.theinkdrinker.com/ballard-book-crawl', 'events_page', date '2026-12-05'),
   ('sea-0441', 'https://static.spotapps.co/website_images/ab_websites/62688_website_v1/logo_white.png', 'https://thelookoutbarseattle.com/', 'og_image', date '2026-12-05'),
-  ('sea-0442', 'https://www.spaceneedle.com/assets/_1200x630_crop_center-center_82_none/LoungeHeader1800x800.jpg?mtime=1706639498', 'https://www.spaceneedle.com/lounge', 'og_image', date '2026-12-05')
+  ('sea-0442', 'https://www.spaceneedle.com/assets/_1200x630_crop_center-center_82_none/LoungeHeader1800x800.jpg?mtime=1706639498', 'https://www.spaceneedle.com/lounge', 'og_image', date '2026-12-05'),
+  ('sea-0442', 'https://www.spaceneedle.com/assets/_1200x675_crop_center-center_none/SN-White-Tall-Rounds.jpg', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05'),
+  ('sea-0442', 'https://www.spaceneedle.com/assets/_800x1100_crop_center-center_none/SN-White-Tall-Rounds.jpg', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05'),
+  ('sea-0442', 'https://www.spaceneedle.com/img/needle1.png', 'https://www.spaceneedle.com/private-events', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

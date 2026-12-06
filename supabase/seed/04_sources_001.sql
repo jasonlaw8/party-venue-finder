@@ -663,7 +663,7 @@ insert into pvf.listing_sources (
   ('src-lax-00659', 'lax-0159', 'venue_site', 'https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00660', 'lax-0159', 'eventective_listing', 'https://www.eventective.com/costa-mesa-ca/the-met-740378.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-00661', 'lax-0159', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+MET+Costa+Mesa', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-00662', 'lax-0160', 'venue_site', 'https://events.social.restaurant/socialite?utm_source=eventective&utm_medium=directory&utm_campaign=venue_listings', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-00662', 'lax-0160', 'venue_site', 'https://events.social.restaurant/socialite', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-00663', 'lax-0160', 'venue_site', 'https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00664', 'lax-0160', 'eventective_listing', 'https://www.eventective.com/costa-mesa-ca/the-socialite-room-795121.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-00665', 'lax-0160', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Socialite+Room+Costa+Mesa', 'neighborhood,city_fallback', date '2026-12-06'),

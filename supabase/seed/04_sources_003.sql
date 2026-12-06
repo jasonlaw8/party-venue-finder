@@ -446,7 +446,7 @@ insert into pvf.listing_sources (
   ('src-lax-05311', 'lax-1279', 'venue_site', 'https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-05312', 'lax-1279', 'eventective_listing', 'https://www.eventective.com/santa-ana-ca/courtyard-costa-mesa-south-coast-metro-8653.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05313', 'lax-1279', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Courtyard+Costa+Mesa+South+Coast+Metro+Santa+Ana', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-05314', 'lax-1280', 'venue_site', 'https://wearedarkroom.com/private-events?utm_source=eventective', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05314', 'lax-1280', 'venue_site', 'https://wearedarkroom.com/private-events', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-05315', 'lax-1280', 'venue_site', 'https://wearedarkroom.com/group-events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-05316', 'lax-1280', 'eventective_listing', 'https://www.eventective.com/santa-ana-ca/darkroom-772186.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05317', 'lax-1280', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=darkroom+Santa+Ana', 'neighborhood,city_fallback', date '2026-12-06'),

@@ -2,8 +2,9 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { cardCapacity, jsonLd } from "./lib/format.mjs";
-import { renderVenuePage } from "./lib/html.mjs";
+import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
+import { catalogRecord, renderMetroPage, renderVenuePage } from "./lib/html.mjs";
+import { publicCopyViolation } from "./lib/public-guard.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -189,6 +190,68 @@ const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
 check("home json-ld", home.includes('"@type": "Organization"') && home.includes('"@type": "WebSite"') && !home.includes("aggregateRating"));
 check("directory json-ld", directoryPage.includes("BreadcrumbList") && directoryPage.includes("ItemList") && !directoryPage.includes("aggregateRating"));
 check("llms.txt", llms.includes("rehearsal dinner") && llms.includes("Unclaimed listings do not receive"));
+const publicHits = [];
+const note = (label, text) => {
+  const hit = publicCopyViolation(text || "");
+  if (hit && publicHits.length < 8) publicHits.push(`${label}: ${hit}`);
+};
+for (const listing of seed.listings) {
+  note(
+    listing.id,
+    [
+      listing.name,
+      listing.summary,
+      listing.published_pricing_text,
+      listing.accessibility_notes,
+      listing.age_text,
+      listing.website_url,
+      listing.inquiry_url,
+      listing.events_page_url,
+      listing.gallery_url,
+      listing.contact_email,
+      listing.booking_software,
+    ].join("\n"),
+  );
+}
+for (const space of seed.spaces) {
+  note(space.id, [space.name, space.capacity_evidence, space.source_url].join("\n"));
+}
+for (const image of seed.images) {
+  note(image.listing_id + " image", image.image_url + "\n" + image.source_page_url);
+}
+note("lax-0001 age", seed.listings.find((row) => row.id === "lax-0001")?.age_text);
+check("lax-0001 marketing removed", !seed.listings.find((row) => row.id === "lax-0001")?.age_text);
+check(
+  "honeybook pixels dropped",
+  !seed.images.some((row) => row.listing_id === "sac-0069" || row.listing_id === "sac-0162") ||
+    seed.images
+      .filter((row) => row.listing_id === "sac-0069" || row.listing_id === "sac-0162")
+      .every((row) => !/honeybook\.com/i.test(row.image_url)),
+);
+check(
+  "sfo-0386 credit has no tracking",
+  seed.images
+    .filter((row) => row.listing_id === "sfo-0386")
+    .every((row) => !/utm_source=eventective/i.test(row.source_page_url)),
+);
+for (const listing of seed.listings) {
+  const html = renderVenuePage(
+    listing,
+    spaces.get(listing.id) || [],
+    images.get(listing.id) || [],
+    sources.get(listing.id) || [],
+  );
+  note(listing.id + " html", html);
+  note(listing.id + " catalog", JSON.stringify(catalogRecord(listing, images.get(listing.id) || [])));
+}
+for (const [id, label] of METROS) {
+  note(label, renderMetroPage(id, seed.listings.filter((row) => row.metro === id)));
+}
+note("home", home);
+note("directory", directoryPage);
+note("llms", llms);
+check("public copy has no competitors", publicHits.length === 0);
+if (publicHits.length) console.error(publicHits.join("\n"));
 
 if (process.argv.includes("--sql")) {
   const which = spawnSync("psql", ["--version"], { encoding: "utf8" });

@@ -1,3 +1,4 @@
+import { isCompetitorUrl } from "./clean.mjs";
 import {
   SITE,
   METROS,
@@ -195,11 +196,14 @@ export function renderVenuePage(listing, spaces, images, sources) {
       const evidence = space.capacity_evidence
         ? `<q>${esc(space.capacity_evidence)}</q>`
         : "";
-      const source = externalLink(space.source_url, "Source");
+      const source = isCompetitorUrl(space.source_url)
+        ? ""
+        : externalLink(space.source_url, "Source");
       return `<li><p>${bits.join(" · ")}</p><p>${esc(spaceNote(space))} ${evidence} ${source}</p></li>`;
     })
     .join("");
   const sourceHtml = sources
+    .filter((source) => source.url && !isCompetitorUrl(source.url))
     .map((source) => {
       const label = SOURCE_LABELS[source.source_type] || source.source_type;
       const link = externalLink(source.url, source.url);

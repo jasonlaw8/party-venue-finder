@@ -1887,7 +1887,6 @@ insert into pvf.listing_images (
   ('lax-1184', 'https://kidspacemuseum.org/wp-content/uploads/2024/08/butterfly_smiles_7x5.jpg', 'https://kidspacemuseum.org/', 'og_image', date '2026-12-06'),
   ('lax-1185', 'https://www.cityofpasadena.net/parks-and-rec/wp-content/themes/copblue/img/DigitalCities2021.jpg', 'https://www.cityofpasadena.net/parks-and-rec/special-events/', 'events_page', date '2026-12-06'),
   ('lax-1185', 'https://www.cityofpasadena.net/parks-and-rec/wp-content/themes/copblue/img/pasadena-city-seal-white-sm.png', 'https://www.cityofpasadena.net/parks-and-rec/special-events/', 'events_page', date '2026-12-06'),
-  ('lax-1187', 'https://giggster.com/images/media/pages/activities/private-party.jpg?width=680&height=460&fit=crop&dpr=1&format=jpg', 'https://giggster.com/book/private-party', 'events_page', date '2026-12-06'),
   ('lax-1188', 'https://images.squarespace-cdn.com/content/v1/5335f2bce4b052001691f6bc/1515994953913-SPETHRYF5IBW1OKH3F8S/MH_409.jpg', 'https://www.maxwellhousepasadena.com/boutique-weddings-private-events', 'events_page', date '2026-12-06'),
   ('lax-1188', 'https://images.squarespace-cdn.com/content/v1/5335f2bce4b052001691f6bc/1571262616488-7RAAFBYKPSE1VSZC6ZT8/2018STYLEDSHOOT_Lovelylightimagery-111.jpg', 'https://www.maxwellhousepasadena.com/boutique-weddings-private-events', 'events_page', date '2026-12-06'),
   ('lax-1188', 'https://images.squarespace-cdn.com/content/v1/5335f2bce4b052001691f6bc/1756933199442-KSJ2Q8ATKZ80B0PV6MW4/Maxwell-PPI+%2869+of+203%29.jpg', 'https://www.maxwellhousepasadena.com/boutique-weddings-private-events', 'events_page', date '2026-12-06'),
@@ -2171,7 +2170,8 @@ insert into pvf.listing_images (
   ('lax-1367', 'https://seasideonthepier.com/wp-content/uploads/2026/04/2025-12-19-Seaside-005-Edit.webp', 'https://seasideonthepier.com/groups/', 'events_page', date '2026-12-06'),
   ('lax-1367', 'https://seasideonthepier.com/wp-content/uploads/2026/04/2025-12-19-Seaside-006-Edit.webp', 'https://seasideonthepier.com/groups/', 'events_page', date '2026-12-06'),
   ('lax-1367', 'https://seasideonthepier.com/wp-content/uploads/2026/04/2025-12-19-Seaside-010-Edit.webp', 'https://seasideonthepier.com/groups/', 'events_page', date '2026-12-06'),
-  ('lax-1368', 'https://static.spotapps.co/website_images/ab_websites/19127_website_v1/social.jpg', 'https://thebrixtonsm.com/', 'og_image', date '2026-12-06')
+  ('lax-1368', 'https://static.spotapps.co/website_images/ab_websites/19127_website_v1/social.jpg', 'https://thebrixtonsm.com/', 'og_image', date '2026-12-06'),
+  ('lax-1369', 'https://static.spotapps.co/spots/0f/ccf4660c0a4f97a105418ebc91331b/wide_full', 'https://thelobster.com/-party?source=pop_up&spot_id=35154&destination=private_parties&promotion=private_parties', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;
