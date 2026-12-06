@@ -22,7 +22,6 @@ supabase/seed/03_images_002.sql
 supabase/seed/03_images_003.sql
 supabase/seed/03_images_004.sql
 supabase/seed/03_images_005.sql
-supabase/seed/03_images_006.sql
 supabase/seed/04_sources_001.sql
 supabase/seed/04_sources_002.sql
 supabase/seed/04_sources_003.sql

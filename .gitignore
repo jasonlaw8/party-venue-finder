@@ -13,4 +13,12 @@
 /public/anniversary-party-venues/
 /public/private-dining-venues/
 /public/sitemap.xml
+/public/sitemap-*.xml
 /public/robots.txt
+/public/private-rooms-10-20/
+/public/private-rooms-20-40/
+/public/restaurant-private-rooms/
+/public/bars/
+/public/breweries-wineries/
+/public/event-spaces/
+/data/seo/

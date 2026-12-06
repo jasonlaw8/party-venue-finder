@@ -44,18 +44,17 @@ A brand-new database still needs `supabase/migrations/20261206153000_public_list
 22. `supabase/seed/03_images_003.sql`
 23. `supabase/seed/03_images_004.sql`
 24. `supabase/seed/03_images_005.sql`
-25. `supabase/seed/03_images_006.sql`
-26. `supabase/seed/04_sources_001.sql`
-27. `supabase/seed/04_sources_002.sql`
-28. `supabase/seed/04_sources_003.sql`
-29. `supabase/seed/04_sources_004.sql`
-30. `supabase/seed/04_sources_005.sql`
-31. `supabase/seed/04_sources_006.sql`
-32. `supabase/seed/04_sources_007.sql`
-33. `supabase/seed/04_sources_008.sql`
-34. `supabase/seed/04_sources_009.sql`
-35. `supabase/seed/04_sources_010.sql`
-36. `supabase/seed/99_cleanup.sql`
+25. `supabase/seed/04_sources_001.sql`
+26. `supabase/seed/04_sources_002.sql`
+27. `supabase/seed/04_sources_003.sql`
+28. `supabase/seed/04_sources_004.sql`
+29. `supabase/seed/04_sources_005.sql`
+30. `supabase/seed/04_sources_006.sql`
+31. `supabase/seed/04_sources_007.sql`
+32. `supabase/seed/04_sources_008.sql`
+33. `supabase/seed/04_sources_009.sql`
+34. `supabase/seed/04_sources_010.sql`
+35. `supabase/seed/99_cleanup.sql`
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
@@ -77,7 +76,7 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **5,732 venues, 9,519 spaces, 11,300 images**.
+Expected after this reseed: **5,732 venues, 9,519 spaces, 10,740 images**.
 
 Also expected:
 

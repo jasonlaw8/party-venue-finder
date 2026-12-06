@@ -3,21 +3,19 @@ import { renderClaimSection, renderPartyForm } from "./forms.mjs";
 import { defaultPartyOption } from "./landings.mjs";
 import {
   SITE,
-  METROS,
   capacityParagraphs,
   cardCapacity,
   categoryLabel,
   esc,
   fmt,
   jsonLd,
-  metaDescription,
   metroLabel,
   metroSlug,
-  pageTitle,
   safeEmail,
   safeUrl,
   telHref,
 } from "./format.mjs";
+import { brandTitle, clampDescription } from "./seo.mjs";
 
 const SOURCE_LABELS = {
   venue_site: "Venue website",
@@ -28,9 +26,24 @@ const SOURCE_LABELS = {
   web_search: "Web search",
 };
 
-export function renderDocument({ title, description, canonical, jsonLdText, extra = "", main, body = "" }) {
+export function renderDocument({
+  title,
+  description,
+  canonical,
+  jsonLdText,
+  extra = "",
+  main,
+  body = "",
+  robots = "index,follow",
+  image = "/og-default.png",
+  imageSized = true,
+}) {
   const ld = jsonLdText
     ? `<script type="application/ld+json">${jsonLdText}</script>`
+    : "";
+  const imageUrl = image.startsWith("http") ? image : `${SITE}${image}`;
+  const size = imageSized
+    ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">`
     : "";
   return `<!doctype html>
 <html lang="en">
@@ -44,7 +57,13 @@ export function renderDocument({ title, description, canonical, jsonLdText, extr
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
-<meta name="robots" content="index,follow">
+<meta property="og:image" content="${esc(imageUrl)}">
+${size}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${esc(imageUrl)}">
+<meta name="robots" content="${esc(robots)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -59,9 +78,8 @@ ${ld}
 <nav aria-label="Main navigation">
 <a href="/venues">Venues</a>
 <a href="/occasions">Occasions</a>
-<a href="/workspace/venues">For venues</a>
-<a href="/workspace/login">Log in</a>
-<a class="brief-link" href="/workspace/briefs">Your brief</a>
+<a href="/pricing">Pricing</a>
+<a href="/for-venues">For venues</a>
 </nav>
 </div>
 </header>
@@ -74,7 +92,7 @@ ${main}
 <a href="/venues">Browse venues</a>
 <a href="/occasions">Occasions</a>
 <a href="/pricing">Pricing</a>
-<a href="/workspace/venues">For venues</a>
+<a href="/for-venues">For venues</a>
 <a href="#main">Back to top ↑</a>
 </div>
 </footer>
@@ -106,7 +124,7 @@ function spaceNote(space) {
   return "As published. Not verified by Party Venue Finder.";
 }
 
-export function renderVenuePage(listing, spaces, images, sources) {
+export function renderVenuePage(listing, spaces, images, sources, context = {}) {
   images = [...images].sort(
     (a, b) =>
       (a.kind === "og_image" ? 0 : 1) - (b.kind === "og_image" ? 0 : 1) ||
@@ -238,6 +256,25 @@ ${
     : ""
 }
 <p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
+${
+  (context.guides || []).length
+    ? `<p class="note">Guides: ${(context.guides || [])
+        .map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`)
+        .join(" · ")}</p>`
+    : ""
+}
+${
+  (context.related || []).length
+    ? `<section><h2>Related venues</h2><ul class="related">${(context.related || [])
+        .map(
+          (item) =>
+            `<li><a href="/venues/${esc(item.id)}">${esc(item.name)}</a> <span>${esc(
+              [item.neighborhood, item.city].filter(Boolean).join(", "),
+            )}</span></li>`,
+        )
+        .join("")}</ul></section>`
+    : ""
+}
 ${renderClaimSection(listing)}
 ${renderPartyForm({
   occasion: defaultPartyOption(listing),
@@ -246,11 +283,19 @@ ${renderPartyForm({
 })}
 </article>`;
 
+  const photo = images.find((image) => safeUrl(image.image_url).startsWith("https://"));
   return renderDocument({
-    title: pageTitle(listing),
-    description: metaDescription(listing),
+    title: context.title || brandTitle(`${listing.name} in ${listing.city}`),
+    description:
+      context.description ||
+      clampDescription(
+        `${listing.name} in ${listing.city}. Reference listing. Availability is not confirmed.`,
+      ),
     canonical,
     jsonLdText: jsonLd(listing, images),
+    robots: context.indexable === false ? "noindex,follow" : "index,follow",
+    image: photo ? safeUrl(photo.image_url) : "/og-default.png",
+    imageSized: !photo,
     body: ` data-page="venue" data-venue-id="${esc(listing.id)}" data-city="${esc(listing.city)}"`,
     extra: `<script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
@@ -339,8 +384,8 @@ ${
 <ul class="metro-list">${items}</ul>
 </div>`;
   return renderDocument({
-    title: `${label} event venues | Party Venue Finder`,
-    description,
+    title: brandTitle(`${label} event venues`),
+    description: clampDescription(description),
     canonical,
     jsonLdText,
     main,
@@ -393,21 +438,4 @@ Sitemap: ${SITE}/sitemap.xml
 
 # ${SITE}/llms.txt
 `;
-}
-
-export function renderSitemap(listings, extraUrls = []) {
-  const urls = [
-    `${SITE}/`,
-    `${SITE}/venues`,
-    `${SITE}/occasions`,
-    `${SITE}/cities`,
-    `${SITE}/pricing`,
-    ...METROS.map(([, , slug]) => `${SITE}/metros/${slug}`),
-    ...extraUrls,
-    ...listings.map((listing) => `${SITE}/venues/${listing.id}`),
-  ];
-  const body = urls
-    .map((url) => `  <url><loc>${esc(url)}</loc></url>`)
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
