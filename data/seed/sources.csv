@@ -4301,7 +4301,7 @@ src-sfo-01532,sfo-0385,venue_site,https://skylineucc.org/,"website,phone,email,h
 src-sfo-01533,sfo-0385,venue_site,https://skylineucc.org/rentals/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-01534,sfo-0385,eventective_listing,https://www.eventective.com/oakland-ca/skyline-community-church-95153.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-01535,sfo-0385,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Skyline+Community+Church+Oakland,"neighborhood,city_fallback",2026-12-05
-src-sfo-01536,sfo-0386,venue_site,https://stakspace.com/?utm_source=eventective&utm_medium=listing&utm_campaign=listing-sites,"website,phone,email,hours,og_image,booking_software",2026-12-05
+src-sfo-01536,sfo-0386,venue_site,https://stakspace.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
 src-sfo-01537,sfo-0386,venue_site,https://stakspace.com/stak-event-center/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-01538,sfo-0386,eventective_listing,https://www.eventective.com/oakland-ca/stak-space-776939.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-01539,sfo-0386,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=STAK+Space+Oakland,"neighborhood,city_fallback",2026-12-05
@@ -13840,7 +13840,7 @@ src-lax-00658,lax-0159,venue_site,http://www.themetcostamesa.com/,"website,phone
 src-lax-00659,lax-0159,venue_site,https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-00660,lax-0159,eventective_listing,https://www.eventective.com/costa-mesa-ca/the-met-740378.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-00661,lax-0159,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+MET+Costa+Mesa,"neighborhood,city_fallback",2026-12-06
-src-lax-00662,lax-0160,venue_site,https://events.social.restaurant/socialite?utm_source=eventective&utm_medium=directory&utm_campaign=venue_listings,"website,phone,email,hours,og_image,booking_software",2026-12-06
+src-lax-00662,lax-0160,venue_site,https://events.social.restaurant/socialite,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-00663,lax-0160,venue_site,https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-00664,lax-0160,eventective_listing,https://www.eventective.com/costa-mesa-ca/the-socialite-room-795121.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-00665,lax-0160,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+Socialite+Room+Costa+Mesa,"neighborhood,city_fallback",2026-12-06
@@ -18492,7 +18492,7 @@ src-lax-05310,lax-1279,venue_site,https://www.marriott.com/en-us/hotels/snasa-co
 src-lax-05311,lax-1279,venue_site,https://www.eventective.com/pros/plans-pricing/compare-eventective-vs-honeybook,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-05312,lax-1279,eventective_listing,https://www.eventective.com/santa-ana-ca/courtyard-costa-mesa-south-coast-metro-8653.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-05313,lax-1279,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Courtyard+Costa+Mesa+South+Coast+Metro+Santa+Ana,"neighborhood,city_fallback",2026-12-06
-src-lax-05314,lax-1280,venue_site,https://wearedarkroom.com/private-events?utm_source=eventective,"website,phone,email,hours,og_image,booking_software",2026-12-06
+src-lax-05314,lax-1280,venue_site,https://wearedarkroom.com/private-events,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-05315,lax-1280,venue_site,https://wearedarkroom.com/group-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-05316,lax-1280,eventective_listing,https://www.eventective.com/santa-ana-ca/darkroom-772186.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-05317,lax-1280,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=darkroom+Santa+Ana,"neighborhood,city_fallback",2026-12-06

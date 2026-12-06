@@ -16,7 +16,11 @@ const doc = renderApplyDoc(files, {
 const out = path.join(root, "supabase/seed");
 fs.mkdirSync(out, { recursive: true });
 for (const existing of fs.readdirSync(out)) {
-  if (existing.endsWith(".sql") || existing === "order.txt" || existing === "APPLY.md")
+  if (
+    (existing.endsWith(".sql") && existing !== "sync-hide-competitors.sql") ||
+    existing === "order.txt" ||
+    existing === "APPLY.md"
+  )
     fs.rmSync(path.join(out, existing));
 }
 for (const file of files) {

@@ -61,6 +61,35 @@ function url(x: unknown, required = false) {
     reject("Use a public website hostname");
   return parsed.href;
 }
+const competitorHost =
+  /(?:eventective|honeybook|partyslate|peerspace|tagvenue|yelp|tripadvisor|theknot|weddingwire|giggster|splacer)\.com/i;
+function scrubText(value: unknown) {
+  if (typeof value !== "string" || !/eventective/i.test(value)) return value;
+  return value
+    .replace(/Eventective listing:\s*/gi, "")
+    .replace(/Eventective listing shows/gi, "A published listing shows")
+    .replace(/\bEventective\b/gi, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+function scrubPublic(row: any) {
+  if (!row || typeof row !== "object") return row;
+  for (const key of ["summary", "published_pricing_text", "accessibility_notes"]) {
+    if (key in row) row[key] = scrubText(row[key]);
+  }
+  for (const key of ["website_url", "inquiry_url", "events_page_url", "gallery_url", "image_url"]) {
+    if (typeof row[key] === "string" && competitorHost.test(row[key])) row[key] = "";
+  }
+  if (Array.isArray(row.images)) {
+    row.images = row.images.filter(
+      (image: any) =>
+        !competitorHost.test(image?.image_url || "") &&
+        !competitorHost.test(image?.source_page_url || ""),
+    );
+  }
+  if (Array.isArray(row.listings)) row.listings = row.listings.map(scrubPublic);
+  return row;
+}
 function directoryRecordId(x: unknown) {
   const s = str(x, 36, "listing");
   if (/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(s)) return s;
@@ -343,13 +372,13 @@ async function dispatch(req: Request, h: Headers) {
       reject("Unknown metro");
     const city = str(params.get("city") || "", 80, "city", false);
     const search = str(params.get("q") || "", 80, "search", false);
-    return await sb("/rest/v1/rpc/pvf_public_listings", "POST", {
+    return scrubPublic(await sb("/rest/v1/rpc/pvf_public_listings", "POST", {
       metro: metro || null,
       city: city || null,
       search: search || null,
       page_offset: num(Number(params.get("offset") || 0), 100000, "offset"),
       page_limit: num(Number(params.get("limit") || 24), 48, "limit", 1),
-    });
+    }));
   }
   const listingDetail = path.match(/^listings\/([^/]+)$/);
   if (listingDetail && method === "GET") {
@@ -374,7 +403,7 @@ async function dispatch(req: Request, h: Headers) {
         }),
       );
     }
-    return row;
+    return scrubPublic(row);
   }
   const listingRequest = path.match(/^listings\/([^/]+)\/request$/);
   const origin = req.headers.get("origin");

@@ -4,10 +4,13 @@ const COMPETITOR_HOSTS = [
   "honeybook.com",
   "partyslate.com",
   "peerspace.com",
+  "tagvenue.com",
   "yelp.com",
   "tripadvisor.com",
   "theknot.com",
   "weddingwire.com",
+  "giggster.com",
+  "splacer.com",
 ];
 
 // https:// of these http image hosts did not return an image when sampled.
@@ -85,6 +88,57 @@ export function cleanName(name, id = "") {
   return text.replace(/\s+/g, " ").trim();
 }
 
+const AGE_MARKETING = [
+  /how shawna manages/i,
+  /\bbook your (?:party|event)\b/i,
+  /\breserve now\b/i,
+  /whether you.?re planning a birthday party/i,
+  /\bsold-out\b/i,
+];
+
+function uniqueParts(text, separator) {
+  const seen = new Set();
+  const kept = [];
+  for (const part of text.split(separator)) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(trimmed);
+  }
+  return kept.join(separator === "||" ? " || " : " | ");
+}
+
+export function rewriteProvenance(text) {
+  if (!text) return "";
+  let out = String(text)
+    .replace(/Eventective listing:\s*/gi, "")
+    .replace(/Eventective listing shows/gi, "A published listing shows")
+    .replace(/\bEventective\b/gi, "");
+  out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+\./g, ".").trim();
+  out = out.replace(/(^|\|\|?)\s*:\s*/g, (_, sep) => (sep ? `${sep} ` : ""));
+  if (out.includes("||")) out = uniqueParts(out, "||");
+  else if (out.includes("|")) out = uniqueParts(out, "|");
+  return out.trim();
+}
+
+export function cleanAgeText(text) {
+  if (!text) return "";
+  const seen = new Set();
+  const kept = [];
+  for (const part of String(text).split(/\s*\|\s*/)) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    if (AGE_MARKETING.some((pattern) => pattern.test(trimmed))) continue;
+    kept.push(trimmed);
+  }
+  return kept.join(" | ");
+}
+
 export function cleanVenueRow(row) {
   const next = { ...row };
   const website = isCompetitorUrl(row.website_url)
@@ -94,11 +148,18 @@ export function cleanVenueRow(row) {
   for (const field of ["inquiry_url", "events_page_url", "gallery_url"]) {
     next[field] = cleanFacing(row[field], website);
   }
+  next.one_line_summary = rewriteProvenance(row.one_line_summary);
+  next.published_pricing_text = rewriteProvenance(row.published_pricing_text);
+  next.accessibility_notes = rewriteProvenance(row.accessibility_notes);
+  next.age_text = cleanAgeText(row.age_text);
+  const emailHost = ((row.contact_email || "").split("@")[1] || "").toLowerCase();
+  if (COMPETITOR_HOSTS.some((host) => emailHost === host || emailHost.endsWith(`.${host}`)))
+    next.contact_email = "";
   const cleaned = cleanName(row.location_name, row.venue_id);
   if (cleaned && cleaned !== row.location_name) {
     next.location_name = cleaned;
-    if (row.one_line_summary?.includes(row.location_name)) {
-      next.one_line_summary = row.one_line_summary.replaceAll(row.location_name, cleaned);
+    if (next.one_line_summary?.includes(row.location_name)) {
+      next.one_line_summary = next.one_line_summary.replaceAll(row.location_name, cleaned);
     }
   } else {
     next.location_name = cleaned || row.location_name;
@@ -124,10 +185,28 @@ function sharesToken(left, right) {
   return right.split("-").some((part) => tokens.has(part));
 }
 
+export function cleanSpaceRow(row) {
+  const next = { ...row };
+  if (isCompetitorUrl(next.source_url)) next.source_url = "";
+  if (/eventective/i.test(next.name || "")) {
+    next.name = "(name not published)";
+    next.name_published = "false";
+  }
+  if (next.capacity_evidence)
+    next.capacity_evidence = rewriteProvenance(next.capacity_evidence);
+  return next;
+}
+
+export function cleanSourceRow(row) {
+  return { ...row, url: stripEventectiveTracking((row.url || "").trim()) };
+}
+
 export function cleanImageRow(row, venue) {
   let imageUrl = (row.image_url || "").trim();
   let source = (row.source_page_url || "").trim();
   if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
+  if (isCompetitorUrl(imageUrl) || isCompetitorUrl(source)) return null;
+  source = stripEventectiveTracking(source);
   if (imageUrl.startsWith("http://")) {
     const host = hostname(imageUrl);
     if (DROP_HTTP_HOSTS.has(host)) return null;

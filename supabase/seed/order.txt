@@ -17,7 +17,6 @@ supabase/seed/02_spaces_002.sql
 supabase/seed/02_spaces_003.sql
 supabase/seed/02_spaces_004.sql
 supabase/seed/02_spaces_005.sql
-supabase/seed/02_spaces_006.sql
 supabase/seed/03_images_001.sql
 supabase/seed/03_images_002.sql
 supabase/seed/03_images_003.sql

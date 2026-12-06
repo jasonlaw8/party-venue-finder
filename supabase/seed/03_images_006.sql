@@ -2,9 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sfo-1182', 'https://valenciacollection.b-cdn.net/wp-content/themes/valencia-restaurant/assets/images/skeleton/on-hero-poster.jpg', 'https://www.ovejanegrasj.com/', 'og_image', date '2026-12-05'),
-  ('sfo-1184', 'https://www.sanjose.org/sites/default/files/2026-08/SJTheaters_Hero_Cover_A.jpg', 'https://www.sanjose.org/theaters', 'og_image', date '2026-12-05'),
-  ('sfo-1184', 'https://www.sanjose.org/sites/default/files/styles/venue_card/public/2026-08/Border%20-%20California%20Theatre.jpg.webp?itok=qE57TnfN', 'https://www.sanjose.org/theaters/rentals', 'events_page', date '2026-12-05'),
   ('sfo-1184', 'https://www.sanjose.org/sites/default/files/styles/venue_card/public/2026-08/Border%20-%20Center%20for%20the%20Performing%20Arts%20%281%29.jpg.webp?itok=V05SIbY6', 'https://www.sanjose.org/theaters/rentals', 'events_page', date '2026-12-05'),
   ('sfo-1184', 'https://www.sanjose.org/sites/default/files/styles/venue_card/public/2026-08/Border%20-%20San%20Jose%20Civic.jpg.webp?itok=MReaIhgU', 'https://www.sanjose.org/theaters/rentals', 'events_page', date '2026-12-05'),
   ('sfo-1185', 'https://images.squarespace-cdn.com/content/v1/5d27ae03e421210001b9e4ec/1564417054542-G3DEAQGI0SDG90NOM02J/event_helper_opt.jpg', 'https://www.sanjoseclubhouse.com/rates-renting', 'events_page', date '2026-12-05'),

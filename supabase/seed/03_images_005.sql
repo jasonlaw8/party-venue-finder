@@ -2,8 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sfo-0288', 'https://images.squarespace-cdn.com/content/v1/602b49c86e2e5511b4c48b7b/8bcedc75-24a5-4b6b-bbba-8b4abcef6950/bg_course.png', 'https://www.playbayview.com/events', 'events_page', date '2026-12-05'),
-  ('sfo-0288', 'https://static1.squarespace.com/static/602b49c86e2e5511b4c48b7b/t/682cb4c98eacb66260afddbb/1747760329297/bayview_logo_white.png?format=1500w', 'https://www.playbayview.com/', 'og_image', date '2026-12-05'),
   ('sfo-0289', 'https://www.golfland.com/milpitas/wp-content/uploads/sites/19/2025/11/winterwonderlandweb.jpg', 'https://www.golfland.com/milpitas/', 'og_image', date '2026-12-05'),
   ('sfo-0290', 'https://www.springvalleygolfcourse.com/wp-content/uploads/sites/7895/2020/04/Range-14-1.jpg?w=768', 'https://www.springvalleygolfcourse.com/corporate-team-building/', 'events_page', date '2026-12-05'),
   ('sfo-0290', 'https://www.springvalleygolfcourse.com/wp-content/uploads/sites/7895/2020/08/instagram48x48-B.png', 'https://www.springvalleygolfcourse.com/corporate-team-building/', 'events_page', date '2026-12-05'),
@@ -193,7 +191,7 @@ insert into pvf.listing_images (
   ('sfo-0385', 'https://skylineucc.org/wp-content/uploads/2021/08/courtyard-from-above.jpg', 'https://skylineucc.org/rentals/', 'events_page', date '2026-12-05'),
   ('sfo-0385', 'https://skylineucc.org/wp-content/uploads/2021/08/Screen-Shot-2021-08-16-at-4.45.11-PM.png', 'https://skylineucc.org/rentals/', 'events_page', date '2026-12-05'),
   ('sfo-0385', 'https://skylineucc.org/wp-content/uploads/2021/08/Screen-Shot-2021-08-16-at-4.45.49-PM-1.jpg', 'https://skylineucc.org/rentals/', 'events_page', date '2026-12-05'),
-  ('sfo-0386', 'https://stakspace.com/wp-content/uploads/2025/09/1900Broadway_Ext_BuildingCity1Sunset_BrianKitts_August2024-9.jpg', 'https://stakspace.com/?utm_source=eventective&utm_medium=listing&utm_campaign=listing-sites', 'og_image', date '2026-12-05'),
+  ('sfo-0386', 'https://stakspace.com/wp-content/uploads/2025/09/1900Broadway_Ext_BuildingCity1Sunset_BrianKitts_August2024-9.jpg', 'https://stakspace.com/', 'og_image', date '2026-12-05'),
   ('sfo-0386', 'https://stakspace.com/wp-content/uploads/2026/05/f1920Broadway_1950Franklin_2026_Oakland-1-scaled.jpg', 'https://stakspace.com/stak-event-center/', 'events_page', date '2026-12-05'),
   ('sfo-0386', 'https://stakspace.com/wp-content/uploads/2026/10/1950-franklin-event-center-webster-room-av.jpg', 'https://stakspace.com/stak-event-center/', 'events_page', date '2026-12-05'),
   ('sfo-0386', 'https://stakspace.com/wp-content/uploads/2026/10/1950FranklinDiningbybrightroomSFPhotography-3-scaled.jpg', 'https://stakspace.com/stak-event-center/', 'events_page', date '2026-12-05'),
@@ -2126,7 +2124,10 @@ insert into pvf.listing_images (
   ('sfo-1179', 'https://nebula.wsimg.com/aadc63d8e8dbd533470bdc4e350bc4af?AccessKeyId=B7351D786AE96FEF6EBB&disposition=0&alloworigin=1', 'https://napredakhall.com/corporate-events/', 'events_page', date '2026-12-05'),
   ('sfo-1181', 'https://static.wixstatic.com/media/5c688cc2a5ec4ad2b86ed53d5df46f47.png/v1/fill/w_65,h_37,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/5c688cc2a5ec4ad2b86ed53d5df46f47.png', 'https://www.onespacework.com/about-1', 'events_page', date '2026-12-05'),
   ('sfo-1181', 'https://static.wixstatic.com/media/9219b3_80f3132c60ea42d193f374c1f1dc1d0c~mv2.png/v1/fit/w_693,h_463,q_90,enc_avif,quality_auto/9219b3_80f3132c60ea42d193f374c1f1dc1d0c~mv2.png', 'https://www.onespacework.com/about-1', 'events_page', date '2026-12-05'),
-  ('sfo-1181', 'https://static.wixstatic.com/media/9219b3_fe697e843bf3446fa8960d93668b0e7e~mv2.png/v1/fit/w_693,h_463,q_90,enc_avif,quality_auto/9219b3_fe697e843bf3446fa8960d93668b0e7e~mv2.png', 'https://www.onespacework.com/about-1', 'events_page', date '2026-12-05')
+  ('sfo-1181', 'https://static.wixstatic.com/media/9219b3_fe697e843bf3446fa8960d93668b0e7e~mv2.png/v1/fit/w_693,h_463,q_90,enc_avif,quality_auto/9219b3_fe697e843bf3446fa8960d93668b0e7e~mv2.png', 'https://www.onespacework.com/about-1', 'events_page', date '2026-12-05'),
+  ('sfo-1182', 'https://valenciacollection.b-cdn.net/wp-content/themes/valencia-restaurant/assets/images/skeleton/on-hero-poster.jpg', 'https://www.ovejanegrasj.com/', 'og_image', date '2026-12-05'),
+  ('sfo-1184', 'https://www.sanjose.org/sites/default/files/2026-08/SJTheaters_Hero_Cover_A.jpg', 'https://www.sanjose.org/theaters', 'og_image', date '2026-12-05'),
+  ('sfo-1184', 'https://www.sanjose.org/sites/default/files/styles/venue_card/public/2026-08/Border%20-%20California%20Theatre.jpg.webp?itok=qE57TnfN', 'https://www.sanjose.org/theaters/rentals', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;
