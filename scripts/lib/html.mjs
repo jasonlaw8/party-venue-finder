@@ -1,4 +1,6 @@
 import { isCompetitorUrl } from "./clean.mjs";
+import { renderClaimSection, renderPartyForm } from "./forms.mjs";
+import { defaultPartyOption } from "./landings.mjs";
 import {
   SITE,
   METROS,
@@ -26,7 +28,7 @@ const SOURCE_LABELS = {
   web_search: "Web search",
 };
 
-function chrome({ title, description, canonical, jsonLdText, extra = "", main }) {
+export function renderDocument({ title, description, canonical, jsonLdText, extra = "", main, body = "" }) {
   const ld = jsonLdText
     ? `<script type="application/ld+json">${jsonLdText}</script>`
     : "";
@@ -49,13 +51,14 @@ function chrome({ title, description, canonical, jsonLdText, extra = "", main })
 <link rel="stylesheet" href="/venues.css">
 ${ld}
 </head>
-<body>
+<body${body}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
 <div class="nav wrap">
 <a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
 <nav aria-label="Main navigation">
 <a href="/venues">Venues</a>
+<a href="/occasions">Occasions</a>
 <a href="/workspace/venues">For venues</a>
 <a href="/workspace/login">Log in</a>
 <a class="brief-link" href="/workspace/briefs">Your brief</a>
@@ -69,10 +72,13 @@ ${main}
 <div class="wrap footer-inner">
 <strong>Party Venue Finder</strong>
 <a href="/venues">Browse venues</a>
+<a href="/occasions">Occasions</a>
+<a href="/pricing">Pricing</a>
 <a href="/workspace/venues">For venues</a>
 <a href="#main">Back to top ↑</a>
 </div>
 </footer>
+<script src="/analytics.js" defer></script>
 ${extra}
 </body>
 </html>
@@ -213,7 +219,7 @@ export function renderVenuePage(listing, spaces, images, sources) {
   const claim =
     listing.claim_status === "claimed"
       ? `<p id="claim-banner"><strong>Claimed listing.</strong> Event briefs still go only to verified venues.</p>`
-      : `<p id="claim-banner"><strong>Unclaimed listing — is this your venue?</strong> <a href="#claim">Claim it</a></p>`;
+      : `<p id="claim-banner"><strong>Unclaimed listing — is this your venue?</strong> <a href="#claim">Claim this free profile</a></p>`;
 
   const main = `<article class="wrap venue-detail" data-listing="${esc(listing.id)}">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a> <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
@@ -242,25 +248,21 @@ ${
     : ""
 }
 <p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
-<section id="claim" class="claim-box">
-<h2>Claim, remove, or report this listing</h2>
-<p>Sending a request does not enroll the venue to receive event briefs. <a href="#listing-request" data-kind="remove">Request removal</a> or <a href="#listing-request" data-kind="report">report a problem</a>.</p>
-<form id="listing-request">
-<label>Request<select name="kind"><option value="claim">Claim this venue</option><option value="remove">Remove this listing</option><option value="report">Report a problem</option></select></label>
-<label>Email or phone<input name="contact" required maxlength="200" autocomplete="email"></label>
-<label>Message<textarea name="message" required maxlength="2000" rows="4"></textarea></label>
-<button class="primary" type="submit">Send request</button>
-<p id="request-status" role="status"></p>
-</form>
-</section>
+${renderClaimSection(listing)}
+${renderPartyForm({
+  occasion: defaultPartyOption(listing),
+  city: listing.city,
+  listingId: listing.id,
+})}
 </article>`;
 
-  return chrome({
+  return renderDocument({
     title: pageTitle(listing),
     description: metaDescription(listing),
     canonical,
     jsonLdText: jsonLd(listing, images),
-    extra: `<script src="/venues/venue.js" defer></script>`,
+    body: ` data-page="venue" data-venue-id="${esc(listing.id)}" data-city="${esc(listing.city)}"`,
+    extra: `<script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
   });
 }
@@ -288,7 +290,7 @@ export function catalogRecord(listing, images) {
   };
 }
 
-export function renderMetroPage(metroId, listings) {
+export function renderMetroPage(metroId, listings, cityLinks = []) {
   const label = metroLabel(metroId);
   const slug = metroSlug(metroId);
   const canonical = `${SITE}/metros/${slug}`;
@@ -335,9 +337,19 @@ export function renderMetroPage(metroId, listings) {
 <p>${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
 <p>Cities include ${esc(top.join(", "))}.</p>
 <p><a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a></p>
+${
+  cityLinks.length
+    ? `<h2>Cities</h2><ul class="tags">${cityLinks
+        .map(
+          (city) =>
+            `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)}</a></li>`,
+        )
+        .join("")}</ul>`
+    : ""
+}
 <ul class="metro-list">${items}</ul>
 </div>`;
-  return chrome({
+  return renderDocument({
     title: `${label} event venues | Party Venue Finder`,
     description,
     canonical,
@@ -394,11 +406,15 @@ Sitemap: ${SITE}/sitemap.xml
 `;
 }
 
-export function renderSitemap(listings) {
+export function renderSitemap(listings, extraUrls = []) {
   const urls = [
     `${SITE}/`,
     `${SITE}/venues`,
+    `${SITE}/occasions`,
+    `${SITE}/cities`,
+    `${SITE}/pricing`,
     ...METROS.map(([, , slug]) => `${SITE}/metros/${slug}`),
+    ...extraUrls,
     ...listings.map((listing) => `${SITE}/venues/${listing.id}`),
   ];
   const body = urls

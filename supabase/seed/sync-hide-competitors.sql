@@ -65,3 +65,47 @@ where source_page_url ~* 'utm_source=eventective';
 update pvf.listing_sources
 set url = regexp_replace(url, '\?utm_source=eventective.*$', '')
 where url ~* 'utm_source=eventective';
+
+-- Production directory cleanup. Safe to re-run. Keeps a reseed from restoring
+-- competitor room names, Giggster booking instructions, or Eventective operator names.
+delete from pvf.listing_spaces
+where id in ('sp-sfo-01959', 'sp-lax-02239');
+
+update pvf.listing_spaces
+set capacity_evidence = replace(
+  capacity_evidence,
+  'please contact us directly or book through Giggster to begin planning your event.',
+  'please contact the venue directly to begin planning your event.'
+)
+where capacity_evidence ilike '%book through giggster%'
+   or capacity_evidence ilike '%book through peerspace%';
+
+update pvf.listing_spaces
+set name = 'Backyard',
+    name_published = true,
+    max_capacity = 45,
+    capacity_evidence = 'Up to 45 guests'
+where id = 'sp-lax-02236';
+
+update pvf.listings
+set summary = 'Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests.',
+    published_pricing_text = null,
+    age_text = null,
+    booking_software = null,
+    accessibility_notes = 'Historic building. The space is on the second floor.',
+    inquiry_url = null,
+    events_page_url = null,
+    gallery_url = null
+where id = 'lax-1187';
+
+update pvf.listings
+set organization_name = null
+where organization_name = 'Eventective';
+
+update pvf.listing_organizations
+set website_url = null
+where website_url ~* 'eventective\.com';
+
+update pvf.listing_organizations
+set name = 'Unspecified operator'
+where name = 'Eventective';

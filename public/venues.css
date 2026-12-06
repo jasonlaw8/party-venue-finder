@@ -177,6 +177,43 @@
 .metro-list span {
   color: var(--muted);
 }
+.landing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0 28px;
+  padding: 0;
+  list-style: none;
+}
+.landing-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: white;
+  text-decoration: none;
+}
+.landing-grid span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.party-box form,
+.claim-box form {
+  display: grid;
+  gap: 12px;
+  max-width: 520px;
+}
+.faq details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 650;
+}
 @media (max-width: 720px) {
   .filters {
     display: grid;
@@ -184,5 +221,8 @@
   }
   .metro-cards {
     grid-template-columns: 1fr 1fr;
+  }
+  .landing-grid {
+    grid-template-columns: 1fr;
   }
 }

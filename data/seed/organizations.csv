@@ -977,7 +977,7 @@ org-sfo-709336,bay_area,Ordinaire Wine Shop & Wine Bar,https://ordinairewine.com
 org-sfo-47d33d,bay_area,Baylands Golf Links,https://www.baylandsgolflinks.com/,unclaimed
 org-sfo-2de460,bay_area,Crowne Plaza Palo Alto,https://www.cabanapaloalto.com/,unclaimed
 org-sfo-fb6d07,bay_area,Elizabeth F. Gamble Garden,https://www.gamblegarden.org,unclaimed
-org-sfo-25d482,bay_area,Eventective,https://www.eventective.com/palo-alto-ca/harmony-hall-courtyard-707536.html,unclaimed
+org-sfo-25d482,bay_area,Unspecified operator,,unclaimed
 org-sfo-d47fed,bay_area,cityofpaloalto.org,https://www.cityofpaloalto.org/gov/depts/csd/parks/preserves/baylands.asp,unclaimed
 org-sfo-9046d7,bay_area,MacArthur Park Palo Alto,https://macpark.com/,unclaimed
 org-sfo-fd9cb6,bay_area,Museum of American Heritage,https://www.moah.org/,unclaimed
@@ -1826,19 +1826,19 @@ org-sea-4a97e0,seattle,Boys & Girls Clubs of Bellevue,https://bgcbellevue.org/,u
 org-sea-950b07,seattle,Cafe Cesura,https://www.cafecesura.com/,unclaimed
 org-sea-183be2,seattle,Forum Social House,https://www.forumsocialhouse.com,unclaimed
 org-sea-7f5b6a,seattle,La Mar Bellevue,https://lamarcebicheria.com/bellevue/,unclaimed
-org-sea-5d6361,seattle,Eventective,https://www.luckystrikeent.com/location/lucky-strike-bellevue,unclaimed
+org-sea-5d6361,seattle,Unspecified operator,https://www.luckystrikeent.com/location/lucky-strike-bellevue,unclaimed
 org-sea-f7a51e,seattle,Meydenbauer Center,https://meydenbauer.com/,unclaimed
 org-sea-f7d0ef,seattle,North Bellevue Community Center,https://bellevuewa.gov/city-government/departments/parks/community-centers/north-bellevue-community-center,unclaimed
 org-sea-846b48,seattle,Samena Club,https://samena.com/room-rentals/,unclaimed
 org-sea-69733b,seattle,Seastar Restaurant & Raw Bar,https://seastarrestaurant.com/,unclaimed
 org-sea-c4abed,seattle,Seattle Bride: The Robinswood House,https://www.seattlebride.com/the-properties/robinswood-house/,unclaimed
 org-sea-69c88b,seattle,Tavern Hall,https://www.tavern-hall.com/,unclaimed
-org-sea-3f4b7a,seattle,Eventective,https://www.marriott.com/en-us/hotels/bvubw-the-westin-bellevue/overview/,unclaimed
+org-sea-3f4b7a,seattle,Unspecified operator,https://www.marriott.com/en-us/hotels/bvubw-the-westin-bellevue/overview/,unclaimed
 org-sea-669754,seattle,Venture Mechanics Coworking Studios,https://www.venturemechanics.com/,unclaimed
 org-sea-0485ac,seattle,VMG Studios,https://vmgstudios.com/featured-works/studio520/,unclaimed
 org-sea-42c2b8,seattle,Bellevue Club Hotel,https://www.bellevueclub.com/,unclaimed
-org-sea-169bd8,seattle,Eventective,https://www.hilton.com/en/hotels/seables-embassy-suites-seattle-bellevue/,unclaimed
-org-sea-a1efdc,seattle,Eventective,https://www.hyatt.com/hyatt-house/en-US/seaxb-hyatt-house-seattle-bellevue,unclaimed
+org-sea-169bd8,seattle,Unspecified operator,https://www.hilton.com/en/hotels/seables-embassy-suites-seattle-bellevue/,unclaimed
+org-sea-a1efdc,seattle,Unspecified operator,https://www.hyatt.com/hyatt-house/en-US/seaxb-hyatt-house-seattle-bellevue,unclaimed
 org-sea-fdbbf2,seattle,The Ballroom at Vasa Park Resort,https://vasaparkresort.org/,unclaimed
 org-sea-ff633f,seattle,13coins.com,https://www.13coins.com/location/13-coins-bellevue/,unclaimed
 org-sea-c7421b,seattle,Daniel's Broiler,https://danielsbroiler.com/pages/locations-daniels-bellevue,unclaimed
@@ -1863,10 +1863,10 @@ org-sea-3f2593,seattle,Pacific Batting lanes,https://www.pacificbattinglanes.com
 org-sea-24b6ea,seattle,Elevated Sportz,https://www.elevatedsportz.com/,unclaimed
 org-sea-5fb27c,seattle,Kro Bar,https://krobarbothell.com/,unclaimed
 org-sea-7a7847,seattle,Gold Brew,https://bothelldining.campusdish.com/LocationsAndMenus/GoldBrew,unclaimed
-org-sea-6a4a44,seattle,Eventective,https://www.lombardisitalian.com/,unclaimed
-org-sea-fa019a,seattle,Eventective,https://www.mcmenamins.com/private-events/weddings/anderson-school,unclaimed
+org-sea-6a4a44,seattle,Unspecified operator,https://www.lombardisitalian.com/,unclaimed
+org-sea-fa019a,seattle,Unspecified operator,https://www.mcmenamins.com/private-events/weddings/anderson-school,unclaimed
 org-sea-b82126,seattle,The Venue at Aroma,https://www.aromarestaurant.us/,unclaimed
-org-sea-9cd78c,seattle,Eventective,https://www.choicehotels.com/washington/bothell/country-inn-suites-hotels/wa425,unclaimed
+org-sea-9cd78c,seattle,Unspecified operator,https://www.choicehotels.com/washington/bothell/country-inn-suites-hotels/wa425,unclaimed
 org-sea-83d067,seattle,Agave Cocina,https://agavecocina.com/,unclaimed
 org-sea-890adc,seattle,Chantanee,https://www.chantaneethai.com/,unclaimed
 org-sea-90fefa,seattle,Royal Biryani House,https://biryanihousebothell.com,unclaimed
@@ -1920,8 +1920,8 @@ org-sea-7e5cc6,seattle,The Picklr,https://thepicklr.com/location/federalway/,unc
 org-sea-dd7cec,seattle,Dumas Bay Centre,https://www.dumasbaycentre.com/,unclaimed
 org-sea-2f1d9d,seattle,Federal Way Performing Arts and Event Center,https://fwpaec.org/,unclaimed
 org-sea-e476d6,seattle,Grata Event Venue,https://www.grataeventsvenue.com/,unclaimed
-org-sea-775e69,seattle,Eventective,https://www.mamastortinis.com/private-dining/private-dining-in-federal-way/,unclaimed
-org-sea-b890bf,seattle,Eventective,https://www.ihg.com/spnd/hotels/us/en/federal-way/seafd/hoteldetail,unclaimed
+org-sea-775e69,seattle,Unspecified operator,https://www.mamastortinis.com/private-dining/private-dining-in-federal-way/,unclaimed
+org-sea-b890bf,seattle,Unspecified operator,https://www.ihg.com/spnd/hotels/us/en/federal-way/seafd/hoteldetail,unclaimed
 org-sea-fe9052,seattle,Honey Bear,https://honeybear-vs.com/,unclaimed
 org-sea-2c3510,seattle,Thai Bistro,https://www.thaibistro.us/,unclaimed
 org-sea-9c4ce6,seattle,The Chopped Leaf,https://choppedleaf.ca/menu/,unclaimed
@@ -1957,7 +1957,7 @@ org-sea-9c42c9,seattle,Sno-King Ice Arenas,https://www.snokingicearenas.com,uncl
 org-sea-a4215a,seattle,"Flatstick Pub - Local Craft Beer, Mini Golf & Old School Fun",https://flatstickpub.com/kirkland/,unclaimed
 org-sea-c9c444,seattle,Chainline Brewing Company,https://chainlinebrew.com,unclaimed
 org-sea-73eaf4,seattle,The Whole Cat and Kaboodle,https://www.wholecatandkaboodle.com/,unclaimed
-org-sea-daba28,seattle,Eventective,https://www.maverickgaming.com/maverick-washington/listings/caribbean-casino-kirkland/,unclaimed
+org-sea-daba28,seattle,Unspecified operator,https://www.maverickgaming.com/maverick-washington/listings/caribbean-casino-kirkland/,unclaimed
 org-sea-7caad1,seattle,Kirkland Performance Center,https://www.kpcenter.org/,unclaimed
 org-sea-a4a5e6,seattle,Kirkland Woman's Club,https://www.kirklandwomansclub.org/rental-info/rental-info,unclaimed
 org-sea-d9fde3,seattle,The Frederick Collection,https://thefrederickcollection.com,unclaimed
@@ -2018,7 +2018,7 @@ org-sea-f23642,seattle,Clise Mansion,https://clisemansion.com/,unclaimed
 org-sea-a5e6ef,seattle,Emerald Forest Meetings & Retreats,https://emeraldforesttreehouse.com/,unclaimed
 org-sea-76e2f6,seattle,Emerald Forest Theater,www.emeraldforesttreehouse.com,unclaimed
 org-sea-a52d62,seattle,IPic Theatre,https://www.ipic.com,unclaimed
-org-sea-4bc5f5,seattle,Eventective,https://www.k1speed.com/seattle-location.html,unclaimed
+org-sea-4bc5f5,seattle,Unspecified operator,https://www.k1speed.com/seattle-location.html,unclaimed
 org-sea-0f8dfb,seattle,Parties on the Terrace,https://www.partiesontheterrace.com/,unclaimed
 org-sea-6338ce,seattle,redmond.gov,https://www.redmond.gov/241/Redmond-Community-Center-at-Marymoor-Vil,unclaimed
 org-sea-608d77,seattle,The Cascade Club,https://www.mytrilogylife.com/redmondridge/,unclaimed
@@ -2249,7 +2249,7 @@ org-sea-43556a,seattle,Block41,https://www.block41.com/,unclaimed
 org-sea-55c7bb,seattle,theatres.seattlecentral.edu,https://theatres.seattlecentral.edu/broadway-performance-hall,unclaimed
 org-sea-647d3c,seattle,Brother Joe,https://www.brotherjoegt.com/,unclaimed
 org-sea-a4a61a,seattle,Burien Community Center,https://www.burienwa.gov/residents/parks_recreation_cultural_services/city_parks_trails_facilities/burien_community_center,unclaimed
-org-sea-04d514,seattle,Eventective,https://www.burkemuseum.org/,unclaimed
+org-sea-04d514,seattle,Unspecified operator,https://www.burkemuseum.org/,unclaimed
 org-sea-22bfd7,seattle,Camp Fire,https://campfireseattle.org/,unclaimed
 org-sea-3e1f8c,seattle,Cannonball Arts,https://cannonballarts.com/,unclaimed
 org-sea-904aa6,seattle,Casa Italiana - Italian Cultural Center,https://www.casaitalianacc.org/private-events-burien-meeting-hall/,unclaimed
@@ -2261,7 +2261,7 @@ org-sea-d219a6,seattle,Common Objects,https://camseattle.org,unclaimed
 org-sea-3128ca,seattle,Creative Block - Seattle,https://www.creativeblockseattle.com/,unclaimed
 org-sea-bb100e,seattle,Cut Plug Charters,https://seattlesalmonfishing.com/,unclaimed
 org-sea-44a0f2,seattle,Daybreak Star Indian Cultural Center,https://www.unitedindians.org/,unclaimed
-org-sea-2343ec,seattle,Eventective,https://www.facebook.com/DesMoinesMasonicLodge245/,unclaimed
+org-sea-2343ec,seattle,Unspecified operator,https://www.facebook.com/DesMoinesMasonicLodge245/,unclaimed
 org-sea-efb955,seattle,Dinner Detective Murder Mystery Show - Seattle,https://www.thedinnerdetective.com/seattle/,unclaimed
 org-sea-eccce0,seattle,Dockside at Dukes,https://docksideatdukes.com/,unclaimed
 org-sea-f949b3,seattle,Dreampark,https://www.visitdreampark.com/,unclaimed
@@ -2310,24 +2310,24 @@ org-sea-50eaf6,seattle,Museum of Flight,https://www.museumofflight.org/,unclaime
 org-sea-576f5f,seattle,Museum of History and Industry,https://mohai.org/,unclaimed
 org-sea-4d0bf5,seattle,Museum of Illusions,https://moiseattle.com/,unclaimed
 org-sea-649a99,seattle,Museum of Pop Culture - MoPOP,https://www.mopop.org/,unclaimed
-org-sea-a4dc95,seattle,Eventective,https://landmarkeventco.com/venues/mv-skansonia/,unclaimed
+org-sea-a4dc95,seattle,Unspecified operator,https://landmarkeventco.com/venues/mv-skansonia/,unclaimed
 org-sea-20897f,seattle,National Nordic Museum,https://www.nordicmuseum.org,unclaimed
 org-sea-41c8b9,seattle,Nippon Kan Theater,https://www.kobeparkevents.com/,unclaimed
 org-sea-1dbede,seattle,Northwest African American Museum,https://www.naamnw.org/,unclaimed
 org-sea-0542a1,seattle,Northwest Film Forum,https://nwfilmforum.org,unclaimed
-org-sea-421617,seattle,Eventective,https://www.seattleartmuseum.org/visit/olympic-sculpture-park,unclaimed
+org-sea-421617,seattle,Unspecified operator,https://www.seattleartmuseum.org/visit/olympic-sculpture-park,unclaimed
 org-sea-ef27a9,seattle,Olympiz Pizza & Spaghetti House II,https://olympiapizzaii.com/page/EventsCateringRent,unclaimed
 org-sea-296cb2,seattle,On the HIYU,https://onthehiyu.com/,unclaimed
 org-sea-654f0c,seattle,Original Selfie Museum,https://originalselfiemuseum.com,unclaimed
 org-sea-9445b9,seattle,Our Secret Garden,http://oursecretgardenseattle.com,unclaimed
 org-sea-5e0687,seattle,Pacific Science Center,https://www.pacificsciencecenter.org/,unclaimed
-org-sea-b4f756,seattle,Eventective,https://www.paseo.com/,unclaimed
-org-sea-3f2fd1,seattle,Eventective,https://elliottsoysterhouse.com/pier55-events/,unclaimed
+org-sea-b4f756,seattle,Unspecified operator,https://www.paseo.com/,unclaimed
+org-sea-3f2fd1,seattle,Unspecified operator,https://elliottsoysterhouse.com/pier55-events/,unclaimed
 org-sea-f30d4e,seattle,Pier 62,https://waterfrontparkseattle.org/,unclaimed
 org-sea-36eb0a,seattle,Prince Hall Grand Ball Room,https://www.mwphglwa.org/,unclaimed
 org-sea-4bbbba,seattle,Princess & Bear Wines,https://www.princessandbear.com/,unclaimed
 org-sea-ef05f3,seattle,Rainier Chapter House,https://www.rainierchapterhouse.com/,unclaimed
-org-sea-0ea4b0,seattle,Eventective,https://www.wyndhamhotels.com/ramada/tukwila-washington/ramada-tukwila-southcenter/overview,unclaimed
+org-sea-0ea4b0,seattle,Unspecified operator,https://www.wyndhamhotels.com/ramada/tukwila-washington/ramada-tukwila-southcenter/overview,unclaimed
 org-sea-eadef6,seattle,REBL 1 Studios,https://www.reblonestudios.com/,unclaimed
 org-sea-e026c1,seattle,Reclaim Clay Collective,https://www.reclaimclay.com/,unclaimed
 org-sea-059372,seattle,Rich Rich,https://richrichseattle.com/,unclaimed
@@ -2354,11 +2354,11 @@ org-sea-09d328,seattle,T-Mobile Park,https://www.mlb.com/mariners/ballpark/event
 org-sea-1b9128,seattle,THE 101,https://the101.828venues.com/,unclaimed
 org-sea-b03790,seattle,The Brockey Conference Center,https://southseattle.edu/events-rentals/brockey-center,unclaimed
 org-sea-df105b,seattle,The Collective Seattle,https://www.invitedclubs.com/clubs/the-collective-seattle,unclaimed
-org-sea-c40038,seattle,Eventective,https://thebutcherstable.com/the-gold-dust-room/,unclaimed
+org-sea-c40038,seattle,Unspecified operator,https://thebutcherstable.com/the-gold-dust-room/,unclaimed
 org-sea-c433bc,seattle,The LAB @ 1010 - Seattle Drum School of Music Georgetown,https://seattledrumschool.com/the-lab-at-1010/,unclaimed
 org-sea-61f85f,seattle,The Mountain Room,https://www.themountainroomseattle.com/,unclaimed
-org-sea-fd8f49,seattle,Eventective,https://www.mountaineers.org/locations-lodges/seattle-program-center,unclaimed
-org-sea-dd2170,seattle,Eventective,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,unclaimed
+org-sea-fd8f49,seattle,Unspecified operator,https://www.mountaineers.org/locations-lodges/seattle-program-center,unclaimed
+org-sea-dd2170,seattle,Unspecified operator,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,unclaimed
 org-sea-15d555,seattle,The Rainier Club,https://www.therainierclub.com/,unclaimed
 org-sea-6292f8,seattle,The Roadhouse,https://theroadhouse.art/,unclaimed
 org-sea-fb18c7,seattle,The Royal Room,https://theroyalroomseattle.com/,unclaimed
@@ -2369,8 +2369,8 @@ org-sea-e671ad,seattle,The Works Seattle,https://www.theworksseattle.com,unclaim
 org-sea-ec8e07,seattle,Theater Off Jackson,https://theatreoffjackson.org/,unclaimed
 org-sea-28892a,seattle,Tulio,https://www.tulio.com/,unclaimed
 org-sea-3a0899,seattle,University Heights Center For The Community,https://www.uheightscenter.org/,unclaimed
-org-sea-da43ba,seattle,Eventective,https://botanicgardens.uw.edu/center-for-urban-horticulture/,unclaimed
-org-sea-1b6738,seattle,Eventective,https://hfs.uw.edu/summer-conference-center/,unclaimed
+org-sea-da43ba,seattle,Unspecified operator,https://botanicgardens.uw.edu/center-for-urban-horticulture/,unclaimed
+org-sea-1b6738,seattle,Unspecified operator,https://hfs.uw.edu/summer-conference-center/,unclaimed
 org-sea-29c2a2,seattle,Victory Hall,https://www.victoryhallsea.com/,unclaimed
 org-sea-3efbdc,seattle,Warwick Seattle,https://www.warwickhotels.com/warwick-seattle/,unclaimed
 org-sea-651d1a,seattle,Washington Hall,https://www.washingtonhall.org/,unclaimed
@@ -2398,7 +2398,7 @@ org-sea-6305e1,seattle,Lotte Hotel Seattle,https://www.lottehotelseattle.com/,un
 org-sea-44abda,seattle,Mayflower Park Hotel,https://www.mayflowerpark.com/,unclaimed
 org-sea-1def6d,seattle,SeaTac Hotels,https://linktr.ee/ssmil897,unclaimed
 org-sea-bc0df3,seattle,Seattle Gaslight Inn,https://www.seattlegaslightinn.com/,unclaimed
-org-sea-669511,seattle,Eventective,https://www.silvercloud.com/seattlestadium/,unclaimed
+org-sea-669511,seattle,Unspecified operator,https://www.silvercloud.com/seattlestadium/,unclaimed
 org-sea-ee103c,seattle,Sunset Bay Lodge at the Ballard Elks,https://www.sunsetbaylodgeballard.com/,unclaimed
 org-sea-77b60f,seattle,The Alexis Royal Sonesta Hotel,https://www.sonesta.com/royal-sonesta/wa/seattle/alexis-royal-sonesta-hotel-seattle/?utm_source=google&utm_medium=organic&utm_campaign=gmb,unclaimed
 org-sea-b207fc,seattle,The Edgewater Hotel,https://www.edgewaterhotel.com/,unclaimed
@@ -2647,9 +2647,9 @@ org-sea-438de0,seattle,Best Western Plus,https://www.bestwestern.com/en_US/book/
 org-sea-479629,seattle,Buddy's Chicken and Waffles,https://www.clover.com/online-ordering/buddyschickenandwaffles?srsltid=AfmBOoradPBavXtAjICrrVXT7kjcD9qPuYsXMT80YnTtEGPyQQcCHrOU,unclaimed
 org-sea-0038a4,seattle,Cheney Stadium,https://www.milb.com/tacoma,unclaimed
 org-sea-c9576a,seattle,Court House Square,https://www.courthousesquaretacoma.com/,unclaimed
-org-sea-62c4e2,seattle,Downtown Hideaway,https://www.eventective.com/tacoma-wa/downtown-hideaway-788115.html,unclaimed
+org-sea-62c4e2,seattle,Downtown Hideaway,,unclaimed
 org-sea-43cf76,seattle,Fabulous Fifties Hall,https://partytacoma.com/,unclaimed
-org-sea-155907,seattle,Eventective,https://www.parkstacoma.gov/place/fort-nisqually-living-history-museum/,unclaimed
+org-sea-155907,seattle,Unspecified operator,https://www.parkstacoma.gov/place/fort-nisqually-living-history-museum/,unclaimed
 org-sea-691236,seattle,Foss Waterway Seaport,https://www.fosswaterwayseaport.org/,unclaimed
 org-sea-f01c1c,seattle,Greater Tacoma Convention Center,https://tacomaconventioncenter.org/,unclaimed
 org-sea-f8b7d4,seattle,Historic 1625 Tacoma Place,https://www.historic1625tacomaplace.com/,unclaimed
@@ -2738,11 +2738,11 @@ org-lax-bcd8a9,los_angeles,Kids Empire,https://www.kidsempire.com/store-locator/
 org-lax-b37b14,los_angeles,Asylum Brewing Company,https://asylumbrewingcompany.com/,unclaimed
 org-lax-42c3d1,los_angeles,Bottle Logic Brewing,https://bottlelogic.com/,unclaimed
 org-lax-ccd4be,los_angeles,Brewheim Beer Makers,https://www.brewheim.com/,unclaimed
-org-lax-8dc646,los_angeles,Eventective,https://www.instagram.com/honeyriverbrewing/?hl=en,unclaimed
-org-lax-889eb9,los_angeles,Eventective,https://www.karlstrauss.com/location/anaheim/private-events,unclaimed
+org-lax-8dc646,los_angeles,Unspecified operator,https://www.instagram.com/honeyriverbrewing/?hl=en,unclaimed
+org-lax-889eb9,los_angeles,Unspecified operator,https://www.karlstrauss.com/location/anaheim/private-events,unclaimed
 org-lax-1fc941,los_angeles,Radiant Beer Co,https://www.radiantbeer.com/,unclaimed
 org-lax-1b67b6,los_angeles,Angel Stadium,https://www.mlb.com/angels/ballpark/events,unclaimed
-org-lax-4a7c02,los_angeles,Eventective,https://www.casadelagoevents.com/casa-bella,unclaimed
+org-lax-4a7c02,los_angeles,Unspecified operator,https://www.casadelagoevents.com/casa-bella,unclaimed
 org-lax-53ead1,los_angeles,City National Grove of Anaheim,https://www.groveofanaheim.com/,unclaimed
 org-lax-067e8e,los_angeles,Ebell Club of Anaheim,http://www.ebellclubofanaheim.org/,unclaimed
 org-lax-1ff77e,los_angeles,EventPlex,https://eventplex.com/,unclaimed
@@ -2751,11 +2751,11 @@ org-lax-a2552c,los_angeles,Flightdeck,https://flightdeck1.com/,unclaimed
 org-lax-93112e,los_angeles,HEAT Ultra Lounge (21+),https://www.heatultraloungeoc.com/,unclaimed
 org-lax-009b82,los_angeles,Highway 39 Event Center,https://highway39.com/,unclaimed
 org-lax-5bdae9,los_angeles,House of Blues Anaheim,https://anaheim.houseofblues.com/,unclaimed
-org-lax-4bc5f5,los_angeles,Eventective,https://www.k1speed.com/anaheim-location.html,unclaimed
+org-lax-4bc5f5,los_angeles,Unspecified operator,https://www.k1speed.com/anaheim-location.html,unclaimed
 org-lax-2475ff,los_angeles,Kaffeine Alley,https://kaffeinealley.com/,unclaimed
-org-lax-ac7c4c,los_angeles,Eventective,https://kiln.com/communities/anaheim/,unclaimed
+org-lax-ac7c4c,los_angeles,Unspecified operator,https://kiln.com/communities/anaheim/,unclaimed
 org-lax-95816d,los_angeles,Lido,https://lidovenues.com/,unclaimed
-org-lax-5d6361,los_angeles,Eventective,https://www.luckystrikeent.com/location/lucky-strike-anaheim,unclaimed
+org-lax-5d6361,los_angeles,Unspecified operator,https://www.luckystrikeent.com/location/lucky-strike-anaheim,unclaimed
 org-lax-d1e035,los_angeles,McCormick & Schmick's Anaheim,https://www.mccormickandschmicks.com/location/mccormick-schmicks-anaheim-ca/,unclaimed
 org-lax-9c0a49,los_angeles,MUZEO,https://www.muzeo.org/,unclaimed
 org-lax-7c7599,los_angeles,Naples Ristorante e Bar,https://www.naplesristorante.com/private-events,unclaimed
@@ -2769,14 +2769,14 @@ org-lax-2686b8,los_angeles,The Historic Kraemer Building,http://www.thekraemer.c
 org-lax-be5b5a,los_angeles,THE RANCH Events Center,https://www.theranch.com/events-center/index.aspx,unclaimed
 org-lax-6e1421,los_angeles,White House Banquets & Event Center,https://www.whitehouseeventcenter.com/,unclaimed
 org-lax-00da51,los_angeles,Anaheim Majestic Garden Hotel,https://majesticgardenhotel.com/,unclaimed
-org-lax-3f4b7a,los_angeles,Eventective,https://www.marriott.com/en-us/hotels/laxah-anaheim-marriott/overview/,unclaimed
+org-lax-3f4b7a,los_angeles,Unspecified operator,https://www.marriott.com/en-us/hotels/laxah-anaheim-marriott/overview/,unclaimed
 org-lax-b848b6,los_angeles,Clarion Hotel Anaheim Resort,https://www.choicehotels.com/california/anaheim/clarion-hotels/ca002,unclaimed
 org-lax-53033a,los_angeles,Desert Palms Hotel & Suites Anaheim Resort,https://www.desertpalmshotel.com/,unclaimed
-org-lax-169bd8,los_angeles,Eventective,https://www.hilton.com/en/hotels/snadcdt-doubletree-suites-anaheim-resort-convention-center/,unclaimed
-org-lax-b890bf,los_angeles,Eventective,https://www.ihg.com/hotelindigo/hotels/us/en/anaheim/laxex/hoteldetail,unclaimed
+org-lax-169bd8,los_angeles,Unspecified operator,https://www.hilton.com/en/hotels/snadcdt-doubletree-suites-anaheim-resort-convention-center/,unclaimed
+org-lax-b890bf,los_angeles,Unspecified operator,https://www.ihg.com/hotelindigo/hotels/us/en/anaheim/laxex/hoteldetail,unclaimed
 org-lax-2cadde,los_angeles,"Hotel Lulu, BW Premier Collection",https://hotellulu.com/,unclaimed
-org-lax-a1efdc,los_angeles,Eventective,https://www.hyatt.com/hyatt-house/en-US/anaxa-hyatt-house-at-anaheim-resort-convention-center,unclaimed
-org-lax-5798a3,los_angeles,Eventective,https://www.sonesta.com/sonesta-hotels-resorts/ca/anaheim/sonesta-anaheim-resort-area,unclaimed
+org-lax-a1efdc,los_angeles,Unspecified operator,https://www.hyatt.com/hyatt-house/en-US/anaxa-hyatt-house-at-anaheim-resort-convention-center,unclaimed
+org-lax-5798a3,los_angeles,Unspecified operator,https://www.sonesta.com/sonesta-hotels-resorts/ca/anaheim/sonesta-anaheim-resort-area,unclaimed
 org-lax-2bee26,los_angeles,The Anaheim Hotel,https://www.theanaheimhotel.com/,unclaimed
 org-lax-160e0e,los_angeles,Abu Omar Halal,https://abuomarhalal.com/,unclaimed
 org-lax-4492b8,los_angeles,California Vintage Wine Bistro,https://californiavintagewine.com/,unclaimed
@@ -2785,24 +2785,24 @@ org-lax-c9b66f,los_angeles,null,https://hummusbean.com/,unclaimed
 org-lax-1a9d84,los_angeles,Jazz Kitchen Coastal Grill & Patio,https://www.jazzkitchencoastalgrill.com/,unclaimed
 org-lax-664aac,los_angeles,patinagroup.com,https://www.patinagroup.com/naples-ristorante-e-bar,unclaimed
 org-lax-97a18a,los_angeles,Zankou Chicken,https://zankouchicken.com/locations/california/anaheim/,unclaimed
-org-lax-432ecd,los_angeles,Eventective,https://www.flemingssteakhouse.com/locations/ca/anaheim,unclaimed
+org-lax-432ecd,los_angeles,Unspecified operator,https://www.flemingssteakhouse.com/locations/ca/anaheim,unclaimed
 org-lax-cca3be,los_angeles,Arc Beverly,https://www.arcbeverly.com/,unclaimed
 org-lax-a0f3af,los_angeles,Avra Beverly Hills,https://theavragroup.com/avra-beverly-hills,unclaimed
 org-lax-694178,los_angeles,Beverly Hills Women's Club Event Center,https://bhwc1916.org/,unclaimed
-org-lax-a5ffa2,los_angeles,Eventective,https://www.fourseasons.com/beverlywilshire/meetings-and-events//,unclaimed
+org-lax-a5ffa2,los_angeles,Unspecified operator,https://www.fourseasons.com/beverlywilshire/meetings-and-events//,unclaimed
 org-lax-9b774f,los_angeles,Cantina Frida,https://www.cantinafrida.com/,unclaimed
 org-lax-ed9f5d,los_angeles,Gorgeous Beverly Hills Home,,unclaimed
 org-lax-4b4687,los_angeles,Greystone Mansion and Gardens: The Doheny Estate,https://greystonemansion.org/,unclaimed
 org-lax-c54a1e,los_angeles,Jade Beverly Hills,https://www.jadebeverlyhills.com/,unclaimed
-org-lax-038c00,los_angeles,Eventective,https://www.lawrysonline.com/lawrys-the-prime-rib-beverly-hills/,unclaimed
+org-lax-038c00,los_angeles,Unspecified operator,https://www.lawrysonline.com/lawrys-the-prime-rib-beverly-hills/,unclaimed
 org-lax-ee3e35,los_angeles,Negroni Caffe-Bar,https://www.negronius.com/,unclaimed
 org-lax-e3b0fa,los_angeles,NIKKI NITRO COFFEE,https://nikkinitrocoffee.com/,unclaimed
 org-lax-a08ec6,los_angeles,Porta Via,https://portaviarestaurants.com/beverly-hills/,unclaimed
-org-lax-ffa4df,los_angeles,Eventective,https://wolfgangpuck.com/restaurants/,unclaimed
+org-lax-ffa4df,los_angeles,Unspecified operator,https://wolfgangpuck.com/restaurants/,unclaimed
 org-lax-a6b9cf,los_angeles,Temple Emanuel,https://tebh.org/venues-2/our-venues/,unclaimed
 org-lax-6940a7,los_angeles,The Peninsula Beverly Hills,https://www.peninsula.com/en/beverly-hills/5-star-luxury-hotel-beverly-hills,unclaimed
 org-lax-7c39cf,los_angeles,Twenty Eight Restaurant and Lounge,https://www.twentyeightoc.com/menus/,unclaimed
-org-lax-31e3c4,los_angeles,Eventective,https://www.viceroyhotelsandresorts.com/locations,unclaimed
+org-lax-31e3c4,los_angeles,Unspecified operator,https://www.viceroyhotelsandresorts.com/locations,unclaimed
 org-lax-615283,los_angeles,Waldorf Astoria Beverly Hills,https://waldorfastoriabeverlyhills.com/,unclaimed
 org-lax-e74b06,los_angeles,Avalon Hotel,https://www.avalon-hotel.com/beverly-hills/,unclaimed
 org-lax-930f5e,los_angeles,The Lodge Beverly Hills,https://www.lodgebeverlyhills.com/,unclaimed
@@ -2823,11 +2823,11 @@ org-lax-f2cecd,los_angeles,Lincoln Beer Company,https://www.lincolnbeercompany.c
 org-lax-359d4d,los_angeles,Arbat Banquet Hall,https://www.arbathall.com/,unclaimed
 org-lax-fef6a9,los_angeles,Burbank Association Of Realtors Hall,https://burbankrealtors.org/,unclaimed
 org-lax-eadec8,los_angeles,CML Studios,https://www.cmlstudiosla.com/,unclaimed
-org-lax-2521ea,los_angeles,Eventective,https://www.dailygrill.com/burbank-ca,unclaimed
+org-lax-2521ea,los_angeles,Unspecified operator,https://www.dailygrill.com/burbank-ca,unclaimed
 org-lax-24ee0f,los_angeles,De Luxe Banquet Hall,https://deluxebanquethall.com/,unclaimed
 org-lax-acc353,los_angeles,Kalaydjian Banquet Hall,https://kalaydjianhall.com/,unclaimed
 org-lax-1cb3a2,los_angeles,Los Angeles Equestrian Center,https://thelaec.com/,unclaimed
-org-lax-a1982e,los_angeles,Eventective,https://www.mortons.com/location/mortons-the-steakhouse-burbank-ca/,unclaimed
+org-lax-a1982e,los_angeles,Unspecified operator,https://www.mortons.com/location/mortons-the-steakhouse-burbank-ca/,unclaimed
 org-lax-f145bf,los_angeles,Olivia Event Venue,https://www.oliviarestaurant.net,unclaimed
 org-lax-d7464e,los_angeles,Ovrom Community Center,https://www.burbankca.gov/web/parks-recreation/robert-r.-ovrom-park,unclaimed
 org-lax-f72769,los_angeles,Ramada Burbank Airport,https://www.wyndhamhotels.com/ramada/burbank-california/ramada-burbank-airport/overview,unclaimed
@@ -2851,23 +2851,23 @@ org-lax-af0e3b,los_angeles,Urban Press Winery & Restaurant,https://www.urbanpres
 org-lax-6ec1d3,los_angeles,Astoria Ballroom,https://www.astoriaballroom.com/,unclaimed
 org-lax-ffac56,los_angeles,Claim Jumper - Costa Mesa,https://www.claimjumper.com/costa-mesa,unclaimed
 org-lax-26d78b,los_angeles,Costa Mesa Country Club,https://www.costamesacountryclub.com/,unclaimed
-org-lax-2343ec,los_angeles,Eventective,https://www.facebook.com/p/Hyper-Society-61557716321418/,unclaimed
+org-lax-2343ec,los_angeles,Unspecified operator,https://www.facebook.com/p/Hyper-Society-61557716321418/,unclaimed
 org-lax-508ea5,los_angeles,Leatherby's Cafe Rouge,https://www.leatherbyscaferouge.com/,unclaimed
 org-lax-a56364,los_angeles,Maggiano's Little Italy South Coast Plaza,https://locations.maggianos.com/locations/california/costa-mesa/3333-bristol-st./,unclaimed
 org-lax-70ddb5,los_angeles,Orange County Museum of Art,https://ocma.art/,unclaimed
 org-lax-a66ac3,los_angeles,Seasons 52 - Costa Mesa,https://www.seasons52.com/locations/ca/costa-mesa/costa-mesa/4513,unclaimed
-org-lax-3fcfbe,los_angeles,Eventective,https://serendipitylabs.com/us/ca/costa-mesa-pacific-arts-plaza/meetings-events/,unclaimed
+org-lax-3fcfbe,los_angeles,Unspecified operator,https://serendipitylabs.com/us/ca/costa-mesa-pacific-arts-plaza/meetings-events/,unclaimed
 org-lax-bd69f8,los_angeles,Silver Trumpet Restaurant & Bar,https://www.silvertrumpetrestaurant.com/,unclaimed
 org-lax-616ba8,los_angeles,Social Costa Mesa,https://www.social.restaurant/,unclaimed
 org-lax-8ac1c4,los_angeles,South Coast Repertory,https://www.scr.org/,unclaimed
 org-lax-6561d2,los_angeles,The Crack Shack - Costa Mesa,https://crackshack.com/location/costa-mesa/,unclaimed
-org-lax-12aaba,los_angeles,Eventective,https://www.wedgewoodweddings.com/theharper,unclaimed
+org-lax-12aaba,los_angeles,Unspecified operator,https://www.wedgewoodweddings.com/theharper,unclaimed
 org-lax-cea661,los_angeles,The MET,http://www.themetcostamesa.com/,unclaimed
 org-lax-f36d2a,los_angeles,The Socialite Room,https://events.social.restaurant/socialite?utm_source=eventective&utm_medium=directory&utm_campaign=venue_listings,unclaimed
 org-lax-2fe74d,los_angeles,Time Nightclub,https://timenightclub.com/,unclaimed
 org-lax-d9264b,los_angeles,UC Irvine Langson Orange County Museum of Art,https://langson.uci.edu/rentals/,unclaimed
 org-lax-9b6c06,los_angeles,"Avenue of the Arts Hotel, Costa Mesa",https://www.avenueoftheartshotel.com/,unclaimed
-org-lax-b5bcba,los_angeles,Eventective,https://www.ayreshotels.com/ayres-hotel-costa-mesa-newport-beach,unclaimed
+org-lax-b5bcba,los_angeles,Unspecified operator,https://www.ayreshotels.com/ayres-hotel-costa-mesa-newport-beach,unclaimed
 org-lax-298144,los_angeles,AnQi Bistro,https://www.anqibistro.com/,unclaimed
 org-lax-2c2e67,los_angeles,Newport Rib Company,https://www.ribcompany.com/newport-location,unclaimed
 org-lax-2fad48,los_angeles,Tacos Madre,https://tacosmadrerest.com/,unclaimed
@@ -2926,7 +2926,7 @@ org-lax-637144,los_angeles,locations.thecheesecakefactory.com,https://locations.
 org-lax-5e9d00,los_angeles,Trattoria Amici,https://www.amicila.com,unclaimed
 org-lax-10491a,los_angeles,Hermosa Brewing Company,https://hermosabrewingco.com/,unclaimed
 org-lax-d94529,los_angeles,Hermosa Kiwanis Club,https://hermosakiwanis.org/,unclaimed
-org-lax-1409a9,los_angeles,Eventective,https://www.eatrockefeller.com/private-events,unclaimed
+org-lax-1409a9,los_angeles,Unspecified operator,https://www.eatrockefeller.com/private-events,unclaimed
 org-lax-1ae75e,los_angeles,SW Beach Rooftop,https://swbeachhotel.com/,unclaimed
 org-lax-ee95f5,los_angeles,Hotel Hermosa,https://www.hotelhermosa.com/,unclaimed
 org-lax-5fe3f2,los_angeles,The Bottle Inn Hermosa,https://thebottleinnhermosa.com,unclaimed
@@ -2959,23 +2959,23 @@ org-lax-716c9f,los_angeles,Rancho San Joaquin Golf Course,https://www.ranchosanj
 org-lax-20e74f,los_angeles,Strawberry Farms Golf Club,https://www.sf-golf.com/,unclaimed
 org-lax-bca70e,los_angeles,pgatoursuperstore.com,https://www.pgatoursuperstore.com/stores/detail?StoreID=0802,unclaimed
 org-lax-a10194,los_angeles,Hangar 24 Orange County,https://hangar24brewing.com/,unclaimed
-org-lax-c00317,los_angeles,Eventective,https://andreisrestaurant.com/,unclaimed
+org-lax-c00317,los_angeles,Unspecified operator,https://andreisrestaurant.com/,unclaimed
 org-lax-cb6932,los_angeles,AV Irvine,https://avirvine.com/,unclaimed
 org-lax-4b0fde,los_angeles,Back Bay Conference Center,https://www.backbayconferencecenter.net/,unclaimed
 org-lax-55c386,los_angeles,Beckman Center,https://www.nationalacademies.org/beckman-center-ca,unclaimed
 org-lax-033818,los_angeles,Bistango Restaurant,https://www.bistango.com/,unclaimed
 org-lax-23a515,los_angeles,Boomers! - Irvine,https://boomersparks.com/irvine/,unclaimed
 org-lax-2ad548,los_angeles,Brio Italian Grille - Spectrum,https://www.brioitalian.com/locations/spectrum/,unclaimed
-org-lax-e31d9e,los_angeles,Eventective,https://www.daveandbusters.com/us/en/about/locations/irvine,unclaimed
+org-lax-e31d9e,los_angeles,Unspecified operator,https://www.daveandbusters.com/us/en/about/locations/irvine,unclaimed
 org-lax-607fd8,los_angeles,Duck Club at the San Joaquin Wildlife Sanctuary,https://www.irwd.com/san-joaquin-marsh/irwd-duck-club,unclaimed
 org-lax-f3ff8c,los_angeles,Irvine Barclay Theatre,https://www.thebarclay.org/Online/default.asp,unclaimed
 org-lax-94986d,los_angeles,Irvine Improv,https://improv.com/irvine/private-events/,unclaimed
 org-lax-7323da,los_angeles,LearningFuze,https://learningfuze.com/,unclaimed
 org-lax-325a65,los_angeles,OC Dancing Ballroom,https://www.ocdancingballroom.com,unclaimed
 org-lax-34b919,los_angeles,Pretend City Children's Museum,https://www.pretendcity.org/,unclaimed
-org-lax-60ddd6,los_angeles,Eventective,https://www.ruthschris.com/locations/ca/irvine/irvine/7315,unclaimed
+org-lax-60ddd6,los_angeles,Unspecified operator,https://www.ruthschris.com/locations/ca/irvine/irvine/7315,unclaimed
 org-lax-1c16d4,los_angeles,Segerstrom Shelby Event Center,https://segerstromshelbyeventcenter.com,unclaimed
-org-lax-8a6b8b,los_angeles,Eventective,https://solcocina.com/locations/irvine/,unclaimed
+org-lax-8a6b8b,los_angeles,Unspecified operator,https://solcocina.com/locations/irvine/,unclaimed
 org-lax-1c46dc,los_angeles,Sol Hub,https://solhuboc.com/,unclaimed
 org-lax-8397e6,los_angeles,The Ambassador,https://canyoncatering.net/,unclaimed
 org-lax-abcd0f,los_angeles,The Hub Irvine Spectrum,https://www.thehubirvine.com,unclaimed
@@ -3012,11 +3012,11 @@ org-lax-77f57b,los_angeles,Belmont Shore Brewing Co,https://www.belmontbrewing.c
 org-lax-2d9cc4,los_angeles,Aacpuclo Mexican Restaurant,https://www.acapulcorestaurants.com/location/long-beach/,unclaimed
 org-lax-def1d4,los_angeles,Aguas Way Patio,https://aguasway.com/,unclaimed
 org-lax-a79213,los_angeles,Anchors Away Boat Rental,https://www.anchorsawayboatrental.com/,unclaimed
-org-lax-ecff82,los_angeles,Eventective,https://www.bestwestern.com/en_US/book/hotels-in-long-beach/best-western-plus-hotel-at-the-convention-center/propertyCode.05642.html,unclaimed
+org-lax-ecff82,los_angeles,Unspecified operator,https://www.bestwestern.com/en_US/book/hotels-in-long-beach/best-western-plus-hotel-at-the-convention-center/propertyCode.05642.html,unclaimed
 org-lax-cbfe8e,los_angeles,Beverly O'Neill Theater,https://www.longbeachcc.com/facilities/theaters/beverly-oneill-theater/,unclaimed
 org-lax-ed3595,los_angeles,Cafe Sevilla - Long Beach,https://www.cafesevilla.com/private-events-long-beach/,unclaimed
 org-lax-037d2f,los_angeles,Christians Community Church,http://www.cccla.org/,unclaimed
-org-lax-236acc,los_angeles,Eventective,https://www.cityexperiences.com/long-beach/city-cruises/,unclaimed
+org-lax-236acc,los_angeles,Unspecified operator,https://www.cityexperiences.com/long-beach/city-cruises/,unclaimed
 org-lax-d1a20b,los_angeles,Concrete visionary,https://concrete-visionary.com/,unclaimed
 org-lax-920b62,los_angeles,Crimson Coward Nashville Hot Chicken Long Beach,https://www.crimsoncoward.com/,unclaimed
 org-lax-16126b,los_angeles,Dream Come True Party Room,https://www.dreamcometruepartyroom.com/,unclaimed
@@ -3037,10 +3037,10 @@ org-lax-cf1560,los_angeles,Museum Of Latin American Art,https://molaa.org/,uncla
 org-lax-421775,los_angeles,Parkers' Lighthouse & Queensview Steakhouse,https://parkerslighthouse.com/,unclaimed
 org-lax-dc1dd7,los_angeles,Rancho Los Alamitos,https://www.rancholosalamitos.org/,unclaimed
 org-lax-e89a47,los_angeles,Rancho Los Cerritos,https://www.rancholoscerritos.org/,unclaimed
-org-lax-5d364d,los_angeles,Eventective,https://www.sanpedrofish.com/events/,unclaimed
+org-lax-5d364d,los_angeles,Unspecified operator,https://www.sanpedrofish.com/events/,unclaimed
 org-lax-d8bf21,los_angeles,Social Space For Events,https://www.socialspaceforevents.com/,unclaimed
 org-lax-e50575,los_angeles,Tarantella on 4th,https://tarantellaon4th.com/,unclaimed
-org-lax-fccf51,los_angeles,Eventective,https://www.telefericbarcelona.com/longbeach,unclaimed
+org-lax-fccf51,los_angeles,Unspecified operator,https://www.telefericbarcelona.com/longbeach,unclaimed
 org-lax-e2223a,los_angeles,The Aurora Theater,https://www.theauroratheater.com/,unclaimed
 org-lax-4c4074,los_angeles,The Edison Theater,https://www.edisontheatre.com/,unclaimed
 org-lax-09f1b4,los_angeles,The Exhibition Room,https://www.theexhibitionroom.com/,unclaimed
@@ -3063,7 +3063,7 @@ org-lax-cb8535,los_angeles,Lolas Mexican Cuisine,https://lolasmexicancuisine.com
 org-lax-d8e630,los_angeles,Ole Tapas & Bar,https://oletapasbarlbc.com/,unclaimed
 org-lax-086ec9,los_angeles,Wine District,https://www.districtwine.com/,unclaimed
 org-lax-4aabc6,los_angeles,Zarape’ Cocina & Cantina,https://zarapecocinacantina.com/,unclaimed
-org-lax-84fc0e,los_angeles,Eventective,https://www.bowlero.com/location/lucky-strike-mar-vista,unclaimed
+org-lax-84fc0e,los_angeles,Unspecified operator,https://www.bowlero.com/location/lucky-strike-mar-vista,unclaimed
 org-lax-051318,los_angeles,Highland Park Bowl,,unclaimed
 org-lax-ce2668,los_angeles,Punch Bowl Social Los Angeles,https://www.punchbowlsocial.com,unclaimed
 org-lax-fde86d,los_angeles,Escapology,https://www.escapology.com/en/citywalk-ca,unclaimed
@@ -3131,12 +3131,12 @@ org-lax-414de1,los_angeles,Above The Block,https://abovetheblockla.com/,unclaime
 org-lax-603508,los_angeles,Academy Museum of Motion Pictures,https://www.academymuseum.org/,unclaimed
 org-lax-1e01f9,los_angeles,ADKT LA,https://www.adktla.com/,unclaimed
 org-lax-aadbc5,los_angeles,laparks.org,https://www.laparks.org/scc/ahmanson,unclaimed
-org-lax-91b04e,los_angeles,Eventective,https://bmvenues.com/Anwars-Kitchen,unclaimed
+org-lax-91b04e,los_angeles,Unspecified operator,https://bmvenues.com/Anwars-Kitchen,unclaimed
 org-lax-8e5d0d,los_angeles,Apotheke LA,https://www.apothekemixology.com/,unclaimed
 org-lax-abefa4,los_angeles,JACCC,https://www.jaccc.org/,unclaimed
 org-lax-ab0bb2,los_angeles,Art and Space - Venue,https://artandspacela.com/,unclaimed
 org-lax-2a805d,los_angeles,Art Walk News,https://artwalknews.org/,unclaimed
-org-lax-cb2de0,los_angeles,Eventective,https://www.curatedstudiorentals.com,unclaimed
+org-lax-cb2de0,los_angeles,Unspecified operator,https://www.curatedstudiorentals.com,unclaimed
 org-lax-5e9ab3,los_angeles,Atlantis Banquet Hall and Atlantis Productions,https://www.atlantisbanquethall.com/,unclaimed
 org-lax-7c6c4c,los_angeles,Autry Museum of the American West,https://theautry.org/,unclaimed
 org-lax-3277eb,los_angeles,Avalon Hollywood,https://avalonhollywood.com/,unclaimed
@@ -3152,7 +3152,7 @@ org-lax-2b6a5f,los_angeles,Beverly Banquet Hall,,unclaimed
 org-lax-07ce6d,los_angeles,Big Red Sun,http://www.bigredsun.com/,unclaimed
 org-lax-6d53cf,los_angeles,Bike Shed Moto Co,https://www.bikeshedevents.com/,unclaimed
 org-lax-2fe4f0,los_angeles,Black Rabbit Rose,https://www.blackrabbitrose.com/,unclaimed
-org-lax-809be3,los_angeles,Eventective,https://www.blujamcafe.com/,unclaimed
+org-lax-809be3,los_angeles,Unspecified operator,https://www.blujamcafe.com/,unclaimed
 org-lax-bafe52,los_angeles,Blush Banquet Hall,https://blushbanquethall.com,unclaimed
 org-lax-36c111,los_angeles,Boardner's by La Belle,https://boardners.com/,unclaimed
 org-lax-a771e4,los_angeles,Bridge & Corner Studios,https://www.thebridgeandcorner.com/studios,unclaimed
@@ -3162,7 +3162,7 @@ org-lax-70e167,los_angeles,California Science Center,https://californiasciencece
 org-lax-7176c4,los_angeles,California Trinity University,https://www.catu.edu/,unclaimed
 org-lax-3caa15,los_angeles,Candela La Brea,https://www.candelalabrea.com/,unclaimed
 org-lax-76ad2c,los_angeles,Carondelet House,https://www.carondelethouse.com/,unclaimed
-org-lax-25d482,los_angeles,Eventective,https://www.eventective.com/,unclaimed
+org-lax-25d482,los_angeles,Unspecified operator,,unclaimed
 org-lax-93a205,los_angeles,Casa Sanchez,http://casa-sanchez.com/,unclaimed
 org-lax-9fcfa7,los_angeles,Casa Uva,https://www.arkivedofficial.com/,unclaimed
 org-lax-8e74c3,los_angeles,Casa Vertigo,https://www.casavertigo.com/,unclaimed
@@ -3170,7 +3170,7 @@ org-lax-3bbc03,los_angeles,Center for the Arts Eagle Rock,https://www.cfaer.org/
 org-lax-c6bf9a,los_angeles,Charming Craftsman Bungalow with Character and Class,https://www.homegrown.kitchen/,unclaimed
 org-lax-f85acc,los_angeles,Chica Bonita Lounge,https://chicabonitala.com/,unclaimed
 org-lax-cc6ddb,los_angeles,Church of Jesus Christ,https://www.churchofjesuschrist.org/temples/details/los-angeles-california-temple?lang=eng,unclaimed
-org-lax-3f47e9,los_angeles,Eventective,https://motherwolfla.com/private-dining/,unclaimed
+org-lax-3f47e9,los_angeles,Unspecified operator,https://motherwolfla.com/private-dining/,unclaimed
 org-lax-f34321,los_angeles,City Club Of Los Angeles,https://www.invitedclubs.com/clubs/city-club-los-angeles,unclaimed
 org-lax-c22df4,los_angeles,City Market Social House,https://www.citymarketsocialhouse.com/,unclaimed
 org-lax-b0ceac,los_angeles,City View Penthouse at South Park Center,https://southparkcenter.com/events/,unclaimed
@@ -3224,14 +3224,14 @@ org-lax-cba1aa,los_angeles,Harmony Gold Preview House,http://harmonygold.com/the
 org-lax-2cf6ce,los_angeles,Hatchet Hound,https://www.hatchethound.com/,unclaimed
 org-lax-4bd825,los_angeles,Henry Fonda Theater,https://www.fondatheatre.com/,unclaimed
 org-lax-9ff382,los_angeles,Heritage Square Museum,https://www.heritagesquare.org/,unclaimed
-org-lax-761f35,los_angeles,Eventective,https://www.xzoticambiance.com/,unclaimed
+org-lax-761f35,los_angeles,Unspecified operator,https://www.xzoticambiance.com/,unclaimed
 org-lax-c6f826,los_angeles,Hollywood Palladium,https://www.hollywoodpalladium.com/,unclaimed
 org-lax-30bff4,los_angeles,Hollywood Post 43 of the American Legion,https://www.hollywoodpost43.org/,unclaimed
 org-lax-80ebe6,los_angeles,Honeypot LA,https://www.hnyptla.com/,unclaimed
 org-lax-ce82f3,los_angeles,Huffington Center,https://huffingtoncenter.org/,unclaimed
 org-lax-ceb584,los_angeles,Huron Substation,https://www.huronsubstation.com/,unclaimed
 org-lax-5834f0,los_angeles,HWH Rooftop,https://www.pvmgnt.com,unclaimed
-org-lax-9243a0,los_angeles,Eventective,https://www.sbe.com/nightlife/hyde/lounge-crypto-arena/,unclaimed
+org-lax-9243a0,los_angeles,Unspecified operator,https://www.sbe.com/nightlife/hyde/lounge-crypto-arena/,unclaimed
 org-lax-9ae5a5,los_angeles,Indie Desk,https://www.indiedesk.com/,unclaimed
 org-lax-42bc2f,los_angeles,Industrious Office Playa District,https://www.industriousoffice.com/locations/6060-center-drive-10th-floor,unclaimed
 org-lax-83ba65,los_angeles,Ingredient Studios,https://www.ingredientstudios.com/,unclaimed
@@ -3240,7 +3240,7 @@ org-lax-990eb9,los_angeles,"Institute of Contemporary Art, Los Angeles",https://
 org-lax-ace0ee,los_angeles,Integrity Foods,https://www.carreracafe.com/,unclaimed
 org-lax-cbb9db,los_angeles,Japanese American National Museum,https://www.janm.org/,unclaimed
 org-lax-0215fc,los_angeles,JBG Studio,https://jbgstudio.com/,unclaimed
-org-lax-fb3ebe,los_angeles,Eventective,https://joeyrestaurants.com/,unclaimed
+org-lax-fb3ebe,los_angeles,Unspecified operator,https://joeyrestaurants.com/,unclaimed
 org-lax-55e42e,los_angeles,John Anson Ford Theatre,https://www.theford.com/,unclaimed
 org-lax-2d5b70,los_angeles,Jungle Hollywood,https://www.junglehollywood.com,unclaimed
 org-lax-0214b8,los_angeles,Keith & Margo's Murder Mystery Productions,https://www.murdermystery.com/private-events,unclaimed
@@ -3309,7 +3309,7 @@ org-lax-91a40d,los_angeles,Patriotic Hall,https://www.bobhopehall.org/,unclaimed
 org-lax-de60d8,los_angeles,Pattern Bar,https://patternbargo.twupro.com/,unclaimed
 org-lax-e61de5,los_angeles,Perch,https://www.perchla.com/perchevents-bm,unclaimed
 org-lax-2b4728,los_angeles,Petersen Automotive Museum,https://www.petersen.org/,unclaimed
-org-lax-a1a051,los_angeles,Eventective,https://www.petittrois.com/,unclaimed
+org-lax-a1a051,los_angeles,Unspecified operator,https://www.petittrois.com/,unclaimed
 org-lax-30464c,los_angeles,Petty Cash Taqueria & Bar,https://pettycashtaqueria.com/,unclaimed
 org-lax-4d2d23,los_angeles,Pico Union Project,https://picounionproject.org/,unclaimed
 org-lax-f58029,los_angeles,Pinz LA,https://pinzla.com/,unclaimed
@@ -3321,7 +3321,7 @@ org-lax-29f65f,los_angeles,Pop Culture Club Hollywood,https://popcultureclub.com
 org-lax-41500e,los_angeles,Premier Restaurant & Bar,https://www.restaurantpremier.com/,unclaimed
 org-lax-af9ea7,los_angeles,Private Beach Studios,https://privatebeachstudios.com/,unclaimed
 org-lax-3c67eb,los_angeles,Professional Podcast Studio In WeHo,https://www.wearesunsetmedia.com/,unclaimed
-org-lax-c36b17,los_angeles,Eventective,https://www.psontap.com?,unclaimed
+org-lax-c36b17,los_angeles,Unspecified operator,https://www.psontap.com?,unclaimed
 org-lax-7b66dc,los_angeles,Pure Heart Collective,https://www.pureheartcollective.com/,unclaimed
 org-lax-7683a7,los_angeles,Rebecca Molayem Gallery & Studio,http://www.rebeccamolayemarts.com,unclaimed
 org-lax-c2d786,los_angeles,Red Carpet Event Center Los Angeles,https://redcarpeteventshollywood.com/,unclaimed
@@ -3329,8 +3329,8 @@ org-lax-e0c93b,los_angeles,Remix Room Hollywood,https://remixroomhollywood.com/,
 org-lax-1e1a36,los_angeles,Republic Venue,https://republicvenue.com/,unclaimed
 org-lax-0b0967,los_angeles,Revel Lounge,https://revelloungela.com/,unclaimed
 org-lax-2b5fae,los_angeles,Ripley's Believe It or Not! Odditoriums,https://www.ripleys.com/hollywood/,unclaimed
-org-lax-ec3c18,los_angeles,Eventective,https://www.rollinggreens.com/pages/event-venues-dtla-arts-district,unclaimed
-org-lax-4934f0,los_angeles,Eventective,https://www.uscprivateevents.com/,unclaimed
+org-lax-ec3c18,los_angeles,Unspecified operator,https://www.rollinggreens.com/pages/event-venues-dtla-arts-district,unclaimed
+org-lax-4934f0,los_angeles,Unspecified operator,https://www.uscprivateevents.com/,unclaimed
 org-lax-6013a6,los_angeles,Rose & Blanc Tea Room,https://www.roseandblanctearoom.com/,unclaimed
 org-lax-69329e,los_angeles,Rosewolff Studio,https://rosewolff.com/,unclaimed
 org-lax-bd6a67,los_angeles,Rossoblu,https://www.rossoblula.com/,unclaimed
@@ -3350,7 +3350,7 @@ org-lax-182169,los_angeles,Sienna Sinclaire Studios,https://www.siennasinclaires
 org-lax-b9737d,los_angeles,Sinai Temple,https://www.sinaitemple.org/,unclaimed
 org-lax-0534a1,los_angeles,Skirball Cultural Center,https://www.skirball.org/,unclaimed
 org-lax-150c64,los_angeles,Skyduster Space,https://www.skyduster.com/,unclaimed
-org-lax-805fbb,los_angeles,Eventective,https://www.skylinepenthouse.com/studio/boho-1,unclaimed
+org-lax-805fbb,los_angeles,Unspecified operator,https://www.skylinepenthouse.com/studio/boho-1,unclaimed
 org-lax-4237b3,los_angeles,SmogShoppe,https://www.marvimon.com/smog-shoppe/,unclaimed
 org-lax-4de54b,los_angeles,Sofitel Los Angeles at Beverly Hills,https://www.sofitel-los-angeles.com/,unclaimed
 org-lax-52187a,los_angeles,St. Anne's Conference Center,https://stannes.org/venue-rentals/,unclaimed
@@ -3373,7 +3373,7 @@ org-lax-8d8e82,los_angeles,The Activist Kitchen Creative Space,https://theactivi
 org-lax-3db9ee,los_angeles,The Albertson Wedding Chapel,https://albertsonchapel.com/,unclaimed
 org-lax-9f1e40,los_angeles,The Alexandria Ballrooms,https://www.alexandriaballrooms.com/,unclaimed
 org-lax-9afa57,los_angeles,The Arches,https://thearchesla.com/,unclaimed
-org-lax-c535cd,los_angeles,Eventective,https://specialevents.livenation.com/venues/belasco,unclaimed
+org-lax-c535cd,los_angeles,Unspecified operator,https://specialevents.livenation.com/venues/belasco,unclaimed
 org-lax-9cda43,los_angeles,The Bellwether,https://thebellwetherla.com/,unclaimed
 org-lax-08a7a5,los_angeles,The Biltmore Los Angeles,https://www.millenniumhotels.com/en/los-angeles/millennium-biltmore-hotel-los-angeles/,unclaimed
 org-lax-9e3623,los_angeles,The Cats Crawl,https://www.skiptownplayhouse.com/,unclaimed
@@ -3427,7 +3427,7 @@ org-lax-b07716,los_angeles,TY STEPHANO ATELIER,,unclaimed
 org-lax-76eebc,los_angeles,UCLA Conference Services,https://conferences.ucla.edu/,unclaimed
 org-lax-680d04,los_angeles,UCLA Faculty Center,https://universityclub.ucla.edu/,unclaimed
 org-lax-e09020,los_angeles,United Hungarian House,https://www.unitedmagyarhouse.org/,unclaimed
-org-lax-357db8,los_angeles,Eventective,https://redbird.la/,unclaimed
+org-lax-357db8,los_angeles,Unspecified operator,https://redbird.la/,unclaimed
 org-lax-e6355c,los_angeles,Victorios Venue and Restaurant,https://www.victoriosristorante.com/,unclaimed
 org-lax-505594,los_angeles,Villa Blanca Lifestyle,https://www.villablancalifestyle.com/,unclaimed
 org-lax-ca557e,los_angeles,Violet Noir,https://www.violetnoirla.com/,unclaimed
@@ -3613,7 +3613,7 @@ org-lax-884970,los_angeles,Santa Monica WindJammers Yacht Club,http://www.smwyc.
 org-lax-56e228,los_angeles,Sea Trek Celebrations,https://www.seatrekla.com/,unclaimed
 org-lax-201f39,los_angeles,"The Ritz-Carlton, Marina del Rey",https://www.ritzcarlton.com/en/hotels/laxmd-the-ritz-carlton-marina-del-rey/overview/,unclaimed
 org-lax-681b05,los_angeles,Twenty Six Beach Restaurant,https://26beach.com/,unclaimed
-org-lax-95e623,los_angeles,Eventective,https://whalerbarandgrill.com/venice-location/,unclaimed
+org-lax-95e623,los_angeles,Unspecified operator,https://whalerbarandgrill.com/venice-location/,unclaimed
 org-lax-165371,los_angeles,Whiskey Red's Marina Del Rey,https://www.whiskeyreds.com/privateevents,unclaimed
 org-lax-63de9f,los_angeles,Yacht tours in Los Angeles for two people,https://losangelesyachtcharter.com/,unclaimed
 org-lax-a42d25,los_angeles,Jamaica Bay Inn,https://www.jamaicabayinn.com/,unclaimed
@@ -3760,7 +3760,7 @@ org-lax-c0bb93,los_angeles,4th Street Market,https://www.4thstreetmarket.com/pri
 org-lax-b21979,los_angeles,Bowers Museum,https://www.bowers.org/,unclaimed
 org-lax-a0c674,los_angeles,Country Garden Caterers,https://countrygardencaterers.com/,unclaimed
 org-lax-7fb684,los_angeles,darkroom,https://wearedarkroom.com/private-events?utm_source=eventective,unclaimed
-org-lax-80c401,los_angeles,Eventective,https://www.daryasouthcoastplaza.com/,unclaimed
+org-lax-80c401,los_angeles,Unspecified operator,https://www.daryasouthcoastplaza.com/,unclaimed
 org-lax-18e92d,los_angeles,Discovery Science Center,https://discoverycube.org/,unclaimed
 org-lax-90c84f,los_angeles,Heritage Museum of Orange County,https://heritagemuseumoc.org,unclaimed
 org-lax-acf825,los_angeles,LGBTQ Center on 4th,https://www.lgbtqcenteroc.org/,unclaimed
@@ -3784,7 +3784,7 @@ org-lax-144099,los_angeles,Beach House CoWork,https://www.beachhousecowork.com/,
 org-lax-3af9f2,los_angeles,BG Gallery,https://santamonica.bgartdealings.com/,unclaimed
 org-lax-cae910,los_angeles,BLANKSPACES Santa Monica,https://www.blankspaces.com/eventspace-bsm,unclaimed
 org-lax-b75e44,los_angeles,Blue Daisy,https://bluedaisycafe.com/,unclaimed
-org-lax-fb4a94,los_angeles,Eventective,https://www.boasteak.com/,unclaimed
+org-lax-fb4a94,los_angeles,Unspecified operator,https://www.boasteak.com/,unclaimed
 org-lax-7d5b00,los_angeles,Building Bridges Art Exchange,https://www.buildingbridgesartexchange.org,unclaimed
 org-lax-560f10,los_angeles,Busby's West,https://www.busbyswest.com/,unclaimed
 org-lax-f27e7a,los_angeles,"Cardboard City: A unique 10,000 sf art center & event space on the Third Street Promenade",https://rediscovercenter.org/,unclaimed
@@ -3907,19 +3907,19 @@ org-lax-b7aadf,los_angeles,SUR Restaurant & Lounge,https://www.surrestaurant.com
 org-lax-64806b,los_angeles,"The Butcher, The Baker, and The Cappuccino Maker",https://www.bbcmcafe.com,unclaimed
 org-san-4a83fa,san_diego,Aviara Golf Club,https://parkhyattaviara.com/golf/,unclaimed
 org-san-9c9306,san_diego,The Crossings at Carlsbad,https://thecrossingsatcarlsbad.com/,unclaimed
-org-san-889eb9,san_diego,Eventective,https://www.karlstrauss.com/,unclaimed
+org-san-889eb9,san_diego,Unspecified operator,https://www.karlstrauss.com/,unclaimed
 org-san-3b2c05,san_diego,pizzaport.com,https://www.pizzaport.com/,unclaimed
 org-san-86ba80,san_diego,Pure Brewing,https://www.purebrewing.org/,unclaimed
 org-san-ccebe0,san_diego,Agua Hedionda Lagoon Discovery Center,https://www.aguahedionda.org/,unclaimed
 org-san-0626db,san_diego,Army Navy Academy,https://www.armyandnavyacademy.org/facility-rentals/,unclaimed
 org-san-b772c8,san_diego,Burgeon at the Greenhouse,https://burgeonbeer.com/pages/greenhouse,unclaimed
 org-san-eea9d3,san_diego,Carlsbad Event Home,https://www.carlsbadeventhome.com/,unclaimed
-org-san-12aaba,san_diego,Eventective,https://www.wedgewoodweddings.com/carlsbadwindmill,unclaimed
-org-san-e31d9e,san_diego,Eventective,https://www.daveandbusters.com/us/en/about/locations/carlsbad,unclaimed
-org-san-e68e20,san_diego,Eventective,https://www.downtownworks.com/,unclaimed
+org-san-12aaba,san_diego,Unspecified operator,https://www.wedgewoodweddings.com/carlsbadwindmill,unclaimed
+org-san-e31d9e,san_diego,Unspecified operator,https://www.daveandbusters.com/us/en/about/locations/carlsbad,unclaimed
+org-san-e68e20,san_diego,Unspecified operator,https://www.downtownworks.com/,unclaimed
 org-san-364fad,san_diego,Fresco Trattoria & Bar,https://frescorestaurants.com/,unclaimed
 org-san-4b40cf,san_diego,Green Dragon Tavern and Museum,https://www.greendragontavernca.com/contact/,unclaimed
-org-san-ac7c4c,san_diego,Eventective,https://kiln.com/communities/carlsbad/,unclaimed
+org-san-ac7c4c,san_diego,Unspecified operator,https://kiln.com/communities/carlsbad/,unclaimed
 org-san-dc0df9,san_diego,Leo Carrillo Ranch,https://leocarrilloranchweddings.com/,unclaimed
 org-san-bc5525,san_diego,Oh Shoot Studio Rental,https://ohshootstudiorental.com/,unclaimed
 org-san-8a40cd,san_diego,Prime Executive Offices,https://primeexecutiveoffices.com/,unclaimed
@@ -3929,12 +3929,12 @@ org-san-436979,san_diego,The Flower Fields at Carlsbad Ranch,https://www.theflow
 org-san-2fdd30,san_diego,The Old Rancho Wedding Estate,https://www.theoldrancho.com/,unclaimed
 org-san-46eb5d,san_diego,"Cape Rey Carlsbad, a Hilton Resort",https://www.caperey.com/weddings.htm,unclaimed
 org-san-1fb0c2,san_diego,Grand Pacific Palisades Resort & Hotel,https://www.grandpacificpalisades.com/,unclaimed
-org-san-169bd8,san_diego,Eventective,https://www.hilton.com/en/hotels/sanchgi-hilton-garden-inn-carlsbad-beach/,unclaimed
-org-san-b890bf,san_diego,Eventective,https://www.ihg.com/holidayinn/hotels/us/en/carlsbad/ocnhi/hoteldetail,unclaimed
+org-san-169bd8,san_diego,Unspecified operator,https://www.hilton.com/en/hotels/sanchgi-hilton-garden-inn-carlsbad-beach/,unclaimed
+org-san-b890bf,san_diego,Unspecified operator,https://www.ihg.com/holidayinn/hotels/us/en/carlsbad/ocnhi/hoteldetail,unclaimed
 org-san-e92af9,san_diego,Hotel Solea,https://www.thehotelsolea.com/,unclaimed
-org-san-0ea4b0,san_diego,Eventective,https://www.wyndhamhotels.com/laquinta/carlsbad-california/la-quinta-carlsbad-legoland-area/overview,unclaimed
-org-san-2f11ca,san_diego,Eventective,https://www.omnihotels.com/hotels/san-diego-la-costa/weddings,unclaimed
-org-san-3f4b7a,san_diego,Eventective,https://www.marriott.com/en-us/hotels/sansc-springhill-suites-san-diego-carlsbad/overview/,unclaimed
+org-san-0ea4b0,san_diego,Unspecified operator,https://www.wyndhamhotels.com/laquinta/carlsbad-california/la-quinta-carlsbad-legoland-area/overview,unclaimed
+org-san-2f11ca,san_diego,Unspecified operator,https://www.omnihotels.com/hotels/san-diego-la-costa/weddings,unclaimed
+org-san-3f4b7a,san_diego,Unspecified operator,https://www.marriott.com/en-us/hotels/sansc-springhill-suites-san-diego-carlsbad/overview/,unclaimed
 org-san-510eca,san_diego,Tamarack Beach Resort,https://www.tamarackresort.com/,unclaimed
 org-san-172cff,san_diego,Hooked on Sushi,https://www.hookedonsushi.com/,unclaimed
 org-san-a6f4c5,san_diego,Miguel's Cocina,https://miguels-cocina.com/,unclaimed
@@ -3948,7 +3948,7 @@ org-san-331222,san_diego,La Bella's,https://www.labellas.com/,unclaimed
 org-san-483912,san_diego,Maraya Performing Arts,https://marayaarts.com/,unclaimed
 org-san-ae7abc,san_diego,North Island Credit Union Amphitheatre,https://www.northislandcreditunionamp.com,unclaimed
 org-san-25da52,san_diego,OnStage Playhouse,https://www.onstageplayhouse.org/,unclaimed
-org-san-cac4eb,san_diego,Eventective,https://sammyspizza.com/location/sammys-chula-vista/,unclaimed
+org-san-cac4eb,san_diego,Unspecified operator,https://sammyspizza.com/location/sammys-chula-vista/,unclaimed
 org-san-1ffdb3,san_diego,Spoon House Korean Cuisine and Cocktails,https://spoonhousecv.com/,unclaimed
 org-san-66b8ff,san_diego,Swiss Park,http://hallforrentsandiego.com,unclaimed
 org-san-1ed8f0,san_diego,The Bayside Pavilion,https://shmarinas.com/locations/safe-harbor-south-bay/?fbclid=IwAR3N4fX1RlzvmKHTfgpw0XIJDzPFB9DWIQToUprSYsOo7lJsiZ5WWR6ty84,unclaimed
@@ -3981,7 +3981,7 @@ org-san-4e28d3,san_diego,Babylon Palace Banquet Hall,,unclaimed
 org-san-ad722a,san_diego,Gud Times,https://gud-times.com,unclaimed
 org-san-3d476a,san_diego,Heartland Masonic Center,https://elcajonevents.org/,unclaimed
 org-san-d9e62c,san_diego,Olaf Wieghorst Museum and Western Heritage Center,https://wieghorstmuseum.org/,unclaimed
-org-san-c535cd,san_diego,Eventective,https://specialevents.livenation.com/venues/Magnolia-Performing-Arts-Center,unclaimed
+org-san-c535cd,san_diego,Unspecified operator,https://specialevents.livenation.com/venues/Magnolia-Performing-Arts-Center,unclaimed
 org-san-3ea88c,san_diego,The Palms Restaurant & Banquet Hall,https://thepalmssd.com/,unclaimed
 org-san-4b015d,san_diego,The Water Conservation Garden,https://thegarden.org/yourevent/,unclaimed
 org-san-f60206,san_diego,Black Bear Diner,https://blackbeardiner.com/location/el-cajon/,unclaimed
@@ -4001,7 +4001,7 @@ org-san-52e2e3,san_diego,Blue Night Banquet Hall,https://bluenightbanquet.com/,u
 org-san-9cff7f,san_diego,California Center for the Arts Escondido,https://artcenter.org/,unclaimed
 org-san-b6c598,san_diego,Chateau Escondido,https://thechateauescondido.com/,unclaimed
 org-san-8211e0,san_diego,Children's Museum of Discovery,https://forms.office.com/pages/responsepage.aspx?id=7eFWwTdJT02kuN6DnDCeJxU0BJz9lkBPqFxf8wMncT5UQkwxNUhOWTNaMDcwSVkyVjlNRjlXTlMzTS4u&route=shorturl,unclaimed
-org-san-82870b,san_diego,Eventective,https://trademarkvenues.com/ethereal-gardens/,unclaimed
+org-san-82870b,san_diego,Unspecified operator,https://trademarkvenues.com/ethereal-gardens/,unclaimed
 org-san-833f5e,san_diego,Forgotten Barrel,https://www.forgottenbarrelweddings.com/,unclaimed
 org-san-c056c5,san_diego,Holiday Wine Cellar,https://holidaywinecellar.com/,unclaimed
 org-san-7a921a,san_diego,Rancho Guejito Weddings & Events,https://www.ranchoguejitoweddings.com/,unclaimed
@@ -4042,7 +4042,7 @@ org-san-5b6195,san_diego,North County LGBTQ Resource Center,https://www.ncresour
 org-san-bad399,san_diego,Oceanside Museum of Art,https://oma-online.org/rentals/,unclaimed
 org-san-986533,san_diego,Pour House,https://www.pourhouseoceanside.com/,unclaimed
 org-san-004a80,san_diego,The Current Co.,https://www.thecurrentcovenue.com/,unclaimed
-org-san-67191c,san_diego,Eventective,https://toasted.net/Location-Details/Detail/Oceanside,unclaimed
+org-san-67191c,san_diego,Unspecified operator,https://toasted.net/Location-Details/Detail/Oceanside,unclaimed
 org-san-144526,san_diego,Wings N' Things,https://www.epicwings.com/,unclaimed
 org-san-23daa6,san_diego,Mission Pacific Hotel,https://missionpacifichotel.com/meetings-events/weddings/,unclaimed
 org-san-0faeb1,san_diego,Name The Seabird Ocean Resort & Spa,https://theseabirdresort.com/meetings-events/weddings/,unclaimed
@@ -4075,7 +4075,7 @@ org-san-111975,san_diego,Pureshot Indoor Golf,https://www.pureshotindoorgolf.com
 org-san-851703,san_diego,Riverwalk Golf Club,https://riverwalkgc.com/,unclaimed
 org-san-243ac7,san_diego,Studio Golf Club,https://studiogolfclub.com/,unclaimed
 org-san-1808af,san_diego,Tecolote Canyon Golf Course,https://www.tecolotecanyon.com/,unclaimed
-org-san-09a1ec,san_diego,Eventective,https://www.invitedclubs.com/clubs/the-heights-golf-club/membership-contact-us?contactType=membership&ic_inquiry_type=Membership&ic_club_code=02985&ic_campaign_source=Website&ic_promo_type=GoogleMyBusiness&ic_campaign_description=TheHeightsGMBLink,unclaimed
+org-san-09a1ec,san_diego,Unspecified operator,https://www.invitedclubs.com/clubs/the-heights-golf-club/membership-contact-us?contactType=membership&ic_inquiry_type=Membership&ic_club_code=02985&ic_campaign_source=Website&ic_promo_type=GoogleMyBusiness&ic_campaign_description=TheHeightsGMBLink,unclaimed
 org-san-12d512,san_diego,Clairemont Pins & Pixels,https://www.clairemontpinsandpixels.com/,unclaimed
 org-san-00a0f6,san_diego,Queen Bee's Art and Cultural Center,https://www.queenbeessd.com,unclaimed
 org-san-60f130,san_diego,Sky Zone,https://www.skyzone.com/san-diego-miramar-ca/,unclaimed
@@ -4153,14 +4153,14 @@ org-san-1e8547,san_diego,Basic Bar & Pizza,https://www.barbasic.com/,unclaimed
 org-san-da5fbc,san_diego,Beachcliff Villas,https://www.beachcliffvillas.org/events--weddings.html,unclaimed
 org-san-72899c,san_diego,Belmont Park,https://www.belmontpark.com/,unclaimed
 org-san-e13628,san_diego,Bermuda Clubs,https://www.bermudaclubs.com,unclaimed
-org-san-8dc646,san_diego,Eventective,https://www.instagram.com/Bonaparte.stays/,unclaimed
+org-san-8dc646,san_diego,Unspecified operator,https://www.instagram.com/Bonaparte.stays/,unclaimed
 org-san-c7b3eb,san_diego,Boulevard Hall,https://www.blvdhall.com/,unclaimed
 org-san-b57468,san_diego,Bread & Salt,https://www.breadandsaltsandiego.com/,unclaimed
 org-san-e9e46e,san_diego,Break Point,https://www.breakpointpb.com/,unclaimed
 org-san-59a8cb,san_diego,BRICK,https://brick.828venues.com/,unclaimed
 org-san-35b16f,san_diego,Cafe Coyote,https://www.cafecoyoteoldtown.com/,unclaimed
 org-san-ffe762,san_diego,Cafe Tropics,https://cafetropics.squarespace.com/,unclaimed
-org-san-dce15c,san_diego,Eventective,https://www.aresdevents.com/,unclaimed
+org-san-dce15c,san_diego,Unspecified operator,https://www.aresdevents.com/,unclaimed
 org-san-3d0fa5,san_diego,Carnitas' Snack Shack,https://carnitassnackshack.com/,unclaimed
 org-san-210db1,san_diego,Casa de Reyes,https://casadereyesrestaurant.com/,unclaimed
 org-san-f48a73,san_diego,Casa Familiar,https://www.casafamiliar.org/rec2/,unclaimed
@@ -4218,7 +4218,7 @@ org-san-0cd131,san_diego,La Jolla Cove Bridge Club,https://lajollacovebridgeclub
 org-san-59b7ec,san_diego,Legacy Whale Watch,https://www.sdwhale.com/,unclaimed
 org-san-fbe9e2,san_diego,Liberty Station Conference Center,https://www.pointloma.edu/liberty-station-conference-center,unclaimed
 org-san-5a3ad1,san_diego,Lot 8,https://lot8events.com/,unclaimed
-org-san-245252,san_diego,Eventective,https://www.luceloft.com/,unclaimed
+org-san-245252,san_diego,Unspecified operator,https://www.luceloft.com/,unclaimed
 org-san-1eda7e,san_diego,M Winehouse,http://mwinehouse.com,unclaimed
 org-san-7b8468,san_diego,Malarky Charters,https://malarkycharters.com/,unclaimed
 org-san-089a82,san_diego,Maritime Museum of San Diego,https://sdmaritime.org/,unclaimed
@@ -4246,10 +4246,10 @@ org-san-977cd5,san_diego,Parq Event Center,https://parqeventcenter.com/,unclaime
 org-san-f6b54d,san_diego,Petco Park,https://thefinestcollective.com/,unclaimed
 org-san-7b570e,san_diego,Piazza Della Famiglia,https://www.littleitalysd.com/explore/piazza-della-famiglia,unclaimed
 org-san-b32013,san_diego,Portuguese Hall,https://upses.com/,unclaimed
-org-san-4dcbaa,san_diego,Eventective,https://www.eatpuesto.com/locations/,unclaimed
+org-san-4dcbaa,san_diego,Unspecified operator,https://www.eatpuesto.com/locations/,unclaimed
 org-san-cfd4c9,san_diego,Rady Shell,https://www.theshell.org/,unclaimed
 org-san-50cf50,san_diego,Ranch Events,https://www.ranchevents.com/,unclaimed
-org-san-82ce17,san_diego,Eventective,https://www.ringersrollerrink.com/corporate-events-team-building/,unclaimed
+org-san-82ce17,san_diego,Unspecified operator,https://www.ringersrollerrink.com/corporate-events-team-building/,unclaimed
 org-san-99fe96,san_diego,Roppongi Restaurant & Lounge,https://roppongilajolla.com/,unclaimed
 org-san-932f73,san_diego,Roy's Restaurant San Diego,https://www.roysrestaurant.com/locations/san-diego-waterfront/,unclaimed
 org-san-b3d1ef,san_diego,Royal Banquet,https://royalbanquet.com/,unclaimed
@@ -4312,7 +4312,7 @@ org-san-81928b,san_diego,Tower Beach Club,https://towerbeachclub.com,unclaimed
 org-san-1c34a8,san_diego,Triton Charters,https://triton-charters.com/,unclaimed
 org-san-42997b,san_diego,USS Midway Museum,https://www.midway.org,unclaimed
 org-san-c4aca7,san_diego,VASA San Diego,https://vasasandiego.com/,unclaimed
-org-san-95e1c9,san_diego,Eventective,https://veloce-vault.com/vault-events/downtown-san-diego/,unclaimed
+org-san-95e1c9,san_diego,Unspecified operator,https://veloce-vault.com/vault-events/downtown-san-diego/,unclaimed
 org-san-742b26,san_diego,Venture X San Diego - Scripps Ranch,https://venturex.com/locations/usa/ca/san-diego-scripps-ranch/,unclaimed
 org-san-29f7e0,san_diego,Venue 808,https://venue808.com/,unclaimed
 org-san-4314d2,san_diego,VESPER Venue,https://vespervenue.com/,unclaimed
@@ -4342,7 +4342,7 @@ org-san-ddf308,san_diego,Hacienda Hotel Old Town San Diego,https://www.haciendah
 org-san-b0db62,san_diego,Handlery Hotel San Diego,https://sd.handlery.com/,unclaimed
 org-san-446dde,san_diego,Hard Rock Hotel San Diego,https://hotel.hardrock.com/san-diego/,unclaimed
 org-san-85bed9,san_diego,Humphreys Half Moon Inn,https://halfmooninn.com/,unclaimed
-org-san-a1efdc,san_diego,Eventective,https://www.hyatt.com/en-US/hotel/california/hyatt-house-san-diego-sorrento-mesa/sanxs/rooms,unclaimed
+org-san-a1efdc,san_diego,Unspecified operator,https://www.hyatt.com/en-US/hotel/california/hyatt-house-san-diego-sorrento-mesa/sanxs/rooms,unclaimed
 org-san-b161e0,san_diego,Kona Kai Resort Spa and Marina,https://www.resortkonakai.com/,unclaimed
 org-san-6926d7,san_diego,La Valencia Hotel,https://www.lavalencia.com/,unclaimed
 org-san-0a5816,san_diego,Palihotel San Diego Gaslamp,https://www.palisociety.com/hotels/san-diego/about,unclaimed
@@ -4493,7 +4493,7 @@ org-san-6590c1,san_diego,Ranch 45,https://ranch45.com/,unclaimed
 org-san-66a2a2,san_diego,Red Tracton's,https://redtractonssteakhouse.com/,unclaimed
 org-san-066284,san_diego,Carruth Cellars,https://carruthcellars.com/,unclaimed
 org-sac-f4766f,sacramento,DarkHeart Brewing,https://darkheartbrewing.com,unclaimed
-org-sac-8dc646,sacramento,Eventective,https://www.instagram.com/back_to_eden_estate/,unclaimed
+org-sac-8dc646,sacramento,Unspecified operator,https://www.instagram.com/back_to_eden_estate/,unclaimed
 org-sac-d7b2bb,sacramento,Citrus Town Event Center,https://citrustowneventcenter.com/,unclaimed
 org-sac-76cc6b,sacramento,Galaxy Game Cafe,https://www.galaxygamecafe.com/,unclaimed
 org-sac-26cf41,sacramento,Sammy's Restaurant & Bar - Sacramento,https://sammyspizza.com/,unclaimed
@@ -4504,25 +4504,25 @@ org-sac-cb60bd,sacramento,El Macero Country Club,https://www.elmacerocc.org/,unc
 org-sac-e3377a,sacramento,International House Davis,http://www.internationalhousedavis.org/,unclaimed
 org-sac-c7c541,sacramento,John Natsoulas Gallery,https://natsoulas.com/,unclaimed
 org-sac-6ef4e5,sacramento,Lone Wulff Ranch,https://www.lonewulffranch.com/,unclaimed
-org-sac-46b373,sacramento,Eventective,https://ces.ucdavis.edu/,unclaimed
+org-sac-46b373,sacramento,Unspecified operator,https://ces.ucdavis.edu/,unclaimed
 org-sac-a52e54,sacramento,Volt Coffee Tea & Taps,https://voltdavis.com/,unclaimed
-org-sac-169bd8,sacramento,Eventective,https://www.hilton.com/en/hotels/smfdagi-hilton-garden-inn-davis-downtown/,unclaimed
-org-sac-a1efdc,sacramento,Eventective,https://www.hyatt.com/hyatt-house/en-US/smfxd-hyatt-house-davis,unclaimed
+org-sac-169bd8,sacramento,Unspecified operator,https://www.hilton.com/en/hotels/smfdagi-hilton-garden-inn-davis-downtown/,unclaimed
+org-sac-a1efdc,sacramento,Unspecified operator,https://www.hyatt.com/hyatt-house/en-US/smfxd-hyatt-house-davis,unclaimed
 org-sac-ca23ec,sacramento,Prodigy Hotel- a Wyndham Hotel,https://www.prodigy-hotel.com/,unclaimed
-org-sac-3f4b7a,sacramento,Eventective,https://www.marriott.com/en-us/hotels/sacrd-residence-inn-sacramento-davis/overview/,unclaimed
+org-sac-3f4b7a,sacramento,Unspecified operator,https://www.marriott.com/en-us/hotels/sacrd-residence-inn-sacramento-davis/overview/,unclaimed
 org-sac-124f34,sacramento,Sage Street Restaurant,https://housing.ucdavis.edu/dining/sage-street/,unclaimed
 org-sac-48f551,sacramento,Serrano Country Club,https://serranocountryclub.org/,unclaimed
-org-sac-b890bf,sacramento,Eventective,https://www.ihg.com/holidayinnexpress/hotels/us/en/el-dorado-hills/edhls/hoteldetail/events-facilities,unclaimed
+org-sac-b890bf,sacramento,Unspecified operator,https://www.ihg.com/holidayinnexpress/hotels/us/en/el-dorado-hills/edhls/hoteldetail/events-facilities,unclaimed
 org-sac-22e536,sacramento,The Alley,https://www.thealleyeg.com/,unclaimed
 org-sac-eb3948,sacramento,Emerald Lakes Golf Course,https://golfemeraldlakes.com/,unclaimed
 org-sac-e7f572,sacramento,Valley Hi Country Club!,https://www.valleyhicc.com/,unclaimed
 org-sac-c91d29,sacramento,Dust Bowl Brewing - Elk Grove,https://dustbowlbrewing.com/db_locations/old-town-tap-house/,unclaimed
 org-sac-e6f8ef,sacramento,A Seat at the Table Cafe,https://aseatatthetablebooks.org/,unclaimed
 org-sac-5a8610,sacramento,Armaan's Palace Event Hall,https://armaanspalace.com/,unclaimed
-org-sac-50a465,sacramento,Eventective,https://www.cattlemens.com/restaurants/elk-grove/,unclaimed
+org-sac-50a465,sacramento,Unspecified operator,https://www.cattlemens.com/restaurants/elk-grove/,unclaimed
 org-sac-01c0ff,sacramento,Eden Gardens Event Center,https://edengardenseventcenter.com/,unclaimed
-org-sac-2343ec,sacramento,Eventective,https://www.facebook.com/elkgroveportugesehall/,unclaimed
-org-sac-12aaba,sacramento,Eventective,https://www.wedgewoodweddings.com/evergreensprings,unclaimed
+org-sac-2343ec,sacramento,Unspecified operator,https://www.facebook.com/elkgroveportugesehall/,unclaimed
+org-sac-12aaba,sacramento,Unspecified operator,https://www.wedgewoodweddings.com/evergreensprings,unclaimed
 org-sac-96d2fc,sacramento,Field of Hope United Church of Christ,https://www.fieldofhopeucc.org/,unclaimed
 org-sac-529680,sacramento,Old Town Courtyard,https://www.oldtowncourtyardelkgrove.com/,unclaimed
 org-sac-3cec84,sacramento,Romano's Macaroni Grill Elk Grove,https://www.macaronigrill.com/,unclaimed
@@ -4564,7 +4564,7 @@ org-sac-bc9d2d,sacramento,Mountain Mike's,https://www.mountainmikespizza.com/loc
 org-sac-42d662,sacramento,Old Town Pizza,https://www.otpizza.net/,unclaimed
 org-sac-ac397c,sacramento,Rancho Roble Vineyards,https://www.ranchoroble.com/,unclaimed
 org-sac-b86c49,sacramento,LoveTwo Vines and Venue,https://www.lovetwovinesandvenue.com/,unclaimed
-org-sac-b47422,sacramento,Eventective,https://townandcountryeventcenter.com/,unclaimed
+org-sac-b47422,sacramento,Unspecified operator,https://townandcountryeventcenter.com/,unclaimed
 org-sac-0b8468,sacramento,Whitney Oaks Golf Club,https://www.whitneyoaksgolf.com/Club/Scripts/Home/home.asp,unclaimed
 org-sac-3c80f9,sacramento,Quarry Park Adventures,https://quarrypark.com/adventures/,unclaimed
 org-sac-0c6511,sacramento,PainKillers Pub & Grub,https://painkillerspub.com,unclaimed
@@ -4572,7 +4572,7 @@ org-sac-d44e37,sacramento,AMF Rocklin,https://www.amf.com/location/amf-rocklin-l
 org-sac-24447b,sacramento,Brass Tap Rocklin,https://www.brasstapbeerbar.com/Rocklin,unclaimed
 org-sac-23e05c,sacramento,Nexus Lounge & VR,https://nexusloungevr.com/,unclaimed
 org-sac-477399,sacramento,Rocklin Event Center,https://www.rocklin.ca.us/venue-rentals,unclaimed
-org-sac-84fc0e,sacramento,Eventective,https://www.bowlero.com/location/lucky-strike-rocklin,unclaimed
+org-sac-84fc0e,sacramento,Unspecified operator,https://www.bowlero.com/location/lucky-strike-rocklin,unclaimed
 org-sac-f95e37,sacramento,The Chalet Event Center,https://www.thechaleteventcenter.com/,unclaimed
 org-sac-c4edb3,sacramento,The Rising Zone,https://risingzone.com/,unclaimed
 org-sac-c49785,sacramento,Comfort Inn & Suites Rocklin-Roseville,https://www.choicehotels.com/california/rocklin/comfort-inn-hotels/cae08,unclaimed
@@ -4595,7 +4595,7 @@ org-sac-597f3a,sacramento,Paul Martin's American Grill- Roseville,https://paulma
 org-sac-51d120,sacramento,Roseville Alano Club,https://rosevillealanoclub.com/,unclaimed
 org-sac-1c5546,sacramento,Roseville Venture Lab,https://www.roseville.ca.gov/departments/economic_development/small_business_support/roseville_venture_lab/index.php,unclaimed
 org-sac-3107ac,sacramento,Sushi Omakase - Roseville,https://www.sushiomakase.com/,unclaimed
-org-sac-ecff82,sacramento,Eventective,https://www.bestwestern.com/content/best-western/en_US/booking-path/hotel-details.05706.html?propertyCode=05706,unclaimed
+org-sac-ecff82,sacramento,Unspecified operator,https://www.bestwestern.com/content/best-western/en_US/booking-path/hotel-details.05706.html?propertyCode=05706,unclaimed
 org-sac-fc8a97,sacramento,California Roll & Grill,https://californiarollgrill.com/,unclaimed
 org-sac-0ee690,sacramento,Fleming's,https://www.flemingssteakhouse.com/locations/ca/roseville,unclaimed
 org-sac-383a24,sacramento,Fogo de Chão,https://fogodechao.com/location/roseville/,unclaimed
@@ -4644,9 +4644,9 @@ org-sac-152bb9,sacramento,Field-n-Flame Midtown,https://fieldnflame.com/,unclaim
 org-sac-76b325,sacramento,Flamingo Banquet Hall,http://flamingobanquets.com/,unclaimed
 org-sac-a88e69,sacramento,Funderland,https://funderlandpark.com/,unclaimed
 org-sac-a17c24,sacramento,Garden at The Line,https://gardenattheline.com/,unclaimed
-org-sac-4967fd,sacramento,Good Luck Lounge,https://www.eventective.com/,unclaimed
+org-sac-4967fd,sacramento,Good Luck Lounge,,unclaimed
 org-sac-da353b,sacramento,Harlow's,https://www.harlows.com/,unclaimed
-org-sac-0ea4b0,sacramento,Eventective,https://www.wyndhamhotels.com/hojo/sacramento-california/howard-johnson-sacramento-downtown/overview,unclaimed
+org-sac-0ea4b0,sacramento,Unspecified operator,https://www.wyndhamhotels.com/hojo/sacramento-california/howard-johnson-sacramento-downtown/overview,unclaimed
 org-sac-feef84,sacramento,K1 Speed,https://www.k1speed.com/sacramento-location.html,unclaimed
 org-sac-380cc5,sacramento,Laughs Unlimited Comedy Club and Lounge,https://www.laughsunlimited.com/,unclaimed
 org-sac-02ab53,sacramento,Lucky Strike North Sacramento,https://www.luckystrikeent.com/location/lucky-strike-sacramento,unclaimed
@@ -4676,7 +4676,7 @@ org-sac-aeb9c3,sacramento,The House Athletics,https://www.thehouseathletics.com/
 org-sac-f5d982,sacramento,The Rink Studios,https://www.therinkstudiossac.com/,unclaimed
 org-sac-44d726,sacramento,The Spare Room,https://www.thespareroom.rent,unclaimed
 org-sac-32a225,sacramento,Tom's Watch Bar Sacramento,https://tomswatchbar.com/sacramento/,unclaimed
-org-sac-113ab5,sacramento,Eventective,https://www.townandcountrymarketing.com/,unclaimed
+org-sac-113ab5,sacramento,Unspecified operator,https://www.townandcountrymarketing.com/,unclaimed
 org-sac-651ebf,sacramento,Trophy Club - Sacramento,https://www.trophyclubbar.com/,unclaimed
 org-sac-9c53f5,sacramento,Tsakopoulos Library Galleria,https://www.saclibrary.org/visit-us/tsakopoulos-library-galleria,unclaimed
 org-sac-fe0bfe,sacramento,Unleashed Event Space,https://www.unleashedeventspace.com/,unclaimed

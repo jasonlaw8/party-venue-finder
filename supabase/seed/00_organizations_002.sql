@@ -2,6 +2,14 @@
 insert into pvf.listing_organizations (
   id, metro, name, website_url, claim_status
 ) values
+  ('org-sfo-afff30', 'bay_area', 'San Francisco Historical Society Museum', 'https://www.sfhistory.org', 'unclaimed'),
+  ('org-sfo-b05cba', 'bay_area', 'Avenida', 'https://avenidarestaurant.net/', 'unclaimed'),
+  ('org-sfo-b06baa', 'bay_area', 'Scott''s Chowder House', 'https://www.scottschowderhouse.com/san-francisco-grant-avenue/', 'unclaimed'),
+  ('org-sfo-b0718e', 'bay_area', 'Trellis', 'https://trellisrestaurant.com/', 'unclaimed'),
+  ('org-sfo-b0c4be', 'bay_area', 'Blossom Hill Ceramics', 'https://www.blossomhillcrafts.com/', 'unclaimed'),
+  ('org-sfo-b0e308', 'bay_area', 'Temescal Works', 'https://temescalworks.com/', 'unclaimed'),
+  ('org-sfo-b0ef77', 'bay_area', 'R & G Lounge', 'https://www.rnglounge.com/', 'unclaimed'),
+  ('org-sfo-b103f0', 'bay_area', 'Monroe San Francisco', 'https://www.monroesf.com/', 'unclaimed'),
   ('org-sfo-b12ce0', 'bay_area', 'Washington United Youth Center', 'https://www.catholiccharitiesscc.org/washington-united-youth-center', 'unclaimed'),
   ('org-sfo-b13efc', 'bay_area', 'Martin Luther King Jr. Youth Services Center', 'https://www.cityofberkeley.info/Parks_Rec_Waterfront/Recreation/MLK_Jr__Youth_Services_Center.aspx', 'unclaimed'),
   ('org-sfo-b16d73', 'bay_area', 'O’Flaherty’s', 'https://www.oflahertyspub.com/', 'unclaimed'),

@@ -351,7 +351,7 @@ function venueList() {
   return (
     heading(
       "Venue profiles",
-      "Manage your locations, photos, capacity, and the requests each venue can receive.",
+      "Manage your locations, photos, capacity, and the requests each venue can receive. Free for venues and organizers during launch.",
     ) +
     '<div class="row">' +
     link(profilePath("new"), "Add a venue", true) +

@@ -317,9 +317,7 @@ node scripts/check-directory.mjs
 
 ## 1. Migrations
 
-On a database that already has the directory tables, run only the new search migration:
-
-\`supabase/migrations/20261206180000_listing_search.sql\`
+On a database that already has the directory tables, run migrations that are not applied yet, including \`supabase/migrations/20261206180000_listing_search.sql\` and \`supabase/migrations/20261206223000_launch_leads.sql\`. The launch migration adds party posts and pending claims. It is in the repo and is not applied by the page build.
 
 A brand-new database still needs \`supabase/migrations/20261206153000_public_listings.sql\` first. Do not run that file again on production; the tables already exist.
 
@@ -329,6 +327,7 @@ ${list}
 
 \`\`\`bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206223000_launch_leads.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt

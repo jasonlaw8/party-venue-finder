@@ -10,6 +10,19 @@ const events = [
   "Meeting or workshop",
   "Other gathering",
 ];
+const partyOccasions: Record<string, string> = {
+  "Birthday party": "Birthday or celebration",
+  "Team offsite": "Company outing",
+  "Holiday party": "Other gathering",
+  "Rehearsal dinner": "Wedding-related event",
+  "Baby or bridal shower": "Birthday or celebration",
+  "Graduation": "Birthday or celebration",
+  "Anniversary": "Birthday or celebration",
+  "Private dining": "Group dinner",
+  "Group dinner": "Group dinner",
+  "Other gathering": "Other gathering",
+};
+const claimRoles = ["Owner", "General manager", "Events manager", "Marketing", "Other"];
 const publicSite = "https://partyvenuefinder.com";
 class Problem extends Error {
   constructor(
@@ -406,9 +419,13 @@ async function dispatch(req: Request, h: Headers) {
     return scrubPublic(row);
   }
   const listingRequest = path.match(/^listings\/([^/]+)\/request$/);
+  const claimRequest = path.match(/^listings\/([^/]+)\/claim$/);
+  const partyPost = path === "party-posts";
   const origin = req.headers.get("origin");
+  const publicPost =
+    method === "POST" && Boolean(listingRequest || claimRequest || partyPost);
   if (
-    !(listingRequest && method === "POST") &&
+    !publicPost &&
     method !== "GET" &&
     origin &&
     origin !== publicSite &&
@@ -456,6 +473,65 @@ async function dispatch(req: Request, h: Headers) {
       kind,
       contact,
       message,
+    });
+  }
+  if (claimRequest && method === "POST") {
+    const address = (req.headers.get("x-forwarded-for") || "unknown")
+      .split(",")
+      .at(-1)!
+      .trim();
+    await limit("claim:" + address, 20, 3600);
+    const listing_id = directoryRecordId(claimRequest[1]);
+    if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+      reject("Listing unavailable", 404);
+    await limit("claim:" + listing_id + ":" + address, 5, 3600);
+    const role = str(d.role, 40, "role");
+    if (!claimRoles.includes(role)) reject("Choose a role");
+    const email = str(d.email, 200, "email").toLowerCase();
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+      reject("Use a work email");
+    const phone = str(d.phone, 40, "phone");
+    if (phone.replace(/\D/g, "").length < 7) reject("Add a phone number");
+    return await sb("/rest/v1/rpc/pvf_claim_listing", "POST", {
+      listing_id,
+      claimant_name: str(d.name, 80, "name"),
+      claimant_role: role,
+      email,
+      phone,
+    });
+  }
+  if (partyPost && method === "POST") {
+    const address = (req.headers.get("x-forwarded-for") || "unknown")
+      .split(",")
+      .at(-1)!
+      .trim();
+    await limit("party:" + address, 10, 3600);
+    const occasion = str(d.occasion, 80, "occasion");
+    const event_type = partyOccasions[occasion];
+    if (!event_type) reject("Choose an occasion");
+    const email = str(d.email, 200, "email").toLowerCase();
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+      reject("Add an email address");
+    await limit("party-email:" + (await hash(email)), 8, 3600);
+    const source_path = str(d.source_path, 200, "page", false);
+    if (source_path && !/^\/[A-Za-z0-9_./-]+$/.test(source_path))
+      reject("Check the page");
+    let listing_id = "";
+    if (d.listing_id) {
+      listing_id = str(d.listing_id, 12, "listing");
+      if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+        reject("Listing unavailable", 404);
+    }
+    return await sb("/rest/v1/rpc/pvf_party_post", "POST", {
+      occasion,
+      event_type,
+      city: str(d.city, 120, "city"),
+      event_date: str(d.date, 120, "date", false),
+      guests: num(d.guests, 100000, "guests", 1),
+      budget: str(d.budget, 200, "budget", false),
+      email,
+      source_path,
+      listing_id,
     });
   }
   if (["signup", "login", "recover"].includes(path) && method === "POST") {

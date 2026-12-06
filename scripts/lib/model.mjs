@@ -89,7 +89,7 @@ export function loadSeed(dir) {
         id: row.venue_id,
         metro: row.metro,
         organization_id: row.organization_id,
-        organization_name: row.organization_name.trim(),
+        organization_name: blank(row.organization_name),
         name: row.location_name.trim(),
         slug: row.slug.trim(),
         category: blank(row.category),
@@ -138,10 +138,11 @@ export function loadSeed(dir) {
 
   const mapRows = (name, fn, sort) =>
     read(name)
-      .map((row) => {
+      .flatMap((row) => {
         if (!known.has(row.venue_id))
           throw new Error(`${name} references missing venue ${row.venue_id}`);
-        return fn(row);
+        const mapped = fn(row);
+        return mapped ? [mapped] : [];
       })
       .sort(sort);
 
@@ -149,6 +150,7 @@ export function loadSeed(dir) {
     "spaces.csv",
     (raw) => {
       const row = cleanSpaceRow(raw);
+      if (!row) return null;
       return {
       id: row.space_id,
       listing_id: row.venue_id,
