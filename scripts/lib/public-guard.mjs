@@ -1,14 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const COMPETITOR_HOST =
-  /(?:eventective|honeybook|partyslate|peerspace|tagvenue|yelp|tripadvisor|theknot|weddingwire|giggster|splacer)\.com/i;
-const EVENTICTIVE = /eventective/i;
+// Plain text, not only links. "diamondknot.com" is a venue site and must not match.
+const COMPETITOR_NAME =
+  /\b(?:eventective|honeybook|partyslate|peerspace|tagvenue|yelp|tripadvisor|the\s*knot|theknot|weddingwire|giggster|splacer)\b/i;
 
 export function publicCopyViolation(text) {
-  if (EVENTICTIVE.test(text)) return "eventective";
-  const host = text.match(COMPETITOR_HOST);
-  return host ? host[0] : "";
+  const name = String(text || "").match(COMPETITOR_NAME);
+  return name ? name[0].toLowerCase().replace(/\s+/g, "") : "";
+}
+
+export function mentionsUnclaimed(text) {
+  return /unclaimed/i.test(String(text || ""));
 }
 
 function walk(dir, acc) {

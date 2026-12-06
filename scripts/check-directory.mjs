@@ -2,9 +2,26 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { analyticsHostAllowed, posthogConfig, renderAnalyticsJs } from "./lib/analytics.mjs";
+import { stripCompetitorBooking } from "./lib/clean.mjs";
+import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
-import { catalogRecord, renderMetroPage, renderVenuePage } from "./lib/html.mjs";
-import { publicCopyViolation } from "./lib/public-guard.mjs";
+import {
+  growthUrls,
+  renderCityHub,
+  renderLandingPage,
+  renderLlms,
+  renderPricingPage,
+} from "./lib/growth-html.mjs";
+import { catalogRecord, renderMetroPage, renderSitemap, renderVenuePage } from "./lib/html.mjs";
+import {
+  cityHubs,
+  indexLandings,
+  MIN_VENUES,
+  PARTY_OPTIONS,
+  selectLandings,
+} from "./lib/landings.mjs";
+import { mentionsUnclaimed, publicCopyViolation } from "./lib/public-guard.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -17,7 +34,7 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("5732 venues", seed.listings.length === 5732);
-check("9521 spaces", seed.spaces.length === 9521);
+check("9519 spaces", seed.spaces.length === 9519);
 check("images stayed in the same neighborhood", seed.images.length < 11356 && seed.images.length > 11000);
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check("4713 organizations", seed.organizations.length === 4713);
@@ -135,7 +152,7 @@ const home = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "public/workspace/app.js"), "utf8");
 check("homepage names the metros", home.includes("Sacramento") && !home.includes("Portland, Oregon pilot"));
 check("old empty state is gone", !app.includes("No verified venues are listed yet"));
-check("briefs stay with verified venues", app.includes("Unclaimed directory listings are not contacted"));
+check("briefs stay with verified venues", app.includes("Only verified venues are contacted"));
 
 const images = groupBy(seed.images, "listing_id");
 const alameda = images.get("sfo-0001") || [];
@@ -151,7 +168,14 @@ const page = renderVenuePage(
   images.get("pdx-0001") || [],
   sources.get("pdx-0001") || [],
 );
-check("claim link", page.includes("Unclaimed listing — is this your venue?") && page.includes(">Claim it<"));
+check(
+  "claim link",
+  page.includes("Own this venue? Claim this free profile") &&
+    page.includes('id="claim-form"') &&
+    !page.includes("Booking tools") &&
+    !/unclaimed/i.test(page) &&
+    !page.includes("Claimed listing"),
+);
 check("removal option", page.includes("Request removal") && page.includes("report a problem"));
 check("pricing attribution", page.includes("as published by the venue, checked 2026-12-05"));
 check("photo credit", page.includes("Credit: view on the venue’s page"));
@@ -189,7 +213,224 @@ const directoryPage = fs.readFileSync(path.join(root, "public/venues/index.html"
 const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
 check("home json-ld", home.includes('"@type": "Organization"') && home.includes('"@type": "WebSite"') && !home.includes("aggregateRating"));
 check("directory json-ld", directoryPage.includes("BreadcrumbList") && directoryPage.includes("ItemList") && !directoryPage.includes("aggregateRating"));
-check("llms.txt", llms.includes("rehearsal dinner") && llms.includes("Unclaimed listings do not receive"));
+check(
+  "llms.txt",
+  llms.includes("rehearsal dinner") && llms.includes("do not receive organizer briefs"),
+);
+const pages = selectLandings(seed.listings);
+const landingIndex = indexLandings(pages);
+const hubs = cityHubs(pages);
+check(
+  "minimum venue threshold",
+  pages.length > 0 && pages.every((item) => item.venues.length >= MIN_VENUES),
+);
+check(
+  "thin holiday page omitted",
+  !pages.some(
+    (item) => item.city.name === "Walnut Creek" && item.occasion.id === "holiday",
+  ),
+);
+check(
+  "oakland birthday guide",
+  pages.some(
+    (item) => item.path === "/birthday-party-venues/oakland" && item.venues.length >= 6,
+  ),
+);
+const thin = Array.from({ length: 5 }, (_, index) => ({
+  id: `pdx-${String(index + 1).padStart(4, "0")}`,
+  metro: "portland",
+  city: "Testville",
+  neighborhood: "Core",
+  category: "event_space",
+  occasion_tags: ["birthday"],
+  name: `Test Place ${index}`,
+  max_capacity_any: 20,
+  max_seated_capacity: null,
+  max_standing_capacity: null,
+  listing_max_capacity: null,
+  published_pricing_text: "",
+  events_page_url: "",
+}));
+check("five venues stay unpublished", selectLandings(thin).length === 0);
+check("six venues publish", selectLandings([...thin, { ...thin[0], id: "pdx-0006", name: "Test Place 6" }]).length === 1);
+let landingLdFailures = 0;
+for (const item of pages) {
+  const html = renderLandingPage(item, landingIndex);
+  const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  if (!raw) {
+    landingLdFailures++;
+    continue;
+  }
+  let data;
+  try {
+    data = JSON.parse(raw[1]);
+  } catch {
+    landingLdFailures++;
+    continue;
+  }
+  const graph = data["@graph"] || [];
+  const types = new Set(graph.map((node) => node["@type"]));
+  const faq = graph.find((node) => node["@type"] === "FAQPage");
+  const list = graph.find((node) => node["@type"] === "ItemList");
+  const crumbs = graph.find((node) => node["@type"] === "BreadcrumbList");
+  const faqCount = faq?.mainEntity?.length || 0;
+  if (
+    !types.has("ItemList") ||
+    !types.has("FAQPage") ||
+    !types.has("BreadcrumbList") ||
+    faqCount < 4 ||
+    faqCount > 6 ||
+    faq.mainEntity.some((question) => !question.name || !question.acceptedAnswer?.text) ||
+    list?.numberOfItems !== item.venues.length ||
+    list.numberOfItems < MIN_VENUES ||
+    list.itemListElement.length !== item.venues.length ||
+    list.itemListElement.some((entry) => !String(entry.url || "").startsWith("https://partyvenuefinder.com/venues/")) ||
+    !crumbs?.itemListElement?.length ||
+    !html.includes(`rel="canonical" href="https://partyvenuefinder.com${item.path}"`) ||
+    !html.includes(`<h1>`) ||
+    !html.includes("Free for venues and organizers during launch") ||
+    !html.includes('id="party-post"') ||
+    !html.includes(`data-page="occasion_city"`) ||
+    html.includes("aggregateRating")
+  )
+    landingLdFailures++;
+}
+check("landing json-ld", landingLdFailures === 0);
+if (landingLdFailures) console.error("landing json-ld failures", landingLdFailures);
+const sampleHub = hubs.find((hub) => hub.slug === "oakland");
+const expectedLlms = renderLlms(pages);
+check(
+  "llms matches guides",
+  llms === expectedLlms &&
+    llms.includes("/birthday-party-venues/oakland") &&
+    !llms.includes("/holiday-party-venues/walnut-creek"),
+);
+const sitemap = renderSitemap(seed.listings, growthUrls(pages));
+check(
+  "sitemap guides",
+  sitemap.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
+    sitemap.includes("https://partyvenuefinder.com/pricing") &&
+    !sitemap.includes("https://partyvenuefinder.com/holiday-party-venues/walnut-creek"),
+);
+const lax = seed.listings.find((row) => row.id === "lax-1187");
+const laxPage = renderVenuePage(lax, spaces.get("lax-1187") || [], images.get("lax-1187") || [], sources.get("lax-1187") || []);
+const laxCatalog = catalogRecord(lax, images.get("lax-1187") || []);
+check(
+  "lax-1187 summary",
+  lax.summary ===
+    "Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests." &&
+    laxCatalog.summary === lax.summary &&
+    laxPage.includes(lax.summary) &&
+    !laxPage.includes("HoneyBook") &&
+    !laxPage.includes("Questions") &&
+    !laxPage.includes("<h2>Pricing</h2>") &&
+    laxPage.includes("Backyard") &&
+    laxPage.includes("Historic building. The space is on the second floor."),
+);
+const pdxSpaces = spaces.get("pdx-0214") || [];
+const pdxPage = renderVenuePage(
+  seed.listings.find((row) => row.id === "pdx-0214"),
+  pdxSpaces,
+  images.get("pdx-0214") || [],
+  sources.get("pdx-0214") || [],
+);
+check(
+  "pdx-0214 booking phrase",
+  pdxSpaces.some((row) =>
+    (row.capacity_evidence || "").includes(
+      "please contact the venue directly to begin planning your event.",
+    ),
+  ) &&
+    !pdxPage.toLowerCase().includes("giggster") &&
+    !/book through/i.test(pdxPage),
+);
+const sfoSpaces = spaces.get("sfo-1161") || [];
+const sfoPage = renderVenuePage(
+  seed.listings.find((row) => row.id === "sfo-1161"),
+  sfoSpaces,
+  images.get("sfo-1161") || [],
+  sources.get("sfo-1161") || [],
+);
+check(
+  "sfo-1161 peerspace room removed",
+  sfoSpaces.some((row) => row.name === "Room 209") &&
+    !sfoSpaces.some((row) => row.id === "sp-sfo-01959") &&
+    !/peerspace/i.test(sfoPage),
+);
+check(
+  "eventective operator names cleared",
+  seed.organizations.every((row) => row.name !== "Eventective") &&
+    seed.organizations.every((row) => !/eventective\.com/i.test(row.website_url || "")) &&
+    seed.listings.every((row) => row.organization_name !== "Eventective"),
+);
+check(
+  "competitor booking phrase",
+  stripCompetitorBooking(
+    "please contact us directly or book through Peerspace to begin planning your event.",
+  ) === "please contact the venue directly to begin planning your event." &&
+    stripCompetitorBooking("See our listings and reviews on Peerspace") ===
+      "See our listings and reviews on Peerspace",
+);
+check(
+  "domain match",
+  emailDomainMatchesSite("events@ilovebigals.com", "https://www.ilovebigals.com/") &&
+    !emailDomainMatchesSite("owner@gmail.com", "https://www.ilovebigals.com/") &&
+    !emailDomainMatchesSite("events@other.com", "https://www.ilovebigals.com/"),
+);
+check(
+  "posthog hosts",
+  analyticsHostAllowed("partyvenuefinder.com") &&
+    analyticsHostAllowed("www.partyvenuefinder.com") &&
+    !analyticsHostAllowed("localhost") &&
+    !analyticsHostAllowed("party-venue-finder.vercel.app"),
+);
+const analytics = renderAnalyticsJs(posthogConfig());
+check(
+  "posthog snippet",
+  analytics.includes('capture_pageview: true') &&
+    analytics.includes('person_profiles: "identified_only"') &&
+    analytics.includes("post_party_submitted") === false &&
+    analytics.includes("landing_page_view") &&
+    analytics.includes("venue_page_view") &&
+    analytics.includes("autocapture: false"),
+);
+const partyJs = fs.readFileSync(path.join(root, "public/party.js"), "utf8");
+const venueJs = fs.readFileSync(path.join(root, "public/venues/venue.js"), "utf8");
+check(
+  "custom events",
+  partyJs.includes("post_party_started") &&
+    partyJs.includes("post_party_submitted") &&
+    partyJs.includes("guest_count") &&
+    venueJs.includes("claim_started") &&
+    venueJs.includes("claim_submitted") &&
+    venueJs.includes("venue_id"),
+);
+const marketplace = fs.readFileSync(
+  path.join(root, "supabase/functions/marketplace/index.ts"),
+  "utf8",
+);
+check(
+  "party occasion map",
+  PARTY_OPTIONS.every(([label, event]) => marketplace.includes(`"${label}": "${event}"`)),
+);
+check(
+  "launch copy has no paid tier",
+  !/(\$49\/month|3-proposal|three proposals per|three submitted proposals)/i.test(
+    [home, app, directoryPage, llms, renderPricingPage(), page].join("\n"),
+  ) &&
+    home.includes("Free for venues and organizers during launch") &&
+    app.includes("Free for venues and organizers during launch"),
+);
+const catalogFile = path.join(root, "public/venues/catalog.json");
+if (fs.existsSync(catalogFile)) {
+  const built = JSON.parse(fs.readFileSync(catalogFile, "utf8"));
+  const builtLax = built.find((row) => row.id === "lax-1187");
+  check("built catalog lax-1187", builtLax?.summary === lax.summary);
+}
+const analyticsFile = path.join(root, "public/analytics.js");
+if (fs.existsSync(analyticsFile)) {
+  check("analytics.js matches build", fs.readFileSync(analyticsFile, "utf8") === analytics);
+}
 const publicHits = [];
 const note = (label, text) => {
   const hit = publicCopyViolation(text || "");
@@ -209,7 +450,6 @@ for (const listing of seed.listings) {
       listing.events_page_url,
       listing.gallery_url,
       listing.contact_email,
-      listing.booking_software,
     ].join("\n"),
   );
 }
@@ -234,6 +474,7 @@ check(
     .filter((row) => row.listing_id === "sfo-0386")
     .every((row) => !/utm_source=eventective/i.test(row.source_page_url)),
 );
+const labelHits = [];
 for (const listing of seed.listings) {
   const html = renderVenuePage(
     listing,
@@ -241,17 +482,55 @@ for (const listing of seed.listings) {
     images.get(listing.id) || [],
     sources.get(listing.id) || [],
   );
+  if (mentionsUnclaimed(html) || html.includes("Booking tools") || html.includes("Claimed listing"))
+    labelHits.push(listing.id);
   note(listing.id + " html", html);
-  note(listing.id + " catalog", JSON.stringify(catalogRecord(listing, images.get(listing.id) || [])));
+  const catalog = catalogRecord(listing, images.get(listing.id) || []);
+  note(listing.id + " catalog", JSON.stringify(catalog));
+  if ("claim_status" in catalog || "booking_software" in catalog) labelHits.push(listing.id + " catalog");
 }
 for (const [id, label] of METROS) {
   note(label, renderMetroPage(id, seed.listings.filter((row) => row.metro === id)));
 }
+for (const item of pages) {
+  const html = renderLandingPage(item, landingIndex);
+  if (mentionsUnclaimed(html)) labelHits.push(item.path);
+  note(item.path, html);
+}
+if (sampleHub) note("oakland hub", renderCityHub(sampleHub, seed.listings));
+note("pricing", renderPricingPage());
 note("home", home);
 note("directory", directoryPage);
 note("llms", llms);
 check("public copy has no competitors", publicHits.length === 0);
 if (publicHits.length) console.error(publicHits.join("\n"));
+check("no unclaimed label or booking tools row", labelHits.length === 0);
+if (labelHits.length) console.error(labelHits.slice(0, 8).join("\n"));
+
+function walkPublic(dir, acc) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkPublic(full, acc);
+    else if (/\.(html|json)$/.test(entry.name)) acc.push(full);
+  }
+}
+const publicFiles = [];
+walkPublic(path.join(root, "public"), publicFiles);
+const unclaimedFiles = [];
+const namedFiles = [];
+for (const file of publicFiles) {
+  const text = fs.readFileSync(file, "utf8");
+  const rel = path.relative(root, file);
+  if (file.endsWith(".html") && mentionsUnclaimed(text) && unclaimedFiles.length < 8)
+    unclaimedFiles.push(rel);
+  const named = publicCopyViolation(text);
+  if (named && namedFiles.length < 8) namedFiles.push(`${rel}: ${named}`);
+}
+check("public html does not say unclaimed", unclaimedFiles.length === 0);
+if (unclaimedFiles.length) console.error(unclaimedFiles.join("\n"));
+check("public html and json omit competitor names", namedFiles.length === 0);
+if (namedFiles.length) console.error(namedFiles.join("\n"));
 
 if (process.argv.includes("--sql")) {
   const which = spawnSync("psql", ["--version"], { encoding: "utf8" });
@@ -298,6 +577,8 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/202612060004_scope_reviewer.sql",
         "supabase/migrations/20261206153000_public_listings.sql",
         "supabase/migrations/20261206180000_listing_search.sql",
+        "supabase/migrations/20261206223000_launch_leads.sql",
+        "supabase/migrations/20261206224500_launch_leads_domain_match_grant.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);
@@ -310,7 +591,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `5732,9521,${seed.images.length}`);
+      check("sql counts", counts === `5732,9519,${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -396,6 +677,20 @@ if (process.argv.includes("--sql")) {
         `select public.pvf_listing_request('pdx-0001', 'claim', 'events@example.com', 'I operate this venue')->>'received';`,
       ).trim();
       check("claim request stored", request === "true");
+      const domain = run(
+        ["-t", "-A"],
+        `select (public.pvf_claim_listing('pdx-0001', 'Ada Owner', 'Owner', 'events@ilovebigals.com', '5035550100')->>'review_status')
+          || ',' ||
+          (public.pvf_claim_listing('pdx-0001', 'Ada Owner', 'Owner', 'owner@gmail.com', '5035550101')->>'review_status');`,
+      ).trim();
+      check("claim domain match", domain === "domain_matched,manual_review");
+      const party = run(
+        ["-t", "-A"],
+        `select public.pvf_party_post(
+           'Birthday party', 'Birthday or celebration', 'Oakland', 'June 12', 24, '$1500',
+           'ada@example.com', '/birthday-party-venues/oakland', null)->>'received';`,
+      ).trim();
+      check("party post stored", party === "true");
       const search = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, 'Beaverton', 'Big Al''s', 0, 5)->>'total');`,

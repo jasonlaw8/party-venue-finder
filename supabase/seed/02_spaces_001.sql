@@ -2238,10 +2238,9 @@ insert into pvf.listing_spaces (
   ('sp-lax-02233', 'lax-1185', 'Overview', true, null, null, 70, 'This facility can accommodate a maximum of 70 people, and there are 35 parking spaces available.', 'high', 'venue_site', 'https://www.cityofpasadena.net/parks-and-rec/parks/la-casita-del-arroyo/', date '2026-12-06'),
   ('sp-lax-02234', 'lax-1186', 'Livery Studio', true, null, null, 100, '100 people max', 'high', 'venue_site', null, date '2026-12-06'),
   ('sp-lax-02235', 'lax-1186', '2,500+ square feet of flexible open space', true, null, null, 100, 'Capacity for 100+ guests', 'high', 'venue_site', 'https://livery.studio/events', date '2026-12-06'),
-  ('sp-lax-02236', 'lax-1187', 'What’s Included', true, null, null, 45, '🏡 Backyard (Up to 45 Guests)', 'high', 'venue_site', null, date '2026-12-06'),
+  ('sp-lax-02236', 'lax-1187', 'Backyard', true, null, null, 45, 'Up to 45 guests', 'high', 'venue_site', null, date '2026-12-06'),
   ('sp-lax-02237', 'lax-1187', '(name not published)', false, 12, null, 16, 'The space includes a full bar area, a huge 20 ft table to comfortably sit 16 guests, 2 big islands in the middle of the space, plenty of lounge spaces, 1 private conference rooms with glass walls, a b', 'medium', 'venue_site', null, date '2026-12-06'),
   ('sp-lax-02238', 'lax-1187', 'Meeting Rooms', true, null, null, 8, '8 people max', 'high', 'venue_site', null, date '2026-12-06'),
-  ('sp-lax-02239', 'lax-1187', 'Questions', true, null, null, 30, 'Lesley allows 30 attendees on location', 'high', 'venue_site', null, date '2026-12-06'),
   ('sp-lax-02240', 'lax-1188', 'Boutique Weddings', true, null, null, 60, 'Our Boutique Weddings are back! This package is perfectly designed for the couple who wants to share their wedding with just their closest family and friends. The Boutique Wedding package includes use', 'high', 'venue_site', 'https://www.maxwellhousepasadena.com/boutique-weddings-private-events', date '2026-12-06'),
   ('sp-lax-02241', 'lax-1189', 'Sanctuary', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-02242', 'lax-1189', 'The Garden', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
@@ -2353,7 +2352,8 @@ insert into pvf.listing_spaces (
   ('sp-lax-02348', 'lax-1246', '(name not published)', false, 45, null, 25, '1886 Bar offers a capacity of 25 guest for sit-down dining or cocktail-style event.', 'medium', 'venue_site', 'https://theraymond1886.com/private-dining/', date '2026-12-06'),
   ('sp-lax-02349', 'lax-1252', 'Indoor Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-02350', 'lax-1256', 'MULTIPLAYER GAME', true, null, null, 8, 'Multiplayer gaming up to 8 people at the same time. Compete against each other or work together to complete the mission.', 'high', 'venue_site', 'https://battlegroundla.com/', date '2026-12-06'),
-  ('sp-lax-02351', 'lax-1256', '30min', true, null, null, 6, '1-6 players', 'high', 'venue_site', 'https://battlegroundla.com/', date '2026-12-06')
+  ('sp-lax-02351', 'lax-1256', '30min', true, null, null, 6, '1-6 players', 'high', 'venue_site', 'https://battlegroundla.com/', date '2026-12-06'),
+  ('sp-lax-02352', 'lax-1257', 'Main Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

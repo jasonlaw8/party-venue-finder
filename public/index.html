@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Find restaurants and event spaces for a group dinner, party, or company outing in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Verified venues can reply to a brief. Unclaimed listings are shown for reference."
+      content="Find restaurants and event spaces for a group dinner, party, or company outing in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Verified venues can reply to a brief."
     />
     <title>Party Venue Finder | Group dining, parties &amp; event spaces</title>
     <link rel="canonical" href="https://partyvenuefinder.com/" />
@@ -42,6 +42,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/style.css" />
+    <script src="/analytics.js" defer></script>
     <script src="/brief.js" defer></script>
   </head>
   <body>
@@ -54,6 +55,7 @@
         >
         <nav aria-label="Main navigation">
           <a href="/venues">Venues</a
+          ><a href="/occasions">Occasions</a
           ><a href="/workspace/venues">For venues</a
           ><a href="/workspace/login" id="home-login">Log in</a
           ><a class="brief-link" href="/workspace/briefs">Your brief</a>
@@ -195,9 +197,7 @@
           <div>
             <h2 id="how-title">How it works</h2>
             <p class="availability">
-              Browse listings for six West Coast metros, including venues that
-              have not claimed their page. A brief goes only to verified venues
-              that opted in.
+              Browse listings for six West Coast metros. A brief goes only to verified venues that opted in. Free for venues and organizers during launch.
             </p>
           </div>
           <dl>
@@ -311,6 +311,8 @@
       <div class="wrap footer-inner">
         <strong>Party Venue Finder</strong
         ><a href="/venues">Browse venues</a
+        ><a href="/occasions">Occasions</a
+        ><a href="/pricing">Pricing</a
         ><a href="/workspace/import">Import venue data</a
         ><a href="#main">Back to top ↑</a>
       </div>

@@ -110,12 +110,38 @@ function uniqueParts(text, separator) {
   return kept.join(separator === "||" ? " || " : " | ");
 }
 
+const COMPETITOR_WORD =
+  "giggster|peerspace|eventective|partyslate|tagvenue|the\\s?knot|weddingwire|yelp|tripadvisor|honeybook|splacer";
+
+// "book through Giggster/Peerspace" is a competitor handoff, not a venue fact.
+export function stripCompetitorBooking(text) {
+  if (!text) return "";
+  const named = new RegExp(
+    `please\\s+contact\\s+us\\s+directly\\s+or\\s+book\\s+through\\s+(?:${COMPETITOR_WORD})\\s+to\\s+begin\\s+planning\\s+your\\s+event\\.?`,
+    "gi",
+  );
+  let out = String(text).replace(
+    named,
+    "please contact the venue directly to begin planning your event.",
+  );
+  const leftover = new RegExp(
+    `\\b(?:or\\s+)?book\\s+through\\s+(?:${COMPETITOR_WORD})\\b[^.]*(?:\\.|$)`,
+    "gi",
+  );
+  out = out.replace(leftover, (match) => {
+    const end = match.trim().endsWith(".") ? "." : "";
+    return `contact the venue directly${end}`;
+  });
+  return out.replace(/[ \t]{2,}/g, " ").replace(/\s+\./g, ".").trim();
+}
+
 export function rewriteProvenance(text) {
   if (!text) return "";
   let out = String(text)
     .replace(/Eventective listing:\s*/gi, "")
     .replace(/Eventective listing shows/gi, "A published listing shows")
     .replace(/\bEventective\b/gi, "");
+  out = stripCompetitorBooking(out);
   out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+\./g, ".").trim();
   out = out.replace(/(^|\|\|?)\s*:\s*/g, (_, sep) => (sep ? `${sep} ` : ""));
   if (out.includes("||")) out = uniqueParts(out, "||");
@@ -152,6 +178,19 @@ export function cleanVenueRow(row) {
   next.published_pricing_text = rewriteProvenance(row.published_pricing_text);
   next.accessibility_notes = rewriteProvenance(row.accessibility_notes);
   next.age_text = cleanAgeText(row.age_text);
+  if (/^eventective$/i.test((next.organization_name || "").trim()))
+    next.organization_name = "";
+  if (next.venue_id === "lax-1187") {
+    next.one_line_summary =
+      "Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests.";
+    next.published_pricing_text = "";
+    next.age_text = "";
+    next.booking_software = "";
+    next.accessibility_notes = "Historic building. The space is on the second floor.";
+    next.inquiry_url = "";
+    next.events_page_url = "";
+    next.gallery_url = "";
+  }
   const emailHost = ((row.contact_email || "").split("@")[1] || "").toLowerCase();
   if (COMPETITOR_HOSTS.some((host) => emailHost === host || emailHost.endsWith(`.${host}`)))
     next.contact_email = "";
@@ -168,7 +207,11 @@ export function cleanVenueRow(row) {
 }
 
 export function cleanOrganizationRow(row) {
-  return { ...row, name: cleanName(row.name, row.organization_id) };
+  const next = { ...row, name: cleanName(row.name, row.organization_id) };
+  if (/^eventective$/i.test((next.name || "").trim())) next.name = "Unspecified operator";
+  if (isCompetitorUrl(next.website_url) && hostname(next.website_url).endsWith("eventective.com"))
+    next.website_url = "";
+  return next;
 }
 
 function locationSlug(url) {
@@ -185,12 +228,24 @@ function sharesToken(left, right) {
   return right.split("-").some((part) => tokens.has(part));
 }
 
+const DROP_SPACE_IDS = new Set(["sp-sfo-01959", "sp-lax-02239"]);
+const COMPETITOR_ROOM =
+  /\b(peerspace|giggster|eventective|partyslate|tagvenue|the\s?knot|weddingwire|yelp|tripadvisor|honeybook|splacer)\b/i;
+
 export function cleanSpaceRow(row) {
+  if (DROP_SPACE_IDS.has(row.space_id)) return null;
   const next = { ...row };
   if (isCompetitorUrl(next.source_url)) next.source_url = "";
+  if (COMPETITOR_ROOM.test(next.name || "")) return null;
   if (/eventective/i.test(next.name || "")) {
     next.name = "(name not published)";
     next.name_published = "false";
+  }
+  if (next.space_id === "sp-lax-02236") {
+    next.name = "Backyard";
+    next.name_published = "true";
+    next.max_capacity = "45";
+    next.capacity_evidence = "Up to 45 guests";
   }
   if (next.capacity_evidence)
     next.capacity_evidence = rewriteProvenance(next.capacity_evidence);

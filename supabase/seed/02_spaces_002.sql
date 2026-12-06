@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-lax-02352', 'lax-1257', 'Main Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-02353', 'lax-1257', 'Oyster Bar', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-02354', 'lax-1257', 'Patio', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-02355', 'lax-1257', 'Semi Private Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
@@ -540,7 +539,7 @@ insert into pvf.listing_spaces (
   ('sp-pdx-00145', 'pdx-0195', '(name not published)', false, null, null, 24, 'Book the private event room for your group of up to 24 people – perfect for office parties, meetings, social groups or gatherings of friends.', 'medium', 'venue_site', 'https://www.mcmenamins.com/private-events', date '2026-12-05'),
   ('sp-pdx-00146', 'pdx-0205', 'Whole Bar Evening Rental', true, null, null, 8, 'Our small private event space the GeekEasy (16''x10''). Fits about 8 comfortably, but if your party is larger you are welcome to use it as a home-base while also enjoying the rest of the bar.', 'high', 'venue_site', 'https://www.rgbpdx.com/rentals', date '2026-12-05'),
   ('sp-pdx-00147', 'pdx-0210', 'Bad Habit Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00148', 'pdx-0214', '(name not published)', false, null, null, 20, 'VIP reservations for groups of up to 20 are available online. For larger parties or full venue buyouts, please contact us directly or book through Giggster to begin planning your event.', 'medium', 'venue_site', 'https://www.stagportland.com/events', date '2026-12-05'),
+  ('sp-pdx-00148', 'pdx-0214', '(name not published)', false, null, null, 20, 'VIP reservations for groups of up to 20 are available online. For larger parties or full venue buyouts, please contact the venue directly to begin planning your event.', 'medium', 'venue_site', 'https://www.stagportland.com/events', date '2026-12-05'),
   ('sp-pdx-00149', 'pdx-0217', '(name not published)', false, 8, null, 8, 'The snug seats up to 8 adults comfortably and is the perfect semi-private space for gathering with family or close friends. Email', 'medium', 'venue_site', 'https://www.tcolearys.com/booking', date '2026-12-05'),
   ('sp-pdx-00150', 'pdx-0218', '(name not published)', false, null, null, 8, 'Avoid the wait. Reserve your spot for parties of up to 8.', 'medium', 'venue_site', 'https://www.teardroplounge.com/', date '2026-12-05'),
   ('sp-pdx-00151', 'pdx-0223', 'The Hall', true, 24, null, 24, 'Our Hall is a private room that seats up to 24 people either at three separate 84” × 42” tables or at one long banquet.', 'high', 'venue_site', 'https://www.thepaladinsleague.com/book-rooms-tables-1', date '2026-12-05'),
@@ -2208,7 +2207,8 @@ insert into pvf.listing_spaces (
   ('sp-san-00550', 'san-0330', 'Standing', true, null, 60, 60, 'Standing: 60', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/quality-venues.html', date '2026-12-06'),
   ('sp-san-00551', 'san-0330', 'Spacious attached catering kitchen', true, null, null, 450, 'Max Capacity: 450', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
   ('sp-san-00552', 'san-0330', 'Networking Space w/Ocean Views', true, null, null, 105, 'Max Capacity: 105', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
-  ('sp-san-00553', 'san-0330', 'Jeannie Auditorium', true, null, null, 600, 'Max Capacity: 600', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06')
+  ('sp-san-00553', 'san-0330', 'Jeannie Auditorium', true, null, null, 600, 'Max Capacity: 600', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
+  ('sp-san-00554', 'san-0330', 'Rooftops KA-1406 / TY-1305', true, null, null, 60, 'Max Capacity: 60', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

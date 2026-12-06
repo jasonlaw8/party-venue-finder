@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-sea-01392', 'sea-0825', 'Whidbey Dining Room', true, null, null, 16, 'Featuring plenty of natural light with glass walls to the main dining room and a floor-to-ceiling windows, the Whidbey room offers stunning views overlooking Elliott Bay and the Olympic Mountains. The', 'high', 'venue_site', 'https://www.goldfinchtavern.com/private-dining/', date '2026-12-05'),
   ('sp-sea-01393', 'sea-0826', 'Linh', true, null, null, 15, 'Family Gathering · 15 guests', 'high', 'venue_site', 'https://www.goseattlecatering.com/', date '2026-12-05'),
   ('sp-sea-01394', 'sea-0829', 'VIP Event Rom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sea-01395', 'sea-0831', 'Back', true, null, null, 6, '1 to 6 Guests', 'high', 'venue_site', 'https://www.harrysfinefoods.com/private-events-and-catering-seattle', date '2026-12-05'),
@@ -2187,7 +2186,8 @@ insert into pvf.listing_spaces (
   ('sp-sfo-01795', 'sfo-1028', 'Warrior Rooms', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-01796', 'sfo-1030', '(name not published)', false, null, null, 10, 'We can host parties of up to 10 at our Party Table located inside the adjoining', 'medium', 'venue_site', 'https://pennyroma.com/', date '2026-12-05'),
   ('sp-sfo-01797', 'sfo-1030', '(name not published)', false, 32, null, 45, 'Our stand-alone private dining room, The Upstairs, is available to book for lunch and dinner, seven days a week for parties of up 32 seated guests. Parties are required to participate in a family styl', 'medium', 'venue_site', 'https://pennyroma.com/', date '2026-12-05'),
-  ('sp-sfo-01798', 'sfo-1030', 'RESTAURANT BUYOUTS', true, null, null, 60, 'Penny Roma was designed with full restaurant buyouts in mind, featuring an airy courtyard space that is attached to our dining room. We can accommodate 60 guests for a seated dinner and up to 80 guest', 'high', 'venue_site', 'https://pennyroma.com/', date '2026-12-05')
+  ('sp-sfo-01798', 'sfo-1030', 'RESTAURANT BUYOUTS', true, null, null, 60, 'Penny Roma was designed with full restaurant buyouts in mind, featuring an airy courtyard space that is attached to our dining room. We can accommodate 60 guests for a seated dinner and up to 80 guest', 'high', 'venue_site', 'https://pennyroma.com/', date '2026-12-05'),
+  ('sp-sfo-01799', 'sfo-1031', 'The Mezzanine Library', true, 24, null, 24, 'Located in the back section of our mezzanine, this area is approximately 350 square feet with private dining for up to 24 seated guests. Ideal for intimate occasions, business luncheons, dinner partie', 'high', 'venue_site', 'https://www.perdiemsf.com/events', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

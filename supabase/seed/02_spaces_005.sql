@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-sfo-01799', 'sfo-1031', 'The Mezzanine Library', true, 24, null, 24, 'Located in the back section of our mezzanine, this area is approximately 350 square feet with private dining for up to 24 seated guests. Ideal for intimate occasions, business luncheons, dinner partie', 'high', 'venue_site', 'https://www.perdiemsf.com/events', date '2026-12-05'),
   ('sp-sfo-01800', 'sfo-1031', 'The Mezzanine', true, null, null, 46, 'The mezzanine is 750 square feet and allows for a fun and lively atmosphere for guests wanting to enjoy a cocktail on our outdoor terrace or a formal dinner for up to 46 guests. For an informal recept', 'high', 'venue_site', 'https://www.perdiemsf.com/events', date '2026-12-05'),
   ('sp-sfo-01801', 'sfo-1032', 'Financial District (Complete)', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-01802', 'sfo-1032', 'Mezzanine', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
@@ -163,7 +162,6 @@ insert into pvf.listing_spaces (
   ('sp-sfo-01956', 'sfo-1154', 'The Grandballroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-01957', 'sfo-1154', 'The Olympia/Decathlon Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-01958', 'sfo-1161', 'Room 209', true, 70, null, 70, 'Rooms, 13–70 seats', 'high', 'venue_site', 'https://gosvea.com/gosvea-rental/', date '2026-12-05'),
-  ('sp-sfo-01959', 'sfo-1161', 'See our listings and reviews on Peerspace', true, null, null, 11, 'Vijay R. · Acting Teacher · 11 people · July 2025', 'high', 'venue_site', 'https://gosvea.com/gosvea-rental/', date '2026-12-05'),
   ('sp-sfo-01960', 'sfo-1162', '(name not published)', false, null, null, 24, 'Host your next celebration in the inviting ambiance of Palm & Ember, where chef-crafted California cuisine meets effortless sophistication. Our private dining & events are designed for parties of up t', 'medium', 'venue_site', 'https://www.hayesmansion.com/san-jose-restaurant/private-dining/', date '2026-12-05'),
   ('sp-sfo-01961', 'sfo-1162', '(name not published)', false, null, null, 25, 'Enjoy the luxury of Palm & Ember with a private event for up to 25 guests.', 'medium', 'venue_site', 'https://www.hayesmansion.com/san-jose-restaurant/private-dining/', date '2026-12-05'),
   ('sp-sfo-01962', 'sfo-1163', '(name not published)', false, null, null, 300, 'History Park accommodates elopements & weddings up to 300 guests.', 'medium', 'venue_site', 'https://historysanjose.org/rentals/history-park/', date '2026-12-05'),

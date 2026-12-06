@@ -341,8 +341,8 @@ function briefDetail(b) {
       offers,
       offerCard,
       b.state === "draft"
-        ? "Publish the brief when you’re ready for verified venues to respond. Unclaimed directory listings are not contacted."
-        : "No proposals yet. Only verified venues are matched, and only when their city, event type, and capacity fit. Unclaimed listings are not contacted.",
+        ? "Publish the brief when you’re ready for verified venues to respond. Only verified venues are contacted."
+        : "No proposals yet. Only verified venues are matched, and only when their city, event type, and capacity fit. Only verified venues are contacted.",
     ) +
     "</div>"
   );
@@ -351,7 +351,7 @@ function venueList() {
   return (
     heading(
       "Venue profiles",
-      "Manage your locations, photos, capacity, and the requests each venue can receive.",
+      "Manage your locations, photos, capacity, and the requests each venue can receive. Free for venues and organizers during launch.",
     ) +
     '<div class="row">' +
     link(profilePath("new"), "Add a venue", true) +
@@ -506,7 +506,7 @@ function inboxItems(s = "") {
             "View request & quote",
           ),
         ),
-      "No matching requests. Only verified venues receive open requests for their city, capacity, and occasions. Unclaimed listings are not included.",
+      "No matching requests. Only verified venues receive open requests for their city, capacity, and occasions.",
     ) +
     "<h2>Proposals and bookings</h2>" +
     list(offers, offerCard, "Your submitted proposals will appear here.")
@@ -728,7 +728,7 @@ async function loadDirectory() {
         ),
       id
         ? "This venue is unavailable."
-        : "No verified venues can receive briefs yet. The public directory lists unclaimed venues for reference.",
+        : "No verified venues can receive briefs yet. The public directory lists venues for reference.",
     ) +
     '<div class="row">' +
     (offset
@@ -783,7 +783,7 @@ function render() {
     main.innerHTML =
       heading(
         "Verified venues",
-        "These operators are verified and can receive event briefs. The public directory also lists unclaimed venues in six West Coast metros.",
+        "These operators are verified and can receive event briefs. The public directory also lists venues in six West Coast metros.",
       ) +
       '<p class="row">' +
       link("/venues", "Public directory") +

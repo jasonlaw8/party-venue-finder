@@ -4,14 +4,14 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06). **5,732 venues and 9,521 space rows** across six metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06). **5,732 venues and 9,519 space rows** across six metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
 | `portland` | `pdx-` | 703 | 781 | 658 (93.6%) |
-| `bay_area` | `sfo-` | 1,422 | 2,349 | 895 (62.9%) |
+| `bay_area` | `sfo-` | 1,422 | 2,348 | 895 (62.9%) |
 | `seattle` | `sea-` | 1,138 | 1,779 | 835 (73.4%) |
-| `los_angeles` | `lax-` | 1,466 | 2,741 | 977 (66.6%) |
+| `los_angeles` | `lax-` | 1,466 | 2,740 | 977 (66.6%) |
 | `san_diego` | `san-` | 699 | 1,389 | 629 (90.0%) |
 | `sacramento` | `sac-` | 304 | 482 | 119 (39.1%) |
 

@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-san-00554', 'san-0330', 'Rooftops KA-1406 / TY-1305', true, null, null, 60, 'Max Capacity: 60', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
   ('sp-san-00555', 'san-0330', 'Atkinson Pavilion', true, null, null, 125, 'Max Capacity: 125', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
   ('sp-san-00556', 'san-0330', 'Mosaic Meeting Rooms', true, null, null, 30, 'Max Capacity: 30', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
   ('sp-san-00557', 'san-0330', 'The Exchange', true, null, null, 60, 'Max Capacity: 60', 'high', 'venue_site', 'https://conference.ucsd.edu/venues/index.html', date '2026-12-06'),
@@ -2229,7 +2228,8 @@ insert into pvf.listing_spaces (
   ('sp-sea-01388', 'sea-0821', 'Playing hero gallery, press to pause images slides', true, null, null, 250, 'Whether you''re planning an intimate gathering or a larger event, Frolik has you covered. Our versatile space can accommodate groups ranging from a minimum of 20 to a maximum of 250 guests. Choose from', 'high', 'venue_site', 'https://www.frolikseattle.com/private-events/', date '2026-12-05'),
   ('sp-sea-01389', 'sea-0821', '(name not published)', false, null, null, 250, 'For larger events, consider our full restaurant and patio buyout, accommodating 100-250 guests.', 'medium', 'venue_site', 'https://www.frolikseattle.com/private-events/', date '2026-12-05'),
   ('sp-sea-01390', 'sea-0823', 'South Lake Union Location', true, 25, null, 25, 'Seats 25 guests with standing room. Perfect for corporate or private events near Amazon Sphere.', 'high', 'venue_site', 'https://www.fujisushiseattle.com/private-events', date '2026-12-05'),
-  ('sp-sea-01391', 'sea-0823', 'Traditional Tatami Room', true, 14, null, 14, 'Experience a private, authentic dining experience in our traditional Japanese tatami room. Seats 6–14 guests with full service and a cocktail and sake bar.', 'high', 'venue_site', 'https://www.fujisushiseattle.com/', date '2026-12-05')
+  ('sp-sea-01391', 'sea-0823', 'Traditional Tatami Room', true, 14, null, 14, 'Experience a private, authentic dining experience in our traditional Japanese tatami room. Seats 6–14 guests with full service and a cocktail and sake bar.', 'high', 'venue_site', 'https://www.fujisushiseattle.com/', date '2026-12-05'),
+  ('sp-sea-01392', 'sea-0825', 'Whidbey Dining Room', true, null, null, 16, 'Featuring plenty of natural light with glass walls to the main dining room and a floor-to-ceiling windows, the Whidbey room offers stunning views overlooking Elliott Bay and the Olympic Mountains. The', 'high', 'venue_site', 'https://www.goldfinchtavern.com/private-dining/', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

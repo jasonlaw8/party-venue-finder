@@ -130,7 +130,7 @@ export function metaDescription(listing) {
   const place = [listing.neighborhood, listing.city, listing.region_code]
     .filter(Boolean)
     .join(", ");
-  const text = `${listing.name} in ${place}. Unclaimed event venue listing. Details are as published by the venue, checked ${listing.date_checked}. Party Venue Finder has not verified availability or prices.`;
+  const text = `${listing.name} in ${place}. Reference listing. Details are as published by the venue, checked ${listing.date_checked}. Party Venue Finder has not verified availability or prices.`;
   return text.length <= 200
     ? text
     : text.slice(0, 199).replace(/\s+\S*$/, "") + "…";

@@ -2,5 +2,15 @@
 /public/venues/catalog.json
 /public/venues/*/
 /public/metros/
+/public/cities/
+/public/occasions/
+/public/birthday-party-venues/
+/public/team-offsite-venues/
+/public/holiday-party-venues/
+/public/rehearsal-dinner-venues/
+/public/baby-bridal-shower-venues/
+/public/graduation-party-venues/
+/public/anniversary-party-venues/
+/public/private-dining-venues/
 /public/sitemap.xml
 /public/robots.txt
