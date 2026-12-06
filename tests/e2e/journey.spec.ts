@@ -93,10 +93,14 @@ test("an organizer posts an event, a venue makes an offer, and the booking is co
 
     // --- The venue confirms the booking --------------------------------------
     await open(venue, `${venueBase}/bookings`);
-    await expect(venue.getByText("Jordan Organizer")).toBeVisible();
-    await expect(venue.getByText(organizerEmail)).toBeVisible();
-    await venue.getByRole("button", { name: "Confirm this booking" }).click();
-    await expect(venue.getByRole("button", { name: "Confirm this booking" })).toHaveCount(0);
+    // The venue may have other bookings on this page; find the one for this organizer.
+    const selection = venue
+      .locator("div", { has: venue.getByRole("heading", { name: /The organizer chose your offer/ }) })
+      .filter({ hasText: organizerEmail })
+      .last();
+    await expect(selection.getByText("Jordan Organizer")).toBeVisible();
+    await selection.getByRole("button", { name: "Confirm this booking" }).click();
+    await expect(selection).toHaveCount(0);
 
     // --- Both sides see the same booking reference --------------------------
     await open(organizer, requestPath);
