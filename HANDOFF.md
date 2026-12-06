@@ -120,6 +120,40 @@ Define a qualified request as verified, genuine and within the enabled service a
 
 Operational dashboard: match backlog, overdue requests, confirmations awaiting staff, failed mail, rejected provider events and unexpected quota changes. Provide an owner and recovery procedure for each alert. Launch city/category pages only where operators can fulfill actual demand.
 
+## 12. Business quoting and professional planner workspaces
+
+Ship both tools in the first public release. An individual posting a single dinner still gets the short request form. A venue can use the quote builder for an inquiry from its own website, and an independent planner can manage several clients from one login. Neither workflow creates a task for Party Venue Finder staff.
+
+### Venue sales desk
+
+- **Start from a marketplace request or direct inquiry.** Prefill the event details from the brief or enter them once for a phone or website lead. Direct quotes stay private between the venue and its recipient. Keep the lead source on the record. A direct quote does not consume a marketplace invitation or response credit.
+- **Build a reusable price book.** Per location, maintain rooms, menus, activities, equipment and staffing with a unit, price, effective date and eligible minimum category. Let staff clone a package and override a line for one offer. Updating a menu or rate changes future drafts only.
+- **Build and preview options.** Offer the private room at dinner and a cheaper shared-space lunch in the same proposal. Support quantity, room hours, per-person charges, hosted versus guest-paid items, minimum spend, mandatory fees, optional upgrades, deposit and terms using section 6. Preview at low, expected and high headcounts. Staff see how the total and balance due were calculated. Unknown charges remain visible to recipients.
+- **Send, revise and follow up.** Autosave drafts. Give each published version a recipient view, an expiring link and a printable PDF generated from the same snapshot. Offer an in-app request for changes. Record sent, viewed, replied, expired, declined, selected and confirmed separately. Staff can filter by owner, venue, event date, stage and next action. A revision preserves the previous PDF and invalidates acceptance of the previous version. A link open is an engagement signal only.
+- **Complete the handoff.** A direct customer verifies their address before accepting. A venue may send its own contract or deposit link and confirm through section 8. Show accepted terms, the amount owed now, final headcount deadline and next responsible party. Owners can see quotes sent, selections, confirmed bookings and time to respond by location and lead source.
+
+### Planner and client review
+
+- **One workspace, multiple events.** A planner can create client folders, duplicate a reusable brief into a new event, invite assigned colleagues, and track proposals due, decisions due and holds expiring across events. Each client sees only the event and proposals the planner explicitly shares with them. Copied briefs exclude prior proposals, messages, contacts and guest-specific notes.
+- **Filter actual proposals.** Within an event, filter by quoted date/window, location or distance, seated capacity, privacy, confirmed accessibility and dietary requirements, all-in organizer spend, per-person cost, deposit due, hold expiry and availability last verified. Allow saved filters per event. Every filter displays the number of matching venues and provides a clear-all action. When no quotes fit, say which requirement ruled them out and let the planner inspect alternatives without changing the brief.
+- **Compare on equal terms.** Compare two or more proposals at the same guest count. Show mandatory charges, optional upgrades, guest-paid items, remaining balance and cancellation deadlines. Sort by guaranteed total only among comparable offers with a known total in the same currency. Show minimum-only and partly priced quotes separately. Distinguish confirmed fit, requires verification and incompatible. Preserve the operator's original terms alongside calculated figures.
+- **Build a client shortlist.** Mark favorites, order options, add private team notes and write a separate client-facing summary. Share a revocable, expiring mobile view or printable summary. Clients can mark preferences or request a change after identity verification. A preference does not place a hold or spend money. Only the event's designated decision maker can accept the current proposal version. Keep competing venues, clients and staff-only notes isolated.
+- **Track decisions.** Show who recommended, approved or selected which version and when. A material revision marks earlier approvals stale and identifies the changed prices, date or terms. A pending selection keeps its handoff and expiry visible on the planner dashboard. Booking confirmation still follows section 8.
+
+### Implementation and release checks
+
+Add client workspaces, event-scoped memberships and decision-maker grants, location price books, quote origins and recipients, immutable snapshots, saved filters, shortlist entries and scoped feedback. Extend the existing proposal/version/selection model so marketplace and direct quotes use one calculator and one confirmation flow. Implement server-side filtering over the current version, stable pagination, and explicit unknown/estimated values. Index by event, venue, date and status. Generate printable documents from recipient-visible fields only. Restrict exports and log link issuance, revocation and acceptance.
+
+| Release scenario | Required outcome |
+| --- | --- |
+| A restaurant quotes a phone inquiry for 20, changes tomorrow's menu price, then revises the event to 24 | The first PDF retains its original price. The recipient can compare revisions and accept only the newest. Marketplace quota is unchanged. |
+| A company planner has a $1,500 hard cap. One offer is fixed at $1,470, another has a $1,200 minimum plus an uncapped bar | The guaranteed-budget filter returns only the fixed offer. The planner can inspect the second with the variable amount clearly labeled. |
+| A private dining team offers lunch or dinner from the same location | Both options are visible. They count as one responding venue and only one option can progress to selection. |
+| A planner shares two of five options with Client A and forwards the link to a colleague | The shared view contains only those two, excludes internal notes and other clients, and permits feedback according to its scope. Revocation closes the live link. A downloaded PDF is explicitly labeled as a dated copy. |
+| A client prefers an offer, staff revise its price, and a planner has two events with overlapping hold deadlines | No booking is made on preference. The price change requires renewed approval. The dashboard shows the correct deadline and owner for each event. |
+
+Measure median time from opening a request to sending a complete quote, reuse of templates, shortlist-to-decision time and repeat use by venue and planner. Keep direct-quote activity out of marketplace response and fill-rate metrics.
+
 ## Agent starting point
 
 Start with milestone 1 and the 12-person dinner. Commit executable code and migrations in small reviewable increments, then finish the remaining release gates. The deliverable is the working marketplace and its verified deployment. Record concrete blockers when an external credential, production account, verified sender or business decision is required. Local Supabase and an email catcher let implementation proceed independently of cloud provisioning.
