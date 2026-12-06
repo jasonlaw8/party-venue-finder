@@ -520,6 +520,18 @@ async function dispatch(req: Request, h: Headers) {
     if (!r.ok) reject("Photo could not be uploaded", 503);
     return { path: key };
   }
+  if (path === "photos/remove") {
+    const key = str(d.path, 160, "photo");
+    if (!key.startsWith(actor + "/") ||
+        !/^[-a-f0-9]+\/[-a-f0-9]+\.(jpeg|png|webp)$/.test(key))
+      reject("Photo unavailable", 403);
+    const home = await work(actor, "home");
+    if (home.venues.some((venue: any) =>
+      venue.profile.photos.some((photo: any) => photo.path === key)))
+      reject("Remove this photo from each saved venue first.", 409);
+    await sb("/storage/v1/object/venue-photos", "DELETE", { prefixes: [key] });
+    return { removed: true };
+  }
   if (path === "photo-link") {
     const key = str(d.path, 160, "photo");
     if (!/^[-a-f0-9]+\/[-a-f0-9]+\.(jpeg|png|webp)$/.test(key))

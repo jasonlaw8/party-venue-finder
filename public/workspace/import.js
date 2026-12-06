@@ -10,6 +10,7 @@ export function importView(home) {
     link("/venue-import-example.json", "Example JSON") +
     '</div></form><div id="import-preview"></div></div>' +
     '<div class="box"><h2>Grok API access</h2><p class="sub">Connect a remote-MCP-capable Grok client to <code>https://partyvenuefinder.com/api/v1/grok</code> using a Bearer import key. Store the key in the client’s secret field. Keys expire after 30 days and can only import venue drafts.</p>' +
+    '<details><summary>Example prompt for Grok</summary><p>Find private dining venues in [city] for [guest count] guests. For each location, include the official website, documented capacity, amenities, and supported event types. Include photos only when you can identify the usage rights, source, caption, and credit. Omit uncertain details. Reuse the same external ID for each location on future imports. Call import_venue_drafts if connected, or return JSON matching the linked schema for me to review.</p></details>' +
     button("make-key", "Create import key") +
     '<div id="new-secret"></div>' +
     home.keys

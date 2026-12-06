@@ -29,6 +29,7 @@ const params = new URLSearchParams(location.search);
 const path = location.pathname + location.search;
 let home = null,
   photos = [];
+const removedUploads = new Set();
 const authPath = (mode) =>
   "/workspace/" + mode + "?next=" + encodeURIComponent(path);
 const briefPath = (id) => "/workspace/brief/" + id;
@@ -941,6 +942,9 @@ main.addEventListener("submit", async (e) => {
           },
         ],
       });
+      for (const path of removedUploads) {
+        await api("photos/remove", { path }).catch(() => {});
+      }
       route(profilePath(r.venues[0].id));
     }
     if (f.id === "quote-form") {
@@ -991,7 +995,8 @@ document.addEventListener("click", async (e) => {
       return;
     }
     if (op === "remove-photo") {
-      photos.splice(Number(rec), 1);
+      const [removed] = photos.splice(Number(rec), 1);
+      if (removed?.path) removedUploads.add(removed.path);
       document.querySelector("#gallery").innerHTML = gallery(photos, true);
       await showPhotos();
       return;
