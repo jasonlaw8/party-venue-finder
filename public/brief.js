@@ -40,7 +40,7 @@ start.addEventListener("input", (event) => {
 start.addEventListener("submit", (event) => {
   event.preventDefault();
   saveDraft();
-  location.assign("/workspace/new");
+  location.assign("/for-venues");
 });
 for (const card of document.querySelectorAll("[data-occasion]")) {
   card.addEventListener("click", (event) => {
@@ -48,7 +48,7 @@ for (const card of document.querySelectorAll("[data-occasion]")) {
     form.elements.event.value = card.dataset.occasion;
     syncStart();
     saveDraft();
-    location.assign("/workspace/new");
+    location.assign("/for-venues");
   });
 }
 
@@ -127,7 +127,7 @@ fetch("/api/v1/session", { credentials: "same-origin", cache: "no-store" })
     if (r.ok) {
       const a = document.querySelector("#home-login");
       a.textContent = "Account";
-      a.href = "/workspace/briefs";
+      a.href = "/for-venues";
     }
   })
   .catch(() => {});

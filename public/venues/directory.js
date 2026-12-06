@@ -102,7 +102,7 @@ function card(row) {
   const kind = row.kind || "listing";
   const href =
     kind === "operator"
-      ? `/workspace/directory/${encodeURIComponent(row.id)}`
+      ? "/for-venues"
       : `/venues/${encodeURIComponent(row.id)}`;
   const image = httpsUrl(row.image || row.image_url || "");
   const place = [row.city, row.neighborhood].filter(Boolean).join(" · ");

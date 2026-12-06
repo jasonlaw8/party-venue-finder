@@ -1,26 +1,31 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderAnalyticsJs, posthogConfig } from "./lib/analytics.mjs";
-import { METROS } from "./lib/format.mjs";
+import { METROS, SITE } from "./lib/format.mjs";
 import {
-  growthUrls,
   metroCityLinks,
   renderCitiesHub,
   renderCityHub,
+  renderFactHub,
+  renderForVenuesPage,
   renderLandingPage,
   renderLlms,
   renderOccasionsHub,
   renderPricingPage,
 } from "./lib/growth-html.mjs";
 import { assertPublicFilesClean } from "./lib/public-guard.mjs";
-import {
-  catalogRecord,
-  renderMetroPage,
-  renderRobots,
-  renderSitemap,
-  renderVenuePage,
-} from "./lib/html.mjs";
+import { catalogRecord, renderMetroPage, renderRobots, renderVenuePage } from "./lib/html.mjs";
 import { cityHubs, indexLandings, OCCASIONS, selectLandings } from "./lib/landings.mjs";
+import { INDEXNOW_KEY } from "./lib/indexnow-key.mjs";
+import {
+  buildSitemaps,
+  CAPACITY_BANDS,
+  CATEGORY_HUBS,
+  collectSitemapEntries,
+  prepareVenueContext,
+  selectCapacityHubs,
+  selectCategoryHubs,
+} from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -57,11 +62,16 @@ const metroRoot = path.join(publicDir, "metros");
 const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
 const hubs = cityHubs(pages);
+const capacityHubs = selectCapacityHubs(seed.listings);
+const categoryHubs = selectCategoryHubs(seed.listings);
 fs.rmSync(metroRoot, { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "cities"), { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "occasions"), { recursive: true, force: true });
-for (const occasion of OCCASIONS) {
-  fs.rmSync(path.join(publicDir, occasion.slug), { recursive: true, force: true });
+for (const spec of [...OCCASIONS, ...CAPACITY_BANDS, ...CATEGORY_HUBS]) {
+  fs.rmSync(path.join(publicDir, spec.slug), { recursive: true, force: true });
+}
+for (const name of fs.readdirSync(publicDir)) {
+  if (name === "sitemap.xml" || name.startsWith("sitemap-")) fs.rmSync(path.join(publicDir, name));
 }
 for (const entry of fs.readdirSync(venueRoot, { withFileTypes: true })) {
   if (entry.isDirectory()) fs.rmSync(path.join(venueRoot, entry.name), { recursive: true });
@@ -69,6 +79,15 @@ for (const entry of fs.readdirSync(venueRoot, { withFileTypes: true })) {
 const spaces = groupBy(seed.spaces, "listing_id");
 const images = groupBy(seed.images, "listing_id");
 const sources = groupBy(seed.sources, "listing_id");
+const spaceCounts = new Map([...spaces].map(([id, rows]) => [id, rows.length]));
+const imageCounts = new Map([...images].map(([id, rows]) => [id, rows.length]));
+const venueContext = prepareVenueContext(
+  seed.listings,
+  spaceCounts,
+  imageCounts,
+  [...pages, ...capacityHubs, ...categoryHubs],
+  new Set(hubs.map((hub) => hub.slug)),
+);
 const catalog = [];
 for (const listing of seed.listings) {
   const listingImages = images.get(listing.id) || [];
@@ -77,6 +96,7 @@ for (const listing of seed.listings) {
     spaces.get(listing.id) || [],
     listingImages,
     sources.get(listing.id) || [],
+    venueContext.contextFor(listing),
   );
   const dir = path.join(venueRoot, listing.id);
   fs.mkdirSync(dir, { recursive: true });
@@ -107,15 +127,32 @@ fs.mkdirSync(path.join(publicDir, "occasions"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "occasions/index.html"), renderOccasionsHub(pages));
 fs.mkdirSync(path.join(publicDir, "cities"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "cities/index.html"), renderCitiesHub(pages));
+for (const hub of [...capacityHubs, ...categoryHubs]) {
+  const dir = path.join(publicDir, hub.spec.slug, hub.city.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), renderFactHub(hub));
+}
 fs.mkdirSync(path.join(publicDir, "pricing"), { recursive: true });
-fs.writeFileSync(path.join(publicDir, "pricing/index.html"), renderPricingPage());
-fs.writeFileSync(path.join(publicDir, "llms.txt"), renderLlms(pages));
+fs.writeFileSync(path.join(publicDir, "pricing/index.html"), renderPricingPage(seed.listings));
+fs.mkdirSync(path.join(publicDir, "for-venues"), { recursive: true });
+fs.writeFileSync(path.join(publicDir, "for-venues/index.html"), renderForVenuesPage());
+fs.writeFileSync(path.join(publicDir, "llms.txt"), renderLlms(pages, capacityHubs, categoryHubs));
 fs.writeFileSync(path.join(publicDir, "analytics.js"), renderAnalyticsJs(posthogConfig()));
+fs.writeFileSync(path.join(publicDir, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
 fs.writeFileSync(path.join(publicDir, "robots.txt"), renderRobots());
-fs.writeFileSync(
-  path.join(publicDir, "sitemap.xml"),
-  renderSitemap(seed.listings, growthUrls(pages)),
-);
+const { staticEntries, metroEntries } = collectSitemapEntries({
+  listings: seed.listings,
+  pages,
+  hubs,
+  capacityHubs,
+  categoryHubs,
+  thin: venueContext.thin,
+});
+const sitemaps = buildSitemaps({ listings: seed.listings, staticEntries, metroEntries });
+fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemaps.index);
+for (const file of sitemaps.files) {
+  fs.writeFileSync(path.join(publicDir, file.name), file.body);
+}
 assertPublicFilesClean(publicDir);
 const byOccasion = new Map();
 const byCity = new Map();
@@ -123,6 +160,14 @@ for (const page of pages) {
   byOccasion.set(page.occasion.slug, (byOccasion.get(page.occasion.slug) || 0) + 1);
   byCity.set(page.city.name, (byCity.get(page.city.name) || 0) + 1);
 }
+const indexableVenues = seed.listings.length - venueContext.thin.size;
+const sitemapUrls =
+  staticEntries.length + [...metroEntries.values()].reduce((sum, rows) => sum + rows.length, 0);
 console.log(`Built ${catalog.length} venue pages and ${pages.length} occasion guides.`);
-for (const [slug, count] of byOccasion) console.log(`  ${slug}: ${count} cities`);
+console.log(`Indexable venue pages: ${indexableVenues}`);
+console.log(`Noindexed thin venue pages: ${venueContext.thin.size}`);
+console.log(`Capacity hubs: ${capacityHubs.length}`);
+console.log(`Category hubs: ${categoryHubs.length}`);
 console.log(`City hubs: ${hubs.length}`);
+console.log(`Sitemap URLs: ${sitemapUrls}`);
+for (const [slug, count] of byOccasion) console.log(`  ${slug}: ${count} cities`);

@@ -1,4 +1,5 @@
 import { esc, fmt, metroLabel, metroSlug, SITE } from "./format.mjs";
+import { bayAreaPrices, brandTitle, clampDescription, dollarAmounts } from "./seo.mjs";
 import { renderDocument } from "./html.mjs";
 import { renderPartyForm } from "./forms.mjs";
 import {
@@ -7,6 +8,7 @@ import {
   nearbyPages,
   OCCASIONS,
   pageCopy,
+  publishedCapacity,
   siblingPages,
 } from "./landings.mjs";
 
@@ -128,8 +130,8 @@ ${faqHtml(copy.faqs)}
 ${renderPartyForm({ occasion: page.occasion.formValue, city: page.city.name })}
 </article>`;
   return renderDocument({
-    title: `${copy.h1} | Party Venue Finder`,
-    description: copy.description,
+    title: brandTitle(copy.h1),
+    description: clampDescription(copy.description),
     canonical,
     jsonLdText: ld,
     body: ` data-page="occasion_city" data-occasion="${esc(page.occasion.formValue)}" data-city="${esc(page.city.name)}"`,
@@ -183,9 +185,10 @@ ${renderPartyForm()}
     },
   ]);
   return renderDocument({
-    title: "Party venues by occasion | Party Venue Finder",
-    description:
+    title: brandTitle("Party venues by occasion"),
+    description: clampDescription(
       "Occasion and city guides for birthday parties, team offsites, holiday parties, rehearsal dinners, showers, graduations, anniversaries, and private dining on the West Coast.",
+    ),
     canonical,
     jsonLdText: ld,
     extra: `<script src="/party.js" defer></script>`,
@@ -220,9 +223,10 @@ ${[...byMetro.entries()]
 ${renderPartyForm()}
 </article>`;
   return renderDocument({
-    title: "Party venues by city | Party Venue Finder",
-    description:
-      "West Coast city guides for parties and private dining. Each guide lists venues only when at least six match.",
+    title: brandTitle("Party venues by city"),
+    description: clampDescription(
+      "West Coast city guides for parties and private dining. Each guide lists venues only when at least six venues match the occasion.",
+    ),
     canonical,
     jsonLdText: graphLd([
       {
@@ -276,8 +280,8 @@ ${faqHtml(faqs)}
 ${renderPartyForm({ city: hub.name })}
 </article>`;
   return renderDocument({
-    title: `Event venues in ${hub.name} | Party Venue Finder`,
-    description: faqs[0].a,
+    title: brandTitle(`Event venues in ${hub.name}`),
+    description: clampDescription(faqs[0].a),
     canonical,
     jsonLdText: graphLd([
       {
@@ -313,33 +317,96 @@ ${renderPartyForm({ city: hub.name })}
   });
 }
 
-export function renderPricingPage() {
-  const canonical = `${SITE}/pricing`;
+function money(n) {
+  return `$${Math.round(n).toLocaleString("en-US")}`;
+}
+
+function priceTable(rows, labelKey) {
+  if (!rows.length) return "<p>No city or occasion in this cut has three or more published dollar amounts.</p>";
+  const body = rows
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row[labelKey])}</th><td>${fmt(row.count)}</td><td>${money(row.low)}</td><td>${money(row.median)}</td><td>${money(row.high)}</td></tr>`,
+    )
+    .join("");
+  return `<div class="table-scroll"><table><thead><tr><th scope="col">${labelKey === "city" ? "City" : "Occasion"}</th><th scope="col">Amounts</th><th scope="col">Low</th><th scope="col">Median</th><th scope="col">High</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+export function renderFactHub(page) {
+  const canonical = `${SITE}${page.path}`;
+  const caps = page.venues.map(publishedCapacity).filter((n) => n != null);
+  const priced = page.venues.flatMap((venue) => dollarAmounts(venue.published_pricing_text));
+  const neighborhoods = new Map();
+  for (const venue of page.venues) {
+    if (!venue.neighborhood) continue;
+    neighborhoods.set(venue.neighborhood, (neighborhoods.get(venue.neighborhood) || 0) + 1);
+  }
+  const top = [...neighborhoods.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 3);
+  const lead = `${fmt(page.venues.length)} ${page.spec.noun} in ${page.city.name} are listed here. A page is published only when at least six venues match.`;
+  const capacity = caps.length
+    ? `Published capacities run from ${fmt(Math.min(...caps))} to ${fmt(Math.max(...caps))} guests.`
+    : "These listings do not include a published guest count.";
+  const neighborhood = top.length
+    ? `Neighborhoods named most often: ${top.map(([name, count]) => `${name} (${fmt(count)})`).join(", ")}.`
+    : "These listings do not name a neighborhood.";
+  const price = priced.length
+    ? `${fmt(priced.length)} published dollar amounts on these venues' own sites run from ${money(Math.min(...priced))} to ${money(Math.max(...priced))}. Those figures are not verified quotes.`
+    : "";
   const faqs = [
+    { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
+    { q: `What guest counts are published?`, a: capacity },
+    { q: `Which neighborhoods show up most often?`, a: neighborhood },
     {
-      q: "Is Party Venue Finder free?",
-      a: "Free for venues and organizers during launch. Organizers can post a party, and verified venues can send proposals. There is no monthly fee and no proposal cap.",
+      q: "Does this page confirm a date is open?",
+      a: "No. Party Venue Finder has not verified availability. Counts and prices are only what the venues published.",
     },
     {
-      q: "Do organizers pay a booking fee?",
-      a: "No. Party Venue Finder does not charge organizers to post a party or to read a proposal during launch.",
-    },
-    {
-      q: "Does claiming a venue cost anything?",
-      a: "No. Claim this free profile starts a review. It does not charge a fee, hide the listing, or send event briefs by itself.",
+      q: "Who can respond to a party posted from this page?",
+      a: "Verified venues that match the city, guest count, and occasion can respond. Free for venues and organizers during launch.",
     },
   ];
+  if (price) faqs.push({ q: `What prices do these ${page.city.name} venues publish?`, a: price });
+  const intro = [lead, capacity, neighborhood, price].filter(Boolean).join(" ");
+  const main = `<article class="wrap directory-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)}</a> <span aria-hidden="true">/</span> <span>${esc(page.spec.label)}</span></nav>
+<h1>${esc(page.h1)}</h1>
+<p>${esc(intro)}</p>
+<ul class="landing-grid">${page.venues
+    .map(
+      (venue) =>
+        `<li><a href="/venues/${esc(venue.id)}"><strong>${esc(venue.name)}</strong><span>${esc(
+          [venue.neighborhood, venue.city].filter(Boolean).join(" · "),
+        )}</span></a></li>`,
+    )
+    .join("")}</ul>
+${faqHtml(faqs)}
+${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}
+</article>`;
   return renderDocument({
-    title: "Pricing | Party Venue Finder",
-    description: faqs[0].a,
+    title: brandTitle(page.h1),
+    description: clampDescription(intro),
     canonical,
     jsonLdText: graphLd([
       {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Pricing", item: canonical },
+          { "@type": "ListItem", position: 2, name: page.city.name, item: `${SITE}/cities/${page.city.slug}` },
+          { "@type": "ListItem", position: 3, name: page.spec.label, item: canonical },
         ],
+      },
+      {
+        "@type": "ItemList",
+        name: page.h1,
+        numberOfItems: page.venues.length,
+        itemListElement: page.venues.map((venue, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: venue.name,
+          url: `${SITE}/venues/${venue.id}`,
+        })),
       },
       {
         "@type": "FAQPage",
@@ -350,19 +417,116 @@ export function renderPricingPage() {
         })),
       },
     ]),
+    body: ` data-page="occasion_city" data-occasion="${esc(page.spec.formValue)}" data-city="${esc(page.city.name)}"`,
     extra: `<script src="/party.js" defer></script>`,
+    main,
+  });
+}
+
+export function renderForVenuesPage() {
+  const canonical = `${SITE}/for-venues`;
+  const description = clampDescription(
+    "Venue operators can claim a listing and send proposals during the free launch. Organizers sign in here to open a saved brief.",
+  );
+  return renderDocument({
+    title: brandTitle("For venues and accounts"),
+    description,
+    canonical,
+    robots: "noindex,follow",
+    jsonLdText: graphLd([
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "For venues", item: canonical },
+        ],
+      },
+    ]),
     main: `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Pricing</span></nav>
-<h1>Free during launch</h1>
-<p>Free for venues and organizers during launch. Post a party, claim a venue profile, and send proposals without a monthly fee or a proposal cap.</p>
-${faqHtml(faqs)}
-${renderPartyForm()}
-<p><a href="/occasions">Browse occasion guides</a> · <a href="/workspace/venues">For venues</a></p>
+<h1>For venues and accounts</h1>
+<p>${esc(description)} Free for venues and organizers during launch.</p>
+<p><a href="/workspace/venues">Venue workspace</a> · <a href="/workspace/login">Log in</a> · <a href="/workspace/briefs">Your brief</a></p>
+<p><a href="/venues">Browse the public directory</a></p>
 </article>`,
   });
 }
 
-export function renderLlms(pages) {
+export function renderPricingPage(listings) {
+  const canonical = `${SITE}/pricing`;
+  const stats = bayAreaPrices(listings, OCCASIONS.filter((occasion) => occasion.tags?.length));
+  const methodology =
+    "Each amount is a dollar figure copied from pricing text the venue published on its own site. A row appears only when at least three amounts are present. The low and high are the smallest and largest of those amounts, and the median is the middle value. Party Venue Finder has not verified the figures or whether they are still offered.";
+  const faqs = [
+    {
+      q: "Where do these Bay Area prices come from?",
+      a: methodology,
+    },
+    {
+      q: "Does a median mean a venue will quote that price?",
+      a: "No. These are published figures grouped together. They are not a quote, a fee, or a confirmed rate for a date.",
+    },
+    {
+      q: "Is there a charge to post a party or claim a venue?",
+      a: "No. Free for venues and organizers during launch. There is no monthly fee and no proposal cap.",
+    },
+    {
+      q: "Which venues are included?",
+      a: `${fmt(stats.venueCount)} Bay Area listings are in the directory. Only listings with at least one parsed dollar amount contribute to a row, and a row needs at least three amounts.`,
+    },
+  ];
+  const dataset = {
+    "@type": "Dataset",
+    name: "Bay Area party venue published prices",
+    description: methodology,
+    url: canonical,
+    creator: { "@type": "Organization", name: "Party Venue Finder", url: `${SITE}/` },
+    variableMeasured: ["published dollar amount", "median", "low", "high"],
+    spatialCoverage: { "@type": "Place", name: "San Francisco Bay Area" },
+  };
+  const cityRows = stats.cities.map((row) => ({ ...row }));
+  const occasionRows = stats.occasionRows.map((row) => ({
+    ...row,
+    occasion: row.occasion.label,
+  }));
+  return renderDocument({
+    title: brandTitle("Bay Area party venue pricing"),
+    description: clampDescription(
+      "Medians and ranges of prices Bay Area venues published on their own sites, grouped by city and by occasion.",
+    ),
+    canonical,
+    jsonLdText: graphLd([
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Pricing", item: canonical },
+        ],
+      },
+      dataset,
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ]),
+    main: `<article class="wrap directory-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Pricing</span></nav>
+<h1>Bay Area party venue pricing</h1>
+<p>${esc(methodology)}</p>
+<h2>By city</h2>
+${priceTable(cityRows, "city")}
+<h2>By occasion</h2>
+${priceTable(occasionRows, "occasion")}
+${faqHtml(faqs)}
+<p>Free for venues and organizers during launch. <a href="/for-venues">For venues</a></p>
+</article>`,
+  });
+}
+
+export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
   const hubs = cityHubs(pages);
   const lines = [
     "# Party Venue Finder",
@@ -395,6 +559,18 @@ export function renderLlms(pages) {
     for (const page of hub.pages) {
       lines.push(
         `- [${pageCopy(page).h1}](https://partyvenuefinder.com${page.path}) — ${fmt(page.venues.length)} venues`,
+      );
+    }
+    lines.push("");
+  }
+  if (capacityHubs.length || categoryHubs.length) {
+    lines.push("## Capacity and category hubs");
+    lines.push("");
+    lines.push("These pages exist only when at least six venues match.");
+    lines.push("");
+    for (const hub of [...capacityHubs, ...categoryHubs]) {
+      lines.push(
+        `- [${hub.h1}](https://partyvenuefinder.com${hub.path}) — ${fmt(hub.venues.length)} venues`,
       );
     }
     lines.push("");

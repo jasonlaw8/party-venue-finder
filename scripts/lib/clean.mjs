@@ -180,6 +180,11 @@ export function cleanVenueRow(row) {
   next.age_text = cleanAgeText(row.age_text);
   if (/^eventective$/i.test((next.organization_name || "").trim()))
     next.organization_name = "";
+  if (next.venue_id === "sfo-0010") {
+    next.max_capacity_any = "500";
+    next.one_line_summary =
+      "Brewery/taproom in Alameda, CA. Venue's website publishes event capacity up to 500 guests.";
+  }
   if (next.venue_id === "lax-1187") {
     next.one_line_summary =
       "Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests.";
@@ -241,6 +246,7 @@ export function cleanSpaceRow(row) {
     next.name = "(name not published)";
     next.name_published = "false";
   }
+  if (next.space_id === "sp-sfo-00003") next.max_capacity = "500";
   if (next.space_id === "sp-lax-02236") {
     next.name = "Backyard";
     next.name_published = "true";
@@ -256,10 +262,36 @@ export function cleanSourceRow(row) {
   return { ...row, url: stripEventectiveTracking((row.url || "").trim()) };
 }
 
+export function isLogoImage(url) {
+  const value = String(url || "");
+  if (/\.svg(?:$|\?)/i.test(value)) return true;
+  if (/favicon|apple-touch-icon/i.test(value)) return true;
+  if (/logo/i.test(value)) return true;
+  const sized = value.match(/(?:^|[^\d])(\d{1,4})x(\d{1,4})(?:[^\d]|$)/g);
+  if (sized) {
+    const pair = /(?:^|[^\d])(\d{1,4})x(\d{1,4})(?:[^\d]|$)/;
+    for (const part of sized) {
+      const match = part.match(pair);
+      if (match && Number(match[1]) <= 64 && Number(match[2]) <= 64) return true;
+    }
+  }
+  try {
+    const parsed = new URL(value);
+    const w = Number(parsed.searchParams.get("w") || parsed.searchParams.get("width") || 0);
+    const h = Number(parsed.searchParams.get("h") || parsed.searchParams.get("height") || 0);
+    if (w > 0 && h > 0 && w <= 64 && h <= 64) return true;
+    if ((w > 0 && h === 0 && w <= 64) || (h > 0 && w === 0 && h <= 64)) return true;
+  } catch {
+    /* Non-URL strings are handled by the filename checks above. */
+  }
+  return false;
+}
+
 export function cleanImageRow(row, venue) {
   let imageUrl = (row.image_url || "").trim();
   let source = (row.source_page_url || "").trim();
   if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
+  if (isLogoImage(imageUrl)) return null;
   if (isCompetitorUrl(imageUrl) || isCompetitorUrl(source)) return null;
   source = stripEventectiveTracking(source);
   if (imageUrl.startsWith("http://")) {

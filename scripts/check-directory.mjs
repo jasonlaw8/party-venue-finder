@@ -3,17 +3,18 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { analyticsHostAllowed, posthogConfig, renderAnalyticsJs } from "./lib/analytics.mjs";
-import { stripCompetitorBooking } from "./lib/clean.mjs";
+import { isLogoImage, stripCompetitorBooking } from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
-  growthUrls,
   renderCityHub,
+  renderFactHub,
+  renderForVenuesPage,
   renderLandingPage,
   renderLlms,
   renderPricingPage,
 } from "./lib/growth-html.mjs";
-import { catalogRecord, renderMetroPage, renderSitemap, renderVenuePage } from "./lib/html.mjs";
+import { catalogRecord, renderMetroPage, renderVenuePage } from "./lib/html.mjs";
 import {
   cityHubs,
   indexLandings,
@@ -22,6 +23,14 @@ import {
   selectLandings,
 } from "./lib/landings.mjs";
 import { mentionsUnclaimed, publicCopyViolation } from "./lib/public-guard.mjs";
+import {
+  buildSitemaps,
+  collectSitemapEntries,
+  prepareVenueContext,
+  selectCapacityHubs,
+  selectCategoryHubs,
+  TITLE_SUFFIX,
+} from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -35,7 +44,10 @@ function check(name, ok) {
 const seed = loadSeed(path.join(root, "data/seed"));
 check("5732 venues", seed.listings.length === 5732);
 check("9519 spaces", seed.spaces.length === 9519);
-check("images stayed in the same neighborhood", seed.images.length < 11356 && seed.images.length > 11000);
+check(
+  "logo images removed",
+  seed.images.length === 10740 && seed.images.every((row) => !isLogoImage(row.image_url)),
+);
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check("4713 organizations", seed.organizations.length === 4713);
 check("23464 sources", seed.sources.length === 23464);
@@ -298,19 +310,60 @@ for (const item of pages) {
 check("landing json-ld", landingLdFailures === 0);
 if (landingLdFailures) console.error("landing json-ld failures", landingLdFailures);
 const sampleHub = hubs.find((hub) => hub.slug === "oakland");
-const expectedLlms = renderLlms(pages);
+const capacityHubs = selectCapacityHubs(seed.listings);
+const categoryHubs = selectCategoryHubs(seed.listings);
+check(
+  "capacity and category hubs meet the minimum",
+  capacityHubs.every((hub) => hub.venues.length >= MIN_VENUES) &&
+    categoryHubs.every((hub) => hub.venues.length >= MIN_VENUES) &&
+    capacityHubs.length > 0 &&
+    categoryHubs.length > 0,
+);
+const expectedLlms = renderLlms(pages, capacityHubs, categoryHubs);
 check(
   "llms matches guides",
   llms === expectedLlms &&
     llms.includes("/birthday-party-venues/oakland") &&
     !llms.includes("/holiday-party-venues/walnut-creek"),
 );
-const sitemap = renderSitemap(seed.listings, growthUrls(pages));
+const venueContext = prepareVenueContext(
+  seed.listings,
+  new Map([...spaces].map(([id, rows]) => [id, rows.length])),
+  new Map([...images].map(([id, rows]) => [id, rows.length])),
+  [...pages, ...capacityHubs, ...categoryHubs],
+  new Set(hubs.map((hub) => hub.slug)),
+);
+const { staticEntries, metroEntries } = collectSitemapEntries({
+  listings: seed.listings,
+  pages,
+  hubs,
+  capacityHubs,
+  categoryHubs,
+  thin: venueContext.thin,
+});
+const sitemaps = buildSitemaps({ listings: seed.listings, staticEntries, metroEntries });
+const sitemapText = sitemaps.index + sitemaps.files.map((file) => file.body).join("\n");
+const sitemapLocs = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const thinSample = [...venueContext.thin][0];
 check(
   "sitemap guides",
-  sitemap.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
-    sitemap.includes("https://partyvenuefinder.com/pricing") &&
-    !sitemap.includes("https://partyvenuefinder.com/holiday-party-venues/walnut-creek"),
+  sitemapText.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
+    sitemapText.includes("https://partyvenuefinder.com/pricing") &&
+    sitemapText.includes("<lastmod>") &&
+    sitemaps.index.includes("<sitemapindex") &&
+    !sitemapText.includes("https://partyvenuefinder.com/holiday-party-venues/walnut-creek"),
+);
+check(
+  "thin pages stay out of the sitemap",
+  thinSample &&
+    !sitemapLocs.includes(`https://partyvenuefinder.com/venues/${thinSample}`) &&
+    [...venueContext.thin].every(
+      (id) => !sitemapLocs.includes(`https://partyvenuefinder.com/venues/${id}`),
+    ),
+);
+check(
+  "sitemap skips noindex and disallowed urls",
+  !sitemapLocs.some((loc) => /\/workspace|\/api\/|\/for-venues/.test(loc)),
 );
 const lax = seed.listings.find((row) => row.id === "lax-1187");
 const laxPage = renderVenuePage(lax, spaces.get("lax-1187") || [], images.get("lax-1187") || [], sources.get("lax-1187") || []);
@@ -416,7 +469,7 @@ check(
 check(
   "launch copy has no paid tier",
   !/(\$49\/month|3-proposal|three proposals per|three submitted proposals)/i.test(
-    [home, app, directoryPage, llms, renderPricingPage(), page].join("\n"),
+    [home, app, directoryPage, llms, renderPricingPage(seed.listings), page].join("\n"),
   ) &&
     home.includes("Free for venues and organizers during launch") &&
     app.includes("Free for venues and organizers during launch"),
@@ -475,13 +528,48 @@ check(
     .every((row) => !/utm_source=eventective/i.test(row.source_page_url)),
 );
 const labelHits = [];
+const titles = new Map();
+const descriptionProblems = [];
+function decode(value) {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+}
+function recordHead(html, id) {
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)[1]);
+  const description = decode(
+    (html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) ||
+      html.match(/<meta[^>]*content="([^"]*)"[^>]*name="description"/))[1],
+  );
+  if (titles.has(title)) descriptionProblems.push(`duplicate title ${title}`);
+  else titles.set(title, id);
+  if (!title.endsWith(TITLE_SUFFIX)) descriptionProblems.push(`title suffix ${id}`);
+  if (description.length < 120 || description.length > 155)
+    descriptionProblems.push(`description ${id} ${description.length}`);
+  const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
+  const indexable = !robots.includes("noindex");
+  if (indexable && /href="\/workspace/.test(html))
+    descriptionProblems.push(`workspace link ${id}`);
+  return robots;
+}
 for (const listing of seed.listings) {
   const html = renderVenuePage(
     listing,
     spaces.get(listing.id) || [],
     images.get(listing.id) || [],
     sources.get(listing.id) || [],
+    venueContext.contextFor(listing),
   );
+  const robots = recordHead(html, listing.id);
+  const thinPage = venueContext.thin.has(listing.id);
+  if (thinPage && !robots.includes("noindex")) labelHits.push(`indexable thin ${listing.id}`);
+  if (!thinPage && robots.includes("noindex")) labelHits.push(`noindex rich ${listing.id}`);
+  const related = html.match(/<h2>Related venues<\/h2>/);
+  const relatedCount = related ? (html.split('href="/venues/').length - 1) : 0;
+  if (!related || relatedCount < 4 || relatedCount > 6) labelHits.push(`related ${listing.id} ${relatedCount}`);
   if (mentionsUnclaimed(html) || html.includes("Booking tools") || html.includes("Claimed listing"))
     labelHits.push(listing.id);
   note(listing.id + " html", html);
@@ -490,15 +578,27 @@ for (const listing of seed.listings) {
   if ("claim_status" in catalog || "booking_software" in catalog) labelHits.push(listing.id + " catalog");
 }
 for (const [id, label] of METROS) {
-  note(label, renderMetroPage(id, seed.listings.filter((row) => row.metro === id)));
+  const html = renderMetroPage(id, seed.listings.filter((row) => row.metro === id));
+  recordHead(html, `metro ${label}`);
+  note(label, html);
 }
 for (const item of pages) {
   const html = renderLandingPage(item, landingIndex);
+  recordHead(html, item.path);
   if (mentionsUnclaimed(html)) labelHits.push(item.path);
   note(item.path, html);
 }
-if (sampleHub) note("oakland hub", renderCityHub(sampleHub, seed.listings));
-note("pricing", renderPricingPage());
+for (const hub of [...capacityHubs, ...categoryHubs]) recordHead(renderFactHub(hub), hub.path);
+if (sampleHub) {
+  const html = renderCityHub(sampleHub, seed.listings);
+  recordHead(html, "oakland hub");
+  note("oakland hub", html);
+}
+recordHead(renderPricingPage(seed.listings), "pricing");
+recordHead(renderForVenuesPage(), "for venues");
+recordHead(home, "home");
+recordHead(directoryPage, "directory");
+note("pricing", renderPricingPage(seed.listings));
 note("home", home);
 note("directory", directoryPage);
 note("llms", llms);
@@ -506,6 +606,15 @@ check("public copy has no competitors", publicHits.length === 0);
 if (publicHits.length) console.error(publicHits.join("\n"));
 check("no unclaimed label or booking tools row", labelHits.length === 0);
 if (labelHits.length) console.error(labelHits.slice(0, 8).join("\n"));
+check("unique titles and description length", descriptionProblems.length === 0);
+if (descriptionProblems.length) console.error([...new Set(descriptionProblems)].slice(0, 12).join("\n"));
+const almanac = seed.listings.find((row) => row.id === "sfo-0010");
+check(
+  "sfo-0010 capacity comes from the venue site",
+  almanac?.max_capacity_any === 500 &&
+    (spaces.get("sfo-0010") || []).some((row) => row.max_capacity === 500) &&
+    almanac.summary.includes("500"),
+);
 
 function walkPublic(dir, acc) {
   if (!fs.existsSync(dir)) return;

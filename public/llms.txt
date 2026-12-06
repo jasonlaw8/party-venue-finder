@@ -601,6 +601,176 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Roseville](https://partyvenuefinder.com/team-offsite-venues/roseville) — 11 venues
 - [Private dining venues in Roseville](https://partyvenuefinder.com/private-dining-venues/roseville) — 8 venues
 
+## Capacity and category hubs
+
+These pages exist only when at least six venues match.
+
+- [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 11 venues
+- [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 24 venues
+- [Private rooms for 20–40 guests in Pasadena](https://partyvenuefinder.com/private-rooms-20-40/pasadena) — 6 venues
+- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
+- [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
+- [Private rooms for 20–40 guests in Sacramento](https://partyvenuefinder.com/private-rooms-20-40/sacramento) — 6 venues
+- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 21 venues
+- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 18 venues
+- [Private rooms for 20–40 guests in Redmond](https://partyvenuefinder.com/private-rooms-20-40/redmond) — 7 venues
+- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 39 venues
+- [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 52 venues
+- [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
+- [Private rooms for 10–20 guests in Oakland](https://partyvenuefinder.com/private-rooms-10-20/oakland) — 6 venues
+- [Private rooms for 20–40 guests in Oakland](https://partyvenuefinder.com/private-rooms-20-40/oakland) — 7 venues
+- [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 12 venues
+- [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 22 venues
+- [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues
+- [Restaurant private rooms in Anaheim](https://partyvenuefinder.com/restaurant-private-rooms/anaheim) — 8 venues
+- [Breweries and wineries in Anaheim](https://partyvenuefinder.com/breweries-wineries/anaheim) — 7 venues
+- [Event spaces in Anaheim](https://partyvenuefinder.com/event-spaces/anaheim) — 49 venues
+- [Restaurant private rooms in Beverly Hills](https://partyvenuefinder.com/restaurant-private-rooms/beverly-hills) — 10 venues
+- [Event spaces in Beverly Hills](https://partyvenuefinder.com/event-spaces/beverly-hills) — 22 venues
+- [Restaurant private rooms in Burbank](https://partyvenuefinder.com/restaurant-private-rooms/burbank) — 8 venues
+- [Event spaces in Burbank](https://partyvenuefinder.com/event-spaces/burbank) — 25 venues
+- [Event spaces in Costa Mesa](https://partyvenuefinder.com/event-spaces/costa-mesa) — 24 venues
+- [Event spaces in Culver City](https://partyvenuefinder.com/event-spaces/culver-city) — 16 venues
+- [Event spaces in Fountain Valley](https://partyvenuefinder.com/event-spaces/fountain-valley) — 6 venues
+- [Event spaces in Glendale](https://partyvenuefinder.com/event-spaces/glendale) — 23 venues
+- [Event spaces in Huntington Beach](https://partyvenuefinder.com/event-spaces/huntington-beach) — 20 venues
+- [Restaurant private rooms in Irvine](https://partyvenuefinder.com/restaurant-private-rooms/irvine) — 12 venues
+- [Event spaces in Irvine](https://partyvenuefinder.com/event-spaces/irvine) — 36 venues
+- [Restaurant private rooms in Long Beach](https://partyvenuefinder.com/restaurant-private-rooms/long-beach) — 12 venues
+- [Event spaces in Long Beach](https://partyvenuefinder.com/event-spaces/long-beach) — 53 venues
+- [Restaurant private rooms in Los Angeles](https://partyvenuefinder.com/restaurant-private-rooms/los-angeles) — 126 venues
+- [Bars in Los Angeles](https://partyvenuefinder.com/bars/los-angeles) — 27 venues
+- [Breweries and wineries in Los Angeles](https://partyvenuefinder.com/breweries-wineries/los-angeles) — 16 venues
+- [Event spaces in Los Angeles](https://partyvenuefinder.com/event-spaces/los-angeles) — 454 venues
+- [Event spaces in Manhattan Beach](https://partyvenuefinder.com/event-spaces/manhattan-beach) — 12 venues
+- [Event spaces in Marina del Rey](https://partyvenuefinder.com/event-spaces/marina-del-rey) — 24 venues
+- [Restaurant private rooms in Newport Beach](https://partyvenuefinder.com/restaurant-private-rooms/newport-beach) — 11 venues
+- [Event spaces in Newport Beach](https://partyvenuefinder.com/event-spaces/newport-beach) — 27 venues
+- [Restaurant private rooms in Orange](https://partyvenuefinder.com/restaurant-private-rooms/orange) — 7 venues
+- [Event spaces in Orange](https://partyvenuefinder.com/event-spaces/orange) — 14 venues
+- [Restaurant private rooms in Pasadena](https://partyvenuefinder.com/restaurant-private-rooms/pasadena) — 44 venues
+- [Event spaces in Pasadena](https://partyvenuefinder.com/event-spaces/pasadena) — 38 venues
+- [Event spaces in Redondo Beach](https://partyvenuefinder.com/event-spaces/redondo-beach) — 17 venues
+- [Event spaces in Santa Ana](https://partyvenuefinder.com/event-spaces/santa-ana) — 30 venues
+- [Restaurant private rooms in Santa Monica](https://partyvenuefinder.com/restaurant-private-rooms/santa-monica) — 12 venues
+- [Event spaces in Santa Monica](https://partyvenuefinder.com/event-spaces/santa-monica) — 46 venues
+- [Event spaces in Torrance](https://partyvenuefinder.com/event-spaces/torrance) — 19 venues
+- [Event spaces in Tustin](https://partyvenuefinder.com/event-spaces/tustin) — 7 venues
+- [Restaurant private rooms in West Hollywood](https://partyvenuefinder.com/restaurant-private-rooms/west-hollywood) — 20 venues
+- [Bars in West Hollywood](https://partyvenuefinder.com/bars/west-hollywood) — 13 venues
+- [Event spaces in West Hollywood](https://partyvenuefinder.com/event-spaces/west-hollywood) — 26 venues
+- [Restaurant private rooms in Beaverton](https://partyvenuefinder.com/restaurant-private-rooms/beaverton) — 22 venues
+- [Bars in Beaverton](https://partyvenuefinder.com/bars/beaverton) — 7 venues
+- [Event spaces in Beaverton](https://partyvenuefinder.com/event-spaces/beaverton) — 10 venues
+- [Restaurant private rooms in Hillsboro](https://partyvenuefinder.com/restaurant-private-rooms/hillsboro) — 14 venues
+- [Bars in Hillsboro](https://partyvenuefinder.com/bars/hillsboro) — 6 venues
+- [Event spaces in Hillsboro](https://partyvenuefinder.com/event-spaces/hillsboro) — 21 venues
+- [Restaurant private rooms in Lake Oswego](https://partyvenuefinder.com/restaurant-private-rooms/lake-oswego) — 9 venues
+- [Event spaces in Lake Oswego](https://partyvenuefinder.com/event-spaces/lake-oswego) — 13 venues
+- [Restaurant private rooms in Portland](https://partyvenuefinder.com/restaurant-private-rooms/portland) — 165 venues
+- [Bars in Portland](https://partyvenuefinder.com/bars/portland) — 75 venues
+- [Breweries and wineries in Portland](https://partyvenuefinder.com/breweries-wineries/portland) — 39 venues
+- [Event spaces in Portland](https://partyvenuefinder.com/event-spaces/portland) — 200 venues
+- [Restaurant private rooms in Tigard](https://partyvenuefinder.com/restaurant-private-rooms/tigard) — 8 venues
+- [Bars in Tigard](https://partyvenuefinder.com/bars/tigard) — 6 venues
+- [Event spaces in West Linn](https://partyvenuefinder.com/event-spaces/west-linn) — 6 venues
+- [Event spaces in Davis](https://partyvenuefinder.com/event-spaces/davis) — 13 venues
+- [Event spaces in Elk Grove](https://partyvenuefinder.com/event-spaces/elk-grove) — 14 venues
+- [Event spaces in Folsom](https://partyvenuefinder.com/event-spaces/folsom) — 11 venues
+- [Event spaces in Rancho Cordova](https://partyvenuefinder.com/event-spaces/rancho-cordova) — 8 venues
+- [Event spaces in Rocklin](https://partyvenuefinder.com/event-spaces/rocklin) — 9 venues
+- [Restaurant private rooms in Roseville](https://partyvenuefinder.com/restaurant-private-rooms/roseville) — 6 venues
+- [Event spaces in Roseville](https://partyvenuefinder.com/event-spaces/roseville) — 28 venues
+- [Restaurant private rooms in Sacramento](https://partyvenuefinder.com/restaurant-private-rooms/sacramento) — 18 venues
+- [Breweries and wineries in Sacramento](https://partyvenuefinder.com/breweries-wineries/sacramento) — 7 venues
+- [Event spaces in Sacramento](https://partyvenuefinder.com/event-spaces/sacramento) — 116 venues
+- [Event spaces in Carlsbad](https://partyvenuefinder.com/event-spaces/carlsbad) — 29 venues
+- [Event spaces in Chula Vista](https://partyvenuefinder.com/event-spaces/chula-vista) — 15 venues
+- [Event spaces in Coronado](https://partyvenuefinder.com/event-spaces/coronado) — 7 venues
+- [Restaurant private rooms in Del Mar](https://partyvenuefinder.com/restaurant-private-rooms/del-mar) — 6 venues
+- [Event spaces in El Cajon](https://partyvenuefinder.com/event-spaces/el-cajon) — 8 venues
+- [Breweries and wineries in Escondido](https://partyvenuefinder.com/breweries-wineries/escondido) — 6 venues
+- [Event spaces in Escondido](https://partyvenuefinder.com/event-spaces/escondido) — 16 venues
+- [Event spaces in La Mesa](https://partyvenuefinder.com/event-spaces/la-mesa) — 8 venues
+- [Restaurant private rooms in Oceanside](https://partyvenuefinder.com/restaurant-private-rooms/oceanside) — 6 venues
+- [Event spaces in Oceanside](https://partyvenuefinder.com/event-spaces/oceanside) — 16 venues
+- [Restaurant private rooms in Poway](https://partyvenuefinder.com/restaurant-private-rooms/poway) — 7 venues
+- [Restaurant private rooms in San Diego](https://partyvenuefinder.com/restaurant-private-rooms/san-diego) — 126 venues
+- [Bars in San Diego](https://partyvenuefinder.com/bars/san-diego) — 35 venues
+- [Breweries and wineries in San Diego](https://partyvenuefinder.com/breweries-wineries/san-diego) — 31 venues
+- [Event spaces in San Diego](https://partyvenuefinder.com/event-spaces/san-diego) — 284 venues
+- [Event spaces in San Marcos](https://partyvenuefinder.com/event-spaces/san-marcos) — 9 venues
+- [Event spaces in Solana Beach](https://partyvenuefinder.com/event-spaces/solana-beach) — 6 venues
+- [Event spaces in Auburn](https://partyvenuefinder.com/event-spaces/auburn) — 7 venues
+- [Restaurant private rooms in Bellevue](https://partyvenuefinder.com/restaurant-private-rooms/bellevue) — 21 venues
+- [Event spaces in Bellevue](https://partyvenuefinder.com/event-spaces/bellevue) — 26 venues
+- [Restaurant private rooms in Bothell](https://partyvenuefinder.com/restaurant-private-rooms/bothell) — 6 venues
+- [Event spaces in Bothell](https://partyvenuefinder.com/event-spaces/bothell) — 6 venues
+- [Restaurant private rooms in Edmonds](https://partyvenuefinder.com/restaurant-private-rooms/edmonds) — 12 venues
+- [Event spaces in Edmonds](https://partyvenuefinder.com/event-spaces/edmonds) — 6 venues
+- [Restaurant private rooms in Everett](https://partyvenuefinder.com/restaurant-private-rooms/everett) — 11 venues
+- [Event spaces in Everett](https://partyvenuefinder.com/event-spaces/everett) — 15 venues
+- [Event spaces in Issaquah](https://partyvenuefinder.com/event-spaces/issaquah) — 9 venues
+- [Restaurant private rooms in Kent](https://partyvenuefinder.com/restaurant-private-rooms/kent) — 6 venues
+- [Restaurant private rooms in Kirkland](https://partyvenuefinder.com/restaurant-private-rooms/kirkland) — 13 venues
+- [Event spaces in Kirkland](https://partyvenuefinder.com/event-spaces/kirkland) — 7 venues
+- [Event spaces in Lynnwood](https://partyvenuefinder.com/event-spaces/lynnwood) — 8 venues
+- [Event spaces in Puyallup](https://partyvenuefinder.com/event-spaces/puyallup) — 7 venues
+- [Event spaces in Redmond](https://partyvenuefinder.com/event-spaces/redmond) — 19 venues
+- [Restaurant private rooms in Renton](https://partyvenuefinder.com/restaurant-private-rooms/renton) — 9 venues
+- [Event spaces in Renton](https://partyvenuefinder.com/event-spaces/renton) — 10 venues
+- [Restaurant private rooms in Seattle](https://partyvenuefinder.com/restaurant-private-rooms/seattle) — 280 venues
+- [Bars in Seattle](https://partyvenuefinder.com/bars/seattle) — 114 venues
+- [Breweries and wineries in Seattle](https://partyvenuefinder.com/breweries-wineries/seattle) — 40 venues
+- [Event spaces in Seattle](https://partyvenuefinder.com/event-spaces/seattle) — 229 venues
+- [Restaurant private rooms in Tacoma](https://partyvenuefinder.com/restaurant-private-rooms/tacoma) — 15 venues
+- [Event spaces in Tacoma](https://partyvenuefinder.com/event-spaces/tacoma) — 46 venues
+- [Breweries and wineries in Woodinville](https://partyvenuefinder.com/breweries-wineries/woodinville) — 19 venues
+- [Event spaces in Woodinville](https://partyvenuefinder.com/event-spaces/woodinville) — 10 venues
+- [Event spaces in Alameda](https://partyvenuefinder.com/event-spaces/alameda) — 9 venues
+- [Restaurant private rooms in Berkeley](https://partyvenuefinder.com/restaurant-private-rooms/berkeley) — 28 venues
+- [Bars in Berkeley](https://partyvenuefinder.com/bars/berkeley) — 6 venues
+- [Breweries and wineries in Berkeley](https://partyvenuefinder.com/breweries-wineries/berkeley) — 12 venues
+- [Event spaces in Berkeley](https://partyvenuefinder.com/event-spaces/berkeley) — 31 venues
+- [Restaurant private rooms in Burlingame](https://partyvenuefinder.com/restaurant-private-rooms/burlingame) — 11 venues
+- [Event spaces in Burlingame](https://partyvenuefinder.com/event-spaces/burlingame) — 11 venues
+- [Restaurant private rooms in Campbell](https://partyvenuefinder.com/restaurant-private-rooms/campbell) — 13 venues
+- [Event spaces in Cupertino](https://partyvenuefinder.com/event-spaces/cupertino) — 8 venues
+- [Event spaces in Emeryville](https://partyvenuefinder.com/event-spaces/emeryville) — 8 venues
+- [Restaurant private rooms in Los Altos](https://partyvenuefinder.com/restaurant-private-rooms/los-altos) — 7 venues
+- [Restaurant private rooms in Los Gatos](https://partyvenuefinder.com/restaurant-private-rooms/los-gatos) — 8 venues
+- [Event spaces in Los Gatos](https://partyvenuefinder.com/event-spaces/los-gatos) — 12 venues
+- [Restaurant private rooms in Menlo Park](https://partyvenuefinder.com/restaurant-private-rooms/menlo-park) — 8 venues
+- [Event spaces in Menlo Park](https://partyvenuefinder.com/event-spaces/menlo-park) — 9 venues
+- [Event spaces in Milpitas](https://partyvenuefinder.com/event-spaces/milpitas) — 7 venues
+- [Restaurant private rooms in Mountain View](https://partyvenuefinder.com/restaurant-private-rooms/mountain-view) — 19 venues
+- [Event spaces in Mountain View](https://partyvenuefinder.com/event-spaces/mountain-view) — 11 venues
+- [Restaurant private rooms in Oakland](https://partyvenuefinder.com/restaurant-private-rooms/oakland) — 47 venues
+- [Bars in Oakland](https://partyvenuefinder.com/bars/oakland) — 7 venues
+- [Breweries and wineries in Oakland](https://partyvenuefinder.com/breweries-wineries/oakland) — 7 venues
+- [Event spaces in Oakland](https://partyvenuefinder.com/event-spaces/oakland) — 53 venues
+- [Restaurant private rooms in Palo Alto](https://partyvenuefinder.com/restaurant-private-rooms/palo-alto) — 16 venues
+- [Event spaces in Palo Alto](https://partyvenuefinder.com/event-spaces/palo-alto) — 21 venues
+- [Restaurant private rooms in Redwood City](https://partyvenuefinder.com/restaurant-private-rooms/redwood-city) — 6 venues
+- [Event spaces in Redwood City](https://partyvenuefinder.com/event-spaces/redwood-city) — 11 venues
+- [Restaurant private rooms in San Francisco](https://partyvenuefinder.com/restaurant-private-rooms/san-francisco) — 207 venues
+- [Bars in San Francisco](https://partyvenuefinder.com/bars/san-francisco) — 92 venues
+- [Breweries and wineries in San Francisco](https://partyvenuefinder.com/breweries-wineries/san-francisco) — 14 venues
+- [Event spaces in San Francisco](https://partyvenuefinder.com/event-spaces/san-francisco) — 249 venues
+- [Restaurant private rooms in San Jose](https://partyvenuefinder.com/restaurant-private-rooms/san-jose) — 60 venues
+- [Bars in San Jose](https://partyvenuefinder.com/bars/san-jose) — 7 venues
+- [Event spaces in San Jose](https://partyvenuefinder.com/event-spaces/san-jose) — 78 venues
+- [Restaurant private rooms in San Mateo](https://partyvenuefinder.com/restaurant-private-rooms/san-mateo) — 9 venues
+- [Event spaces in San Mateo](https://partyvenuefinder.com/event-spaces/san-mateo) — 16 venues
+- [Restaurant private rooms in Santa Clara](https://partyvenuefinder.com/restaurant-private-rooms/santa-clara) — 8 venues
+- [Event spaces in Santa Clara](https://partyvenuefinder.com/event-spaces/santa-clara) — 14 venues
+- [Event spaces in Saratoga](https://partyvenuefinder.com/event-spaces/saratoga) — 7 venues
+- [Event spaces in South San Francisco](https://partyvenuefinder.com/event-spaces/south-san-francisco) — 12 venues
+- [Restaurant private rooms in Sunnyvale](https://partyvenuefinder.com/restaurant-private-rooms/sunnyvale) — 19 venues
+- [Event spaces in Sunnyvale](https://partyvenuefinder.com/event-spaces/sunnyvale) — 15 venues
+- [Restaurant private rooms in Walnut Creek](https://partyvenuefinder.com/restaurant-private-rooms/walnut-creek) — 9 venues
+- [Event spaces in Walnut Creek](https://partyvenuefinder.com/event-spaces/walnut-creek) — 10 venues
+
 ## Listing pages
 
 Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https://partyvenuefinder.com/venues/pdx-0001`.
