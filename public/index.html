@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9f7ef"><meta name="description" content="Build a brief for a group dinner, celebration or company outing. Party Venue Finder is preparing to launch venue proposals in Portland.">
+<title>Party Venue Finder | Group dining and events</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/brief.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="34" height="34">Party Venue Finder</a><a class="navlink" href="#brief">Event brief <span aria-hidden="true">↗</span></a></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div class="intro"><p class="market">Launching in Portland, Oregon</p><h1 id="headline">One brief for your next <em>gathering.</em></h1><p class="lede">Group dinner, birthday party, or team outing? Put the details in one place so restaurants and venues can quote the same event.</p><a class="primary" href="#brief">Build my event brief <span aria-hidden="true">↓</span></a><p class="status">Free to build and download. Venue proposals open later.</p></div>
+<figure><img fetchpriority="high" src="/dinner.webp" alt="Wine glasses, candles and shared dishes on a table set for dinner" width="1100" height="836"></figure>
+</section>
+<section class="builder" id="brief" aria-labelledby="formtitle"><div class="aside"><p class="market">For organizers &amp; planners</p><h2 id="formtitle">Your event brief</h2><p>Give venues enough detail to price your event. You can download the brief now and share it yourself.</p><p class="status">Your draft stays in this browser. Venues receive it only if you share it.</p></div>
+<div><form id="draft"><div class="fields">
+<label>Event type<select name="event"><option>Group dinner</option><option>Birthday or celebration</option><option>Company outing</option><option>Wedding-related event</option><option>Meeting or workshop</option><option>Other gathering</option></select></label>
+<label>Guest count<input required name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="e.g. 24"></label>
+<label>City or neighborhood<input required name="city" maxlength="120" placeholder="e.g. Portland, OR"></label>
+<label>Date or date range<input name="date" maxlength="120" placeholder="e.g. Any Thursday in June"></label>
+<label class="wide">Budget and who pays<input name="budget" maxlength="200" placeholder="e.g. $1,500 total, company pays"></label>
+<label class="wide">What should venues know?<textarea name="notes" rows="3" maxlength="2500" placeholder="Private room, accessibility, separate checks, equipment…"></textarea></label>
+</div><div class="actions"><button class="primary" type="submit">Preview brief <span aria-hidden="true">→</span></button><button type="button" id="clear" class="plain">Clear draft</button></div></form>
+<div id="preview" hidden><h3 tabindex="-1" id="preview-title">Your brief is ready</h3><pre id="output"></pre><div class="actions"><button class="primary" id="download" type="button">Download brief</button><button class="plain" id="edit" type="button">Edit details</button></div></div><p role="status" id="notice"></p></div></section>
+</main><footer><strong>Party Venue Finder</strong><span>Group dining &amp; events</span></footer>
+</body></html>
