@@ -1,0 +1,377 @@
+import {
+  SITE,
+  METROS,
+  capacityParagraphs,
+  cardCapacity,
+  categoryLabel,
+  esc,
+  fmt,
+  jsonLd,
+  metaDescription,
+  metroLabel,
+  metroSlug,
+  pageTitle,
+  safeEmail,
+  safeUrl,
+  telHref,
+} from "./format.mjs";
+
+const SOURCE_LABELS = {
+  venue_site: "Venue website",
+  openstreetmap: "OpenStreetMap",
+  nominatim: "Nominatim",
+  eventective_listing: "Eventective listing",
+  partyslate_listing: "PartySlate listing",
+  web_search: "Web search",
+};
+
+function chrome({ title, description, canonical, jsonLdText, extra = "", main }) {
+  const ld = jsonLdText
+    ? `<script type="application/ld+json">${jsonLdText}</script>`
+    : "";
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(canonical)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/venues.css">
+${ld}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
+<nav aria-label="Main navigation">
+<a href="/venues">Venues</a>
+<a href="/workspace/venues">For venues</a>
+<a href="/workspace/login">Log in</a>
+<a class="brief-link" href="/workspace/briefs">Your brief</a>
+</nav>
+</div>
+</header>
+<main id="main">
+${main}
+</main>
+<footer>
+<div class="wrap footer-inner">
+<strong>Party Venue Finder</strong>
+<a href="/venues">Browse venues</a>
+<a href="/workspace/venues">For venues</a>
+<a href="#main">Back to top ↑</a>
+</div>
+</footer>
+${extra}
+</body>
+</html>
+`;
+}
+
+function externalLink(url, label) {
+  const href = safeUrl(url);
+  if (!href) return "";
+  return `<a href="${esc(href)}">${esc(label)}</a>`;
+}
+
+function needsOsm(listing) {
+  const blob = `${listing.address_source || ""} ${listing.latlng_source || ""}`.toLowerCase();
+  return blob.includes("osm") || blob.includes("nominatim");
+}
+
+function spaceNote(space) {
+  if (space.confidence === "high")
+    return "Named room, as published by the venue.";
+  if (space.confidence === "medium")
+    return "Capacity figure as published by the venue.";
+  if (space.confidence === "listing_name_only")
+    return "Room name from a listing. Capacity was not published by the venue.";
+  return "As published. Not verified by Party Venue Finder.";
+}
+
+export function renderVenuePage(listing, spaces, images, sources) {
+  images = [...images].sort(
+    (a, b) =>
+      (a.kind === "og_image" ? 0 : 1) - (b.kind === "og_image" ? 0 : 1) ||
+      a.image_url.localeCompare(b.image_url),
+  );
+  const canonical = `${SITE}/venues/${listing.id}`;
+  const facts = [];
+  const add = (label, html) => {
+    if (html) facts.push(`<div><dt>${label}</dt><dd>${html}</dd></div>`);
+  };
+  const address = [
+    listing.address_line1,
+    [listing.city, listing.region_code].filter(Boolean).join(", "),
+    listing.postal_code,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  add("Address", esc(address));
+  if (listing.neighborhood) add("Neighborhood", esc(listing.neighborhood));
+  add("Metro", `<a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a>`);
+  add("Category", esc(categoryLabel(listing.category)));
+  if (listing.phone) {
+    const tel = telHref(listing.phone);
+    add(
+      "Phone",
+      tel ? `<a href="${esc(tel)}">${esc(listing.phone)}</a>` : esc(listing.phone),
+    );
+  }
+  const email = safeEmail(listing.contact_email);
+  if (email) add("Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`);
+  else if (listing.contact_email) add("Email", esc(listing.contact_email));
+  const website = externalLink(listing.website_url, "Official website");
+  if (website) add("Website", website);
+  const inquiry = externalLink(listing.inquiry_url, "Inquiry form");
+  if (inquiry) add("Inquiry", inquiry);
+  const events = externalLink(listing.events_page_url, "Events page");
+  if (events) add("Events", events);
+  const gallery = externalLink(listing.gallery_url, "Photo gallery");
+  if (gallery) add("Gallery", gallery);
+  const map = externalLink(listing.google_maps_search_url, "Search on Google Maps");
+  if (map) add("Map", map);
+  if (listing.hours_text)
+    add("Hours", `${esc(listing.hours_text)} <span class="note">As published by the venue, checked ${esc(listing.date_checked)}.</span>`);
+  if (listing.accessibility_notes)
+    add(
+      "Accessibility",
+      `${esc(listing.accessibility_notes)} <span class="note">As published by the venue, checked ${esc(listing.date_checked)}.</span>`,
+    );
+  if (listing.age_policy) add("Age", esc(listing.age_policy));
+  if (listing.age_text && listing.age_text.length <= 180)
+    add("Age note", `${esc(listing.age_text)} <span class="note">As published by the venue.</span>`);
+  if (listing.booking_software)
+    add(
+      "Booking tools",
+      `${esc(listing.booking_software.split("|").join(", "))} <span class="note">Linked from the venue’s site.</span>`,
+    );
+
+  const capacity = capacityParagraphs(listing)
+    .map((line) => `<p>${esc(line)}</p>`)
+    .join("");
+  const prices = (listing.published_pricing_text || "")
+    .split("||")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => `<li>${esc(line)}</li>`)
+    .join("");
+  const tags = listing.occasion_tags
+    .map((tag) => `<li>${esc(tag.replaceAll("_", " "))}</li>`)
+    .join("");
+  const photos = images
+    .map((image, index) => {
+      const page = safeUrl(image.source_page_url);
+      const file = safeUrl(image.image_url);
+      const credit = page
+        ? `<a href="${esc(page)}">Credit: view on the venue’s page</a>`
+        : "Source page unavailable";
+      if (!file.startsWith("https://")) {
+        const fileLink = file ? `<a href="${esc(file)}">Open the image file</a>` : "";
+        return `<figure><figcaption>Photo published by ${esc(listing.name)}. ${fileLink} ${credit}</figcaption></figure>`;
+      }
+      return `<figure><img src="${esc(file)}" alt="Photo ${index + 1} published by ${esc(listing.name)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>Photo published by ${esc(listing.name)}. ${credit}</figcaption></figure>`;
+    })
+    .join("");
+  const spaceHtml = spaces
+    .map((space) => {
+      const bits = [];
+      if (space.name_published) bits.push(esc(space.name));
+      else bits.push("Room name not published");
+      if (space.seated_capacity != null) bits.push(`seated ${fmt(space.seated_capacity)}`);
+      if (space.standing_capacity != null)
+        bits.push(`standing ${fmt(space.standing_capacity)}`);
+      if (space.max_capacity != null) bits.push(`up to ${fmt(space.max_capacity)}`);
+      const evidence = space.capacity_evidence
+        ? `<q>${esc(space.capacity_evidence)}</q>`
+        : "";
+      const source = externalLink(space.source_url, "Source");
+      return `<li><p>${bits.join(" · ")}</p><p>${esc(spaceNote(space))} ${evidence} ${source}</p></li>`;
+    })
+    .join("");
+  const sourceHtml = sources
+    .map((source) => {
+      const label = SOURCE_LABELS[source.source_type] || source.source_type;
+      const link = externalLink(source.url, source.url);
+      return `<li>${esc(label)}${link ? `: ${link}` : ""}</li>`;
+    })
+    .join("");
+  const claim =
+    listing.claim_status === "claimed"
+      ? `<p id="claim-banner"><strong>Claimed listing.</strong> Event briefs still go only to verified venues.</p>`
+      : `<p id="claim-banner"><strong>Unclaimed listing — is this your venue?</strong> <a href="#claim">Claim it</a></p>`;
+
+  const main = `<article class="wrap venue-detail" data-listing="${esc(listing.id)}">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a> <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
+${claim}
+<h1>${esc(listing.name)}</h1>
+<p class="summary">${esc(listing.summary || "")}</p>
+<p class="note">This is a public reference listing, not a confirmed booking. Party Venue Finder has not verified availability. An event brief is sent only to verified venues.</p>
+${facts.length ? `<dl class="facts">${facts.join("")}</dl>` : ""}
+${capacity ? `<section><h2>Capacity</h2>${capacity}</section>` : ""}
+${
+  prices
+    ? `<section><h2>Pricing</h2><ul>${prices}</ul><p>Pricing text as published by the venue, checked ${esc(listing.date_checked)}. Party Venue Finder has not verified this price or whether it is still offered.</p></section>`
+    : ""
+}
+${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
+${
+  spaceHtml
+    ? `<section><h2>Spaces</h2><p>Room details are as published and have not been verified by Party Venue Finder.</p><ul class="spaces">${spaceHtml}</ul></section>`
+    : ""
+}
+${photos ? `<section><h2>Photos from the venue’s site</h2><div class="photo-grid">${photos}</div></section>` : ""}
+${sourceHtml ? `<section><h2>Sources</h2><ul class="sources">${sourceHtml}</ul></section>` : ""}
+${
+  needsOsm(listing)
+    ? `<p class="note">Some address, neighborhood, hours, or map coordinates come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors and Nominatim, under the Open Database License.</p>`
+    : ""
+}
+<p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
+<section id="claim" class="claim-box">
+<h2>Claim, remove, or report this listing</h2>
+<p>Sending a request does not enroll the venue to receive event briefs. <a href="#listing-request" data-kind="remove">Request removal</a> or <a href="#listing-request" data-kind="report">report a problem</a>.</p>
+<form id="listing-request">
+<label>Request<select name="kind"><option value="claim">Claim this venue</option><option value="remove">Remove this listing</option><option value="report">Report a problem</option></select></label>
+<label>Email or phone<input name="contact" required maxlength="200" autocomplete="email"></label>
+<label>Message<textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+<button class="primary" type="submit">Send request</button>
+<p id="request-status" role="status"></p>
+</form>
+</section>
+</article>`;
+
+  return chrome({
+    title: pageTitle(listing),
+    description: metaDescription(listing),
+    canonical,
+    jsonLdText: jsonLd(listing, images),
+    extra: `<script src="/venues/venue.js" defer></script>`,
+    main,
+  });
+}
+
+export function catalogRecord(listing, images) {
+  const image = [...images]
+    .sort((a, b) => (a.kind === "og_image" ? 0 : 1) - (b.kind === "og_image" ? 0 : 1))
+    .find((item) => safeUrl(item.image_url).startsWith("https://"));
+  return {
+    id: listing.id,
+    name: listing.name,
+    metro: listing.metro,
+    city: listing.city,
+    neighborhood: listing.neighborhood || "",
+    category: listing.category || "",
+    summary: listing.summary || "",
+    claim_status: listing.claim_status,
+    max_capacity_any: listing.max_capacity_any,
+    max_seated_capacity: listing.max_seated_capacity,
+    max_standing_capacity: listing.max_standing_capacity,
+    listing_max_capacity: listing.listing_max_capacity,
+    capacity_line: cardCapacity(listing),
+    image: image ? safeUrl(image.image_url) : "",
+  };
+}
+
+export function renderMetroPage(metroId, listings) {
+  const label = metroLabel(metroId);
+  const slug = metroSlug(metroId);
+  const canonical = `${SITE}/metros/${slug}`;
+  const cities = new Map();
+  for (const listing of listings) cities.set(listing.city, (cities.get(listing.city) || 0) + 1);
+  const top = [...cities.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 12)
+    .map(([city]) => city);
+  const items = listings
+    .map(
+      (listing) =>
+        `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc([listing.city, listing.neighborhood].filter(Boolean).join(" · "))}</span></li>`,
+    )
+    .join("");
+  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label}. Unclaimed listings are shown for reference and do not receive event briefs.`;
+  const main = `<div class="wrap directory-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <span>${esc(label)}</span></nav>
+<h1>Event venues in ${esc(label)}</h1>
+<p>${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
+<p>Cities include ${esc(top.join(", "))}.</p>
+<p><a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a></p>
+<ul class="metro-list">${items}</ul>
+</div>`;
+  return chrome({
+    title: `${label} event venues | Party Venue Finder`,
+    description,
+    canonical,
+    jsonLdText: "",
+    main,
+  });
+}
+
+export function renderRobots() {
+  return `User-agent: *
+Allow: /
+Disallow: /workspace
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: ${SITE}/sitemap.xml
+`;
+}
+
+export function renderSitemap(listings) {
+  const urls = [
+    `${SITE}/`,
+    `${SITE}/venues`,
+    ...METROS.map(([, , slug]) => `${SITE}/metros/${slug}`),
+    ...listings.map((listing) => `${SITE}/venues/${listing.id}`),
+  ];
+  const body = urls
+    .map((url) => `  <url><loc>${esc(url)}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}

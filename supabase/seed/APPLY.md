@@ -1,0 +1,118 @@
+# Apply the public venue directory
+
+Run this against the Party Venue Finder Supabase project (`owdcpwdluvnsxwsqvoyn`) as the database owner, in the SQL editor or with `psql`. Do not run it as `anon`. Each seed file is one idempotent `INSERT ... ON CONFLICT` statement. Re-running a file updates published facts and keeps `claim_status`, `claimed_venue_id`, and `suppressed_at`.
+
+The CSV sources and the generator are in the repo:
+
+```bash
+node scripts/generate-directory-seed.mjs
+node scripts/build-public-pages.mjs
+node scripts/check-directory.mjs
+```
+
+`ratings.csv` is not loaded. It is not displayed and it is not turned into reviews.
+
+## 1. Migration
+
+`supabase/migrations/20261206153000_public_listings.sql`
+
+## 2. Seed files, in this order
+
+1. `supabase/seed/00_organizations_001.sql`
+2. `supabase/seed/00_organizations_002.sql`
+3. `supabase/seed/01_listings_001.sql`
+4. `supabase/seed/01_listings_002.sql`
+5. `supabase/seed/01_listings_003.sql`
+6. `supabase/seed/01_listings_004.sql`
+7. `supabase/seed/01_listings_005.sql`
+8. `supabase/seed/01_listings_006.sql`
+9. `supabase/seed/01_listings_007.sql`
+10. `supabase/seed/01_listings_008.sql`
+11. `supabase/seed/01_listings_009.sql`
+12. `supabase/seed/01_listings_010.sql`
+13. `supabase/seed/01_listings_011.sql`
+14. `supabase/seed/01_listings_012.sql`
+15. `supabase/seed/02_spaces_001.sql`
+16. `supabase/seed/02_spaces_002.sql`
+17. `supabase/seed/02_spaces_003.sql`
+18. `supabase/seed/02_spaces_004.sql`
+19. `supabase/seed/02_spaces_005.sql`
+20. `supabase/seed/02_spaces_006.sql`
+21. `supabase/seed/03_images_001.sql`
+22. `supabase/seed/03_images_002.sql`
+23. `supabase/seed/03_images_003.sql`
+24. `supabase/seed/03_images_004.sql`
+25. `supabase/seed/03_images_005.sql`
+26. `supabase/seed/03_images_006.sql`
+27. `supabase/seed/04_sources_001.sql`
+28. `supabase/seed/04_sources_002.sql`
+29. `supabase/seed/04_sources_003.sql`
+30. `supabase/seed/04_sources_004.sql`
+31. `supabase/seed/04_sources_005.sql`
+32. `supabase/seed/04_sources_006.sql`
+33. `supabase/seed/04_sources_007.sql`
+34. `supabase/seed/04_sources_008.sql`
+35. `supabase/seed/04_sources_009.sql`
+36. `supabase/seed/04_sources_010.sql`
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206153000_public_listings.sql
+while IFS= read -r file; do
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
+done < supabase/seed/order.txt
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "analyze pvf.listing_organizations, pvf.listings, pvf.listing_spaces, pvf.listing_images, pvf.listing_sources;"
+```
+
+Run one file at a time if you paste into the Supabase SQL editor. The files do not wrap themselves in `BEGIN/COMMIT`.
+
+## 3. Verification
+
+```sql
+select
+  (select count(*) from pvf.listings) as venues,
+  (select count(*) from pvf.listing_spaces) as spaces,
+  (select count(*) from pvf.listing_images) as images;
+```
+
+Expected: **5,732 venues, 9,521 spaces, 11,356 images**.
+
+Also expected:
+
+```sql
+select count(*) from pvf.listing_organizations; -- 4713
+select count(*) from pvf.listing_sources; -- 23464
+select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 5732
+select count(*) from pvf.listings where website_url is null; -- 25
+select count(*) from pvf.listings where website_url like 'http://%'; -- 81
+select count(*) from pvf.listings
+ where max_seated_capacity is null
+   and max_standing_capacity is null
+   and max_capacity_any is null
+   and listing_max_capacity is null; -- 1844
+select count(*) from pvf.listings l
+  join pvf.venues v on v.external_id = l.id; -- 0
+```
+
+The last query should stay at 0. Unclaimed listings are not operator venues, and `pvf.matches` still requires `pvf.venues.state = 'approved'`. They do not receive organizer briefs.
+
+## 4. Claim and removal requests
+
+The public form writes `pvf.listing_requests`. A request does not hide the listing and does not enroll it in matching. After review:
+
+```sql
+update pvf.listings
+set suppressed_at = now()
+where id = 'pdx-0001';
+
+update pvf.listings
+set claim_status = 'claimed', claimed_venue_id = '<approved venue uuid>'
+where id = 'pdx-0001';
+```
+
+Deploy the `marketplace` edge function so `/api/v1/listings` and the claim form work:
+
+```bash
+supabase functions deploy marketplace --project-ref owdcpwdluvnsxwsqvoyn
+```
+
+The static pages are generated from `data/seed` during the Vercel build. They already show the CSV listings before this SQL runs. After the SQL and the function deploy, the directory prefers the database (approved operator venues plus listings that are not suppressed). Hide a listing in the database, then rebuild the site when the static venue page and metro list should drop it too.

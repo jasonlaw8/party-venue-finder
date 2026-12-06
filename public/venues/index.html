@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>West Coast event venues | Party Venue Finder</title>
+    <meta
+      name="description"
+      content="Browse restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Unclaimed listings are shown for reference. Event briefs go only to verified venues."
+    />
+    <link rel="canonical" href="https://partyvenuefinder.com/venues" />
+    <meta property="og:title" content="West Coast event venues | Party Venue Finder" />
+    <meta
+      property="og:description"
+      content="Browse restaurants, bars, and event spaces across six West Coast metros. Unclaimed listings do not receive event briefs."
+    />
+    <meta property="og:url" content="https://partyvenuefinder.com/venues" />
+    <meta name="robots" content="index,follow" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/venues.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="nav wrap">
+        <a class="brand" href="/" aria-label="Party Venue Finder home"
+          ><img src="/icon.svg" alt="" width="36" height="36" />Party Venue
+          Finder</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="/venues" aria-current="page">Venues</a
+          ><a href="/workspace/venues">For venues</a
+          ><a href="/workspace/login">Log in</a
+          ><a class="brief-link" href="/workspace/briefs">Your brief</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap directory-page">
+        <h1>Event venues</h1>
+        <p>
+          Restaurants, bars, and event spaces in Portland, the Bay Area,
+          Seattle, Los Angeles, San Diego, and Sacramento. Many listings are
+          unclaimed. Posting a brief reaches verified venues only. Unclaimed
+          listings are not contacted, and availability is not confirmed.
+        </p>
+        <div class="metro-cards">
+          <a href="/metros/portland">Portland</a>
+          <a href="/metros/bay-area">Bay Area</a>
+          <a href="/metros/seattle">Seattle</a>
+          <a href="/metros/los-angeles">Los Angeles</a>
+          <a href="/metros/san-diego">San Diego</a>
+          <a href="/metros/sacramento">Sacramento</a>
+        </div>
+        <form class="filters" id="filters" action="/venues" method="get">
+          <label
+            >Metro
+            <select name="metro">
+              <option value="">All metros</option>
+              <option value="portland">Portland</option>
+              <option value="bay_area">Bay Area</option>
+              <option value="seattle">Seattle</option>
+              <option value="los_angeles">Los Angeles</option>
+              <option value="san_diego">San Diego</option>
+              <option value="sacramento">Sacramento</option>
+            </select>
+          </label>
+          <label
+            >City
+            <select name="city" id="city">
+              <option value="">All cities</option>
+            </select>
+          </label>
+          <label
+            >Search
+            <input name="q" maxlength="80" placeholder="Name or neighborhood" />
+          </label>
+          <button class="primary" type="submit">Show venues</button>
+        </form>
+        <p id="count" role="status"></p>
+        <div id="results">Loading listings…</div>
+        <noscript>
+          <p>
+            Filtering uses JavaScript. Open a metro page above to see every
+            listing in that area.
+          </p>
+        </noscript>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footer-inner">
+        <strong>Party Venue Finder</strong>
+        <a href="/">Home</a>
+        <a href="/workspace/venues">For venues</a>
+      </div>
+    </footer>
+    <script src="/venues/directory.js" defer></script>
+  </body>
+</html>
