@@ -6,11 +6,11 @@ const claim = document.querySelector("#claim-form");
 const claimStatus = document.querySelector("#claim-status");
 let claimStarted = false;
 
-for (const link of document.querySelectorAll("#claim a, #claim-banner a")) {
+for (const link of document.querySelectorAll(".own-venue a, #claim a")) {
   link.addEventListener("click", () => {
     const kind = link.dataset.kind;
     if (kind && form?.kind) form.kind.value = kind;
-    if (link.getAttribute("href") === "#claim" && !claimStarted) {
+    if (link.getAttribute("href") === "#claim-form" && !claimStarted) {
       claimStarted = true;
       if (typeof window.pvfEvent === "function") window.pvfEvent("claim_started");
     }
@@ -94,12 +94,6 @@ if (id) {
         return;
       }
       if (!response.ok) return;
-      const row = await response.json();
-      const banner = document.querySelector("#claim-banner");
-      if (banner && row?.claim_status === "claimed") {
-        banner.innerHTML =
-          "<strong>Claimed listing.</strong> Event briefs still go only to verified venues.";
-      }
     })
     .catch(() => {});
 }

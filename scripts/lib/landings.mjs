@@ -389,7 +389,7 @@ export function pageCopy(page) {
     },
     {
       q: `Who is contacted if I post a party in ${city}?`,
-      a: "Verified venues that match the city, guest count, and occasion can respond. Unclaimed listings on this page are not contacted. Free for venues and organizers during launch.",
+      a: "Verified venues that match the city, guest count, and occasion can respond. A brief goes only to verified venues. Free for venues and organizers during launch.",
     },
   ];
   if (facts.price) {

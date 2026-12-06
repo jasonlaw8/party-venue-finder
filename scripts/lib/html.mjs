@@ -158,11 +158,6 @@ export function renderVenuePage(listing, spaces, images, sources) {
   if (listing.age_policy) add("Age", esc(listing.age_policy));
   if (listing.age_text && listing.age_text.length <= 180)
     add("Age note", `${esc(listing.age_text)} <span class="note">As published by the venue.</span>`);
-  if (listing.booking_software)
-    add(
-      "Booking tools",
-      `${esc(listing.booking_software.split("|").join(", "))} <span class="note">Linked from the venue’s site.</span>`,
-    );
 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
@@ -216,14 +211,9 @@ export function renderVenuePage(listing, spaces, images, sources) {
       return `<li>${esc(label)}${link ? `: ${link}` : ""}</li>`;
     })
     .join("");
-  const claim =
-    listing.claim_status === "claimed"
-      ? `<p id="claim-banner"><strong>Claimed listing.</strong> Event briefs still go only to verified venues.</p>`
-      : `<p id="claim-banner"><strong>Unclaimed listing — is this your venue?</strong> <a href="#claim">Claim this free profile</a></p>`;
 
   const main = `<article class="wrap venue-detail" data-listing="${esc(listing.id)}">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a> <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
-${claim}
 <h1>${esc(listing.name)}</h1>
 <p class="summary">${esc(listing.summary || "")}</p>
 <p class="note">This is a public reference listing, not a confirmed booking. Party Venue Finder has not verified availability. An event brief is sent only to verified venues.</p>
@@ -279,7 +269,6 @@ export function catalogRecord(listing, images) {
     neighborhood: listing.neighborhood || "",
     category: listing.category || "",
     summary: listing.summary || "",
-    claim_status: listing.claim_status,
     max_capacity_any: listing.max_capacity_any,
     max_seated_capacity: listing.max_seated_capacity,
     max_standing_capacity: listing.max_standing_capacity,
@@ -306,7 +295,7 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
         `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc([listing.city, listing.neighborhood].filter(Boolean).join(" · "))}</span></li>`,
     )
     .join("");
-  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label}. Unclaimed listings are shown for reference and do not receive event briefs.`;
+  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label}. Reference listings are shown for context. Event briefs go only to verified venues.`;
   const jsonLdText = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [

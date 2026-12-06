@@ -21,7 +21,7 @@ import {
   PARTY_OPTIONS,
   selectLandings,
 } from "./lib/landings.mjs";
-import { publicCopyViolation } from "./lib/public-guard.mjs";
+import { mentionsUnclaimed, publicCopyViolation } from "./lib/public-guard.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -152,7 +152,7 @@ const home = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "public/workspace/app.js"), "utf8");
 check("homepage names the metros", home.includes("Sacramento") && !home.includes("Portland, Oregon pilot"));
 check("old empty state is gone", !app.includes("No verified venues are listed yet"));
-check("briefs stay with verified venues", app.includes("Unclaimed directory listings are not contacted"));
+check("briefs stay with verified venues", app.includes("Only verified venues are contacted"));
 
 const images = groupBy(seed.images, "listing_id");
 const alameda = images.get("sfo-0001") || [];
@@ -170,9 +170,11 @@ const page = renderVenuePage(
 );
 check(
   "claim link",
-  page.includes("Unclaimed listing — is this your venue?") &&
-    page.includes("Claim this free profile") &&
-    page.includes('id="claim-form"'),
+  page.includes("Own this venue? Claim this free profile") &&
+    page.includes('id="claim-form"') &&
+    !page.includes("Booking tools") &&
+    !/unclaimed/i.test(page) &&
+    !page.includes("Claimed listing"),
 );
 check("removal option", page.includes("Request removal") && page.includes("report a problem"));
 check("pricing attribution", page.includes("as published by the venue, checked 2026-12-05"));
@@ -211,7 +213,10 @@ const directoryPage = fs.readFileSync(path.join(root, "public/venues/index.html"
 const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
 check("home json-ld", home.includes('"@type": "Organization"') && home.includes('"@type": "WebSite"') && !home.includes("aggregateRating"));
 check("directory json-ld", directoryPage.includes("BreadcrumbList") && directoryPage.includes("ItemList") && !directoryPage.includes("aggregateRating"));
-check("llms.txt", llms.includes("rehearsal dinner") && llms.includes("Unclaimed listings do not receive"));
+check(
+  "llms.txt",
+  llms.includes("rehearsal dinner") && llms.includes("do not receive organizer briefs"),
+);
 const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
 const hubs = cityHubs(pages);
@@ -445,7 +450,6 @@ for (const listing of seed.listings) {
       listing.events_page_url,
       listing.gallery_url,
       listing.contact_email,
-      listing.booking_software,
     ].join("\n"),
   );
 }
@@ -470,6 +474,7 @@ check(
     .filter((row) => row.listing_id === "sfo-0386")
     .every((row) => !/utm_source=eventective/i.test(row.source_page_url)),
 );
+const labelHits = [];
 for (const listing of seed.listings) {
   const html = renderVenuePage(
     listing,
@@ -477,13 +482,21 @@ for (const listing of seed.listings) {
     images.get(listing.id) || [],
     sources.get(listing.id) || [],
   );
+  if (mentionsUnclaimed(html) || html.includes("Booking tools") || html.includes("Claimed listing"))
+    labelHits.push(listing.id);
   note(listing.id + " html", html);
-  note(listing.id + " catalog", JSON.stringify(catalogRecord(listing, images.get(listing.id) || [])));
+  const catalog = catalogRecord(listing, images.get(listing.id) || []);
+  note(listing.id + " catalog", JSON.stringify(catalog));
+  if ("claim_status" in catalog || "booking_software" in catalog) labelHits.push(listing.id + " catalog");
 }
 for (const [id, label] of METROS) {
   note(label, renderMetroPage(id, seed.listings.filter((row) => row.metro === id)));
 }
-for (const item of pages) note(item.path, renderLandingPage(item, landingIndex));
+for (const item of pages) {
+  const html = renderLandingPage(item, landingIndex);
+  if (mentionsUnclaimed(html)) labelHits.push(item.path);
+  note(item.path, html);
+}
 if (sampleHub) note("oakland hub", renderCityHub(sampleHub, seed.listings));
 note("pricing", renderPricingPage());
 note("home", home);
@@ -491,6 +504,33 @@ note("directory", directoryPage);
 note("llms", llms);
 check("public copy has no competitors", publicHits.length === 0);
 if (publicHits.length) console.error(publicHits.join("\n"));
+check("no unclaimed label or booking tools row", labelHits.length === 0);
+if (labelHits.length) console.error(labelHits.slice(0, 8).join("\n"));
+
+function walkPublic(dir, acc) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkPublic(full, acc);
+    else if (/\.(html|json)$/.test(entry.name)) acc.push(full);
+  }
+}
+const publicFiles = [];
+walkPublic(path.join(root, "public"), publicFiles);
+const unclaimedFiles = [];
+const namedFiles = [];
+for (const file of publicFiles) {
+  const text = fs.readFileSync(file, "utf8");
+  const rel = path.relative(root, file);
+  if (file.endsWith(".html") && mentionsUnclaimed(text) && unclaimedFiles.length < 8)
+    unclaimedFiles.push(rel);
+  const named = publicCopyViolation(text);
+  if (named && namedFiles.length < 8) namedFiles.push(`${rel}: ${named}`);
+}
+check("public html does not say unclaimed", unclaimedFiles.length === 0);
+if (unclaimedFiles.length) console.error(unclaimedFiles.join("\n"));
+check("public html and json omit competitor names", namedFiles.length === 0);
+if (namedFiles.length) console.error(namedFiles.join("\n"));
 
 if (process.argv.includes("--sql")) {
   const which = spawnSync("psql", ["--version"], { encoding: "utf8" });
@@ -538,6 +578,7 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/20261206153000_public_listings.sql",
         "supabase/migrations/20261206180000_listing_search.sql",
         "supabase/migrations/20261206223000_launch_leads.sql",
+        "supabase/migrations/20261206224500_launch_leads_domain_match_grant.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);

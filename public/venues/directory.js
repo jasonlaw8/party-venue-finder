@@ -108,12 +108,6 @@ function card(row) {
   const place = [row.city, row.neighborhood].filter(Boolean).join(" · ");
   const metro = METROS[row.metro] || "";
   const capacity = row.capacity_line || (row.kind ? apiCapacity(row) : catalogCapacity(row));
-  const badge =
-    row.claim_status === "approved" || kind === "operator"
-      ? '<p class="badge verified">Verified</p>'
-      : row.claim_status === "claimed"
-        ? '<p class="badge">Claimed</p>'
-        : '<p class="badge">Unclaimed</p>';
   return `<article class="venue-card">${
     image
       ? `<a href="${esc(href)}"><img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`
@@ -122,7 +116,7 @@ function card(row) {
     [place, metro].filter(Boolean).join(" · "),
   )}</p>${
     row.category ? `<p>${esc(categoryLabel(row.category))}</p>` : ""
-  }${badge}${
+  }${
     row.summary ? `<p>${esc(row.summary)}</p>` : ""
   }${capacity ? `<p>${esc(capacity)}</p>` : ""}</article>`;
 }

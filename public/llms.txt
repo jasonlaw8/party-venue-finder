@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are unclaimed reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
+> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
 
 ## Browse
 
@@ -607,8 +607,8 @@ Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https:
 
 - Photos are the venue's own images. The credit link goes to the page the image came from.
 - Pricing is the venue's published text, with the date it was checked. It is not a quote or a current offer.
-- Unclaimed pages include a way to claim the listing or ask for it to be removed.
-- Unclaimed listings do not receive organizer briefs.
+- Venue pages include a way to claim the listing or ask for it to be removed.
+- Listings do not receive organizer briefs until the venue is verified.
 - Free for venues and organizers during launch.
 
 ## Search

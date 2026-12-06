@@ -367,7 +367,7 @@ export function renderLlms(pages) {
   const lines = [
     "# Party Venue Finder",
     "",
-    "> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are unclaimed reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
+    "> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
     "",
     "## Browse",
     "",
@@ -409,8 +409,8 @@ export function renderLlms(pages) {
   lines.push(
     "- Pricing is the venue's published text, with the date it was checked. It is not a quote or a current offer.",
   );
-  lines.push("- Unclaimed pages include a way to claim the listing or ask for it to be removed.");
-  lines.push("- Unclaimed listings do not receive organizer briefs.");
+  lines.push("- Venue pages include a way to claim the listing or ask for it to be removed.");
+  lines.push("- Listings do not receive organizer briefs until the venue is verified.");
   lines.push("- Free for venues and organizers during launch.");
   lines.push("");
   lines.push("## Search");
