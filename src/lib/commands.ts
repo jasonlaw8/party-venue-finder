@@ -159,6 +159,7 @@ export const COMMANDS: Record<string, CommandSpec> = {
   admin_retry_job: { args: (f) => ({ p_job_id: integer(f, "job_id") }), success: "Job queued again." },
   admin_retry_email: { args: (f) => ({ p_outbox_id: integer(f, "outbox_id") }), success: "Email queued again." },
   admin_remove_suppression: { args: (f) => ({ p_email: text(f, "email") }), success: "Address removed from the suppression list." },
+  admin_erase_user: { args: (f) => ({ p_email: text(f, "email") }), success: "That person's account and personal details have been erased." },
   admin_resolve_item: { args: (f) => ({ p_item_id: integer(f, "item_id"), p_note: text(f, "note") }), success: "Marked as resolved." },
   admin_adjust_usage: {
     args: (f) => ({ p_location_id: text(f, "location_id"), p_quantity: integer(f, "quantity"), p_note: text(f, "note") }),

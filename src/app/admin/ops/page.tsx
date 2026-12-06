@@ -189,6 +189,31 @@ export default async function AdminOpsPage() {
         )}
       </Section>
 
+      <Section
+        title="Erase a person's data"
+        id="erase"
+        description="Use this when someone asks for their account to be deleted. Their name, email address, phone number, notes and messages are removed and they can no longer sign in. Bookings and offers stay as anonymous records. This can't be undone."
+      >
+        <Card>
+          <ActionForm
+            action={runCommand}
+            resetOnSuccess
+            className="flex flex-wrap items-end gap-3"
+            confirm="Erase this person's account and personal details? This can't be undone."
+            hidden={{ _command: "admin_erase_user" }}
+          >
+            <div className="min-w-64 flex-1">
+              <Field label="Their email address" htmlFor="erase-email" hint="It must match the address they sign in with.">
+                <Input id="erase-email" name="email" type="email" required autoComplete="off" aria-describedby="erase-email-hint" />
+              </Field>
+            </div>
+            <SubmitButton variant="danger" pendingLabel="Erasing…">
+              Erase account
+            </SubmitButton>
+          </ActionForm>
+        </Card>
+      </Section>
+
       <Section title="Recent billing events" id="billing">
         {billing.length === 0 ? (
           <p className="text-sm text-muted">None. Billing events only arrive in paid mode.</p>

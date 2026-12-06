@@ -29,8 +29,15 @@ create table if not exists auth.users (
   recovery_token text,
   email_change_token_new text,
   email_change text,
+  phone text unique,
+  banned_until timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz
+);
+create table if not exists auth.sessions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id) on delete cascade,
+  created_at timestamptz default now()
 );
 create table if not exists auth.identities (
   id uuid primary key default gen_random_uuid(),
