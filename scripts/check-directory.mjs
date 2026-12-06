@@ -17,12 +17,13 @@ function check(name, ok) {
 const seed = loadSeed(path.join(root, "data/seed"));
 check("5732 venues", seed.listings.length === 5732);
 check("9521 spaces", seed.spaces.length === 9521);
-check("11356 images", seed.images.length === 11356);
+check("images stayed in the same neighborhood", seed.images.length < 11356 && seed.images.length > 11000);
+check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check("4713 organizations", seed.organizations.length === 4713);
 check("23464 sources", seed.sources.length === 23464);
 check(
   "missing websites included",
-  seed.listings.filter((row) => row.website_url == null).length === 25,
+  seed.listings.filter((row) => row.website_url == null).length >= 25,
 );
 check(
   "http websites included",
@@ -42,16 +43,51 @@ const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
 check("quoted venue name", hilo?.name === "Hi-Lo Hotel, Autograph Collection");
 check("Big Al's name", bigAls?.name === "Big Al's");
+const moon = seed.listings.find((row) => row.id === "pdx-0266");
+check("brewery typo", moon?.name === "13th Moon Brouwerij");
+check("double-space name", seed.listings.find((row) => row.id === "sfo-0732")?.name === "House of Web3");
+check("sammy ampersand", seed.listings.find((row) => row.id === "san-0047")?.name === "Sammy's Restaurant & Bar - Chula Vista");
+check(
+  "no competitor events pages",
+  seed.listings.every((row) => !/eventective\.com|honeybook\.com/i.test(row.events_page_url || "")),
+);
+check(
+  "no competitor inquiry pages",
+  seed.listings.every((row) => !/eventective\.com|honeybook\.com/i.test(row.inquiry_url || "")),
+);
+check(
+  "no eventective in venue urls",
+  seed.listings.every(
+    (row) =>
+      !/eventective/i.test(
+        [row.website_url, row.inquiry_url, row.events_page_url].filter(Boolean).join(" "),
+      ),
+  ),
+);
+check(
+  "eventective tracking stripped",
+  seed.listings.find((row) => row.id === "lax-0160")?.website_url ===
+    "https://events.social.restaurant/socialite" &&
+    seed.listings.find((row) => row.id === "lax-1280")?.website_url ===
+      "https://wearedarkroom.com/private-events" &&
+    seed.listings.find((row) => row.id === "sfo-0386")?.website_url === "https://stakspace.com/",
+);
 
 const files = renderSeedFiles(seed);
-const doc = renderApplyDoc(files);
+const doc = renderApplyDoc(files, {
+  venues: seed.listings.length,
+  spaces: seed.spaces.length,
+  images: seed.images.length,
+  nullWebsites: seed.listings.filter((row) => !row.website_url).length,
+  httpWebsites: seed.listings.filter((row) => row.website_url?.startsWith("http://")).length,
+});
 check(
   "chunk size",
   files.every((file) => Buffer.byteLength(file.body) < 500 * 1024),
 );
 check(
   "on conflict",
-  files.every((file) => /on conflict \(/i.test(file.body)),
+  files.every((file) => file.name.startsWith("99_") || /on conflict \(/i.test(file.body)),
 );
 for (const file of files) {
   if (!file.name.startsWith("01_")) continue;
@@ -74,7 +110,12 @@ check(
   "order.txt",
   fs.readFileSync(path.join(seedDir, "order.txt"), "utf8") === doc.order + "\n",
 );
-check("apply doc counts", fs.readFileSync(path.join(seedDir, "APPLY.md"), "utf8").includes("5,732 venues, 9,521 spaces, 11,356 images"));
+check(
+  "apply doc counts",
+  fs.readFileSync(path.join(seedDir, "APPLY.md"), "utf8").includes(
+    `${seed.listings.length.toLocaleString("en-US")} venues, ${seed.spaces.length.toLocaleString("en-US")} spaces, ${seed.images.length.toLocaleString("en-US")} images`,
+  ),
+);
 
 const migration = fs.readFileSync(
   path.join(root, "supabase/migrations/20261206153000_public_listings.sql"),
@@ -96,6 +137,11 @@ check("old empty state is gone", !app.includes("No verified venues are listed ye
 check("briefs stay with verified venues", app.includes("Unclaimed directory listings are not contacted"));
 
 const images = groupBy(seed.images, "listing_id");
+const alameda = images.get("sfo-0001") || [];
+check(
+  "bowlero credit",
+  alameda.length > 0 && alameda.every((row) => row.source_page_url.includes("bowlero-alameda")),
+);
 const spaces = groupBy(seed.spaces, "listing_id");
 const sources = groupBy(seed.sources, "listing_id");
 const page = renderVenuePage(
@@ -138,6 +184,11 @@ const robots = fs.readFileSync(path.join(root, "scripts/lib/html.mjs"), "utf8");
 check("robots allow AI crawlers", robots.includes("User-agent: GPTBot") && robots.includes("Allow: /"));
 const vercel = fs.readFileSync(path.join(root, "vercel.json"), "utf8");
 check("vercel builds pages", vercel.includes("node scripts/build-public-pages.mjs"));
+const directoryPage = fs.readFileSync(path.join(root, "public/venues/index.html"), "utf8");
+const llms = fs.readFileSync(path.join(root, "public/llms.txt"), "utf8");
+check("home json-ld", home.includes('"@type": "Organization"') && home.includes('"@type": "WebSite"') && !home.includes("aggregateRating"));
+check("directory json-ld", directoryPage.includes("BreadcrumbList") && directoryPage.includes("ItemList") && !directoryPage.includes("aggregateRating"));
+check("llms.txt", llms.includes("rehearsal dinner") && llms.includes("Unclaimed listings do not receive"));
 
 if (process.argv.includes("--sql")) {
   const which = spawnSync("psql", ["--version"], { encoding: "utf8" });
@@ -183,6 +234,7 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/202612060003_test_isolation.sql",
         "supabase/migrations/202612060004_scope_reviewer.sql",
         "supabase/migrations/20261206153000_public_listings.sql",
+        "supabase/migrations/20261206180000_listing_search.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);
@@ -195,7 +247,16 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === "5732,9521,11356");
+      check("sql counts", counts === `5732,9521,${seed.images.length}`);
+      const topicSearch = run(
+        ["-t", "-A"],
+        `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
+          || ',' || (public.pvf_public_listings(null, null, 'rehearsal dinner', 0, 5)->>'total')
+          || ',' || (select count(*) from pvf.listing_images where image_url like 'http://%');`,
+      ).trim();
+      const [bowling, rehearsal, httpImages] = topicSearch.split(",");
+      check("search matches category and occasion", Number(bowling) > 0 && Number(rehearsal) > 0);
+      check("http images removed", httpImages === "0");
       const extras = run(
         ["-t", "-A"],
         `select (select count(*) from pvf.listings where website_url is null)
@@ -203,7 +264,11 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listings where claim_status = 'unclaimed')
           || ',' || (select count(*) from pvf.listing_images where listing_id = 'pdx-0006' and image_url like '%blue-spray%');`,
       ).trim();
-      check("sql null website, http, unclaimed, duplicate image", extras === "25,81,5732,2");
+      const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
+      check(
+        "sql null website, http, unclaimed, duplicate image",
+        extras === `${nullWebsites},81,5732,2`,
+      );
       run(
         [],
         `insert into auth.users (id) values

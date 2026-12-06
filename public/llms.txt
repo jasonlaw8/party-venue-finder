@@ -1,0 +1,30 @@
+# Party Venue Finder
+
+> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are unclaimed reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue.
+
+## Browse
+
+- [Home](https://partyvenuefinder.com/)
+- [All venues](https://partyvenuefinder.com/venues)
+- [Portland](https://partyvenuefinder.com/metros/portland)
+- [Bay Area](https://partyvenuefinder.com/metros/bay-area)
+- [Seattle](https://partyvenuefinder.com/metros/seattle)
+- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles)
+- [San Diego](https://partyvenuefinder.com/metros/san-diego)
+- [Sacramento](https://partyvenuefinder.com/metros/sacramento)
+- [Sitemap](https://partyvenuefinder.com/sitemap.xml)
+
+## Listing pages
+
+Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https://partyvenuefinder.com/venues/pdx-0001`.
+
+- Photos are the venue's own images. The credit link goes to the page the image came from.
+- Pricing is the venue's published text, with the date it was checked. It is not a quote or a current offer.
+- Unclaimed pages include a way to claim the listing or ask for it to be removed.
+- Unclaimed listings do not receive organizer briefs.
+
+## Search
+
+`https://partyvenuefinder.com/venues?metro=portland&city=Beaverton&q=bowling`
+
+Search matches name, city, neighborhood, category (such as bowling or brewery), and occasion tags (such as rehearsal dinner).

@@ -262,10 +262,39 @@ ${updateAssignments(LISTING_COLUMNS, preserved)},
   date_checked = excluded.date_checked;
 `,
   );
-  return [...organizations, ...listings, ...spaces, ...images, ...sources];
+  return [...organizations, ...listings, ...spaces, ...images, ...sources, renderCleanupSql()];
 }
 
-export function renderApplyDoc(files) {
+function renderCleanupSql() {
+  return {
+    name: "99_cleanup.sql",
+    body: `-- Idempotent. Run after the image seed. Removes leftover http images and credits for a different location.
+delete from pvf.listing_images where image_url like 'http://%';
+
+delete from pvf.listing_images i
+using pvf.listings l
+where i.listing_id = l.id
+  and i.source_page_url ilike '%/location/lucky-strike-%'
+  and l.website_url ilike '%/location/bowlero-%'
+  and split_part(regexp_replace(i.source_page_url, '^.*/location/lucky-strike-', ''), '/', 1)
+    = split_part(regexp_replace(l.website_url, '^.*/location/bowlero-', ''), '/', 1);
+
+delete from pvf.listing_images i
+using pvf.listings l
+where i.listing_id = l.id
+  and i.source_page_url ilike '%/location/palisades-center%'
+  and coalesce(l.website_url, '') not ilike '%palisades%';
+
+delete from pvf.listing_images i
+using pvf.listings l
+where i.listing_id = l.id
+  and i.source_page_url ilike '%/location/waterfront%'
+  and coalesce(l.website_url, '') not ilike '%waterfront%';
+`,
+  };
+}
+
+export function renderApplyDoc(files, stats) {
   const list = files
     .map((file, index) => `${index + 1}. \`supabase/seed/${file.name}\``)
     .join("\n");
@@ -286,16 +315,20 @@ node scripts/check-directory.mjs
 
 \`ratings.csv\` is not loaded. It is not displayed and it is not turned into reviews.
 
-## 1. Migration
+## 1. Migrations
 
-\`supabase/migrations/20261206153000_public_listings.sql\`
+On a database that already has the directory tables, run only the new search migration:
+
+\`supabase/migrations/20261206180000_listing_search.sql\`
+
+A brand-new database still needs \`supabase/migrations/20261206153000_public_listings.sql\` first. Do not run that file again on production; the tables already exist.
 
 ## 2. Seed files, in this order
 
 ${list}
 
 \`\`\`bash
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206153000_public_listings.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt
@@ -313,7 +346,7 @@ select
   (select count(*) from pvf.listing_images) as images;
 \`\`\`
 
-Expected: **5,732 venues, 9,521 spaces, 11,356 images**.
+Expected after this reseed: **${stats.venues.toLocaleString("en-US")} venues, ${stats.spaces.toLocaleString("en-US")} spaces, ${stats.images.toLocaleString("en-US")} images**.
 
 Also expected:
 
@@ -321,8 +354,9 @@ Also expected:
 select count(*) from pvf.listing_organizations; -- 4713
 select count(*) from pvf.listing_sources; -- 23464
 select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 5732
-select count(*) from pvf.listings where website_url is null; -- 25
-select count(*) from pvf.listings where website_url like 'http://%'; -- 81
+select count(*) from pvf.listings where website_url is null; -- ${stats.nullWebsites}
+select count(*) from pvf.listings where website_url like 'http://%'; -- ${stats.httpWebsites}
+select count(*) from pvf.listing_images where image_url like 'http://%'; -- 0
 select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null

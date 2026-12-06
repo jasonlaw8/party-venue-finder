@@ -34,3 +34,4 @@ supabase/seed/04_sources_007.sql
 supabase/seed/04_sources_008.sql
 supabase/seed/04_sources_009.sql
 supabase/seed/04_sources_010.sql
+supabase/seed/99_cleanup.sql

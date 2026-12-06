@@ -6,7 +6,13 @@ import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 const root = path.resolve(import.meta.dirname, "..");
 const seed = loadSeed(path.join(root, "data/seed"));
 const files = renderSeedFiles(seed);
-const doc = renderApplyDoc(files);
+const doc = renderApplyDoc(files, {
+  venues: seed.listings.length,
+  spaces: seed.spaces.length,
+  images: seed.images.length,
+  nullWebsites: seed.listings.filter((row) => !row.website_url).length,
+  httpWebsites: seed.listings.filter((row) => row.website_url?.startsWith("http://")).length,
+});
 const out = path.join(root, "supabase/seed");
 fs.mkdirSync(out, { recursive: true });
 for (const existing of fs.readdirSync(out)) {

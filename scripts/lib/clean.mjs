@@ -1,0 +1,147 @@
+// Directory-competitor hosts. Booking tools the venue itself uses (Tripleseat, OpenTable) stay.
+const COMPETITOR_HOSTS = [
+  "eventective.com",
+  "honeybook.com",
+  "partyslate.com",
+  "peerspace.com",
+  "yelp.com",
+  "tripadvisor.com",
+  "theknot.com",
+  "weddingwire.com",
+];
+
+// https:// of these http image hosts did not return an image when sampled.
+const DROP_HTTP_HOSTS = new Set([
+  "duckfootev.com",
+  "44.248.207.112",
+  "template.c.foreupwebsites.com",
+  "kukarshouseofpizza.com",
+  "otpizza.net",
+]);
+
+const NAME_OVERRIDES = {
+  "pdx-0266": "13th Moon Brouwerij",
+  "sfo-0286": "Bowlero Milpitas",
+  "san-0673": "Bowlero San Marcos",
+  "sac-0106": "The Grounds",
+};
+
+function hostname(url) {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+export function isCompetitorUrl(url) {
+  const host = hostname(url);
+  if (!host) return false;
+  return COMPETITOR_HOSTS.some(
+    (blocked) => host === blocked || host.endsWith(`.${blocked}`),
+  );
+}
+
+function cleanFacing(url, website) {
+  const value = (url || "").trim();
+  if (!value) return "";
+  if (!isCompetitorUrl(value)) return stripEventectiveTracking(value);
+  if (website && !isCompetitorUrl(website)) return website;
+  return "";
+}
+
+// Venue sites sometimes keep Eventective's campaign params. Drop utm_source=eventective
+// and the utm_medium and utm_campaign that rode along with it.
+export function stripEventectiveTracking(url) {
+  const value = (url || "").trim();
+  if (!value || !/eventective/i.test(value)) return value;
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return value;
+  }
+  if ((parsed.searchParams.get("utm_source") || "").toLowerCase() !== "eventective")
+    return value;
+  parsed.searchParams.delete("utm_source");
+  parsed.searchParams.delete("utm_medium");
+  parsed.searchParams.delete("utm_campaign");
+  const next = parsed.toString();
+  return next.endsWith("?") ? next.slice(0, -1) : next;
+}
+
+export function cleanName(name, id = "") {
+  if (NAME_OVERRIDES[id]) return NAME_OVERRIDES[id];
+  let text = String(name || "").replace(/\s+/g, " ").trim();
+  text = text.replace(/^@+\s*/, "");
+  if (/Restaurant\s{2,}Bar/i.test(String(name || ""))) {
+    text = text.replace(/\bRestaurant Bar\b/g, "Restaurant & Bar");
+  }
+  text = text.replace(/\(\s*21\s+Venue\s*\)/i, "(21+)");
+  text = text.replace(
+    /(?:,|\s)\s*(?:L\.L\.C\.?|LLC\.?|Inc\.?|Corp\.?|Corporation)\.?\s*$/i,
+    "",
+  );
+  return text.replace(/\s+/g, " ").trim();
+}
+
+export function cleanVenueRow(row) {
+  const next = { ...row };
+  const website = isCompetitorUrl(row.website_url)
+    ? ""
+    : stripEventectiveTracking((row.website_url || "").trim());
+  next.website_url = website;
+  for (const field of ["inquiry_url", "events_page_url", "gallery_url"]) {
+    next[field] = cleanFacing(row[field], website);
+  }
+  const cleaned = cleanName(row.location_name, row.venue_id);
+  if (cleaned && cleaned !== row.location_name) {
+    next.location_name = cleaned;
+    if (row.one_line_summary?.includes(row.location_name)) {
+      next.one_line_summary = row.one_line_summary.replaceAll(row.location_name, cleaned);
+    }
+  } else {
+    next.location_name = cleaned || row.location_name;
+  }
+  return next;
+}
+
+export function cleanOrganizationRow(row) {
+  return { ...row, name: cleanName(row.name, row.organization_id) };
+}
+
+function locationSlug(url) {
+  const match = String(url || "").match(/\/location\/([^/?#]+)/i);
+  return match ? match[1].toLowerCase() : "";
+}
+
+function placeToken(slug) {
+  return slug.replace(/^lucky-strike-/, "").replace(/^bowlero-/, "");
+}
+
+function sharesToken(left, right) {
+  const tokens = new Set(left.split("-").filter((part) => part.length > 3));
+  return right.split("-").some((part) => tokens.has(part));
+}
+
+export function cleanImageRow(row, venue) {
+  let imageUrl = (row.image_url || "").trim();
+  let source = (row.source_page_url || "").trim();
+  if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
+  if (imageUrl.startsWith("http://")) {
+    const host = hostname(imageUrl);
+    if (DROP_HTTP_HOSTS.has(host)) return null;
+    imageUrl = `https://${imageUrl.slice("http://".length)}`;
+  }
+  const web = venue?.website_url || "";
+  const webSlug = locationSlug(web);
+  const sourceSlug = locationSlug(source);
+  if (webSlug && sourceSlug && webSlug !== sourceSlug) {
+    const samePlace =
+      placeToken(webSlug) === placeToken(sourceSlug) &&
+      /bowlero|lucky-strike/.test(`${webSlug} ${sourceSlug}`);
+    if (samePlace) source = web.split("?")[0];
+    else if (!sharesToken(webSlug, sourceSlug)) return null;
+  }
+  return { ...row, image_url: imageUrl, source_page_url: source };
+}

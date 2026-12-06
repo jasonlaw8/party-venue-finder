@@ -220,7 +220,11 @@ async function main() {
     if (filters.city && row.city.toLowerCase() !== filters.city.toLowerCase())
       return false;
     if (!query) return true;
-    return `${row.name} ${row.city} ${row.neighborhood}`.toLowerCase().includes(query);
+    const tags = (row.occasion_tags || []).join(" ").replaceAll("_", " ");
+    const category = `${row.category || ""} ${categoryLabel(row.category)}`.replaceAll("_", " ");
+    return `${row.name} ${row.city} ${row.neighborhood} ${category} ${tags}`
+      .toLowerCase()
+      .includes(query);
   });
   render(matched.slice(filters.offset, filters.offset + PAGE), matched.length, filters);
 }
