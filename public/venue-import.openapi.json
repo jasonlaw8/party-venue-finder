@@ -1,0 +1,203 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Party Venue Finder venue import",
+    "version": "1.0.0",
+    "description": "Import researched venue profiles into the key owner\u2019s private drafts. Requires a scoped import key from the Import venues screen. Supply only sourced facts and authorized photos."
+  },
+  "servers": [
+    {
+      "url": "https://partyvenuefinder.com/api/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "importKey": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/venues/import": {
+      "post": {
+        "operationId": "importVenueDrafts",
+        "summary": "Create or update private venue drafts by external_id",
+        "security": [
+          {
+            "importKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "venues"
+                ],
+                "properties": {
+                  "venues": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 25,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "external_id",
+                        "name",
+                        "city",
+                        "capacity",
+                        "website"
+                      ],
+                      "properties": {
+                        "external_id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$",
+                          "maxLength": 120,
+                          "description": "Stable ID in this operator workspace. Reuse to update a draft."
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 160
+                        },
+                        "city": {
+                          "type": "string",
+                          "maxLength": 120
+                        },
+                        "capacity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100000
+                        },
+                        "website": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^https://",
+                          "maxLength": 1500
+                        },
+                        "description": {
+                          "type": "string",
+                          "maxLength": 1600
+                        },
+                        "amenities": {
+                          "type": "array",
+                          "maxItems": 25,
+                          "items": {
+                            "type": "string",
+                            "maxLength": 80
+                          }
+                        },
+                        "events": {
+                          "type": "array",
+                          "maxItems": 6,
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Group dinner",
+                              "Birthday or celebration",
+                              "Company outing",
+                              "Wedding-related event",
+                              "Meeting or workshop",
+                              "Other gathering"
+                            ]
+                          }
+                        },
+                        "photos": {
+                          "type": "array",
+                          "maxItems": 12,
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "url",
+                              "caption",
+                              "source_url",
+                              "rights"
+                            ],
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "format": "uri",
+                                "pattern": "^https://",
+                                "maxLength": 1500
+                              },
+                              "caption": {
+                                "type": "string",
+                                "maxLength": 180
+                              },
+                              "source_url": {
+                                "type": "string",
+                                "format": "uri",
+                                "pattern": "^https://",
+                                "maxLength": 1500
+                              },
+                              "rights": {
+                                "type": "string",
+                                "enum": [
+                                  "owned",
+                                  "licensed",
+                                  "permission",
+                                  "public-domain"
+                                ]
+                              },
+                              "credit": {
+                                "type": "string",
+                                "maxLength": 160
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Committed venue IDs. The batch is atomic.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "venues": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "external_id": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid venue data"
+          },
+          "401": {
+            "description": "Missing, invalid or expired key"
+          },
+          "409": {
+            "description": "A submitted profile cannot be overwritten"
+          },
+          "429": {
+            "description": "Rate limit. Retry later."
+          }
+        }
+      }
+    }
+  }
+}

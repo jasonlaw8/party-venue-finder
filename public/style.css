@@ -549,3 +549,24 @@ footer {
   display: inline-block;
   transform: rotate(-40deg);
 }
+
+@media (max-width: 720px) {
+  .mast .nav {
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    padding-block: 10px;
+  }
+  .mast nav {
+    gap: 13px;
+  }
+  .mast nav a {
+    white-space: nowrap;
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mast .brief-link {
+    padding: 6px 10px;
+  }
+}

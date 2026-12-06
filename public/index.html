@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Build a brief for a group dinner, celebration, or company outing. Party Venue Finder is preparing to launch venue proposals in Portland."
+      content="Build a brief for a group dinner, celebration, or company outing. Verified venues can respond to event briefs in Portland."
     />
     <title>Party Venue Finder | Group dining, parties &amp; event spaces</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -29,11 +29,10 @@
           Finder</a
         >
         <nav aria-label="Main navigation">
-          <a class="desktop-nav" href="#occasions">Explore occasions</a
-          ><a class="desktop-nav" href="#how">How it works</a
-          ><a class="brief-link" href="#brief"
-            >Your brief <span aria-hidden="true">→</span></a
-          >
+          <a class="desktop-nav" href="/workspace/directory">Browse venues</a
+          ><a href="/workspace/venues">For venues</a
+          ><a href="/workspace/login" id="home-login">Log in</a
+          ><a class="brief-link" href="/workspace/briefs">Your brief</a>
         </nav>
       </div>
     </header>
@@ -170,8 +169,8 @@
           <div>
             <h2 id="how-title">How it works</h2>
             <p class="availability">
-              The brief builder is open now. Venue proposals are coming to
-              Portland.
+              Post a brief to verified venues in your city. Check your workspace
+              for proposals and replies.
             </p>
           </div>
           <dl>
@@ -185,8 +184,8 @@
             <div>
               <dt>Hear from venues</dt>
               <dd>
-                When proposals open, submit once so interested spaces can send
-                their availability and pricing.
+                Submit once so interested spaces can send their availability and
+                pricing.
               </dd>
             </div>
             <div>
@@ -200,8 +199,9 @@
         <div class="aside">
           <h2 id="formtitle" tabindex="-1">Your event brief</h2>
           <p>
-            Give venues the details they need for a quote. Your draft stays in
-            this browser until you download and share it.
+            Give venues the details they need for a quote. Preview your draft,
+            save it to your account, and choose when to share it with matching
+            venues.
           </p>
         </div>
         <div>
@@ -268,7 +268,8 @@
             <h3 tabindex="-1" id="preview-title">Your brief is ready</h3>
             <pre id="output"></pre>
             <div class="actions">
-              <button class="primary" id="download" type="button">
+              <a href="/workspace/new" class="primary">Save to my account</a
+              ><button class="secondary" id="download" type="button">
                 Download brief</button
               ><button class="plain" id="edit" type="button">
                 Edit details
@@ -281,7 +282,10 @@
     </main>
     <footer>
       <div class="wrap footer-inner">
-        <strong>Party Venue Finder</strong><a href="#main">Back to top ↑</a>
+        <strong>Party Venue Finder</strong
+        ><a href="/workspace/directory">Browse venues</a
+        ><a href="/workspace/import">Import venue data</a
+        ><a href="#main">Back to top ↑</a>
       </div>
     </footer>
   </body>

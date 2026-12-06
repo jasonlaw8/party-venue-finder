@@ -6,9 +6,16 @@ Post your party, group dinner, or company outing once. Restaurants and venues se
 
 Read the [product and engineering handoff](HANDOFF.md) for the launch scope, organizer and venue journeys, quote calculations, data and permissions, booking states, implementation milestones, and deployment acceptance tests.
 
-## Current public site
+## Running application
 
-The prelaunch homepage lives in `public/`. It lets organizers prepare and download an event brief locally. It does not transmit requests or solicit venue proposals. Run `python3 -m http.server 8000 --directory public` to preview it. Vercel serves this directory for the initial release. Replace the static build settings when the marketplace application is ready.
+The homepage, organizer workspace, venue workspace, and review queue run on the same domain. Vercel serves the static UI and proxies `/api/v1/*` to the dedicated Supabase Edge Function. Sign-in and password recovery use Supabase Auth, a username, and a one-time recovery code. Accounts do not claim an email address. The browser receives HTTP-only cookies. Private actions validate the session on the server. Owners get in-app messages and status updates.
+
+- Organizers open **Your brief**, save drafts across devices, publish to matching verified venues, compare offers, message, select, and see the venue’s booking confirmation.
+- Operators open **For venues**, add locations and photos, submit for verification, view eligible requests, quote terms and deposits, reply, and confirm bookings. Matching uses city, capacity, and supported occasions. Publishing an event is separate from confirming an external reservation or deposit.
+- **Import venues** supports JSON file or paste and scoped write-only API keys. Give an API-capable Grok client [the OpenAPI file](https://partyvenuefinder.com/venue-import.openapi.json) and a key via its secret store. Import 1–25 venues per request. A stable external ID identifies a location within the key owner's workspace. Photo entries support HTTPS URLs, captions, attribution, and rights/source metadata. The venue editor also supports private JPEG, PNG, and WebP uploads. Importing creates private drafts. The key owner can revoke keys in the UI.
+- Verified venues appear in the public directory. A reviewer independently verifies an operator’s authority and media rights before approving a profile. The review queue is restricted to designated accounts. A project owner can designate a reviewer by setting `pvf.accounts.admin` for the confirmed account UUID in the Supabase SQL editor. Never grant review access based solely on a supplied handle.
+- Apply the SQL files in `supabase/migrations` in order. Deploy `supabase/functions/marketplace/index.ts` to the dedicated project. The function handles user authentication, scoped import tokens, and the public directory internally. Its service-role key stays in the function runtime. Database functions are restricted to the service role. Each signed photo URL is valid for ten minutes.
+- For a UI preview, run `python3 -m http.server 8000 --directory public`. Full login and API behavior require the Vercel rewrites and an HTTPS application origin. Use separate test accounts for organizer, venue operator, and reviewer. Never commit account passwords, recovery codes, or import keys.
 
 Dining photograph by [Alberta Studios on Pexels](https://www.pexels.com/photo/photography-of-table-set-10394214/).
 

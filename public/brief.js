@@ -30,13 +30,6 @@ function syncStart() {
     start.elements[name].value = form.elements[name].value;
 }
 
-function openDraft() {
-  preview.hidden = true;
-  form.hidden = false;
-  document.querySelector("#formtitle").focus();
-  document.querySelector("#brief").scrollIntoView();
-}
-
 start.addEventListener("input", (event) => {
   const name = event.target.name;
   if (!startFields.includes(name)) return;
@@ -46,7 +39,8 @@ start.addEventListener("input", (event) => {
 });
 start.addEventListener("submit", (event) => {
   event.preventDefault();
-  openDraft();
+  saveDraft();
+  location.assign("/workspace/new");
 });
 for (const card of document.querySelectorAll("[data-occasion]")) {
   card.addEventListener("click", (event) => {
@@ -54,7 +48,7 @@ for (const card of document.querySelectorAll("[data-occasion]")) {
     form.elements.event.value = card.dataset.occasion;
     syncStart();
     saveDraft();
-    openDraft();
+    location.assign("/workspace/new");
   });
 }
 
@@ -127,3 +121,13 @@ document.querySelector("#clear").addEventListener("click", () => {
   notice.textContent = "Draft cleared.";
   form.elements.event.focus();
 });
+
+fetch("/api/v1/session", { credentials: "same-origin", cache: "no-store" })
+  .then(async (r) => {
+    if (r.ok) {
+      const a = document.querySelector("#home-login");
+      a.textContent = "Account";
+      a.href = "/workspace/briefs";
+    }
+  })
+  .catch(() => {});

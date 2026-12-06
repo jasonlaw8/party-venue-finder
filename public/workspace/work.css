@@ -1,0 +1,282 @@
+[hidden] {
+  display: none !important;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.shell {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 62px);
+  padding-block: 34px 70px;
+}
+.rail nav {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.rail a {
+  display: block;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--muted);
+}
+.rail [aria-current="page"] {
+  background: var(--pale);
+  color: var(--ink);
+}
+#identity,
+.row,
+.topline,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#identity {
+  font-size: 14px;
+}
+.topline {
+  justify-content: space-between;
+}
+.shell h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  max-width: none;
+  line-height: 1.09;
+}
+.shell h2 {
+  font-size: 23px;
+  margin: 22px 0 11px;
+}
+.shell h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.sub,
+.hint,
+.item p {
+  color: var(--muted);
+}
+.sub {
+  margin: 8px 0 20px;
+  max-width: 62ch;
+}
+.hint {
+  font-size: 14px;
+}
+.box,
+.item,
+.authbox {
+  background: white;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2vw, 25px);
+  border-radius: 13px;
+  margin: 12px 0;
+}
+.authbox {
+  max-width: 500px;
+}
+.authbox form,
+.editor,
+.stack {
+  display: grid;
+  gap: 15px;
+}
+.shell label {
+  display: grid;
+  gap: 4px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.shell input,
+.shell textarea,
+.shell select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #acbbb2;
+  border-radius: 7px;
+  background: white;
+  font-size: 16px;
+  font-weight: 400;
+}
+.shell input[type="checkbox"] {
+  width: auto;
+}
+.shell .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.shell fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 12px;
+}
+.shell fieldset legend {
+  font-weight: 700;
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+.primary,
+.secondary,
+.plain {
+  cursor: pointer;
+}
+.secondary {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  font: 600 14px/1.4 inherit;
+  padding: 9px 13px;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+}
+.state {
+  font-size: 12px;
+  color: var(--green);
+  background: var(--pale);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.item p {
+  margin: 5px 0 12px;
+}
+.shell dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 0.45fr) 1fr;
+  gap: 8px 14px;
+}
+.shell dd,
+.shell dt {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.shell dt {
+  font-weight: 650;
+}
+.empty {
+  padding: 22px;
+  background: var(--pale);
+  border-radius: 10px;
+  margin: 14px 0;
+}
+.empty p {
+  margin-bottom: 10px;
+}
+.filter {
+  max-width: 410px;
+  margin: 16px 0;
+}
+.code {
+  font-family: monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--pale);
+  padding: 12px;
+  border-radius: 7px;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gallery figure {
+  width: 145px;
+  margin: 0;
+}
+.gallery img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.gallery figcaption {
+  font-size: 13px;
+}
+.bubble {
+  border-left: 3px solid var(--line);
+  padding: 4px 10px;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble strong {
+  display: block;
+  font-size: 13px;
+}
+.shell .warning {
+  background: #fff1df;
+  padding: 10px;
+  border-radius: 8px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+#feedback:not(:empty) {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  background: var(--ink);
+  color: white;
+  border-radius: 9px;
+  max-width: 90vw;
+  width: max-content;
+  z-index: 4;
+}
+.shell pre,
+.shell output {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.shell a {
+  color: var(--green);
+}
+.shell a.primary {
+  color: white;
+}
+@media (max-width: 760px) {
+  .shell {
+    grid-template-columns: 1fr;
+    padding-block: 12px 45px;
+    gap: 16px;
+  }
+  .rail nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .rail a {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .shell .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .shell .topline {
+    align-items: flex-start;
+  }
+  .mast .nav {
+    gap: 8px;
+  }
+  .mast .brand {
+    font-size: 17px;
+  }
+  .mast #identity {
+    gap: 4px;
+  }
+  .mast #identity .user {
+    display: none;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "venues": [
+    {
+      "external_id": "example-garden-room",
+      "name": "Example Garden Room (fictional)",
+      "city": "Portland",
+      "capacity": 35,
+      "website": "https://example.com",
+      "description": "Replace this example with verified venue details.",
+      "amenities": [
+        "Private dining room"
+      ],
+      "events": [
+        "Group dinner"
+      ],
+      "photos": [
+        {
+          "url": "https://example.com/replace-with-licensed-photo.jpg",
+          "caption": "Dining room set for dinner",
+          "source_url": "https://example.com/replace-with-photo-source",
+          "rights": "licensed",
+          "credit": "Replace with the photographer or rights holder"
+        }
+      ]
+    }
+  ]
+}
