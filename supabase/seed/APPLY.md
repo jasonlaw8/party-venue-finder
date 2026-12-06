@@ -12,9 +12,13 @@ node scripts/check-directory.mjs
 
 `ratings.csv` is not loaded. It is not displayed and it is not turned into reviews.
 
-## 1. Migration
+## 1. Migrations
 
-`supabase/migrations/20261206153000_public_listings.sql`
+On a database that already has the directory tables, run only the new search migration:
+
+`supabase/migrations/20261206180000_listing_search.sql`
+
+A brand-new database still needs `supabase/migrations/20261206153000_public_listings.sql` first. Do not run that file again on production; the tables already exist.
 
 ## 2. Seed files, in this order
 
@@ -54,9 +58,10 @@ node scripts/check-directory.mjs
 34. `supabase/seed/04_sources_008.sql`
 35. `supabase/seed/04_sources_009.sql`
 36. `supabase/seed/04_sources_010.sql`
+37. `supabase/seed/99_cleanup.sql`
 
 ```bash
-psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206153000_public_listings.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt
@@ -74,7 +79,7 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected: **5,732 venues, 9,521 spaces, 11,356 images**.
+Expected after this reseed: **5,732 venues, 9,521 spaces, 11,303 images**.
 
 Also expected:
 
@@ -82,8 +87,9 @@ Also expected:
 select count(*) from pvf.listing_organizations; -- 4713
 select count(*) from pvf.listing_sources; -- 23464
 select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 5732
-select count(*) from pvf.listings where website_url is null; -- 25
+select count(*) from pvf.listings where website_url is null; -- 35
 select count(*) from pvf.listings where website_url like 'http://%'; -- 81
+select count(*) from pvf.listing_images where image_url like 'http://%'; -- 0
 select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null

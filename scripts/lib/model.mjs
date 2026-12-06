@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cleanImageRow, cleanOrganizationRow, cleanVenueRow } from "./clean.mjs";
 import { parseCsv } from "./csv.mjs";
 import { METROS } from "./format.mjs";
 
@@ -52,6 +53,7 @@ export function loadSeed(dir) {
   const read = (name) =>
     parseCsv(fs.readFileSync(path.join(dir, name), "utf8"));
   const organizations = read("organizations.csv")
+    .map((row) => cleanOrganizationRow(row))
     .map((row) => {
       if (!METRO_IDS.has(row.metro))
         throw new Error(`Unknown metro ${row.metro} on ${row.organization_id}`);
@@ -67,7 +69,9 @@ export function loadSeed(dir) {
     })
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
-  const listings = read("venues.csv")
+  const venueRows = read("venues.csv").map((row) => cleanVenueRow(row));
+  const venueById = new Map(venueRows.map((row) => [row.venue_id, row]));
+  const listings = venueRows
     .map((row) => {
       if (!METRO_IDS.has(row.metro))
         throw new Error(`Unknown metro ${row.metro} on ${row.venue_id}`);
@@ -153,20 +157,26 @@ export function loadSeed(dir) {
     }),
     (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
-  const images = mapRows(
-    "images.csv",
-    (row) => ({
-      listing_id: row.venue_id,
-      image_url: row.image_url.trim(),
-      source_page_url: row.source_page_url.trim(),
-      kind: row.kind.trim(),
-      date_checked: day(row.date_checked, row.venue_id + " image"),
-    }),
-    (a, b) =>
-      a.listing_id.localeCompare(b.listing_id) ||
-      a.image_url.localeCompare(b.image_url) ||
-      a.source_page_url.localeCompare(b.source_page_url),
-  );
+  const images = read("images.csv")
+    .map((row) => cleanImageRow(row, venueById.get(row.venue_id)))
+    .filter(Boolean)
+    .map((row) => {
+      if (!known.has(row.venue_id))
+        throw new Error(`images.csv references missing venue ${row.venue_id}`);
+      return {
+        listing_id: row.venue_id,
+        image_url: row.image_url.trim(),
+        source_page_url: row.source_page_url.trim(),
+        kind: row.kind.trim(),
+        date_checked: day(row.date_checked, row.venue_id + " image"),
+      };
+    })
+    .sort(
+      (a, b) =>
+        a.listing_id.localeCompare(b.listing_id) ||
+        a.image_url.localeCompare(b.image_url) ||
+        a.source_page_url.localeCompare(b.source_page_url),
+    );
   const sources = mapRows(
     "sources.csv",
     (row) => ({
@@ -192,13 +202,17 @@ export function loadSeed(dir) {
   seen(spaces, "id");
   seen(sources, "id");
   const imageKeys = new Set();
+  const uniqueImages = [];
   for (const image of images) {
     const key = `${image.listing_id}\0${image.image_url}\0${image.source_page_url}`;
     if (!image.image_url || !image.source_page_url)
       throw new Error(`Image for ${image.listing_id} is missing a URL`);
-    if (imageKeys.has(key)) throw new Error(`Duplicate image for ${image.listing_id}`);
+    if (imageKeys.has(key)) continue;
     imageKeys.add(key);
+    uniqueImages.push(image);
   }
+  images.length = 0;
+  images.push(...uniqueImages);
   const slugs = new Set();
   for (const listing of listings) {
     if (slugs.has(listing.slug)) throw new Error(`Duplicate slug ${listing.slug}`);

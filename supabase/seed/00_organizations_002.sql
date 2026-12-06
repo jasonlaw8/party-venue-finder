@@ -2,7 +2,6 @@
 insert into pvf.listing_organizations (
   id, metro, name, website_url, claim_status
 ) values
-  ('org-sfo-b103f0', 'bay_area', 'Monroe San Francisco', 'https://www.monroesf.com/', 'unclaimed'),
   ('org-sfo-b12ce0', 'bay_area', 'Washington United Youth Center', 'https://www.catholiccharitiesscc.org/washington-united-youth-center', 'unclaimed'),
   ('org-sfo-b13efc', 'bay_area', 'Martin Luther King Jr. Youth Services Center', 'https://www.cityofberkeley.info/Parks_Rec_Waterfront/Recreation/MLK_Jr__Youth_Services_Center.aspx', 'unclaimed'),
   ('org-sfo-b16d73', 'bay_area', 'O’Flaherty’s', 'https://www.oflahertyspub.com/', 'unclaimed'),

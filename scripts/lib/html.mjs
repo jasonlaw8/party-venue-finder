@@ -279,6 +279,7 @@ export function catalogRecord(listing, images) {
     max_standing_capacity: listing.max_standing_capacity,
     listing_max_capacity: listing.listing_max_capacity,
     capacity_line: cardCapacity(listing),
+    occasion_tags: listing.occasion_tags,
     image: image ? safeUrl(image.image_url) : "",
   };
 }
@@ -300,6 +301,30 @@ export function renderMetroPage(metroId, listings) {
     )
     .join("");
   const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label}. Unclaimed listings are shown for reference and do not receive event briefs.`;
+  const jsonLdText = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "Venues", item: `${SITE}/venues` },
+          { "@type": "ListItem", position: 3, name: label, item: canonical },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: `Event venues in ${label}`,
+        numberOfItems: listings.length,
+        itemListElement: listings.map((listing, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: listing.name,
+          url: `${SITE}/venues/${listing.id}`,
+        })),
+      },
+    ],
+  }).replaceAll("<", "\\u003c");
   const main = `<div class="wrap directory-page">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <span>${esc(label)}</span></nav>
 <h1>Event venues in ${esc(label)}</h1>
@@ -312,7 +337,7 @@ export function renderMetroPage(metroId, listings) {
     title: `${label} event venues | Party Venue Finder`,
     description,
     canonical,
-    jsonLdText: "",
+    jsonLdText,
     main,
   });
 }
@@ -360,6 +385,8 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: ${SITE}/sitemap.xml
+
+# ${SITE}/llms.txt
 `;
 }
 
