@@ -9,7 +9,7 @@ export function importView(home) {
     link("/venue-import.openapi.json", "Grok API schema") +
     link("/venue-import-example.json", "Example JSON") +
     '</div></form><div id="import-preview"></div></div>' +
-    '<div class="box"><h2>Grok API access</h2><p class="sub">Create a write-only key for an API-capable Grok client. Store it in the client’s secret field. Keys expire after 30 days and can only import venue drafts.</p>' +
+    '<div class="box"><h2>Grok API access</h2><p class="sub">Connect a remote-MCP-capable Grok client to <code>https://partyvenuefinder.com/api/v1/grok</code> using a Bearer import key. Store the key in the client’s secret field. Keys expire after 30 days and can only import venue drafts.</p>' +
     button("make-key", "Create import key") +
     '<div id="new-secret"></div>' +
     home.keys

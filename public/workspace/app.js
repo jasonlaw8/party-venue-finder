@@ -269,6 +269,36 @@ function offerCard(o) {
     link(offerPath(o.id), "Proposal & messages"),
   );
 }
+function comparison(offers) {
+  if (offers.length < 2) return "";
+  const rows = [
+    ["Price basis", (q) => q.basis],
+    ["Quoted amount", (q) => money(q.total)],
+    ["Due now", (q) => money(q.deposit)],
+    ["Offered date", (q) => q.date],
+    ["Includes", (q) => q.includes],
+    ["Cancellation terms", (q) => q.terms],
+    ["Expires", (q) => when(q.expiry)],
+  ];
+  return (
+    '<details class="box"><summary>Compare proposals side by side</summary><div class="table-scroll" tabindex="0" aria-label="Proposal comparison"><table><thead><tr><th scope="col">Terms</th>' +
+    offers
+      .map((o) => '<th scope="col">' + esc(o.venue_name) + "</th>")
+      .join("") +
+    "</tr></thead><tbody>" +
+    rows
+      .map(
+        ([title, format]) =>
+          '<tr><th scope="row">' +
+          esc(title) +
+          "</th>" +
+          offers.map((o) => "<td>" + esc(format(o.quote)) + "</td>").join("") +
+          "</tr>",
+      )
+      .join("") +
+    "</tbody></table></div></details>"
+  );
+}
 function briefDetail(b) {
   if (!b)
     return empty(
@@ -301,8 +331,9 @@ function briefDetail(b) {
       ? button("close", "Close request", b.id)
       : "") +
     "</div></div><h2>Venue proposals</h2>" +
+    comparison(offers) +
     (offers.length
-      ? '<label class="filter">Sort proposals<select id="sort"><option value="latest">Newest first</option><option value="price">Lowest quoted amount</option></select></label>'
+      ? '<label class="filter">Sort proposals<select id="sort"><option value="latest">Newest first</option><option value="price">Lowest fixed total first</option></select></label>'
       : "") +
     '<div id="offers">' +
     list(
@@ -756,7 +787,17 @@ function render() {
     loadDirectory().catch((e) => {
       document.querySelector("#directory").textContent = e.message;
     });
-  } else if (!home)
+  } else if (!home && screen === "import")
+    main.innerHTML =
+      signGate(
+        "Import venues and photos",
+        "Log in to save Grok’s research as private venue profiles, or connect Grok with a scoped import key.",
+      ) +
+      '<div class="box"><h2>Prepare a batch</h2><p>Include a stable ID, venue name, website, city, capacity, and any photo captions, sources, and usage rights.</p><div class="row">' +
+      link("/venue-import-example.json", "Example JSON") +
+      link("/venue-import.openapi.json", "API schema") +
+      "</div></div>";
+  else if (!home)
     main.innerHTML = signGate(
       screen === "venues"
         ? "For restaurants & venues"
@@ -807,7 +848,14 @@ function render() {
     document.querySelector("#sort").onchange = (e) => {
       const a = home.offers.filter((o) => o.brief_id === id);
       if (e.target.value === "price")
-        a.sort((x, y) => x.quote.total - y.quote.total);
+        a.sort(
+          (x, y) =>
+            Number(y.quote.basis === "Fixed total") -
+              Number(x.quote.basis === "Fixed total") ||
+            (x.quote.basis === y.quote.basis
+              ? x.quote.total - y.quote.total
+              : x.quote.basis.localeCompare(y.quote.basis)),
+        );
       document.querySelector("#offers").innerHTML = a.map(offerCard).join("");
     };
   showPhotos();

@@ -280,3 +280,25 @@ button:disabled {
     display: none;
   }
 }
+
+.table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin-top: 12px;
+}
+.table-scroll table {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table-scroll td,
+.table-scroll th {
+  padding: 8px;
+  min-width: 135px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
