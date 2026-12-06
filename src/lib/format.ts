@@ -102,3 +102,11 @@ export function fileSize(bytes: number): string {
 export function todayIn(timeZone: string, now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
+
+/**
+ * The current time in milliseconds, for server-rendered pages. A server
+ * component renders once per request, so reading the clock there is safe.
+ */
+export function serverNow(): number {
+  return Date.now();
+}

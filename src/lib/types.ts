@@ -424,3 +424,69 @@ export type PublicConfig = {
     places: { id: string; name: string }[];
   }[];
 };
+
+export type TeamMember = {
+  membership_id: string;
+  user_id: string;
+  is_me: boolean;
+  email: string;
+  full_name: string | null;
+  role: "owner" | "manager" | "sales";
+  can_confirm: boolean;
+  can_manage_billing: boolean;
+  all_locations: boolean;
+  location_ids: string[];
+  joined_at: string;
+};
+
+export type TeamInvite = {
+  id: string;
+  email: string;
+  role: "owner" | "manager" | "sales";
+  can_confirm: boolean;
+  can_manage_billing: boolean;
+  all_locations: boolean;
+  location_ids: string[];
+  created_at: string;
+  expires_at: string;
+};
+
+export type VenueTeam = {
+  org: { id: string; name: string; status: string };
+  locations: { id: string; name: string }[];
+  members: TeamMember[];
+  invites: TeamInvite[];
+};
+
+/** Rows read straight from the settings tables (row-level security applies). */
+export type LocationRow = {
+  id: string;
+  org_id: string;
+  name: string;
+  venue_type: string;
+  description: string | null;
+  address_line: string | null;
+  city: string | null;
+  region: string | null;
+  postal_code: string | null;
+  place_id: string | null;
+  time_zone: string;
+  phone: string | null;
+  website_url: string | null;
+  booking_url: string | null;
+  booking_system: string | null;
+  status: string;
+  opted_in: boolean;
+  min_notice_hours: number;
+  age_policy: string;
+  features: Record<string, string>;
+  default_cancellation_terms: string | null;
+  referral_code: string;
+  status_note: string | null;
+};
+
+export type SpaceRow = Space & { description: string | null; min_guests: number; active: boolean; position: number };
+
+export type ServiceWindowRow = { id: string; weekday: number; start_time: string; end_time: string; space_id: string | null };
+
+export type BlackoutRow = { id: string; space_id: string | null; start_date: string; end_date: string; reason: string | null };

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { buttonClass } from "@/components/ui";
 
@@ -19,9 +20,9 @@ export default function ErrorPage({ error, retry }: { error: Error & { digest?: 
         <button type="button" onClick={() => retry()} className={buttonClass("primary")}>
           Try again
         </button>
-        <a href="/support" className={buttonClass("secondary")}>
+        <Link href="/support" className={buttonClass("secondary")}>
           Get help
-        </a>
+        </Link>
       </div>
     </div>
   );

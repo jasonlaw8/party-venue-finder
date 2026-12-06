@@ -2,7 +2,7 @@ import { runCommand } from "@/app/actions/command";
 import { ActionForm, Details, SubmitButton } from "@/components/forms";
 import { OfferTerms, QuoteBreakdown } from "@/components/offer";
 import { Badge, Facts, Field, Input, Notice, Select, Textarea } from "@/components/ui";
-import { instant, localDate, localTime, money } from "@/lib/format";
+import { instant, localDate, localTime, money, serverNow } from "@/lib/format";
 import { DEPOSIT_STATUS, REFUND_STATUS } from "@/lib/labels";
 import type { Booking, BookingChange } from "@/lib/types";
 
@@ -35,7 +35,7 @@ export function BookingPanel({ booking, viewerRole, canAct = true }: { booking: 
   const tz = booking.time_zone || booking.terms.time_zone;
   const active = booking.status === "confirmed";
   const pending = booking.changes.find((c) => c.status === "proposed");
-  const started = new Date(booking.starts_at).getTime() <= Date.now();
+  const started = new Date(booking.starts_at).getTime() <= serverNow();
   const other = viewerRole === "organizer" ? "the venue" : "the organizer";
 
   return (

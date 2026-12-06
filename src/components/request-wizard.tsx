@@ -114,6 +114,9 @@ export function RequestWizard({ places, areaName, today, signedIn, maxOffers, de
   const wantsActivity = draft.kind === "activity" || draft.kind === "either";
 
   // Restore a saved draft (new requests only), then keep saving as they type.
+  // The saved draft lives in the browser, so it can only be read after the
+  // page has loaded; that is why this effect sets state once on mount.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (edit) return;
     try {
@@ -132,6 +135,7 @@ export function RequestWizard({ places, areaName, today, signedIn, maxOffers, de
     setLoaded(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     if (edit || !loaded) return;

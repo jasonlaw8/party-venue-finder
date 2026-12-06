@@ -213,6 +213,15 @@ begin
   v.headcount_max := coalesce(v.headcount_max, r.headcount_max);
   v.headcount_basis := coalesce(v.headcount_basis, v.headcount_max);
 
+  -- The form sends "valid for N hours" / "held for N hours"; the exact times
+  -- are worked out here so they can never run past the event itself.
+  if v.expires_at is null and (p_payload ->> 'valid_hours') ~ '^[0-9]{1,4}$' then
+    v.expires_at := least(now() + make_interval(hours => (p_payload ->> 'valid_hours')::integer), v.starts_at - interval '1 hour');
+  end if;
+  if v.availability_status = 'hold' and v.hold_until is null and (p_payload ->> 'hold_hours') ~ '^[0-9]{1,4}$' then
+    v.hold_until := least(now() + make_interval(hours => (p_payload ->> 'hold_hours')::integer), v.expires_at);
+  end if;
+
   if v.expires_at is null or v.expires_at <= now() + interval '10 minutes' or v.expires_at > v.starts_at then
     perform private.fail('invalid_proposal', 'expires_at');
   end if;
