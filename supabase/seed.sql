@@ -144,7 +144,7 @@ begin
     'privacy_required', false,
     'service_style', 'family_style',
     'separate_checks', false,
-    'requirements', jsonb_build_array('outside_cake'),
+    'requirements', jsonb_build_array(jsonb_build_object('key', 'outside_cake', 'level', 'must')),
     'dietary_notes', 'Two vegetarians and one guest with a tree-nut allergy.',
     'notes', 'Celebrating a high-school graduation. Grandparents are coming, so not too loud please.',
     'date_options', jsonb_build_array(

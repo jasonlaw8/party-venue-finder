@@ -135,7 +135,9 @@ begin
   v.requirements := '[]'::jsonb;
   if jsonb_typeof(p_payload -> 'requirements') = 'array' then
     for v_item in select * from jsonb_array_elements(p_payload -> 'requirements') loop
-      if not ((v_item ->> 'key') = any (private.requirement_keys()))
+      if jsonb_typeof(v_item) <> 'object'
+         or (v_item ->> 'key') is null or (v_item ->> 'level') is null
+         or not ((v_item ->> 'key') = any (private.requirement_keys()))
          or (v_item ->> 'level') not in ('must', 'prefer')
          or (v_item ->> 'key') = any (v_keys) then
         perform private.fail('invalid_request', 'requirements');
