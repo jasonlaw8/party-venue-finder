@@ -218,8 +218,9 @@ begin
   insert into public.outbox (kind, recipient_user_id, recipient_email, payload, dedupe_key, urgent, status, next_attempt_at)
   values (
     p_kind, p_user_id, v_email, coalesce(p_payload, '{}'::jsonb), p_dedupe_key, p_urgent, v_status,
-    -- Non-urgent mail waits two minutes so several updates can be grouped.
-    case when p_urgent then now() else now() + interval '2 minutes' end
+    -- Everything is sent on the next run. "Urgent" only decides whether the
+    -- recipient's notification preferences can switch the email off.
+    now()
   )
   on conflict (dedupe_key) do nothing;
 end;
