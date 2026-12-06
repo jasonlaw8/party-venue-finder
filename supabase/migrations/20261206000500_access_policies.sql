@@ -336,3 +336,19 @@ create policy attachments_objects_read on storage.objects for select to authenti
 
 create policy attachments_objects_delete on storage.objects for delete to authenticated
   using (bucket_id = 'attachments' and private.can_location(private.attachment_location(name), 'propose'));
+
+-- Row-level security policies and check constraints run these helpers as the
+-- signed-in user, so they need execute. Every other private function stays
+-- callable only from inside the security-definer commands.
+grant execute on function
+  private.is_admin(),
+  private.can_location(uuid, text),
+  private.can_org(uuid, text),
+  private.owns_request(uuid),
+  private.can_see_proposal(uuid),
+  private.can_see_version(uuid),
+  private.can_see_thread(uuid),
+  private.can_see_booking(uuid),
+  private.attachment_location(text),
+  private.is_safe_url(text)
+to authenticated;

@@ -13,8 +13,10 @@ grant usage on schema private to authenticated, anon, service_role;
 -- Nothing in `public` is reachable unless a migration grants it explicitly.
 alter default privileges in schema public revoke all on tables from anon, authenticated;
 alter default privileges in schema public revoke all on sequences from anon, authenticated;
-alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
-alter default privileges in schema private revoke execute on functions from public;
+alter default privileges in schema public revoke execute on functions from anon, authenticated;
+-- Postgres lets everyone execute a new function by default, and that default
+-- can only be removed globally (a per-schema revoke is silently ignored).
+alter default privileges revoke execute on functions from public;
 
 -- ---------------------------------------------------------------------------
 -- Shared helpers

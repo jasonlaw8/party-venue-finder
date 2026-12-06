@@ -431,6 +431,11 @@ begin
   where x.id = b.id;
   update public.booking_changes c set status = 'withdrawn', responded_at = now()
   where c.booking_id = b.id and c.status = 'proposed';
+  -- Release the selection so the organizer can choose again after reopening.
+  update public.selections s set status = 'cancelled', resolution_reason = 'booking_cancelled'
+  where s.id = b.selection_id;
+  update public.proposals p set status = 'closed', status_reason = 'booking_cancelled'
+  where p.id = b.proposal_id and p.status = 'booked';
   update public.requests q set status = 'cancelled', closed_reason = 'booking_cancelled' where q.id = r.id;
 
   if v_role <> 'organizer' then

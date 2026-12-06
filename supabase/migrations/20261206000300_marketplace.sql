@@ -353,7 +353,7 @@ create table public.selections (
   version_id uuid not null references public.proposal_versions (id),
   organizer_id uuid not null references auth.users (id),
   status text not null default 'pending'
-    check (status in ('pending', 'confirmed', 'declined', 'expired', 'withdrawn')),
+    check (status in ('pending', 'confirmed', 'declined', 'expired', 'withdrawn', 'cancelled')),
   terms_accepted_at timestamptz not null default now(),
   contact_shared boolean not null default true,
   contact_name text not null,
