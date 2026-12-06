@@ -61,6 +61,12 @@ function url(x: unknown, required = false) {
     reject("Use a public website hostname");
   return parsed.href;
 }
+function directoryRecordId(x: unknown) {
+  const s = str(x, 36, "listing");
+  if (/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(s)) return s;
+  if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s)) return s;
+  reject("Listing unavailable", 404);
+}
 function uuid(x: unknown) {
   const s = str(x, 36, "record ID");
   if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s))
@@ -320,8 +326,60 @@ async function dispatch(req: Request, h: Headers) {
     }
     return rows;
   }
+  if (path === "listings" && method === "GET") {
+    const params = new URL(req.url).searchParams;
+    const metro = params.get("metro") || "";
+    if (
+      metro &&
+      ![
+        "portland",
+        "bay_area",
+        "seattle",
+        "los_angeles",
+        "san_diego",
+        "sacramento",
+      ].includes(metro)
+    )
+      reject("Unknown metro");
+    const city = str(params.get("city") || "", 80, "city", false);
+    const search = str(params.get("q") || "", 80, "search", false);
+    return await sb("/rest/v1/rpc/pvf_public_listings", "POST", {
+      metro: metro || null,
+      city: city || null,
+      search: search || null,
+      page_offset: num(Number(params.get("offset") || 0), 100000, "offset"),
+      page_limit: num(Number(params.get("limit") || 24), 48, "limit", 1),
+    });
+  }
+  const listingDetail = path.match(/^listings\/([^/]+)$/);
+  if (listingDetail && method === "GET") {
+    const row = await sb("/rest/v1/rpc/pvf_public_listing", "POST", {
+      listing_id: directoryRecordId(listingDetail[1]),
+    });
+    if (!row) reject("Listing unavailable", 404);
+    if (Array.isArray(row.photos)) {
+      row.photos = await Promise.all(
+        row.photos.map(async (photo: any) => {
+          if (!photo?.path) return photo;
+          const signed = await sb(
+            "/storage/v1/object/sign/venue-photos/" + photo.path,
+            "POST",
+            { expiresIn: 600 },
+          );
+          return {
+            url: base + "/storage/v1" + signed.signedURL,
+            caption: photo.caption || "",
+            credit: photo.credit || "",
+          };
+        }),
+      );
+    }
+    return row;
+  }
+  const listingRequest = path.match(/^listings\/([^/]+)\/request$/);
   const origin = req.headers.get("origin");
   if (
+    !(listingRequest && method === "POST") &&
     method !== "GET" &&
     origin &&
     origin !== publicSite &&
@@ -347,6 +405,29 @@ async function dispatch(req: Request, h: Headers) {
     }
     if (!d || typeof d !== "object" || Array.isArray(d))
       reject("Expected a JSON object");
+  }
+  if (listingRequest && method === "POST") {
+    const address = (req.headers.get("x-forwarded-for") || "unknown")
+      .split(",")
+      .at(-1)!
+      .trim();
+    await limit("listing-request:" + address, 20, 3600);
+    const listing_id = directoryRecordId(listingRequest[1]);
+    if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+      reject("Listing unavailable", 404);
+    await limit("listing-request:" + listing_id + ":" + address, 5, 3600);
+    const kind = str(d.kind, 12, "request");
+    if (!["claim", "remove", "report"].includes(kind))
+      reject("Choose claim, remove, or report");
+    const contact = str(d.contact, 200, "contact");
+    if (contact.length < 3) reject("Add a way to reach you");
+    const message = str(d.message, 2000, "message");
+    return await sb("/rest/v1/rpc/pvf_listing_request", "POST", {
+      listing_id,
+      kind,
+      contact,
+      message,
+    });
   }
   if (["signup", "login", "recover"].includes(path) && method === "POST") {
     const handle = handleOf(d.handle);

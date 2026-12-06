@@ -341,8 +341,8 @@ function briefDetail(b) {
       offers,
       offerCard,
       b.state === "draft"
-        ? "Publish the brief when you’re ready for verified venues to respond."
-        : "No proposals yet. Verified venues can respond when their city, event type, and capacity match. Check back here for replies.",
+        ? "Publish the brief when you’re ready for verified venues to respond. Unclaimed directory listings are not contacted."
+        : "No proposals yet. Only verified venues are matched, and only when their city, event type, and capacity fit. Unclaimed listings are not contacted.",
     ) +
     "</div>"
   );
@@ -506,7 +506,7 @@ function inboxItems(s = "") {
             "View request & quote",
           ),
         ),
-      "No matching requests. Verified venues receive open requests for their city, capacity, and occasions.",
+      "No matching requests. Only verified venues receive open requests for their city, capacity, and occasions. Unclaimed listings are not included.",
     ) +
     "<h2>Proposals and bookings</h2>" +
     list(offers, offerCard, "Your submitted proposals will appear here.")
@@ -728,7 +728,7 @@ async function loadDirectory() {
         ),
       id
         ? "This venue is unavailable."
-        : "No verified venues are listed yet. Venue operators can submit a profile for review.",
+        : "No verified venues can receive briefs yet. The public directory lists unclaimed venues for reference.",
     ) +
     '<div class="row">' +
     (offset
@@ -782,9 +782,13 @@ function render() {
   else if (screen === "directory") {
     main.innerHTML =
       heading(
-        "Browse verified venues",
-        "Explore participating venues and their photos. A published brief reaches matching venues in your city.",
-      ) + '<div id="directory">Loading venues…</div>';
+        "Verified venues",
+        "These operators are verified and can receive event briefs. The public directory also lists unclaimed venues in six West Coast metros.",
+      ) +
+      '<p class="row">' +
+      link("/venues", "Public directory") +
+      "</p>" +
+      '<div id="directory">Loading venues…</div>';
     loadDirectory().catch((e) => {
       document.querySelector("#directory").textContent = e.message;
     });

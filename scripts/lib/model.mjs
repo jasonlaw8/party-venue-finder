@@ -1,0 +1,220 @@
+import fs from "node:fs";
+import path from "node:path";
+import { parseCsv } from "./csv.mjs";
+import { METROS } from "./format.mjs";
+
+const METRO_IDS = new Set(METROS.map(([id]) => id));
+
+function blank(value) {
+  const text = value == null ? "" : String(value).trim();
+  return text ? text : null;
+}
+
+function integer(value, label) {
+  const text = blank(value);
+  if (!text) return null;
+  if (!/^\d+$/.test(text)) throw new Error(`Bad integer for ${label}: ${text}`);
+  return Number(text);
+}
+
+function coordinate(value, label) {
+  const text = blank(value);
+  if (!text) return null;
+  if (!/^-?\d+(?:\.\d+)?$/.test(text))
+    throw new Error(`Bad coordinate for ${label}: ${text}`);
+  return text;
+}
+
+function day(value, label) {
+  const text = blank(value);
+  if (!text) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text))
+    throw new Error(`Bad date for ${label}: ${text}`);
+  return text;
+}
+
+function tags(value) {
+  const text = blank(value);
+  if (!text) return [];
+  return text
+    .split("|")
+    .map((tag) => tag.trim())
+    .filter(Boolean);
+}
+
+function flag(value, label) {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  throw new Error(`Bad boolean for ${label}: ${value}`);
+}
+
+export function loadSeed(dir) {
+  const read = (name) =>
+    parseCsv(fs.readFileSync(path.join(dir, name), "utf8"));
+  const organizations = read("organizations.csv")
+    .map((row) => {
+      if (!METRO_IDS.has(row.metro))
+        throw new Error(`Unknown metro ${row.metro} on ${row.organization_id}`);
+      if (row.status !== "unclaimed" && row.status !== "claimed")
+        throw new Error(`Unexpected organization status on ${row.organization_id}`);
+      return {
+        id: row.organization_id,
+        metro: row.metro,
+        name: row.name.trim(),
+        website_url: blank(row.website_url),
+        claim_status: row.status,
+      };
+    })
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+  const listings = read("venues.csv")
+    .map((row) => {
+      if (!METRO_IDS.has(row.metro))
+        throw new Error(`Unknown metro ${row.metro} on ${row.venue_id}`);
+      if (row.status !== "unclaimed" && row.status !== "claimed")
+        throw new Error(`Unexpected listing status on ${row.venue_id}`);
+      if (!row.location_name.trim() || !row.city.trim() || !row.slug.trim())
+        throw new Error(`Listing ${row.venue_id} is missing a name, city, or slug`);
+      return {
+        id: row.venue_id,
+        metro: row.metro,
+        organization_id: row.organization_id,
+        organization_name: row.organization_name.trim(),
+        name: row.location_name.trim(),
+        slug: row.slug.trim(),
+        category: blank(row.category),
+        address_line1: blank(row.address_line1),
+        city: row.city.trim(),
+        region_code: row.state.trim(),
+        postal_code: blank(row.postal_code),
+        neighborhood: blank(row.neighborhood),
+        lat: coordinate(row.lat, row.venue_id),
+        lng: coordinate(row.lng, row.venue_id),
+        address_source: blank(row.address_source),
+        latlng_source: blank(row.latlng_source),
+        website_url: blank(row.website_url),
+        phone: blank(row.phone),
+        contact_email: blank(row.contact_email),
+        inquiry_url: blank(row.inquiry_url),
+        events_page_url: blank(row.events_page_url),
+        gallery_url: blank(row.gallery_url),
+        google_maps_search_url: blank(row.google_maps_search_url),
+        hours_text: blank(row.hours_text),
+        accessibility_notes: blank(row.accessibility_notes),
+        age_policy: blank(row.age_policy),
+        age_text: blank(row.age_text),
+        booking_software: blank(row.booking_software),
+        occasion_tags: tags(row.occasion_tags),
+        max_seated_capacity: integer(row.max_seated_capacity, row.venue_id),
+        max_standing_capacity: integer(row.max_standing_capacity, row.venue_id),
+        max_capacity_any: integer(row.max_capacity_any, row.venue_id),
+        listing_max_capacity: integer(row.listing_max_capacity, row.venue_id),
+        capacity_confidence: blank(row.capacity_confidence),
+        published_pricing_text: blank(row.published_pricing_text),
+        summary: blank(row.one_line_summary),
+        date_checked: day(row.date_checked, row.venue_id),
+        data_quality_tier: blank(row.data_quality_tier),
+        claim_status: row.status,
+      };
+    })
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+  const known = new Set(listings.map((row) => row.id));
+  const orgs = new Set(organizations.map((row) => row.id));
+  for (const listing of listings) {
+    if (!orgs.has(listing.organization_id))
+      throw new Error(`${listing.id} references missing ${listing.organization_id}`);
+  }
+
+  const mapRows = (name, fn, sort) =>
+    read(name)
+      .map((row) => {
+        if (!known.has(row.venue_id))
+          throw new Error(`${name} references missing venue ${row.venue_id}`);
+        return fn(row);
+      })
+      .sort(sort);
+
+  const spaces = mapRows(
+    "spaces.csv",
+    (row) => ({
+      id: row.space_id,
+      listing_id: row.venue_id,
+      name: row.name.trim() || "Room name not published",
+      name_published: flag(row.name_published, row.space_id),
+      seated_capacity: integer(row.seated_capacity, row.space_id),
+      standing_capacity: integer(row.standing_capacity, row.space_id),
+      max_capacity: integer(row.max_capacity, row.space_id),
+      capacity_evidence: blank(row.capacity_evidence),
+      confidence: blank(row.confidence),
+      source_type: blank(row.source_type),
+      source_url: blank(row.source_url),
+      date_checked: day(row.date_checked, row.space_id),
+    }),
+    (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+  const images = mapRows(
+    "images.csv",
+    (row) => ({
+      listing_id: row.venue_id,
+      image_url: row.image_url.trim(),
+      source_page_url: row.source_page_url.trim(),
+      kind: row.kind.trim(),
+      date_checked: day(row.date_checked, row.venue_id + " image"),
+    }),
+    (a, b) =>
+      a.listing_id.localeCompare(b.listing_id) ||
+      a.image_url.localeCompare(b.image_url) ||
+      a.source_page_url.localeCompare(b.source_page_url),
+  );
+  const sources = mapRows(
+    "sources.csv",
+    (row) => ({
+      id: row.source_id,
+      listing_id: row.venue_id,
+      source_type: row.source_type.trim(),
+      url: row.url.trim(),
+      fields_supported: blank(row.fields_supported),
+      date_checked: day(row.date_checked, row.source_id),
+    }),
+    (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+
+  const seen = (rows, key) => {
+    const ids = new Set();
+    for (const row of rows) {
+      if (ids.has(row[key])) throw new Error(`Duplicate ${key} ${row[key]}`);
+      ids.add(row[key]);
+    }
+  };
+  seen(organizations, "id");
+  seen(listings, "id");
+  seen(spaces, "id");
+  seen(sources, "id");
+  const imageKeys = new Set();
+  for (const image of images) {
+    const key = `${image.listing_id}\0${image.image_url}\0${image.source_page_url}`;
+    if (!image.image_url || !image.source_page_url)
+      throw new Error(`Image for ${image.listing_id} is missing a URL`);
+    if (imageKeys.has(key)) throw new Error(`Duplicate image for ${image.listing_id}`);
+    imageKeys.add(key);
+  }
+  const slugs = new Set();
+  for (const listing of listings) {
+    if (slugs.has(listing.slug)) throw new Error(`Duplicate slug ${listing.slug}`);
+    slugs.add(listing.slug);
+  }
+
+  return { organizations, listings, spaces, images, sources };
+}
+
+export function groupBy(rows, key) {
+  const grouped = new Map();
+  for (const row of rows) {
+    const id = row[key];
+    const list = grouped.get(id);
+    if (list) list.push(row);
+    else grouped.set(id, [row]);
+  }
+  return grouped;
+}

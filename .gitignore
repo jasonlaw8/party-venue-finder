@@ -1,0 +1,6 @@
+# Built from data/seed by scripts/build-public-pages.mjs
+/public/venues/catalog.json
+/public/venues/*/
+/public/metros/
+/public/sitemap.xml
+/public/robots.txt
