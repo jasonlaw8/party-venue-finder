@@ -1,6 +1,7 @@
 import { isLogoImage } from "./clean.mjs";
 import { categoryLabel, esc, fmt, metroSlug, SITE } from "./format.mjs";
 import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
+import { dollarAmounts, summarizePrices } from "./prices.mjs";
 
 export const TITLE_SUFFIX = " | PartyVenueFinder.com";
 
@@ -244,55 +245,27 @@ export function selectCategoryHubs(listings) {
   return hubPages(listings, CATEGORY_HUBS, (listing, hub) => hub.categories.includes(listing.category));
 }
 
-export function dollarAmounts(text) {
-  const amounts = [];
-  const re = /\$\s?(\d{1,3}(?:,\d{3})*|\d+)(?:\.\d{1,2})?/g;
-  let match;
-  while ((match = re.exec(text || ""))) {
-    const n = Number(match[1].replaceAll(",", ""));
-    if (n >= 8 && n <= 20000 && !(n >= 1990 && n <= 2030)) amounts.push(n);
-  }
-  return amounts;
-}
-
-function median(nums) {
-  const sorted = [...nums].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
-}
-
-export function priceSummary(amounts) {
-  if (amounts.length < 3) return null;
-  return {
-    count: amounts.length,
-    low: Math.min(...amounts),
-    high: Math.max(...amounts),
-    median: median(amounts),
-  };
-}
-
 export function bayAreaPrices(listings, occasions) {
   const rows = listings.filter((listing) => listing.metro === "bay_area");
   const byCity = new Map();
   const byOccasion = new Map();
   for (const listing of rows) {
-    const amounts = dollarAmounts(listing.published_pricing_text);
-    if (!amounts.length) continue;
+    if (!dollarAmounts(listing.published_pricing_text).length) continue;
     if (!byCity.has(listing.city)) byCity.set(listing.city, []);
-    byCity.get(listing.city).push(...amounts);
+    byCity.get(listing.city).push(listing);
     for (const occasion of occasions) {
       if (!listing.occasion_tags.some((tag) => occasion.tags.includes(tag))) continue;
-      if (!byOccasion.has(occasion.id)) byOccasion.set(occasion.id, { occasion, amounts: [] });
-      byOccasion.get(occasion.id).amounts.push(...amounts);
+      if (!byOccasion.has(occasion.id)) byOccasion.set(occasion.id, { occasion, venues: [] });
+      byOccasion.get(occasion.id).venues.push(listing);
     }
   }
   const cities = [...byCity.entries()]
-    .map(([city, amounts]) => ({ city, ...priceSummary(amounts) }))
-    .filter((row) => row.count)
+    .map(([city, venues]) => ({ city, ...summarizePrices(venues) }))
+    .filter((row) => row.range)
     .sort((a, b) => a.city.localeCompare(b.city));
   const occasionRows = [...byOccasion.values()]
-    .map((row) => ({ ...row, ...priceSummary(row.amounts) }))
-    .filter((row) => row.count)
+    .map((row) => ({ occasion: row.occasion, ...summarizePrices(row.venues) }))
+    .filter((row) => row.range)
     .sort((a, b) => a.occasion.label.localeCompare(b.occasion.label));
   return { cities, occasionRows, venueCount: rows.length };
 }

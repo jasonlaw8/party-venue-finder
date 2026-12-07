@@ -1,4 +1,5 @@
 import { categoryLabel, fmt, metroLabel } from "./format.mjs";
+import { priceSentence, summarizePrices } from "./prices.mjs";
 
 export const MIN_VENUES = 6;
 
@@ -160,21 +161,6 @@ function median(nums) {
   return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 }
 
-function money(n) {
-  return `$${Math.round(n).toLocaleString("en-US")}`;
-}
-
-function dollarAmounts(text) {
-  const amounts = [];
-  const re = /\$\s?(\d{1,3}(?:,\d{3})*|\d+)(?:\.\d{1,2})?/g;
-  let match;
-  while ((match = re.exec(text || ""))) {
-    const n = Number(match[1].replaceAll(",", ""));
-    if (n >= 8 && n <= 20000 && !(n >= 1990 && n <= 2030)) amounts.push(n);
-  }
-  return amounts;
-}
-
 function cityRank(city) {
   const metro = METRO_ORDER.indexOf(city.metro);
   const pref = CITY_ORDER.indexOf(city.name);
@@ -296,22 +282,28 @@ function occasionLead(page) {
   return `${fmt(n)} venues in ${city.name} name a ${tag} on their own site.`;
 }
 
-export function pageFacts(page) {
-  const published = page.venues.map(publishedCapacity).filter((n) => n != null);
-  const unverified = page.venues.filter(
+function topCounts(items, limit) {
+  const counts = new Map();
+  for (const item of items) counts.set(item, (counts.get(item) || 0) + 1);
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])))
+    .slice(0, limit);
+}
+
+// Facts computed only from the listing rows passed in. Nothing here is invented.
+export function venueFacts(venues, place) {
+  const published = venues.map(publishedCapacity).filter((n) => n != null);
+  const unverified = venues.filter(
     (venue) => publishedCapacity(venue) == null && venue.listing_max_capacity != null,
   ).length;
-  const neighborhoods = new Map();
-  for (const venue of page.venues) {
-    if (!venue.neighborhood) continue;
-    neighborhoods.set(venue.neighborhood, (neighborhoods.get(venue.neighborhood) || 0) + 1);
-  }
-  const topNeighborhoods = [...neighborhoods.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 3);
-  const priced = page.venues.filter((venue) => (venue.published_pricing_text || "").trim());
-  const amounts = priced.flatMap((venue) => dollarAmounts(venue.published_pricing_text));
-  let capacity = `None of these ${page.city.name} listings include a guest count published by the venue.`;
+  const topNeighborhoods = topCounts(
+    venues.map((venue) => venue.neighborhood).filter(Boolean),
+    3,
+  );
+  const types = topCounts(venues.map((venue) => venue.category).filter(Boolean), 4)
+    .map(([id, count]) => `${categoryLabel(id)} (${fmt(count)})`);
+  const summary = summarizePrices(venues);
+  let capacity = `None of these ${place} listings include a guest count published by the venue.`;
   if (published.length === 1) {
     capacity = `1 venue publishes a capacity of ${fmt(published[0])} guests.`;
   } else if (published.length > 1) {
@@ -330,14 +322,31 @@ export function pageFacts(page) {
         .map(([name, count]) => `${name} (${fmt(count)})`)
         .join(", ")}.`
     : "These listings do not name a neighborhood.";
-  let price = "";
-  if (priced.length) {
-    price = `${fmt(priced.length)} of these venues publish a price or minimum on their own site.`;
-    if (amounts.length >= 2) {
-      price += ` The amounts on those pages run from ${money(Math.min(...amounts))} to ${money(Math.max(...amounts))}.`;
-    }
-    price += " Party Venue Finder has not verified them.";
-  }
+  const at20 = published.filter((n) => n >= 20).length;
+  const at40 = published.filter((n) => n >= 40).length;
+  const groupSize = published.length
+    ? `${fmt(at20)} of the ${fmt(published.length)} venues with a published capacity list room for at least 20 guests, and ${fmt(at40)} for at least 40. Check each venue page for the room and layout.`
+    : "";
+  const withEvents = venues.filter((venue) => venue.events_page_url).length;
+  const events = withEvents && withEvents < venues.length
+    ? `${fmt(withEvents)} of these ${fmt(venues.length)} listings link to an events or private-party page on the venue's own site.`
+    : "";
+  return {
+    published,
+    capacity,
+    neighborhood,
+    types: types.length ? `Listing types: ${types.join(", ")}.` : "",
+    groupSize,
+    events,
+    price: priceSentence(summary),
+    priced: summary.venues,
+  };
+}
+
+export function pageFacts(page) {
+  const city = page.city.name;
+  const facts = venueFacts(page.venues, city);
+  const { capacity, neighborhood, price } = facts;
   const lead = occasionLead(page);
   const intro = [
     lead,
@@ -348,7 +357,7 @@ export function pageFacts(page) {
   ]
     .filter(Boolean)
     .join(" ");
-  return { lead, capacity, neighborhood, price, intro, h1: h1Text(page), priced: priced.length };
+  return { ...facts, lead, intro, h1: h1Text(page) };
 }
 
 function h1Text(page) {
@@ -392,6 +401,13 @@ export function pageCopy(page) {
       a: "Verified venues that match the city, guest count, and occasion can respond. A brief goes only to verified venues. Free for venues and organizers during launch.",
     },
   ];
+  if (facts.types) faqs.push({ q: `What kinds of ${city} venues are on this page?`, a: facts.types });
+  if (facts.groupSize) {
+    faqs.push({ q: `Which of these ${city} venues have room for a bigger group?`, a: facts.groupSize });
+  }
+  if (facts.events) {
+    faqs.push({ q: `Do these ${city} venues have their own events pages?`, a: facts.events });
+  }
   if (facts.price) {
     faqs.push({
       q: `What prices do these ${city} venues publish?`,
