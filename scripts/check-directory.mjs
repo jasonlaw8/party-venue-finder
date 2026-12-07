@@ -22,6 +22,7 @@ import {
   PARTY_OPTIONS,
   selectLandings,
 } from "./lib/landings.mjs";
+import { dollarAmounts, summarizePrices } from "./lib/prices.mjs";
 import { mentionsUnclaimed, publicCopyViolation } from "./lib/public-guard.mjs";
 import {
   buildSitemaps,
@@ -291,7 +292,7 @@ for (const item of pages) {
     !types.has("FAQPage") ||
     !types.has("BreadcrumbList") ||
     faqCount < 4 ||
-    faqCount > 6 ||
+    faqCount > 9 ||
     faq.mainEntity.some((question) => !question.name || !question.acceptedAnswer?.text) ||
     list?.numberOfItems !== item.venues.length ||
     list.numberOfItems < MIN_VENUES ||
@@ -309,6 +310,24 @@ for (const item of pages) {
 }
 check("landing json-ld", landingLdFailures === 0);
 if (landingLdFailures) console.error("landing json-ld failures", landingLdFailures);
+check(
+  "price filter drops implausible amounts",
+  dollarAmounts("Beer $8, rental $12,000, 2026 offer, Menu $10-$14 || $35 pp $35").join() === "35" &&
+    dollarAmounts("Package $10000-$10000 and $10,000").join() === "10000",
+);
+const priceDemo = summarizePrices([
+  { published_pricing_text: "$20 $30" },
+  { published_pricing_text: "$40, $40, $50" },
+  { published_pricing_text: "$5 $60000 $100" },
+]);
+check(
+  "price summary uses the middle half",
+  priceDemo.range && priceDemo.venues === 3 && priceDemo.count === 5 && priceDemo.median === 40,
+);
+check(
+  "price summary needs three venues",
+  !summarizePrices([{ published_pricing_text: "$20 $30 $40 $50" }]).range,
+);
 const sampleHub = hubs.find((hub) => hub.slug === "oakland");
 const capacityHubs = selectCapacityHubs(seed.listings);
 const categoryHubs = selectCategoryHubs(seed.listings);

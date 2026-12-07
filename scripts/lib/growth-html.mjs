@@ -1,5 +1,6 @@
 import { esc, fmt, metroLabel, metroSlug, SITE } from "./format.mjs";
-import { bayAreaPrices, brandTitle, clampDescription, dollarAmounts } from "./seo.mjs";
+import { bayAreaPrices, brandTitle, clampDescription } from "./seo.mjs";
+import { MAX_PLAUSIBLE, MIN_PLAUSIBLE, money } from "./prices.mjs";
 import { renderDocument } from "./html.mjs";
 import { renderPartyForm } from "./forms.mjs";
 import {
@@ -8,8 +9,8 @@ import {
   nearbyPages,
   OCCASIONS,
   pageCopy,
-  publishedCapacity,
   siblingPages,
+  venueFacts,
 } from "./landings.mjs";
 
 function json(data) {
@@ -247,15 +248,25 @@ export function renderCityHub(hub, listings) {
     (listing) => listing.metro === hub.metro && listing.city === hub.name,
   );
   const canonical = `${SITE}/cities/${hub.slug}`;
+  const facts = venueFacts(inCity, hub.name);
+  const extra = [];
+  if (facts.types) extra.push({ q: `What kinds of venues are listed in ${hub.name}?`, a: facts.types });
+  extra.push({ q: `What guest counts do ${hub.name} venues publish?`, a: facts.capacity });
+  if (facts.groupSize) {
+    extra.push({ q: `Which ${hub.name} venues have room for a bigger group?`, a: facts.groupSize });
+  }
+  extra.push({ q: `Which ${hub.name} neighborhoods show up most often?`, a: facts.neighborhood });
+  if (facts.price) extra.push({ q: `What prices do ${hub.name} venues publish?`, a: facts.price });
   const faqs = [
     {
       q: `How many venues are listed in ${hub.name}?`,
       a: `${fmt(inCity.length)} restaurants, bars, and event spaces in ${hub.name} are in the Party Venue Finder directory.`,
     },
     {
-      q: `Which occasions have a ${hub.name} guide?`,
+      q: `Which occasions have a guide for ${hub.name}?`,
       a: `Guides with at least six matching venues: ${hub.pages.map((page) => `${page.occasion.label} (${fmt(page.venues.length)})`).join(", ")}.`,
     },
+    ...extra,
     {
       q: `Are these ${hub.name} venues confirmed for a date?`,
       a: "No. Listings are reference pages. A brief goes only to verified venues, and availability is not confirmed.",
@@ -317,43 +328,22 @@ ${renderPartyForm({ city: hub.name })}
   });
 }
 
-function money(n) {
-  return `$${Math.round(n).toLocaleString("en-US")}`;
-}
-
 function priceTable(rows, labelKey) {
-  if (!rows.length) return "<p>No city or occasion in this cut has three or more published dollar amounts.</p>";
+  if (!rows.length) return "<p>No city or occasion in this cut has three or more venues with a published dollar amount.</p>";
   const body = rows
     .map(
       (row) =>
-        `<tr><th scope="row">${esc(row[labelKey])}</th><td>${fmt(row.count)}</td><td>${money(row.low)}</td><td>${money(row.median)}</td><td>${money(row.high)}</td></tr>`,
+        `<tr><th scope="row">${esc(row[labelKey])}</th><td>${fmt(row.venues)}</td><td>${money(row.q1)}</td><td>${money(row.median)}</td><td>${money(row.q3)}</td></tr>`,
     )
     .join("");
-  return `<div class="table-scroll"><table><thead><tr><th scope="col">${labelKey === "city" ? "City" : "Occasion"}</th><th scope="col">Amounts</th><th scope="col">Low</th><th scope="col">Median</th><th scope="col">High</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="table-scroll"><table><thead><tr><th scope="col">${labelKey === "city" ? "City" : "Occasion"}</th><th scope="col">Venues</th><th scope="col">Typical low</th><th scope="col">Median</th><th scope="col">Typical high</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 export function renderFactHub(page) {
   const canonical = `${SITE}${page.path}`;
-  const caps = page.venues.map(publishedCapacity).filter((n) => n != null);
-  const priced = page.venues.flatMap((venue) => dollarAmounts(venue.published_pricing_text));
-  const neighborhoods = new Map();
-  for (const venue of page.venues) {
-    if (!venue.neighborhood) continue;
-    neighborhoods.set(venue.neighborhood, (neighborhoods.get(venue.neighborhood) || 0) + 1);
-  }
-  const top = [...neighborhoods.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 3);
+  const facts = venueFacts(page.venues, page.city.name);
   const lead = `${fmt(page.venues.length)} ${page.spec.noun} in ${page.city.name} are listed here. A page is published only when at least six venues match.`;
-  const capacity = caps.length
-    ? `Published capacities run from ${fmt(Math.min(...caps))} to ${fmt(Math.max(...caps))} guests.`
-    : "These listings do not include a published guest count.";
-  const neighborhood = top.length
-    ? `Neighborhoods named most often: ${top.map(([name, count]) => `${name} (${fmt(count)})`).join(", ")}.`
-    : "These listings do not name a neighborhood.";
-  const price = priced.length
-    ? `${fmt(priced.length)} published dollar amounts on these venues' own sites run from ${money(Math.min(...priced))} to ${money(Math.max(...priced))}. Those figures are not verified quotes.`
-    : "";
+  const { capacity, neighborhood, price } = facts;
   const faqs = [
     { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
     { q: `What guest counts are published?`, a: capacity },
@@ -367,6 +357,9 @@ export function renderFactHub(page) {
       a: "Verified venues that match the city, guest count, and occasion can respond. Free for venues and organizers during launch.",
     },
   ];
+  if (facts.types) faqs.push({ q: `What kinds of venues are on this page?`, a: facts.types });
+  if (facts.groupSize) faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
+  if (facts.events) faqs.push({ q: `Do these venues have their own events pages?`, a: facts.events });
   if (price) faqs.push({ q: `What prices do these ${page.city.name} venues publish?`, a: price });
   const intro = [lead, capacity, neighborhood, price].filter(Boolean).join(" ");
   const main = `<article class="wrap directory-page">
@@ -454,8 +447,7 @@ export function renderForVenuesPage() {
 export function renderPricingPage(listings) {
   const canonical = `${SITE}/pricing`;
   const stats = bayAreaPrices(listings, OCCASIONS.filter((occasion) => occasion.tags?.length));
-  const methodology =
-    "Each amount is a dollar figure copied from pricing text the venue published on its own site. A row appears only when at least three amounts are present. The low and high are the smallest and largest of those amounts, and the median is the middle value. Party Venue Finder has not verified the figures or whether they are still offered.";
+  const methodology = `Each amount is a dollar figure copied from pricing text a venue published on its own site. Amounts under ${money(MIN_PLAUSIBLE)} or over ${money(MAX_PLAUSIBLE)} are dropped as implausible for a group of 8 to 40 guests, and each venue counts a repeated amount once. A row appears only when at least three venues have an amount. Typical low and typical high are the 25th and 75th percentiles, so the middle half of the amounts falls between them, and the median is the middle value. Amounts mix per-person prices, room fees, and spending minimums. Party Venue Finder has not verified the figures or whether they are still offered.`;
   const faqs = [
     {
       q: "Where do these Bay Area prices come from?",
@@ -471,7 +463,7 @@ export function renderPricingPage(listings) {
     },
     {
       q: "Which venues are included?",
-      a: `${fmt(stats.venueCount)} Bay Area listings are in the directory. Only listings with at least one parsed dollar amount contribute to a row, and a row needs at least three amounts.`,
+      a: `${fmt(stats.venueCount)} Bay Area listings are in the directory. Only listings with at least one plausible dollar amount contribute to a row, and a row needs at least three venues.`,
     },
   ];
   const dataset = {
@@ -480,7 +472,7 @@ export function renderPricingPage(listings) {
     description: methodology,
     url: canonical,
     creator: { "@type": "Organization", name: "Party Venue Finder", url: `${SITE}/` },
-    variableMeasured: ["published dollar amount", "median", "low", "high"],
+    variableMeasured: ["published dollar amount", "median", "25th percentile", "75th percentile"],
     spatialCoverage: { "@type": "Place", name: "San Francisco Bay Area" },
   };
   const cityRows = stats.cities.map((row) => ({ ...row }));
