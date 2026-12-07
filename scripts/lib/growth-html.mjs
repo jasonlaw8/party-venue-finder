@@ -358,7 +358,8 @@ export function renderFactHub(page) {
     },
   ];
   if (facts.types) faqs.push({ q: `What kinds of venues are on this page?`, a: facts.types });
-  if (facts.groupSize) faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
+  if (facts.groupSize && !page.spec.slug.startsWith("private-rooms-"))
+    faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
   if (facts.events) faqs.push({ q: `Do these venues have their own events pages?`, a: facts.events });
   if (price) faqs.push({ q: `What prices do these ${page.city.name} venues publish?`, a: price });
   const intro = [lead, capacity, neighborhood, price].filter(Boolean).join(" ");
