@@ -1841,8 +1841,6 @@ insert into pvf.listing_images (
   ('lax-1190', 'https://noorevents.com/wp-content/themes/noorposh/images/Banquet-Hall-Sofia-Ballroom-NOOR-Los-Angeles-665.jpg', 'https://noorevents.com/event-inquiry', 'events_page', date '2026-12-06'),
   ('lax-1190', 'https://noorevents.com/wp-content/themes/NoorTheme/images/decor.png', 'https://noorevents.com/event-inquiry', 'events_page', date '2026-12-06'),
   ('lax-1190', 'https://noorevents.com/wp-content/upload/2024/12/noor-fall2025promotion-1024.webp', 'https://noorevents.com/event-inquiry', 'events_page', date '2026-12-06'),
-  ('lax-1191', 'https://maps.googleapis.com/maps/api/staticmap?key=AIzaSyBGeL3fYg8YElsuHr3xLwull2wq_PYGlss&zoom=14&size=720x440&scale=2&markers=color:red%7C34.1436365,-118.1440859', 'https://www.visitpasadena.com/events/mannheim-steamroller-christmas/', 'events_page', date '2026-12-06'),
-  ('lax-1191', 'https://maps.googleapis.com/maps/api/staticmap?key=AIzaSyBGeL3fYg8YElsuHr3xLwull2wq_PYGlss&zoom=14&size=720x440&scale=2&markers=color:red%7C34.1436365,-118.1440859', 'https://www.visitpasadena.com/events/nutcracker-magical-christmas-ballet/', 'events_page', date '2026-12-06'),
   ('lax-1191', 'https://pasadena-2025.s3.amazonaws.com/images/Events/1080x1350_2026-06-08-145517_zrmc.jpg?v=1780930517', 'https://www.visitpasadena.com/events/nutcracker-magical-christmas-ballet/', 'events_page', date '2026-12-06'),
   ('lax-1191', 'https://www.visitpasadena.com/imager/cmsimages/Civic-Auditorium/1130941/Civic_Auditorium_Exterior-006-Jamie_Pham-2013_91852798b59be8b28fc00edfe4aec23a.jpg', 'https://www.visitpasadena.com/civic-auditorium/', 'og_image', date '2026-12-06'),
   ('lax-1193', 'https://www.visitpasadena.com/imager/cmsimages/Convention-Center/1130991/IMG_8542_91852798b59be8b28fc00edfe4aec23a.JPG', 'https://www.visitpasadena.com/convention-center/', 'og_image', date '2026-12-06'),
@@ -2170,7 +2168,11 @@ insert into pvf.listing_images (
   ('lax-1406', 'https://image-cdn.chowlyinc.com/650%2Cfit/https%3A%2F%2Fcloverstatic.com%2Fmenu-assets%2Fitems%2F6239CQJNZA5GA.jpeg', 'https://www.italianpiadina.com/menu/group-dining', 'events_page', date '2026-12-06'),
   ('lax-1406', 'https://image-cdn.chowlyinc.com/650%2Cfit/https%3A%2F%2Fcloverstatic.com%2Fmenu-assets%2Fitems%2FJENPADB7377DR.jpeg', 'https://www.italianpiadina.com/menu/group-dining', 'events_page', date '2026-12-06'),
   ('lax-1406', 'https://image-cdn.chowlyinc.com/650%2Cfit/https%3A%2F%2Fcloverstatic.com%2Fmenu-assets%2Fitems%2FK53AFM6YZ394W.jpeg', 'https://www.italianpiadina.com/menu/group-dining', 'events_page', date '2026-12-06'),
-  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/43f0291f-6ecd-4f40-bf00-8ed33e430603/IMG_6635_2.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06')
+  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/43f0291f-6ecd-4f40-bf00-8ed33e430603/IMG_6635_2.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06'),
+  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/cc4c4add-53e0-4ad5-ae2d-49059cc190cb/IMG_0366.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06'),
+  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/f7c05ab3-63aa-4560-af11-7bac926e2b84/0R8A7757.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06'),
+  ('lax-1410', 'https://static.spotapps.co/website_images/ab_websites/368732_website_v1/food_back.jpg', 'https://gymbarweho.com/', 'og_image', date '2026-12-06'),
+  ('lax-1411', 'https://www.mattiesweho.com/images/0/tiktok-40.png', 'https://www.mattiesweho.com/event-space-available-to-rent..html', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

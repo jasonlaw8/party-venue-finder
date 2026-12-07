@@ -2,10 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/cc4c4add-53e0-4ad5-ae2d-49059cc190cb/IMG_0366.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06'),
-  ('lax-1407', 'https://images.squarespace-cdn.com/content/v1/63c6090216cee66966c78ea2/f7c05ab3-63aa-4560-af11-7bac926e2b84/0R8A7757.jpg', 'https://www.puzzle.love/private-events', 'events_page', date '2026-12-06'),
-  ('lax-1410', 'https://static.spotapps.co/website_images/ab_websites/368732_website_v1/food_back.jpg', 'https://gymbarweho.com/', 'og_image', date '2026-12-06'),
-  ('lax-1411', 'https://www.mattiesweho.com/images/0/tiktok-40.png', 'https://www.mattiesweho.com/event-space-available-to-rent..html', 'events_page', date '2026-12-06'),
   ('lax-1411', 'https://www.mattiesweho.com/images/9/matties_m-104.jpg', 'https://www.mattiesweho.com/event-space-available-to-rent..html', 'events_page', date '2026-12-06'),
   ('lax-1411', 'https://www.mattiesweho.com/images/q/instagram_glyph_gradient-46-1.png', 'https://www.mattiesweho.com/event-space-available-to-rent..html', 'events_page', date '2026-12-06'),
   ('lax-1412', 'https://framerusercontent.com/images/cTf8APU3McjxeE7nqD06e8HMY.png?width=3234&height=1592', 'https://micdropkaraoke.com/private-events', 'events_page', date '2026-12-06'),
@@ -2197,7 +2193,10 @@ insert into pvf.listing_images (
   ('san-0078', 'https://static.spotapps.co/spots/93/8a12a02e9a4a6cb305416a2d92b8d0/w926', 'https://hooleys.com/events-rancho', 'events_page', date '2026-12-06'),
   ('san-0078', 'https://static.spotapps.co/spots/c4/a5194c92134d56867449b4fadd6adf/w926', 'https://hooleys.com/events-rancho', 'events_page', date '2026-12-06'),
   ('san-0078', 'https://static.spotapps.co/website_images/ab_websites/31493_website_v1/food_back.jpg', 'https://hooleys.com/', 'og_image', date '2026-12-06'),
-  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/catering_cover.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06')
+  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/catering_cover.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06'),
+  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/catering_drive.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06'),
+  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/pick-up.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06'),
+  ('san-0084', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/Day-Time-Meetings.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

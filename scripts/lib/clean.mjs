@@ -287,11 +287,22 @@ export function isLogoImage(url) {
   return false;
 }
 
+// Venue pages sometimes embed a Google Maps static-map image with their own API key.
+// Those are third-party credentials and map tiles, not venue photos, so never keep them.
+export function hasGoogleApiKey(value) {
+  return /AIza[0-9A-Za-z_-]{35}/.test(String(value || ""));
+}
+
+export function isGoogleMapsImage(value) {
+  return /^https?:\/\/maps\.googleapis\.com\//i.test(String(value || ""));
+}
+
 export function cleanImageRow(row, venue) {
   let imageUrl = (row.image_url || "").trim();
   let source = (row.source_page_url || "").trim();
   if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
   if (isLogoImage(imageUrl)) return null;
+  if (hasGoogleApiKey(imageUrl) || hasGoogleApiKey(source) || isGoogleMapsImage(imageUrl)) return null;
   if (isCompetitorUrl(imageUrl) || isCompetitorUrl(source)) return null;
   source = stripEventectiveTracking(source);
   if (imageUrl.startsWith("http://")) {

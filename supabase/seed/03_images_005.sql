@@ -2,10 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sfo-0476', 'https://static.wixstatic.com/media/d400d4_9e114eda2e5a4aceb44917e691bfc35f~mv2.png/v1/crop/x_84,y_92,w_927,h_911/fill/w_121,h_119,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d400d4_9e114eda2e5a4aceb44917e691bfc35f~mv2.png', 'https://www.meyhouserestaurant.com/large-parties-private-events', 'events_page', date '2026-12-05'),
-  ('sfo-0477', 'https://www.protegepaloalto.com/wp-content/uploads/50BEST-DISCOVERY-MARK-WHITE-HIGH-RES.png', 'https://www.protegepaloalto.com/private-dining', 'events_page', date '2026-12-05'),
-  ('sfo-0477', 'https://www.protegepaloalto.com/wp-content/uploads/michelin-2026.png', 'https://www.protegepaloalto.com/private-dining', 'events_page', date '2026-12-05'),
-  ('sfo-0478', 'https://rararestaurant.com/wp-content/uploads/2023/10/bitmap.png', 'https://rararestaurant.com/', 'og_image', date '2026-12-05'),
   ('sfo-0478', 'https://rararestaurant.com/wp-content/uploads/2023/10/IMG_8002-scaled.jpeg', 'https://rararestaurant.com/catering/', 'events_page', date '2026-12-05'),
   ('sfo-0479', 'https://images.squarespace-cdn.com/content/v1/55355a51e4b051b0d7b7fefd/1435088321271-IVL0W2Q9EJ9IOMFIPDA7/Rep_Mezzanine_brighter.jpg', 'https://www.reposadorestaurant.com/private-event', 'events_page', date '2026-12-05'),
   ('sfo-0481', 'https://cafesprout.com/images/about/about-sprout-interior.jpg', 'https://cafesprout.com/catering', 'events_page', date '2026-12-05'),
@@ -446,8 +442,6 @@ insert into pvf.listing_images (
   ('sfo-0664', 'https://images.squarespace-cdn.com/content/v1/5c17d51d710699e060eecef8/1548378012866-9PG62YS2BB1BJ8VDDOGD/Mark_Sandstorm_049-X4.jpg', 'https://www.alloycollective.com/events-services', 'events_page', date '2026-12-05'),
   ('sfo-0664', 'https://images.squarespace-cdn.com/content/v1/5c17d51d710699e060eecef8/1548454742746-KJVQHNV8VOAUPWVQE534/Mark_Sandstorm_022.jpg', 'https://www.alloycollective.com/events-services', 'events_page', date '2026-12-05'),
   ('sfo-0664', 'https://static1.squarespace.com/static/5c17d51d710699e060eecef8/t/5c5a1cf1652deac9ee135603/1549409526820/sean-paul-franget-spfstudios-4736.jpg?format=1500w', 'https://www.alloycollective.com/', 'og_image', date '2026-12-05'),
-  ('sfo-0665', 'https://maps.googleapis.com/maps/api/staticmap?center=355%20Clementina%20St,%20San%20Francisco,%20CA,%2094103&zoom=12&size=325x200&key=AIzaSyCaINEkp7_vN1dI3-zutMmh5sMoOq9L7k0&markers=355%20Clementina%20St,%20San%20Francisco,%20CA,%2094103', 'https://bookbindersmuseum.org/rental/inquiry/', 'events_page', date '2026-12-05'),
-  ('sfo-0665', 'https://maps.googleapis.com/maps/api/staticmap?center=355%20Clementina%20St,%20San%20Francisco,%20CA,%2094103&zoom=12&size=325x200&key=AIzaSyCaINEkp7_vN1dI3-zutMmh5sMoOq9L7k0&markers=355%20Clementina%20St,%20San%20Francisco,%20CA,%2094103', 'https://bookbindersmuseum.org/visit/groups/', 'events_page', date '2026-12-05'),
   ('sfo-0666', 'https://www.asgallery.com/uploads/9/1/2/8/91286310/1475632233.png', 'https://www.asgallery.com/groupshow2024-769510.html', 'events_page', date '2026-12-05'),
   ('sfo-0666', 'https://www.asgallery.com/uploads/9/1/2/8/91286310/published/bolles-0074.jpg?1767904445', 'https://www.asgallery.com/groupshow2024-769510.html', 'events_page', date '2026-12-05'),
   ('sfo-0666', 'https://www.asgallery.com/uploads/9/1/2/8/91286310/published/john-belingheri-0117.jpg?1767904441', 'https://www.asgallery.com/groupshow2024-769510.html', 'events_page', date '2026-12-05'),

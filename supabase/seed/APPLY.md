@@ -76,7 +76,7 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **5,732 venues, 9,519 spaces, 10,740 images**.
+Expected after this reseed: **5,732 venues, 9,519 spaces, 10,736 images**.
 
 Also expected:
 

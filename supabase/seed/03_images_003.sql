@@ -2,9 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/catering_drive.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06'),
-  ('san-0079', 'https://static.spotapps.co/web/buckboardsbbq--com/custom/catering/pick-up.jpg', 'https://buckboardsbbq.com/-catering?source=pop_up&spot_id=53556&destination=catering&promotion=catering', 'events_page', date '2026-12-06'),
-  ('san-0084', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/Day-Time-Meetings.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
   ('san-0084', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/First-Light-Image-Corporate.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
   ('san-0084', 'https://mavenprodcontent.blob.core.windows.net/media/LNSpecialEvents/Corporate-Page/The-Epic-Event-Corporate-MarcNader.jpg', 'https://specialevents.livenation.com/events/corporate-events', 'events_page', date '2026-12-06'),
   ('san-0085', 'https://thepalmssd.com/banquet-hall/p5TAcEeGxX-210.webp', 'https://thepalmssd.com/banquet-hall/', 'events_page', date '2026-12-06'),
@@ -2188,7 +2185,11 @@ insert into pvf.listing_images (
   ('sea-0582', 'https://static.wixstatic.com/media/23fd2a2be53141ed810f4d3dcdcd01fa.png/v1/fill/w_36,h_36,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/23fd2a2be53141ed810f4d3dcdcd01fa.png', 'https://www.madespaceseattle.com/booking', 'events_page', date '2026-12-05'),
   ('sea-0582', 'https://static.wixstatic.com/media/84770f_224da971c9a54f0f964c2c49bb562490f000.jpg/v1/fill/w_288,h_162,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/84770f_224da971c9a54f0f964c2c49bb562490f000.jpg', 'https://www.madespaceseattle.com/booking', 'events_page', date '2026-12-05'),
   ('sea-0582', 'https://static.wixstatic.com/media/b29ba1_da6edbb81cb643f49d6418a882906a2f~mv2.png/v1/fill/w_89,h_90,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b29ba1_da6edbb81cb643f49d6418a882906a2f~mv2.png', 'https://www.madespaceseattle.com/booking', 'events_page', date '2026-12-05'),
-  ('sea-0586', 'https://www.mccawhall.com/assets/img/default_thumb.png', 'https://www.mccawhall.com/', 'og_image', date '2026-12-05')
+  ('sea-0586', 'https://www.mccawhall.com/assets/img/default_thumb.png', 'https://www.mccawhall.com/', 'og_image', date '2026-12-05'),
+  ('sea-0586', 'https://www.mccawhall.com/assets/img/PhotoGalleryBanner.jpg', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
+  ('sea-0586', 'https://www.mccawhall.com/assets/img/sidebanner_Guest_Info_and_FAQ-ccdc2d79ac.png', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
+  ('sea-0586', 'https://www.mccawhall.com/assets/production/5415dbd4a3/images/bg_3.jpg', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
+  ('sea-0591', 'https://www.stgpresents.org/wp-content/uploads/2024/02/Starbucks.jpg', 'https://www.stgpresents.org/events/', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;
