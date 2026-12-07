@@ -47,9 +47,17 @@ check("5732 venues", seed.listings.length === 5732);
 check("9519 spaces", seed.spaces.length === 9519);
 check(
   "logo images removed",
-  seed.images.length === 10740 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 10736 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
+check(
+  "no Google API keys or Google Maps images in seed",
+  seed.images.every(
+    (row) =>
+      !/AIza[0-9A-Za-z_-]{35}/.test(`${row.image_url} ${row.source_page_url}`) &&
+      !/^https?:\/\/maps\.googleapis\.com\//i.test(row.image_url),
+  ),
+);
 check("4713 organizations", seed.organizations.length === 4713);
 check("23464 sources", seed.sources.length === 23464);
 check(

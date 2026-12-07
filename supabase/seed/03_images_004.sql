@@ -2,10 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sea-0586', 'https://www.mccawhall.com/assets/img/PhotoGalleryBanner.jpg', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
-  ('sea-0586', 'https://www.mccawhall.com/assets/img/sidebanner_Guest_Info_and_FAQ-ccdc2d79ac.png', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
-  ('sea-0586', 'https://www.mccawhall.com/assets/production/5415dbd4a3/images/bg_3.jpg', 'https://www.mccawhall.com/plan-your-event/rental-inquiries', 'events_page', date '2026-12-05'),
-  ('sea-0591', 'https://www.stgpresents.org/wp-content/uploads/2024/02/Starbucks.jpg', 'https://www.stgpresents.org/events/', 'events_page', date '2026-12-05'),
   ('sea-0591', 'https://www.stgpresents.org/wp-content/uploads/2024/04/Moore-Theatre-Rev-Header.jpg', 'https://www.stgpresents.org/stg-venues/moore-theatre/', 'og_image', date '2026-12-05'),
   ('sea-0591', 'https://www.stgpresents.org/wp-content/uploads/2025/10/PBC_Blue.png', 'https://www.stgpresents.org/events/', 'events_page', date '2026-12-05'),
   ('sea-0591', 'https://www.stgpresents.org/wp-content/uploads/2026/12/JackDaniels155x65.jpg', 'https://www.stgpresents.org/events/', 'events_page', date '2026-12-05'),
@@ -2136,7 +2132,11 @@ insert into pvf.listing_images (
   ('sfo-0473', 'https://currypizzahouse.com/wp-content/uploads/2026/01/55b0575848514513b61336a039a33d051b50cf1f-218x65-1.webp', 'https://currypizzahouse.com/catering/', 'events_page', date '2026-12-05'),
   ('sfo-0473', 'https://currypizzahouse.com/wp-content/uploads/2026/11/buy-200-e-gift-and-get-20-bonus-card-754x1024.png', 'https://currypizzahouse.com/catering/', 'events_page', date '2026-12-05'),
   ('sfo-0476', 'https://static.wixstatic.com/media/81af6121f84c41a5b4391d7d37fce12a.png/v1/fill/w_31,h_31,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/81af6121f84c41a5b4391d7d37fce12a.png', 'https://www.meyhouserestaurant.com/large-parties-private-events', 'events_page', date '2026-12-05'),
-  ('sfo-0476', 'https://static.wixstatic.com/media/d400d4_63d423c06cda45508c3fd3c4b3eb7290~mv2.png/v1/fill/w_141,h_141,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ws_aoe_stickers_c.png', 'https://www.meyhouserestaurant.com/large-parties-private-events', 'events_page', date '2026-12-05')
+  ('sfo-0476', 'https://static.wixstatic.com/media/d400d4_63d423c06cda45508c3fd3c4b3eb7290~mv2.png/v1/fill/w_141,h_141,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ws_aoe_stickers_c.png', 'https://www.meyhouserestaurant.com/large-parties-private-events', 'events_page', date '2026-12-05'),
+  ('sfo-0476', 'https://static.wixstatic.com/media/d400d4_9e114eda2e5a4aceb44917e691bfc35f~mv2.png/v1/crop/x_84,y_92,w_927,h_911/fill/w_121,h_119,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d400d4_9e114eda2e5a4aceb44917e691bfc35f~mv2.png', 'https://www.meyhouserestaurant.com/large-parties-private-events', 'events_page', date '2026-12-05'),
+  ('sfo-0477', 'https://www.protegepaloalto.com/wp-content/uploads/50BEST-DISCOVERY-MARK-WHITE-HIGH-RES.png', 'https://www.protegepaloalto.com/private-dining', 'events_page', date '2026-12-05'),
+  ('sfo-0477', 'https://www.protegepaloalto.com/wp-content/uploads/michelin-2026.png', 'https://www.protegepaloalto.com/private-dining', 'events_page', date '2026-12-05'),
+  ('sfo-0478', 'https://rararestaurant.com/wp-content/uploads/2023/10/bitmap.png', 'https://rararestaurant.com/', 'og_image', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;
