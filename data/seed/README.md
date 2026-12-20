@@ -4,7 +4,7 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20). **7,147 venues and 12,341 space rows** across eleven metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20). **8,431 venues and 15,031 space rows** across sixteen metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
@@ -19,6 +19,11 @@ Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 20
 | `austin` | `aus-` | 235 | 456 | 135 (57.4%) |
 | `miami` | `mia-` | 227 | 405 | 146 (64.3%) |
 | `dallas_fort_worth` | `dfw-` | 288 | 536 | 143 (49.7%) |
+| `denver` | `den-` | 259 | 559 | 194 (74.9%) |
+| `nashville` | `bna-` | 269 | 488 | 210 (78.1%) |
+| `boston` | `bos-` | 273 | 580 | 200 (73.3%) |
+| `atlanta` | `atl-` | 236 | 530 | 176 (74.6%) |
+| `phoenix` | `phx-` | 247 | 533 | 177 (71.7%) |
 
 Every venue has `status = unclaimed`: none has been verified or opted in, so none may be shown as a participating venue until the operator claims and verifies it (HANDOFF.md section 1). Unclaimed rows are recruiting pipeline and profile seed data.
 
@@ -33,7 +38,7 @@ Every venue has `status = unclaimed`: none has been verified or opted in, so non
 | `images.csv` | image URLs published on the venue's own website (never downloaded) | n/a |
 | `ratings.csv` | star rating / review count only where actually seen on a page or search result | n/a |
 
-West Coast metros and the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth) are in these CSVs.
+West Coast metros, the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth), and the Wave 2B metros (Denver, Nashville, Boston, Atlanta, and Phoenix) are in these CSVs.
 
 ## Rules the data follows
 - Nothing is estimated or invented. A blank means unknown. Booleans are `true` or blank.
@@ -162,3 +167,49 @@ Fields filled (of 288): phone 282, contact email 125, events page 186, inquiry U
 Spaces: 209 high, 327 medium.
 Images: 697 venue-site URLs (155 `og_image`, 542 `events_page`).
 Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Denver (`metro=denver`)
+Cities: Denver 193, Boulder 18, Aurora 14, Arvada 7, Golden 5, Westminster 5, Broomfield 4, Englewood 2, Larkspur 1, Woodland Park 1, Longmont 1, Wheat Ridge 1, Henderson 1, Commerce City 1, Evergreen 1, Niwot 1, Breckenridge 1, Lone Tree 1, Littleton 1.
+Categories: event_space 109, restaurant 49, hotel_event_space 33, activity_golf 17, activity_bowling_arcade 16, brewery_taproom 14, bar_pub 13, winery_wine_bar 7, activity_escape_room 1.
+Tiers: A 177, B 55, C 27.
+Fields filled (of 259): phone 253, contact email 109, events page 191, inquiry URL 178, capacity from the venue's site 86, neighborhood 194.
+Spaces: 559.
+Images: 689 venue-site URLs (146 `og_image`, 543 `events_page`).
+Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Nashville (`metro=nashville`)
+Cities: Nashville 174, Franklin 29, Murfreesboro 16, Brentwood 6, Hendersonville 6, Spring Hill 5, Gallatin 4, Madison 3, Mount Juliet 3, Lebanon 3, Whites Creek 2, Hermitage 2, Woodbury 2, Arrington 1, Old Hickory 1, Goodlettsville 1, Antioch 1, Fairview 1, Thompsons Station 1, La Vergne 1, Nolensville 1, Beechgrove 1, Readyville 1, Bell Buckle 1, Eagleville 1, Lascassas 1, Smyrna 1.
+Categories: event_space 148, restaurant 42, hotel_event_space 30, activity_golf 13, bar_pub 11, brewery_taproom 9, winery_wine_bar 5, activity_bowling_arcade 5, activity_escape_room 3, distillery_cidery 2, activity_axe_throwing 1.
+Tiers: A 153, B 71, C 45.
+Fields filled (of 269): phone 261, contact email 98, events page 172, inquiry URL 175, capacity from the venue's site 81, neighborhood 210.
+Spaces: 488.
+Images: 630 venue-site URLs (157 `og_image`, 473 `events_page`).
+Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Boston (`metro=boston`)
+Cities: Boston 151, Cambridge 24, Quincy 11, Somerville 7, Dedham 6, Brookline 6, Brighton 5, Everett 5, Watertown 4, Malden 4, Revere 4, Waltham 4, Allston 3, Needham 3, Charlestown 3, Chestnut Hill 2, Arlington 2, Newton 2, Medford 2, Winchester 2, Melrose 2, Roslindale 2, Rockland 1, Wakefield 1, Wareham 1, Salem 1, Newton Upper Falls 1, Braintree 1, Randolph 1, Mattapan 1, Winthrop 1, West Newton 1, East Weymouth 1, Weymouth 1, Lexington 1, Stoneham 1, Westwood 1, Woburn 1, Swampscott 1, Nahant 1, Milton 1.
+Categories: event_space 117, restaurant 81, hotel_event_space 29, bar_pub 17, activity_bowling_arcade 8, brewery_taproom 8, activity_golf 8, winery_wine_bar 3, activity_escape_room 1, distillery_cidery 1.
+Tiers: A 169, B 67, C 37.
+Fields filled (of 273): phone 270, contact email 113, events page 201, inquiry URL 189, capacity from the venue's site 77, neighborhood 200.
+Spaces: 580.
+Images: 713 venue-site URLs (159 `og_image`, 554 `events_page`).
+Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Atlanta (`metro=atlanta`)
+Cities: Atlanta 208, Decatur 13, Marietta 3, Smyrna 2, Lithonia 1, Kennesaw 1, Fayetteville 1, Cumming 1, Buford 1, Roswell 1, Alpharetta 1, Tyrone 1, Avondale Estates 1, Austell 1.
+Categories: event_space 112, restaurant 47, hotel_event_space 32, bar_pub 18, activity_bowling_arcade 9, brewery_taproom 7, activity_golf 5, winery_wine_bar 4, activity_escape_room 1, distillery_cidery 1.
+Tiers: A 128, B 74, C 34.
+Fields filled (of 236): phone 234, contact email 97, events page 142, inquiry URL 138, capacity from the venue's site 69, neighborhood 176.
+Spaces: 530.
+Images: 532 venue-site URLs (108 `og_image`, 424 `events_page`).
+Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Phoenix (`metro=phoenix`)
+Scope: Phoenix metro, including Scottsdale.
+Cities: Phoenix 117, Scottsdale 79, Tempe 23, Paradise Valley 7, Mesa 5, Laveen 5, Chandler 5, Glendale 2, Peoria 1, Goodyear 1, Wickenburg 1, Gilbert 1.
+Categories: event_space 103, restaurant 48, activity_golf 30, hotel_event_space 26, activity_bowling_arcade 20, bar_pub 10, winery_wine_bar 4, brewery_taproom 3, activity_axe_throwing 1, distillery_cidery 1, activity_escape_room 1.
+Tiers: A 153, B 69, C 25.
+Fields filled (of 247): phone 246, contact email 96, events page 172, inquiry URL 168, capacity from the venue's site 70, neighborhood 177.
+Spaces: 533.
+Images: 620 venue-site URLs (144 `og_image`, 476 `events_page`).
+Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.

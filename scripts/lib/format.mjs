@@ -12,6 +12,11 @@ export const METROS = [
   ["austin", "Austin", "austin"],
   ["miami", "Miami", "miami"],
   ["dallas_fort_worth", "Dallas–Fort Worth", "dallas-fort-worth"],
+  ["denver", "Denver", "denver"],
+  ["nashville", "Nashville", "nashville"],
+  ["boston", "Boston", "boston"],
+  ["atlanta", "Atlanta", "atlanta"],
+  ["phoenix", "Phoenix", "phoenix"],
 ];
 
 const METRO_LABEL = new Map(METROS.map(([id, label]) => [id, label]));

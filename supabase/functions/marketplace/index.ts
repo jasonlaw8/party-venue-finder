@@ -385,6 +385,11 @@ async function dispatch(req: Request, h: Headers) {
         "austin",
         "miami",
         "dallas_fort_worth",
+        "denver",
+        "nashville",
+        "boston",
+        "atlanta",
+        "phoenix",
       ].includes(metro)
     )
       reject("Unknown metro");

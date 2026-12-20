@@ -10,6 +10,11 @@ const METROS = {
   austin: "Austin",
   miami: "Miami",
   dallas_fort_worth: "Dallas–Fort Worth",
+  denver: "Denver",
+  nashville: "Nashville",
+  boston: "Boston",
+  atlanta: "Atlanta",
+  phoenix: "Phoenix",
 };
 const CATEGORIES = {
   restaurant: "Restaurant",

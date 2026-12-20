@@ -379,7 +379,7 @@ ${[...byMetro.entries()]
   return renderDocument({
     title: brandTitle("Party venues by city in major US metros"),
     description: clampDescription(
-      "City guides for party venues in major US metros, including New York, Chicago, Austin, Miami, Dallas, and the West Coast. Compare quotes — free.",
+      "City guides for party venues in 16 major US metros, including Denver, Nashville, Boston, Atlanta, and Phoenix. Compare quotes — free.",
     ),
     canonical,
     active: "/cities",
@@ -800,7 +800,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
   const lines = [
     "# Party Venue Finder",
     "",
-    "> Public directory of restaurants, bars, and event spaces in major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, and Dallas–Fort Worth. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
+    "> Public directory of restaurants, bars, and event spaces in 16 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, and Phoenix. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
     "",
     "## Browse",
     "",
@@ -820,6 +820,11 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
     "- [Austin](https://partyvenuefinder.com/metros/austin)",
     "- [Miami](https://partyvenuefinder.com/metros/miami)",
     "- [Dallas–Fort Worth](https://partyvenuefinder.com/metros/dallas-fort-worth)",
+    "- [Denver](https://partyvenuefinder.com/metros/denver)",
+    "- [Nashville](https://partyvenuefinder.com/metros/nashville)",
+    "- [Boston](https://partyvenuefinder.com/metros/boston)",
+    "- [Atlanta](https://partyvenuefinder.com/metros/atlanta)",
+    "- [Phoenix](https://partyvenuefinder.com/metros/phoenix)",
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",
     "## Occasion and city guides",
