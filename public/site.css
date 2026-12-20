@@ -402,11 +402,11 @@ p {
   max-width: 64ch;
 }
 .hero-img {
+  display: none;
   width: 100%;
   aspect-ratio: 16 / 7;
   object-fit: cover;
   border-radius: 18px;
-  display: block;
 }
 .crumbs {
   display: flex;
@@ -1504,6 +1504,7 @@ thead th {
     gap: 32px;
   }
   .hero-img {
+    display: block;
     aspect-ratio: 16 / 10;
   }
   .gallery {

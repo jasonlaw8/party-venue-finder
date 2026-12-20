@@ -282,8 +282,10 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const crumbItems = [
     { href: "/", label: "Home" },
     { href: "/venues", label: "Venues" },
-    { href: `/metros/${metroSlug(listing.metro)}`, label: metroLabel(listing.metro) },
   ];
+  if (metroLabel(listing.metro) !== listing.city) {
+    crumbItems.push({ href: `/metros/${metroSlug(listing.metro)}`, label: metroLabel(listing.metro) });
+  }
   if (cityHub) crumbItems.push({ href: cityHub.href, label: listing.city });
   else if (listing.city) crumbItems.push({ label: listing.city });
   crumbItems.push({ label: listing.name });
