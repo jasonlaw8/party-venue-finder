@@ -42,90 +42,83 @@
       }
     </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/style.css" />
-    <link rel="stylesheet" href="/venues.css" />
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="mast">
-      <div class="nav wrap">
-        <a class="brand" href="/" aria-label="Party Venue Finder home"
-          ><img src="/icon.svg" alt="" width="36" height="36" />Party Venue
-          Finder</a
-        >
-        <nav aria-label="Main navigation">
-          <a href="/venues" aria-current="page">Venues</a
-          ><a href="/cities">Cities</a
-          ><a href="/occasions">Occasions</a
-          ><a href="/pricing">Pricing</a
-          ><a href="/for-venues">For venues</a>
-        </nav>
-      </div>
-    </header>
+<!--shell:header-->
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2.2 1.2-3.5 4-3.5 7.5V13H16"/></symbol><symbol id="i-space" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M2.5 20h19"/></symbol><symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/></symbol><symbol id="i-brew" viewBox="0 0 24 24"><path d="M6 7h9v12.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19.5z"/><path d="M15 10h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H15M6 7a2.5 2.5 0 0 1 2.5-3.5 3 3 0 0 1 5 0A2.5 2.5 0 0 1 15 7"/></symbol><symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0z"/><path d="M12 12.5V20M8.5 20.5h7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M2.5 21h19"/><path d="M7.5 8h1M11 8h1M7.5 12h1M11 12h1M7.5 16h1M11 16h1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c1.8.8 3 2.6 3.5 5.3"/></symbol><symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.6 0-4.5 1.3-4.5 3.3 0 4.6 9 2.4 9 7 0 2-1.9 3.7-4.5 3.7-2.5 0-4.3-1.1-4.8-2.8"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.4-4.3-1.1-7.5-4.8-7.5-9.4V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/><path d="M5.5 9h2.5M5.5 13h2.5M16 9h2.5M16 13h2.5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3.5 6.5M12 14.5l3.5 6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="/venues" aria-current="page">Venues</a><a href="/occasions">Occasions</a><a href="/cities">Cities</a><a href="/pricing">Pricing</a><a href="/for-venues">For venues</a></nav>
+<div class="nav-end">
+<a class="btn btn-sm nav-cta" href="/#brief">Post your party</a>
+<details class="menu"><summary aria-label="Menu"><svg class="ico i-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><svg class="ico i-close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></summary>
+<div class="menu-panel"><nav aria-label="Mobile navigation"><a href="/venues" aria-current="page">Venues</a><a href="/occasions">Occasions</a><a href="/cities">Cities</a><a href="/pricing">Pricing</a><a href="/for-venues">For venues</a></nav><a class="btn" href="/#brief">Post your party (free)</a></div>
+</details>
+</div>
+</div>
+</header>
+<!--/shell:header-->
     <main id="main">
-      <div class="wrap directory-page">
-        <h1>Event venues</h1>
-        <p class="cta-bar"><a class="primary" href="/#brief">Post your party (free)</a><span>Compare quotes from local venues for groups of 8–40.</span></p>
-        <p>
-          Restaurants, bars, and event spaces in Portland, the Bay Area,
-          Seattle, Los Angeles, San Diego, and Sacramento. Posting a brief
-          reaches verified venues only. Availability is not confirmed. Free
-          for venues and organizers during launch.
-          <a href="/occasions">Browse occasion guides</a>
-          · <a href="/cities">Browse city guides</a>.
-        </p>
-        <div class="metro-cards">
-          <a href="/metros/portland">Portland</a>
-          <a href="/metros/bay-area">Bay Area</a>
-          <a href="/metros/seattle">Seattle</a>
-          <a href="/metros/los-angeles">Los Angeles</a>
-          <a href="/metros/san-diego">San Diego</a>
-          <a href="/metros/sacramento">Sacramento</a>
+      <section class="page-hero">
+        <div class="wrap hero-text">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Venues</span></nav>
+          <h1>Event venues</h1>
+          <p class="lede">Restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Posting a brief reaches verified venues only. Availability is not confirmed. Free for venues and organizers during launch.</p>
+          <form class="filters dir-filters" id="filters" action="/venues" method="get">
+            <label class="search-field dir-q"><span class="sr-only">Search</span><input name="q" maxlength="80" placeholder="Venue name, neighborhood, or type" /></label>
+            <label class="dir-sel"><span>Metro</span><select name="metro">
+                <option value="">All metros</option>
+                <option value="portland">Portland</option>
+                <option value="bay_area">Bay Area</option>
+                <option value="seattle">Seattle</option>
+                <option value="los_angeles">Los Angeles</option>
+                <option value="san_diego">San Diego</option>
+                <option value="sacramento">Sacramento</option>
+              </select></label>
+            <label class="dir-sel"><span>City</span><select name="city" id="city">
+                <option value="">All cities</option>
+              </select></label>
+            <button class="btn" type="submit">Show venues</button>
+          </form>
+          <ul class="chips metro-chips">
+            <li><a href="/metros/portland">Portland</a></li>
+            <li><a href="/metros/bay-area">Bay Area</a></li>
+            <li><a href="/metros/seattle">Seattle</a></li>
+            <li><a href="/metros/los-angeles">Los Angeles</a></li>
+            <li><a href="/metros/san-diego">San Diego</a></li>
+            <li><a href="/metros/sacramento">Sacramento</a></li>
+          </ul>
         </div>
-        <form class="filters" id="filters" action="/venues" method="get">
-          <label
-            >Metro
-            <select name="metro">
-              <option value="">All metros</option>
-              <option value="portland">Portland</option>
-              <option value="bay_area">Bay Area</option>
-              <option value="seattle">Seattle</option>
-              <option value="los_angeles">Los Angeles</option>
-              <option value="san_diego">San Diego</option>
-              <option value="sacramento">Sacramento</option>
-            </select>
-          </label>
-          <label
-            >City
-            <select name="city" id="city">
-              <option value="">All cities</option>
-            </select>
-          </label>
-          <label
-            >Search
-            <input name="q" maxlength="80" placeholder="Name or neighborhood" />
-          </label>
-          <button class="primary" type="submit">Show venues</button>
-        </form>
-        <p id="count" role="status"></p>
+      </section>
+      <div class="wrap dir-body">
+        <p class="count" id="count" role="status"></p>
         <div id="results">Loading listings…</div>
         <noscript>
-          <p>
-            Filtering uses JavaScript. Open a metro page above to see every
-            listing in that area.
-          </p>
+          <p>Filtering uses JavaScript. Open a metro page above to see every listing in that area.</p>
         </noscript>
+        <div class="dir-cta">
+          <div><h2>Too many to call?</h2><p>Post your party once. Verified venues that fit your group send you offers. Compare quotes from local venues — free.</p></div>
+          <a class="btn" href="/#brief">Post your party (free)</a>
+        </div>
+        <p class="hub-links"><a href="/occasions">Browse occasion guides</a> · <a href="/cities">Browse city guides</a></p>
       </div>
     </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <strong>Party Venue Finder</strong>
-        <a href="/">Home</a>
-        <a href="/cities">Cities</a>
-        <a href="/occasions">Occasions</a>
-        <a href="/for-venues">For venues</a>
-      </div>
-    </footer>
+<!--shell:footer-->
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p></div>
+<div class="foot-cols"><div><h2>Occasions</h2><ul><li><a href="/occasions#birthday">Birthday parties</a></li><li><a href="/occasions#team-offsite">Team offsites</a></li><li><a href="/occasions#holiday">Holiday parties</a></li><li><a href="/occasions#rehearsal">Rehearsal dinners</a></li><li><a href="/occasions#shower">Baby and bridal showers</a></li><li><a href="/occasions#private-dining">Private dining</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/cities/los-angeles">Los Angeles</a></li><li><a href="/cities/san-francisco">San Francisco</a></li><li><a href="/cities/seattle">Seattle</a></li><li><a href="/cities/san-diego">San Diego</a></li><li><a href="/cities/portland">Portland</a></li><li><a href="/cities/sacramento">Sacramento</a></li></ul></div><div><h2>Browse</h2><ul><li><a href="/venues">All venues</a></li><li><a href="/occasions">All occasions</a></li><li><a href="/cities">All cities</a></li><li><a href="/pricing">Published prices</a></li><li><a href="/for-venues">For venues</a></li></ul></div></div>
+</div>
+<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="#main">Back to top ↑</a></div>
+</div>
+</footer>
+<!--/shell:footer-->
     <script src="/analytics.js" defer></script>
     <script src="/venues/directory.js" defer></script>
   </body>

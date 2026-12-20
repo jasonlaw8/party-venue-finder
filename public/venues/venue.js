@@ -9,6 +9,9 @@ let claimStarted = false;
 
 for (const link of document.querySelectorAll(".own-venue a, #claim a")) {
   link.addEventListener("click", () => {
+    const target = document.querySelector(link.getAttribute("href") || "");
+    const drawer = target?.closest("details");
+    if (drawer) drawer.open = true;
     const kind = link.dataset.kind;
     if (kind && form?.kind) form.kind.value = kind;
     if (link.getAttribute("href") === "#claim-form" && !claimStarted) {

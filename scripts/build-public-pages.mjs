@@ -14,7 +14,14 @@ import {
   renderPricingPage,
 } from "./lib/growth-html.mjs";
 import { assertPublicFilesClean } from "./lib/public-guard.mjs";
-import { catalogRecord, renderMetroPage, renderRobots, renderVenuePage } from "./lib/html.mjs";
+import {
+  catalogRecord,
+  renderMetroPage,
+  renderRobots,
+  renderVenuePage,
+  shellFooter,
+  shellHeader,
+} from "./lib/html.mjs";
 import { cityHubs, indexLandings, mergeCityHubs, OCCASIONS, selectLandings } from "./lib/landings.mjs";
 import { INDEXNOW_KEY } from "./lib/indexnow-key.mjs";
 import {
@@ -153,6 +160,22 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(publicDir, "analytics.js"), renderAnalyticsJs(posthogConfig()));
 fs.writeFileSync(path.join(publicDir, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
 fs.writeFileSync(path.join(publicDir, "robots.txt"), renderRobots());
+
+// Hand-written pages share the generated header and footer between shell markers.
+for (const [file, active] of [
+  ["index.html", ""],
+  ["venues/index.html", "/venues"],
+]) {
+  const target = path.join(publicDir, file);
+  const html = fs
+    .readFileSync(target, "utf8")
+    .replace(
+      /<!--shell:header-->[\s\S]*?<!--\/shell:header-->/,
+      () => `<!--shell:header-->\n${shellHeader({ active })}\n<!--/shell:header-->`,
+    )
+    .replace(/<!--shell:footer-->[\s\S]*?<!--\/shell:footer-->/, () => `<!--shell:footer-->\n${shellFooter()}\n<!--/shell:footer-->`);
+  fs.writeFileSync(target, html);
+}
 const { staticEntries, metroEntries } = collectSitemapEntries({
   listings: seed.listings,
   pages,

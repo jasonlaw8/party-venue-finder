@@ -16,6 +16,7 @@ import {
   telHref,
 } from "./format.mjs";
 import { brandTitle, citySlug, clampDescription } from "./seo.mjs";
+import { capacityLabel, chipLinks, crumbs, icon, iconSprite, kindOf, priceLabel, stickyCta } from "./ui.mjs";
 
 const SOURCE_LABELS = {
   venue_site: "Venue website",
@@ -25,6 +26,72 @@ const SOURCE_LABELS = {
   partyslate_listing: "PartySlate listing",
   web_search: "Web search",
 };
+
+const NAV = [
+  ["/venues", "Venues"],
+  ["/occasions", "Occasions"],
+  ["/cities", "Cities"],
+  ["/pricing", "Pricing"],
+  ["/for-venues", "For venues"],
+];
+
+export function shellHeader({ active = "", ctaHref = "/#brief" } = {}) {
+  const links = NAV.map(
+    ([href, label]) => `<a href="${href}"${href === active ? ' aria-current="page"' : ""}>${label}</a>`,
+  ).join("");
+  return `${iconSprite()}
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
+<nav class="nav-links" aria-label="Main navigation">${links}</nav>
+<div class="nav-end">
+<a class="btn btn-sm nav-cta" href="${ctaHref}">Post your party</a>
+<details class="menu"><summary aria-label="Menu">${icon("menu", "i-open")}${icon("close", "i-close")}</summary>
+<div class="menu-panel"><nav aria-label="Mobile navigation">${links}</nav><a class="btn" href="${ctaHref}">Post your party (free)</a></div>
+</details>
+</div>
+</div>
+</header>`;
+}
+
+const FOOT_OCCASIONS = [
+  ["/occasions#birthday", "Birthday parties"],
+  ["/occasions#team-offsite", "Team offsites"],
+  ["/occasions#holiday", "Holiday parties"],
+  ["/occasions#rehearsal", "Rehearsal dinners"],
+  ["/occasions#shower", "Baby and bridal showers"],
+  ["/occasions#private-dining", "Private dining"],
+];
+const FOOT_CITIES = [
+  ["/cities/los-angeles", "Los Angeles"],
+  ["/cities/san-francisco", "San Francisco"],
+  ["/cities/seattle", "Seattle"],
+  ["/cities/san-diego", "San Diego"],
+  ["/cities/portland", "Portland"],
+  ["/cities/sacramento", "Sacramento"],
+];
+const FOOT_BROWSE = [
+  ["/venues", "All venues"],
+  ["/occasions", "All occasions"],
+  ["/cities", "All cities"],
+  ["/pricing", "Published prices"],
+  ["/for-venues", "For venues"],
+];
+
+export function shellFooter() {
+  const col = (title, items) =>
+    `<div><h2>${title}</h2><ul>${items.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}</ul></div>`;
+  return `<footer class="site-foot">
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p></div>
+<div class="foot-cols">${col("Occasions", FOOT_OCCASIONS)}${col("Cities", FOOT_CITIES)}${col("Browse", FOOT_BROWSE)}</div>
+</div>
+<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="#main">Back to top ↑</a></div>
+</div>
+</footer>`;
+}
 
 export function renderDocument({
   title,
@@ -37,6 +104,8 @@ export function renderDocument({
   robots = "index,follow",
   image = "/og-default.png",
   imageSized = true,
+  active = "",
+  sticky = "",
 }) {
   const ld = jsonLdText
     ? `<script type="application/ld+json">${jsonLdText}</script>`
@@ -45,11 +114,13 @@ export function renderDocument({
   const size = imageSized
     ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">`
     : "";
+  const ctaHref = main.includes('id="post-party"') ? "#post-party" : "/#brief";
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FBF7F1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -66,38 +137,17 @@ ${size}
 <meta name="robots" content="${esc(robots)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/venues.css">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
 ${ld}
 </head>
-<body${body}>
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-<div class="nav wrap">
-<a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
-<nav aria-label="Main navigation">
-<a href="/venues">Venues</a>
-<a href="/cities">Cities</a>
-<a href="/occasions">Occasions</a>
-<a href="/pricing">Pricing</a>
-<a href="/for-venues">For venues</a>
-</nav>
-</div>
-</header>
+<body${body}${sticky ? ' class="has-sticky"' : ""}>
+${shellHeader({ active, ctaHref })}
 <main id="main">
 ${main}
 </main>
-<footer>
-<div class="wrap footer-inner">
-<strong>Party Venue Finder</strong>
-<a href="/venues">Browse venues</a>
-<a href="/cities">Cities</a>
-<a href="/occasions">Occasions</a>
-<a href="/pricing">Pricing</a>
-<a href="/for-venues">For venues</a>
-<a href="#main">Back to top ↑</a>
-</div>
-</footer>
+${shellFooter()}
+${sticky}
 <script src="/analytics.js" defer></script>
 ${extra}
 </body>
@@ -109,6 +159,13 @@ function externalLink(url, label) {
   const href = safeUrl(url);
   if (!href) return "";
   return `<a href="${esc(href)}">${esc(label)}</a>`;
+}
+
+function publishedMaxText(listing) {
+  const values = [listing.max_capacity_any, listing.max_seated_capacity, listing.max_standing_capacity].filter(
+    (n) => n != null,
+  );
+  return values.length ? fmt(Math.max(...values)) : "";
 }
 
 function needsOsm(listing) {
@@ -134,6 +191,10 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const add = (label, html) => {
     if (html) facts.push(`<div><dt>${label}</dt><dd>${html}</dd></div>`);
   };
+  const links = [];
+  const addLink = (html, ico) => {
+    if (html) links.push(`<li>${icon(ico)}${html}</li>`);
+  };
   const address = [
     listing.address_line1,
     [listing.city, listing.region_code].filter(Boolean).join(", "),
@@ -145,30 +206,22 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   if (listing.neighborhood) add("Neighborhood", esc(listing.neighborhood));
   add("Metro", `<a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a>`);
   add("Category", esc(categoryLabel(listing.category)));
-  if (listing.phone) {
-    const tel = telHref(listing.phone);
-    add(
-      "Phone",
-      tel ? `<a href="${esc(tel)}">${esc(listing.phone)}</a>` : esc(listing.phone),
-    );
-  }
-  const email = safeEmail(listing.contact_email);
-  if (email) add("Email", `<a href="mailto:${esc(email)}">${esc(email)}</a>`);
-  else if (listing.contact_email) add("Email", esc(listing.contact_email));
-  const website = externalLink(listing.website_url, "Official website");
-  if (website) add("Website", website);
-  const inquiry = externalLink(listing.inquiry_url, "Inquiry form");
-  if (inquiry) add("Inquiry", inquiry);
-  const events = externalLink(listing.events_page_url, "Events page");
-  if (events) add("Events", events);
-  const gallery = externalLink(listing.gallery_url, "Photo gallery");
-  if (gallery) add("Gallery", gallery);
-  const map = externalLink(listing.google_maps_search_url, "Search on Google Maps");
-  if (map) add("Map", map);
   if (listing.hours_text) add("Hours", esc(listing.hours_text));
   if (listing.accessibility_notes) add("Accessibility", esc(listing.accessibility_notes));
   if (listing.age_policy) add("Age", esc(listing.age_policy));
   if (listing.age_text && listing.age_text.length <= 180) add("Age note", esc(listing.age_text));
+  addLink(externalLink(listing.website_url, "Official website"), "link");
+  addLink(externalLink(listing.inquiry_url, "Inquiry form"), "link");
+  addLink(externalLink(listing.events_page_url, "Events page"), "link");
+  addLink(externalLink(listing.gallery_url, "Photo gallery"), "camera");
+  if (listing.phone) {
+    const tel = telHref(listing.phone);
+    addLink(tel ? `<a href="${esc(tel)}">${esc(listing.phone)}</a>` : esc(listing.phone), "phone");
+  }
+  const email = safeEmail(listing.contact_email);
+  if (email) addLink(`<a href="mailto:${esc(email)}">${esc(email)}</a>`, "send");
+  else if (listing.contact_email) addLink(esc(listing.contact_email), "send");
+  addLink(externalLink(listing.google_maps_search_url, "Search on Google Maps"), "pin");
 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
@@ -191,20 +244,19 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
         : "Source page unavailable";
       if (!file.startsWith("https://")) {
         const fileLink = file ? `<a href="${esc(file)}">Open the image file</a>` : "";
-        return `<figure><figcaption>Photo published by ${esc(listing.name)}. ${fileLink} ${credit}</figcaption></figure>`;
+        return `<figure class="no-img"><figcaption>Photo published by ${esc(listing.name)}. ${fileLink} ${credit}</figcaption></figure>`;
       }
-      return `<figure><img src="${esc(file)}" alt="Photo ${index + 1} published by ${esc(listing.name)}" loading="lazy" referrerpolicy="no-referrer"><figcaption>Photo published by ${esc(listing.name)}. ${credit}</figcaption></figure>`;
+      return `<figure><img src="${esc(file)}" alt="Photo ${index + 1} published by ${esc(listing.name)}" loading="${index ? "lazy" : "eager"}" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('no-img');this.remove()"><figcaption>Photo published by ${esc(listing.name)}. ${credit}</figcaption></figure>`;
     })
     .join("");
   const spaceHtml = spaces
     .map((space) => {
-      const bits = [];
-      if (space.name_published) bits.push(esc(space.name));
-      else bits.push("Room name not published");
-      if (space.seated_capacity != null) bits.push(`seated ${fmt(space.seated_capacity)}`);
+      const name = space.name_published ? esc(space.name) : "Room name not published";
+      const nums = [];
+      if (space.seated_capacity != null) nums.push(`<span><strong>${fmt(space.seated_capacity)}</strong> seated</span>`);
       if (space.standing_capacity != null)
-        bits.push(`standing ${fmt(space.standing_capacity)}`);
-      if (space.max_capacity != null) bits.push(`up to ${fmt(space.max_capacity)}`);
+        nums.push(`<span><strong>${fmt(space.standing_capacity)}</strong> standing</span>`);
+      if (space.max_capacity != null) nums.push(`<span><strong>${fmt(space.max_capacity)}</strong> up to</span>`);
       const evidence = space.capacity_evidence
         ? `<q>${esc(space.capacity_evidence)}</q>`
         : "";
@@ -212,9 +264,9 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
         ? ""
         : externalLink(space.source_url, "Source");
       const note = spaceNote(space);
-      return `<li><p>${bits.join(" · ")}</p>${
-        note || evidence || source ? `<p>${esc(note)} ${evidence} ${source}</p>` : ""
-      }</li>`;
+      return `<li><div class="space-head"><span class="space-ico">${icon(kindOf(listing.category))}</span><p class="space-name">${name}</p>${
+        nums.length ? `<p class="space-nums">${nums.join("")}</p>` : ""
+      }</div>${note || evidence || source ? `<p class="space-note">${esc(note)} ${evidence} ${source}</p>` : ""}</li>`;
     })
     .join("");
   const sourceHtml = sources
@@ -225,24 +277,46 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
       return `<li>${esc(label)}${link ? `: ${link}` : ""}</li>`;
     })
     .join("");
+  const kind = kindOf(listing.category);
+  const place = [listing.neighborhood, listing.city].filter(Boolean).join(", ");
+  const crumbItems = [
+    { href: "/", label: "Home" },
+    { href: "/venues", label: "Venues" },
+  ];
+  if (metroLabel(listing.metro) !== listing.city) {
+    crumbItems.push({ href: `/metros/${metroSlug(listing.metro)}`, label: metroLabel(listing.metro) });
+  }
+  if (cityHub) crumbItems.push({ href: cityHub.href, label: listing.city });
+  else if (listing.city) crumbItems.push({ label: listing.city });
+  crumbItems.push({ label: listing.name });
+  const gallery = photos
+    ? `<div class="gallery-wrap wrap"><div class="gallery" tabindex="0" aria-label="Photos from the venue’s site">${photos}</div></div>`
+    : `<div class="wrap"><div class="no-photos t-${kind}">${icon(kind)}<span>No photos on this listing yet.${
+        safeUrl(listing.gallery_url) ? ` <a href="${esc(safeUrl(listing.gallery_url))}">See photos on the venue’s site</a>` : ""
+      }</span></div></div>`;
+  const price = priceLabel(listing);
 
-  const main = `<article class="wrap venue-detail" data-listing="${esc(listing.id)}">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a>${
-    cityHub
-      ? ` <span aria-hidden="true">/</span> <a href="${esc(cityHub.href)}">${esc(listing.city)}</a>`
-      : listing.city
-        ? ` <span aria-hidden="true">/</span> <span>${esc(listing.city)}</span>`
-        : ""
-  } <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
+  const main = `<article class="venue-detail" data-listing="${esc(listing.id)}">
+<div class="wrap">${crumbs(crumbItems)}</div>
+<header class="wrap v-head">
+<p class="pill t-${kind}">${icon(kind)}${esc(categoryLabel(listing.category))}</p>
 <h1>${esc(listing.name)}</h1>
+<p class="v-meta">${place ? `<span>${icon("pin")}${esc(place)}</span>` : ""}<span>${icon("users")}${esc(capacityLabel(listing))}</span>${
+    price ? `<span>${icon("dollar")}${esc(price)}</span>` : ""
+  }</p>
 ${renderPostPartyCta()}
-<p class="summary">${esc(listing.summary || "")}</p>
+</header>
+${photos ? `<section class="photos" aria-labelledby="photos-h"><h2 id="photos-h" class="wrap sr-only">Photos from the venue’s site</h2>${gallery}</section>` : gallery}
+<div class="wrap layout">
+<div class="main-col">
+${listing.summary ? `<p class="summary">${esc(listing.summary)}</p>` : ""}
 <p class="note">Reference listing for a party of 8–40. Availability is not confirmed. Compare quotes from local venues — free.</p>
-${facts.length ? `<dl class="facts">${facts.join("")}</dl>` : ""}
-${capacity ? `<section><h2>Capacity</h2>${capacity}</section>` : ""}
+${facts.length ? `<section><h2>At a glance</h2><dl class="facts">${facts.join("")}</dl></section>` : ""}
+${links.length ? `<section><h2>Contact and links</h2><ul class="link-list">${links.join("")}</ul></section>` : ""}
+${capacity ? `<section class="card-sec"><h2>Capacity</h2>${capacity}</section>` : ""}
 ${
   prices
-    ? `<section><h2>Pricing</h2><ul>${prices}</ul><p>Pricing text as published by the venue, checked ${esc(listing.date_checked)}.</p></section>`
+    ? `<section class="card-sec"><h2>Pricing</h2><ul class="price-list">${prices}</ul><p class="note">Pricing text as published by the venue, checked ${esc(listing.date_checked)}.</p></section>`
     : ""
 }
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
@@ -251,19 +325,9 @@ ${
     ? `<section><h2>Spaces</h2><ul class="spaces">${spaceHtml}</ul></section>`
     : ""
 }
-${photos ? `<section><h2>Photos from the venue’s site</h2><div class="photo-grid">${photos}</div></section>` : ""}
-${sourceHtml ? `<section><h2>Sources</h2><ul class="sources">${sourceHtml}</ul></section>` : ""}
-${
-  needsOsm(listing)
-    ? `<p class="note">Some address, neighborhood, hours, or map coordinates come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors and Nominatim, under the Open Database License.</p>`
-    : ""
-}
-<p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
 ${
   (context.guides || []).length
-    ? `<section><h2>Related guides in ${esc(listing.city)}</h2>${`<ul class="tags">${(context.guides || [])
-        .map((guide) => `<li><a href="${esc(guide.href)}">${esc(guide.label)}</a></li>`)
-        .join("")}</ul>`}</section>`
+    ? `<section><h2>Related guides in ${esc(listing.city)}</h2>${chipLinks((context.guides || []).map((guide) => ({ href: guide.href, label: guide.label })))}</section>`
     : ""
 }
 ${
@@ -271,19 +335,30 @@ ${
     ? `<section><h2>Related venues</h2><ul class="related">${(context.related || [])
         .map(
           (item) =>
-            `<li><a href="/venues/${esc(item.id)}">${esc(item.name)}</a> <span>${esc(
+            `<li><a href="/venues/${esc(item.id)}"><strong>${esc(item.name)}</strong> <span>${esc(
               [item.neighborhood, item.city].filter(Boolean).join(", "),
-            )}</span></li>`,
+            )}</span></a></li>`,
         )
         .join("")}</ul></section>`
     : ""
 }
+${sourceHtml ? `<details class="sources-box"><summary>Sources</summary><ul class="sources">${sourceHtml}</ul></details>` : ""}
+${
+  needsOsm(listing)
+    ? `<p class="note">Some address, neighborhood, hours, or map coordinates come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors and Nominatim, under the Open Database License.</p>`
+    : ""
+}
+<p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
 ${renderClaimSection(listing)}
+</div>
+<aside class="side">
 ${renderPartyForm({
   occasion: defaultPartyOption(listing),
   city: listing.city,
   listingId: listing.id,
 })}
+</aside>
+</div>
 </article>`;
 
   const photo = images.find((image) => safeUrl(image.image_url).startsWith("https://"));
@@ -303,6 +378,11 @@ ${renderPartyForm({
     image: photo ? safeUrl(photo.image_url) : "/og-default.png",
     imageSized: !photo,
     body: ` data-page="venue" data-venue-id="${esc(listing.id)}" data-city="${esc(listing.city)}"`,
+    active: "/venues",
+    sticky: stickyCta(
+      publishedMaxText(listing) ? `Planning for up to ${publishedMaxText(listing)}?` : "Planning a party here?",
+      "Post once · verified venues send offers",
+    ),
     extra: `<script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
   });
@@ -371,31 +451,31 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
       },
     ],
   }).replaceAll("<", "\\u003c");
-  const main = `<div class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/venues">Venues</a> <span aria-hidden="true">/</span> <span>${esc(label)}</span></nav>
+  const main = `<section class="page-hero"><div class="wrap">
+${crumbs([{ href: "/", label: "Home" }, { href: "/venues", label: "Venues" }, { label }])}
 <h1>Event venues in ${esc(label)}</h1>
+<p class="lede">${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
 ${renderPostPartyCta()}
-<p>${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
-<p>Cities include ${esc(top.join(", "))}.</p>
-<p><a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a> · <a href="/cities">City guides</a> · <a href="/occasions">Occasion guides</a></p>
+</div></section>
+<div class="wrap layout">
+<div class="main-col">
+<p>Cities include ${esc(top.join(", "))}. <a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a> · <a href="/cities">City guides</a> · <a href="/occasions">Occasion guides</a></p>
 ${
   cityLinks.length
-    ? `<h2>Cities</h2><ul class="tags">${cityLinks
-        .map(
-          (city) =>
-            `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)}</a></li>`,
-        )
-        .join("")}</ul>`
+    ? `<section><h2>Cities</h2>${chipLinks(cityLinks.map((city) => ({ href: `/cities/${city.slug}`, label: city.name })))}</section>`
     : ""
 }
-<ul class="metro-list">${items}</ul>
-${renderPartyForm()}
+<section><h2>All ${esc(fmt(listings.length))} listings</h2><ul class="metro-list cols">${items}</ul></section>
+</div>
+<aside class="side">${renderPartyForm()}</aside>
 </div>`;
   return renderDocument({
     title: brandTitle(`${label} party venues for 8–40 guests`),
     description: clampDescription(description),
     canonical,
     jsonLdText,
+    active: "/venues",
+    sticky: stickyCta(`Planning a party in ${label}?`),
     extra: `<script src="/party.js" defer></script>`,
     main,
   });

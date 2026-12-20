@@ -10,6 +10,21 @@ import { MAX_PLAUSIBLE, MIN_PLAUSIBLE, money } from "./prices.mjs";
 import { renderDocument } from "./html.mjs";
 import { renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import {
+  OCCASION_IMAGES,
+  TYPE_GROUPS,
+  bars,
+  chipLinks,
+  crumbs,
+  firstSentence,
+  icon,
+  kindOf,
+  priceLabel,
+  publishedMax,
+  statTiles,
+  stickyCta,
+  venueCard,
+} from "./ui.mjs";
+import {
   cityHubs,
   mergeCityHubs,
   metroName,
@@ -25,35 +40,119 @@ function json(data) {
 }
 
 function pills(links) {
-  if (!links.length) return "";
-  return `<ul class="tags">${links
-    .map((link) => `<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`)
-    .join("")}</ul>`;
+  return chipLinks(links);
+}
+
+function rankVenues(venues) {
+  const score = (venue) => (publishedMax(venue) != null ? 2 : 0) + (priceLabel(venue) ? 1 : 0);
+  return venues
+    .map((venue, index) => ({ venue, index }))
+    .sort((a, b) => score(b.venue) - score(a.venue) || a.index - b.index)
+    .map((row) => row.venue);
 }
 
 function venueGrid(venues) {
-  return `<ul class="landing-grid">${venues
-    .map((venue) => {
-      const place = [venue.neighborhood, venue.city].filter(Boolean).join(" · ");
-      const capacity =
-        venue.max_capacity_any != null ||
-        venue.max_seated_capacity != null ||
-        venue.max_standing_capacity != null
-          ? `Up to ${fmt(
-              Math.max(
-                ...[
-                  venue.max_capacity_any,
-                  venue.max_seated_capacity,
-                  venue.max_standing_capacity,
-                ].filter((n) => n != null),
-              ),
-            )} guests published`
-          : venue.listing_max_capacity != null
-            ? "Guest count not verified"
-            : "Capacity not published";
-      return `<li><a href="/venues/${esc(venue.id)}"><strong>${esc(venue.name)}</strong><span>${esc(place)}</span><span>${esc(capacity)}</span></a></li>`;
-    })
-    .join("")}</ul>`;
+  return `<ul class="vlist">${venues.map(venueCard).join("")}</ul>`;
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  if (!sorted.length) return null;
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+function guideTiles(venues, facts, countLabel) {
+  const caps = venues.map(publishedMax).filter((n) => n != null);
+  const top = facts.neighborhoodRows?.[0];
+  return statTiles([
+    { value: fmt(venues.length), label: countLabel },
+    caps.length
+      ? { value: `${fmt(median(caps))} guests`, label: `median published capacity (${fmt(caps.length)} venues publish one)` }
+      : null,
+    facts.priceSummary?.range
+      ? {
+          value: `${money(facts.priceSummary.q1)}–${money(facts.priceSummary.q3)}`,
+          label: "middle half of published amounts, not quotes",
+        }
+      : null,
+    top ? { value: top[0], label: `most-named neighborhood (${fmt(top[1])} venues)` } : null,
+  ]);
+}
+
+// Venue list with type, size and pricing filters. The full list stays in the HTML for crawlers;
+// guide.js shows the filters and pages through it 24 cards at a time.
+function filterableList(venues, heading) {
+  const ranked = rankVenues(venues);
+  const kinds = new Map();
+  for (const venue of ranked) {
+    const kind = kindOf(venue.category);
+    kinds.set(kind, (kinds.get(kind) || 0) + 1);
+  }
+  const typeChips = [...kinds.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([kind, count]) => `<button type="button" class="chip" data-kind="${kind}">${esc(TYPE_GROUPS[kind])} <span class="n">${fmt(count)}</span></button>`)
+    .join("");
+  const hasCaps = ranked.some((venue) => publishedMax(venue) != null);
+  const hasPrices = ranked.some((venue) => priceLabel(venue));
+  return `<section id="venues" class="results" aria-labelledby="venues-h">
+<h2 id="venues-h">${esc(heading)}</h2>
+<div class="filters-bar" id="guide-filters" hidden>
+<div class="chip-row" role="group" aria-label="Venue type"><button type="button" class="chip on" data-kind="" aria-pressed="true">All <span class="n">${fmt(ranked.length)}</span></button>${kinds.size > 1 ? typeChips : ""}</div>
+${
+  hasCaps || hasPrices
+    ? `<div class="chip-row" role="group" aria-label="Group size and pricing">${
+        hasCaps
+          ? `<button type="button" class="chip" data-size="10">10+ guests</button><button type="button" class="chip" data-size="20">20+ guests</button><button type="button" class="chip" data-size="40">40+ guests</button>`
+          : ""
+      }${hasPrices ? `<button type="button" class="chip" data-price="1">${icon("dollar")}Publishes pricing</button>` : ""}</div>`
+    : ""
+}
+</div>
+<p class="count" id="guide-count" role="status"></p>
+<ul class="vlist" id="guide-list">${ranked.map(venueCard).join("")}</ul>
+<div class="more-row"><button type="button" class="btn btn-line" id="guide-more" hidden>Show more venues</button></div>
+</section>`;
+}
+
+function guideExtras(facts, city) {
+  const blocks = [];
+  if (facts.neighborhoodRows?.length) {
+    blocks.push(`<div><h3>Neighborhoods</h3><ul class="chips static">${facts.neighborhoodRows
+      .map(([name, count]) => `<li><span>${esc(name)} <span class="n">${fmt(count)}</span></span></li>`)
+      .join("")}</ul></div>`);
+  }
+  if (facts.typeRows?.length) {
+    blocks.push(`<div><h3>Venue mix</h3>${bars(facts.typeRows.map(([id, count]) => ({ label: categoryLabel(id), count })))}</div>`);
+  }
+  if (facts.published?.length) {
+    blocks.push(`<div><h3>Published capacity</h3>${bars(facts.tiers.map((tier) => ({ label: tier.label, count: tier.count })))}<p class="note">Counts use the largest capacity each venue published. A larger room can still host 8–40 guests when a smaller space is available.</p></div>`);
+  }
+  if (!blocks.length) return "";
+  return `<section class="local" aria-labelledby="local-h"><h2 id="local-h">Where to look in ${esc(city)}</h2><div class="local-grid">${blocks.join("")}</div></section>`;
+}
+
+function aboutHtml(intro, planning = []) {
+  return `<section class="about" aria-labelledby="about-h"><h2 id="about-h">About these listings</h2><p>${esc(intro)}</p>${planning
+    .map((line) => `<p>${esc(line)}</p>`)
+    .join("")}</section>`;
+}
+
+function trustRow() {
+  return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Amounts mix per-person prices, room fees and minimums.</span></li><li>${icon("shield")}<span><strong>Verified venues only.</strong> A brief goes only to verified venues.</span></li></ul>`;
+}
+
+function hero({ crumbItems, h1, lede, image, extra = "" }) {
+  return `<section class="page-hero${image ? " has-img" : ""}"><div class="wrap hero-grid">
+<div class="hero-text">${crumbs(crumbItems)}
+<h1>${esc(h1)}</h1>
+${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
+${renderPostPartyCta()}
+${extra}
+</div>
+${image ? `<img class="hero-img" src="${esc(image)}" alt="" width="700" height="440" fetchpriority="high">` : ""}
+</div></section>`;
 }
 
 function faqHtml(faqs) {
@@ -63,30 +162,6 @@ function faqHtml(faqs) {
         `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`,
     )
     .join("")}</section>`;
-}
-
-function localGuideHtml(facts, city) {
-  const neighborhoods = facts.neighborhoodRows?.length
-    ? `<section><h2>Neighborhoods in ${esc(city)}</h2><ul class="metro-list">${facts.neighborhoodRows
-        .map(([name, count]) => `<li>${esc(name)} <span>${fmt(count)} venue${count === 1 ? "" : "s"}</span></li>`)
-        .join("")}</ul></section>`
-    : "";
-  const tiers = facts.published?.length
-    ? `<section><h2>Published capacity for 8–40 guest parties</h2><ul class="metro-list">${facts.tiers
-        .map((tier) => `<li>${esc(tier.label)} <span>${fmt(tier.count)} venue${tier.count === 1 ? "" : "s"}</span></li>`)
-        .join("")}</ul><p>These counts use the largest capacity each venue published. A larger room can still host 8–40 guests when a smaller space is available.</p></section>`
-    : "";
-  const mix = facts.typeRows?.length
-    ? `<section><h2>Venue mix</h2><ul class="metro-list">${facts.typeRows
-        .map(([id, count]) => `<li>${esc(categoryLabel(id))} <span>${fmt(count)}</span></li>`)
-        .join("")}</ul></section>`
-    : "";
-  const planning = facts.planning?.length
-    ? `<section><h2>Planning notes from these listings</h2>${facts.planning
-        .map((line) => `<p>${esc(line)}</p>`)
-        .join("")}</section>`
-    : "";
-  return `${neighborhoods}${tiers}${mix}${planning}`;
 }
 
 function relatedHtml(title, links) {
@@ -145,37 +220,51 @@ export function renderLandingPage(page, index, related = {}) {
       })),
     },
   ]);
-  const main = `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/occasions">Occasions</a> <span aria-hidden="true">/</span> <a href="/occasions#${esc(page.occasion.id)}">${esc(page.occasion.label)}</a> <span aria-hidden="true">/</span> <span>${esc(page.city.name)}</span></nav>
-<h1>${esc(copy.h1)}</h1>
-${renderPostPartyCta()}
-<p>${esc(copy.intro)}</p>
-<p><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a></p>
-${localGuideHtml(copy, page.city.name)}
-<h2>${esc(fmt(page.venues.length))} matching venues</h2>
-${venueGrid(page.venues)}
+  const main = `${hero({
+    crumbItems: [
+      { href: "/", label: "Home" },
+      { href: "/occasions", label: "Occasions" },
+      { href: `/occasions#${page.occasion.id}`, label: page.occasion.label },
+      { label: page.city.name },
+    ],
+    h1: copy.h1,
+    lede: `${firstSentence(copy.intro)} Compare what each one publishes, then post your party once.`,
+    image: OCCASION_IMAGES[page.occasion.id],
+  })}
+<div class="wrap layout">
+<div class="main-col">
+<section aria-label="At a glance">${guideTiles(page.venues, copy, `venues name ${page.occasion.label.toLowerCase()} or a related event`)}</section>
+${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
+${trustRow()}
+${guideExtras(copy, page.city.name)}
 ${relatedHtml(
   `Other occasions in ${page.city.name}`,
-  siblings.map((item) => ({ href: item.path, label: item.occasion.label })),
+  siblings.map((item) => ({ href: item.path, label: item.occasion.label, count: item.venues.length })),
 )}
 ${relatedHtml(`More ${page.city.name} venue types`, cityLinks)}
 ${relatedHtml(
   `${page.occasion.label} in nearby cities`,
   nearby.map((item) => ({
     href: item.path,
-    label: `${item.city.name} (${fmt(item.venues.length)})`,
+    label: item.city.name,
+    count: item.venues.length,
   })),
 )}
+<p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a></p>
+${aboutHtml(copy.intro, copy.planning)}
 ${faqHtml(copy.faqs)}
-${renderPartyForm({ occasion: page.occasion.formValue, city: page.city.name })}
-</article>`;
+</div>
+<aside class="side">${renderPartyForm({ occasion: page.occasion.formValue, city: page.city.name })}</aside>
+</div>`;
   return renderDocument({
     title: brandTitle(`${copy.h1} for 8–40 guests`),
     description: clampDescription(copy.description),
     canonical,
     jsonLdText: ld,
     body: ` data-page="occasion_city" data-occasion="${esc(page.occasion.formValue)}" data-city="${esc(page.city.name)}"`,
-    extra: `<script src="/party.js" defer></script>`,
+    active: "/occasions",
+    sticky: stickyCta(`Planning a ${page.occasion.formValue.toLowerCase()} in ${page.city.name}?`),
+    extra: `<script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
   });
@@ -187,25 +276,42 @@ export function renderOccasionsHub(pages) {
     const rows = pages.filter((page) => page.occasion.id === occasion.id);
     return { occasion, rows };
   }).filter((group) => group.rows.length);
-  const main = `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Occasions</span></nav>
-<h1>Party venues by occasion</h1>
-${renderPostPartyCta()}
-<p>Guides for West Coast cities where at least six venues name the occasion, or, for private dining, publish a dining category and an events page. Compare quotes from local venues — free. Availability is not confirmed.</p>
+  const main = `${hero({
+    crumbItems: [{ href: "/", label: "Home" }, { label: "Occasions" }],
+    h1: "Party venues by occasion",
+    lede: "Guides for West Coast cities where at least six venues name the occasion, or, for private dining, publish a dining category and an events page. Compare quotes from local venues — free. Availability is not confirmed.",
+  })}
+<nav class="jump wrap" aria-label="Occasions">${chipLinks(groups.map((group) => ({ href: `#${group.occasion.id}`, label: group.occasion.label, count: group.rows.length })))}</nav>
+<div class="wrap layout">
+<div class="main-col">
 ${groups
   .map((group) => {
-    const cities = group.rows
-      .map(
-        (page) =>
-          `<li><a href="${esc(page.path)}">${esc(page.city.name)}</a> <span>${fmt(page.venues.length)}</span></li>`,
-      )
+    const byMetro = new Map();
+    for (const page of group.rows) {
+      if (!byMetro.has(page.city.metro)) byMetro.set(page.city.metro, []);
+      byMetro.get(page.city.metro).push(page);
+    }
+    const metros = [...byMetro.entries()]
+      .map(([metro, rows]) => {
+        const sorted = rows.slice().sort((a, b) => b.venues.length - a.venues.length || a.city.name.localeCompare(b.city.name));
+        const chip = (page) =>
+          `<li><a href="${esc(page.path)}">${esc(page.city.name)} <span class="n">${fmt(page.venues.length)}</span></a></li>`;
+        const top = sorted.slice(0, 8).map(chip).join("");
+        const rest = sorted.slice(8);
+        return `<div class="metro-group"><h3>${esc(metroLabel(metro))}</h3><ul class="chips">${top}</ul>${
+          rest.length
+            ? `<details class="more-cities"><summary>${fmt(rest.length)} more ${esc(metroLabel(metro))} cities</summary><ul class="chips">${rest.map(chip).join("")}</ul></details>`
+            : ""
+        }</div>`;
+      })
       .join("");
-    return `<section id="${esc(group.occasion.id)}"><h2>${esc(group.occasion.label)}</h2><ul class="metro-list">${cities}</ul></section>`;
+    return `<section id="${esc(group.occasion.id)}" class="occ-block"><div class="occ-head"><img src="${esc(OCCASION_IMAGES[group.occasion.id] || "/venue-room.webp")}" alt="" width="700" height="440" loading="lazy"><div><h2>${esc(group.occasion.label)}</h2><p>${fmt(group.rows.length)} city guide${group.rows.length === 1 ? "" : "s"}</p></div></div>${metros}</section>`;
   })
   .join("")}
-<p><a href="/cities">Browse by city</a></p>
-${renderPartyForm()}
-</article>`;
+<p class="hub-links"><a href="/cities">Browse by city</a></p>
+</div>
+<aside class="side">${renderPartyForm()}</aside>
+</div>`;
   const ld = graphLd([
     {
       "@type": "BreadcrumbList",
@@ -233,6 +339,8 @@ ${renderPartyForm()}
     ),
     canonical,
     jsonLdText: ld,
+    active: "/occasions",
+    sticky: stickyCta("Planning a party?"),
     extra: `<script src="/party.js" defer></script>`,
     main,
   });
@@ -246,31 +354,36 @@ export function renderCitiesHub(pages, extraHubs = []) {
     if (!byMetro.has(hub.metro)) byMetro.set(hub.metro, []);
     byMetro.get(hub.metro).push(hub);
   }
-  const main = `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Cities</span></nav>
-<h1>Party venues by city</h1>
-${renderPostPartyCta()}
-<p>City guides for West Coast parties of 8–40 guests. Bay Area cities are listed first. Compare quotes from local venues — free.</p>
+  const main = `${hero({
+    crumbItems: [{ href: "/", label: "Home" }, { label: "Cities" }],
+    h1: "Party venues by city",
+    lede: "City guides for West Coast parties of 8–40 guests. Bay Area cities are listed first. Compare quotes from local venues — free.",
+  })}
+<div class="wrap layout">
+<div class="main-col">
 ${[...byMetro.entries()]
-  .map(([metro, cities]) => {
-    const links = cities
-      .map(
-        (city) =>
-          `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)}</a> <span>${fmt(city.pages.length)} occasion${city.pages.length === 1 ? "" : "s"}</span></li>`,
-      )
-      .join("");
-    return `<section><h2>${esc(metroLabel(metro))}</h2><ul class="metro-list">${links}</ul></section>`;
-  })
+  .map(
+    ([metro, cities]) =>
+      `<section class="metro-group card-sec"><h2>${esc(metroLabel(metro))}</h2><ul class="chips">${cities
+        .map(
+          (city) =>
+            `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)} <span class="n">${fmt(city.pages.length)} guide${city.pages.length === 1 ? "" : "s"}</span></a></li>`,
+        )
+        .join("")}</ul></section>`,
+  )
   .join("")}
-<p><a href="/occasions">Browse by occasion</a></p>
-${renderPartyForm()}
-</article>`;
+<p class="hub-links"><a href="/occasions">Browse by occasion</a></p>
+</div>
+<aside class="side">${renderPartyForm()}</aside>
+</div>`;
   return renderDocument({
     title: brandTitle("West Coast party venues by city"),
     description: clampDescription(
       "City guides for party venues in San Francisco, Los Angeles, Seattle, Portland, San Diego, and Sacramento. Compare quotes from local venues — free.",
     ),
     canonical,
+    active: "/cities",
+    sticky: stickyCta("Planning a party?"),
     jsonLdText: graphLd([
       {
         "@type": "BreadcrumbList",
@@ -330,42 +443,59 @@ export function renderCityHub(hub, listings, related = {}) {
   const priceBit = facts.priceSummary?.range
     ? ` Typical published prices center near ${money(facts.priceSummary.median)}.`
     : "";
-  const featured = inCity
+  const featured = rankVenues(
+    inCity.slice().sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1)),
+  ).slice(0, 8);
+  const caps = inCity.map(publishedMax).filter((n) => n != null);
+  const occasionCards = hub.pages
     .slice()
-    .sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
-    .slice(0, 8);
-  const main = `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cities">Cities</a> <span aria-hidden="true">/</span> <span>${esc(hub.name)}</span></nav>
-<h1>Event venues in ${esc(hub.name)}</h1>
-${renderPostPartyCta()}
-<p>${esc(faqs[0].a)} Compare quotes from local venues — free. ${esc(metroName(hub.metro))} is the metro. Built for parties of 8–40 guests.</p>
+    .sort((a, b) => b.venues.length - a.venues.length)
+    .map(
+      (page) =>
+        `<li><a href="${esc(page.path)}"><img src="${esc(OCCASION_IMAGES[page.occasion.id] || "/venue-room.webp")}" alt="" width="700" height="440" loading="lazy"><span><strong>${esc(page.occasion.label)}</strong><span>${fmt(page.venues.length)} venues</span></span></a></li>`,
+    )
+    .join("");
+  const main = `${hero({
+    crumbItems: [{ href: "/", label: "Home" }, { href: "/cities", label: "Cities" }, { label: hub.name }],
+    h1: `Event venues in ${hub.name}`,
+    lede: `${faqs[0].a} ${metroName(hub.metro)} metro. Built for parties of 8–40 guests. Compare quotes from local venues — free.`,
+    image: "/venue-room.webp",
+  })}
+<div class="wrap layout">
+<div class="main-col">
+<section aria-label="At a glance">${statTiles([
+    { value: fmt(inCity.length), label: `venues listed in ${hub.name}` },
+    caps.length ? { value: `${fmt(median(caps))} guests`, label: "median published capacity" } : null,
+    caps.length ? { value: fmt(caps.filter((n) => n >= 20).length), label: "publish room for 20 or more" } : null,
+    facts.neighborhoodRows?.[0] ? { value: facts.neighborhoodRows[0][0], label: "most-named neighborhood" } : null,
+  ])}</section>
 ${
   hub.pages.length
-    ? `<h2>Occasion guides in ${esc(hub.name)}</h2><ul class="metro-list">${hub.pages
-        .map(
-          (page) =>
-            `<li><a href="${esc(page.path)}">${esc(page.occasion.label)}</a> <span>${fmt(page.venues.length)} venues</span></li>`,
-        )
-        .join("")}</ul>`
+    ? `<section aria-labelledby="occ-h"><h2 id="occ-h">Occasion guides in ${esc(hub.name)}</h2><ul class="occ-cards">${occasionCards}</ul></section>`
     : ""
 }
 ${relatedHtml(`Venue types and group sizes in ${hub.name}`, typeLinks)}
-${localGuideHtml(facts, hub.name)}
 ${
   featured.length
-    ? `<h2>Venues in ${esc(hub.name)}</h2>${venueGrid(featured)}<p><a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">See all ${esc(hub.name)} listings</a></p>`
+    ? `<section aria-labelledby="feat-h"><h2 id="feat-h">Venues in ${esc(hub.name)}</h2>${venueGrid(featured)}<p class="hub-links"><a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">See all ${esc(hub.name)} listings</a></p></section>`
     : ""
 }
-<p><a href="/metros/${esc(metroSlug(hub.metro))}">All ${esc(metroName(hub.metro))} listings</a> · <a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">Filter ${esc(hub.name)}</a> · <a href="/occasions">Occasion guides</a></p>
+${trustRow()}
+${guideExtras(facts, hub.name)}
+<p class="hub-links"><a href="/metros/${esc(metroSlug(hub.metro))}">All ${esc(metroName(hub.metro))} listings</a> · <a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">Filter ${esc(hub.name)}</a> · <a href="/occasions">Occasion guides</a></p>
+${facts.planning?.length ? aboutHtml(occasionLine, facts.planning) : ""}
 ${faqHtml(faqs)}
-${renderPartyForm({ city: hub.name })}
-</article>`;
+</div>
+<aside class="side">${renderPartyForm({ city: hub.name })}</aside>
+</div>`;
   return renderDocument({
     title: brandTitle(`${hub.name} party venues for 8–40 guests`),
     description: clampDescription(
       `${fmt(inCity.length)} party venues in ${hub.name} for groups of 8–40.${priceBit} Compare quotes from local venues — free.`,
     ),
     canonical,
+    active: "/cities",
+    sticky: stickyCta(`Planning a party in ${hub.name}?`),
     jsonLdText: graphLd([
       {
         "@type": "BreadcrumbList",
@@ -457,25 +587,35 @@ export function renderFactHub(page, related = {}) {
     page.spec.slug === "restaurant-private-rooms"
       ? " These are restaurant listings. A private room is confirmed only when the venue published one."
       : "";
-  const main = `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)}</a> <span aria-hidden="true">/</span> <span>${esc(page.spec.label)}</span></nav>
-<h1>${esc(page.h1)}</h1>
-${renderPostPartyCta()}
-<p>${esc(intro)}${esc(roomNote)}</p>
-${localGuideHtml(facts, page.city.name)}
-<h2>${esc(fmt(page.venues.length))} matching venues</h2>
-${venueGrid(page.venues)}
+  const main = `${hero({
+    crumbItems: [
+      { href: "/", label: "Home" },
+      { href: `/cities/${page.city.slug}`, label: page.city.name },
+      { label: page.spec.label },
+    ],
+    h1: page.h1,
+    lede: `${lead}${roomNote} Post your party once and compare quotes from local venues — free.`,
+  })}
+<div class="wrap layout">
+<div class="main-col">
+<section aria-label="At a glance">${guideTiles(page.venues, facts, `${page.spec.label.toLowerCase()} in this guide`)}</section>
+${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
+${trustRow()}
+${guideExtras(facts, page.city.name)}
 ${relatedHtml(`Related guides in ${page.city.name}`, siblingTypes)}
 ${relatedHtml(
   `${page.spec.label} in nearby cities`,
   nearby.map((item) => ({
     href: item.path,
-    label: `${item.city.name} (${fmt(item.venues.length)})`,
+    label: item.city.name,
+    count: item.venues.length,
   })),
 )}
+${aboutHtml(intro + roomNote, facts.planning)}
 ${faqHtml(faqs)}
-${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}
-</article>`;
+</div>
+<aside class="side">${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}</aside>
+</div>`;
   return renderDocument({
     title: brandTitle(`${page.h1} for 8–40 guests`),
     description: clampDescription(
@@ -512,7 +652,9 @@ ${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}
       },
     ]),
     body: ` data-page="occasion_city" data-occasion="${esc(page.spec.formValue)}" data-city="${esc(page.city.name)}"`,
-    extra: `<script src="/party.js" defer></script>`,
+    active: "/cities",
+    sticky: stickyCta(`Planning a party in ${page.city.name}?`),
+    extra: `<script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
   });
@@ -537,12 +679,36 @@ export function renderForVenuesPage() {
         ],
       },
     ]),
-    main: `<article class="wrap directory-page">
+    active: "/for-venues",
+    main: `<section class="page-hero"><div class="wrap hero-grid">
+<div class="hero-text">
+<p class="eyebrow">For restaurants, bars and event spaces</p>
 <h1>For venues and accounts</h1>
-<p>${esc(description)} Free for venues and organizers during launch.</p>
-<p><a href="/workspace/venues">Venue workspace</a> · <a href="/workspace/login">Log in</a> · <a href="/workspace/briefs">Your brief</a></p>
-<p><a href="/venues">Browse the public directory</a></p>
-</article>`,
+<p class="lede">${esc(description)} Free for venues and organizers during launch.</p>
+<div class="cta-bar"><a class="btn" href="/workspace/venues">Open the venue workspace ${icon("arrow")}</a><a class="btn btn-line" href="/workspace/login">Log in</a></div>
+</div>
+<div class="sample-brief" aria-label="Example party request">
+<p class="sample-top"><span class="badge">Example request</span><span>${icon("clock")}Reply by Friday</span></p>
+<p class="sample-title">Birthday dinner for 24</p>
+<ul><li>${icon("pin")}Portland, any neighborhood</li><li>${icon("users")}24 guests, evening</li><li>${icon("dollar")}About $1,500, host pays</li></ul>
+<p class="fine">Organizer contact details stay hidden until they choose an offer.</p>
+</div>
+</div></section>
+<div class="wrap">
+<section aria-labelledby="how-v"><h2 id="how-v">How it works for venues</h2>
+<ol class="steps">
+<li>${icon("search")}<strong>Find your listing</strong><span>Search the <a href="/venues">public directory</a> and open your venue page.</span></li>
+<li>${icon("shield")}<strong>Claim it</strong><span>Use “Own this venue?” on the page. A reviewer checks that you run it.</span></li>
+<li>${icon("send")}<strong>Get matching briefs</strong><span>Verified venues hear from organizers whose city, group size and occasion fit.</span></li>
+<li>${icon("compare")}<strong>Send a proposal</strong><span>Quote your room, minimums and terms. The organizer compares and chooses.</span></li>
+</ol>
+</section>
+<section class="cards-2">
+<div class="card-sec"><h2>Free during launch</h2><p>No monthly fee, no per-request fee and no proposal cap for venues or organizers.</p></div>
+<div class="card-sec"><h2>Many locations?</h2><p>Import venues in bulk with the <a href="/venue-import.openapi.json">venue import API</a>. Imports are saved as drafts until you publish them.</p></div>
+</section>
+<p class="hub-links"><a href="/workspace/venues">Venue workspace</a> · <a href="/workspace/login">Log in</a> · <a href="/workspace/briefs">Your brief</a> · <a href="/venues">Browse the public directory</a></p>
+</div>`,
   });
 }
 
@@ -607,19 +773,25 @@ export function renderPricingPage(listings) {
       },
     ]),
     extra: `<script src="/party.js" defer></script>`,
-    main: `<article class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Pricing</span></nav>
-<h1>Bay Area party venue pricing</h1>
-${renderPostPartyCta()}
-<p>${esc(methodology)}</p>
-<h2>By city</h2>
-${priceTable(cityRows, "city")}
-<h2>By occasion</h2>
-${priceTable(occasionRows, "occasion")}
+    active: "/pricing",
+    sticky: stickyCta("Want real quotes?", "Post once · verified venues send offers"),
+    main: `${hero({
+      crumbItems: [{ href: "/", label: "Home" }, { label: "Pricing" }],
+      h1: "Bay Area party venue pricing",
+      lede: "Published dollar amounts from Bay Area venue sites, grouped by city and occasion. They are planning ranges, not quotes.",
+    })}
+<div class="wrap layout">
+<div class="main-col">
+<section class="card-sec"><h2>By city</h2>
+${priceTable(cityRows, "city")}</section>
+<section class="card-sec"><h2>By occasion</h2>
+${priceTable(occasionRows, "occasion")}</section>
+<section class="about"><h2>How these numbers work</h2><p>${esc(methodology)}</p></section>
 ${faqHtml(faqs)}
-${renderPartyForm()}
-<p>Free for venues and organizers during launch. <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
-</article>`,
+<p class="hub-links">Free for venues and organizers during launch. <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
+</div>
+<aside class="side">${renderPartyForm()}</aside>
+</div>`,
   });
 }
 

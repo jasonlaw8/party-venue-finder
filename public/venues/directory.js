@@ -98,27 +98,39 @@ function pageHref(filters, offset) {
   return query ? `/venues?${query}` : "/venues";
 }
 
+function kindOf(category = "") {
+  if (category === "restaurant" || category === "cafe") return "dine";
+  if (category === "event_space") return "space";
+  if (category === "hotel_event_space") return "hotel";
+  if (category === "bar_pub") return "bar";
+  if (category === "brewery_taproom" || category === "distillery_cidery") return "brew";
+  if (category === "winery_wine_bar") return "wine";
+  if (category.startsWith("activity")) return "play";
+  return "space";
+}
+
+function shortCapacity(text) {
+  if (!text) return "Capacity not published";
+  const match = text.match(/^Up to ([\d,]+) guests/);
+  if (match) return `Up to ${match[1]} guests published`;
+  if (/^A listing shows/.test(text)) return "Guest count not verified";
+  return text;
+}
+
 function card(row) {
   const kind = row.kind || "listing";
   const href =
     kind === "operator"
       ? "/for-venues"
       : `/venues/${encodeURIComponent(row.id)}`;
-  const image = httpsUrl(row.image || row.image_url || "");
-  const place = [row.city, row.neighborhood].filter(Boolean).join(" · ");
+  const place = [row.neighborhood, row.city].filter(Boolean).join(" · ");
   const metro = METROS[row.metro] || "";
   const capacity = row.capacity_line || (row.kind ? apiCapacity(row) : catalogCapacity(row));
-  return `<article class="venue-card">${
-    image
-      ? `<a href="${esc(href)}"><img src="${esc(image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>`
-      : ""
-  }<h2><a href="${esc(href)}">${esc(row.name)}</a></h2><p>${esc(
+  const group = kindOf(row.category || "");
+  const type = row.category ? categoryLabel(row.category) : "Venue";
+  return `<li class="vc"><a href="${esc(href)}"><span class="vc-tile t-${group}"><svg class="ico" aria-hidden="true"><use href="#i-${group}"></use></svg><span class="vc-type">${esc(type)}</span></span><span class="vc-body"><strong class="vc-name">${esc(row.name)}</strong><span class="vc-place">${esc(
     [place, metro].filter(Boolean).join(" · "),
-  )}</p>${
-    row.category ? `<p>${esc(categoryLabel(row.category))}</p>` : ""
-  }${
-    row.summary ? `<p>${esc(row.summary)}</p>` : ""
-  }${capacity ? `<p>${esc(capacity)}</p>` : ""}</article>`;
+  )}</span><span class="vc-cap"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>${esc(shortCapacity(capacity))}</span></span></a></li>`;
 }
 
 function render(rows, total, filters) {
@@ -132,16 +144,16 @@ function render(rows, total, filters) {
   const pager = [];
   if (filters.offset > 0) {
     pager.push(
-      `<a href="${esc(pageHref(filters, Math.max(0, filters.offset - PAGE)))}">Previous</a>`,
+      `<a class="btn btn-line" href="${esc(pageHref(filters, Math.max(0, filters.offset - PAGE)))}">Previous</a>`,
     );
   }
   if (filters.offset + PAGE < total) {
     pager.push(
-      `<a href="${esc(pageHref(filters, filters.offset + PAGE))}">Next</a>`,
+      `<a class="btn btn-line" href="${esc(pageHref(filters, filters.offset + PAGE))}">Next</a>`,
     );
   }
   results.innerHTML =
-    `<div class="venue-grid">${rows.map(card).join("")}</div>` +
+    `<ul class="vlist">${rows.map(card).join("")}</ul>` +
     (pager.length ? `<p class="pager">${pager.join(" ")}</p>` : "");
 }
 

@@ -40,321 +40,197 @@
       }
     </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/fonts/dm-sans-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="/style.css" />
-    <link rel="stylesheet" href="/venues.css" />
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/home.css" />
     <script src="/analytics.js" defer></script>
     <script src="/brief.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="mast">
-      <div class="nav wrap">
-        <a class="brand" href="/" aria-label="Party Venue Finder home"
-          ><img src="/icon.svg" alt="" width="36" height="36" />Party Venue
-          Finder</a
-        >
-        <nav aria-label="Main navigation">
-          <a href="/venues">Venues</a
-          ><a href="/cities">Cities</a
-          ><a href="/occasions">Occasions</a
-          ><a href="/pricing">Pricing</a
-          ><a href="/for-venues" id="home-login">For venues</a>
-        </nav>
-      </div>
-    </header>
+<!--shell:header-->
+<svg class="sprite" aria-hidden="true" focusable="false"><defs><symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2.2 1.2-3.5 4-3.5 7.5V13H16"/></symbol><symbol id="i-space" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6M2.5 20h19"/></symbol><symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/></symbol><symbol id="i-brew" viewBox="0 0 24 24"><path d="M6 7h9v12.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 6 19.5z"/><path d="M15 10h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H15M6 7a2.5 2.5 0 0 1 2.5-3.5 3 3 0 0 1 5 0A2.5 2.5 0 0 1 15 7"/></symbol><symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 3h8l-.5 6a3.5 3.5 0 0 1-7 0z"/><path d="M12 12.5V20M8.5 20.5h7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-hotel" viewBox="0 0 24 24"><path d="M4 21V4h11v17M15 9h5v12M2.5 21h19"/><path d="M7.5 8h1M11 8h1M7.5 12h1M11 12h1M7.5 16h1M11 16h1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.7c1.8.8 3 2.6 3.5 5.3"/></symbol><symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5C16 6 14.3 5 12 5c-2.6 0-4.5 1.3-4.5 3.3 0 4.6 9 2.4 9 7 0 2-1.9 3.7-4.5 3.7-2.5 0-4.3-1.1-4.8-2.8"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.4-4.3-1.1-7.5-4.8-7.5-9.4V6z"/><path d="M8.8 12l2.2 2.2 4.3-4.4"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2"/><path d="M5.5 9h2.5M5.5 13h2.5M16 9h2.5M16 13h2.5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3.5 6.5M12 14.5l3.5 6.5"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="nav wrap">
+<a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
+<nav class="nav-links" aria-label="Main navigation"><a href="/venues">Venues</a><a href="/occasions">Occasions</a><a href="/cities">Cities</a><a href="/pricing">Pricing</a><a href="/for-venues">For venues</a></nav>
+<div class="nav-end">
+<a class="btn btn-sm nav-cta" href="/#brief">Post your party</a>
+<details class="menu"><summary aria-label="Menu"><svg class="ico i-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg><svg class="ico i-close" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></summary>
+<div class="menu-panel"><nav aria-label="Mobile navigation"><a href="/venues">Venues</a><a href="/occasions">Occasions</a><a href="/cities">Cities</a><a href="/pricing">Pricing</a><a href="/for-venues">For venues</a></nav><a class="btn" href="/#brief">Post your party (free)</a></div>
+</details>
+</div>
+</div>
+</header>
+<!--/shell:header-->
     <main id="main">
-      <section class="hero wrap" aria-labelledby="headline">
-        <div class="scene">
-          <img
-            class="hero-photo"
-            src="/venue-room.webp"
-            alt=""
-            width="1600"
-            height="760"
-            fetchpriority="high"
-          />
-          <div class="hero-copy">
-            <p class="pilot">
-              Portland, Bay Area, Seattle, Los Angeles, San Diego, Sacramento
-            </p>
-            <h1 id="headline">Let the venue<br />find you.</h1>
-            <p class="lede">
-              Group dinner, birthday party, or company outing for 8–40 guests?
-              Post once and compare quotes from local venues — free.
-            </p>
+      <section class="home-hero wrap" aria-labelledby="headline">
+        <div class="home-hero-text">
+          <p class="pill home-pill"><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Portland, Bay Area, Seattle, Los Angeles, San Diego, Sacramento</p>
+          <h1 id="headline">Let the venue <span class="mark">find you.</span></h1>
+          <p class="lede">Group dinner, birthday party, or company outing for 8–40 guests? Post once and compare quotes from local venues — free.</p>
+          <form class="start-card" id="start" aria-label="Start an event brief" action="#brief">
+            <label class="full">Occasion<select name="event">
+                <option value="">Select an event</option>
+                <option>Group dinner</option>
+                <option>Birthday or celebration</option>
+                <option>Company outing</option>
+                <option>Wedding-related event</option>
+                <option>Meeting or workshop</option>
+                <option>Other gathering</option>
+              </select></label>
+            <label>City<input name="city" maxlength="120" placeholder="City or area" autocomplete="address-level2" /></label>
+            <label>Guests<input name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="24" /></label>
+            <button type="submit" class="btn full">Post your party (free) <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <a class="start-alt full" href="/venues">or browse the venue directory</a>
+          </form>
+          <ul class="checks">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>Organizers never pay</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>Your details stay private</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>Only verified venues reply</li>
+          </ul>
+        </div>
+        <div class="home-collage" aria-hidden="true">
+          <img class="c-main" src="/venue-room.webp" alt="" width="1600" height="760" fetchpriority="high" />
+          <img class="c-side" src="/celebrations.webp" alt="" width="700" height="440" loading="lazy" />
+          <div class="c-brief">
+            <p class="c-top"><span class="eyebrow">Your brief</span><span class="badge">Draft</span></p>
+            <p class="c-title">Birthday dinner for 24</p>
+            <p><svg class="ico" aria-hidden="true"><use href="#i-pin"></use></svg>Portland, any neighborhood</p>
+            <p><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>A Saturday in June, evening</p>
+            <p><svg class="ico" aria-hidden="true"><use href="#i-dollar"></use></svg>About $1,500 total</p>
           </div>
         </div>
-        <form
-          class="start-bar"
-          id="start"
-          aria-label="Start an event brief"
-          action="#brief"
-        >
-          <label
-            >Occasion<select name="event" aria-label="Choose an occasion">
-              <option value="">Select an event</option>
-              <option>Group dinner</option>
-              <option>Birthday or celebration</option>
-              <option>Company outing</option>
-              <option>Wedding-related event</option>
-              <option>Meeting or workshop</option>
-              <option>Other gathering</option>
-            </select></label
-          >
-          <label
-            >Location<input
-              name="city"
-              aria-label="Starting location"
-              maxlength="120"
-              placeholder="City or area"
-          /></label>
-          <label
-            >Guests<input
-              name="guests"
-              aria-label="Starting guest count"
-              type="number"
-              min="1"
-              max="100000"
-              step="1"
-              inputmode="numeric"
-              placeholder="Group size"
-          /></label>
-          <button type="submit" class="primary">
-            Post your party (free) <span aria-hidden="true">→</span>
-          </button>
-        </form>
       </section>
-      <section
-        class="occasions wrap"
-        id="occasions"
-        aria-labelledby="occasion-title"
-      >
-        <h2 id="occasion-title">What are you planning?</h2>
-        <div class="cards">
-          <a class="occasion-card" href="#brief" data-occasion="Group dinner"
-            ><img
-              src="/dinner.webp"
-              alt=""
-              loading="lazy"
-              width="700"
-              height="440"
-            />
-            <div class="card-title">
-              <h3>Group dining</h3>
-              <span aria-hidden="true">→</span>
-            </div>
-            <p>Private rooms &amp; shared tables</p></a
-          ><a
-            class="occasion-card"
-            href="#brief"
-            data-occasion="Birthday or celebration"
-            ><img
-              src="/celebrations.webp"
-              alt=""
-              loading="lazy"
-              width="700"
-              height="440"
-            />
-            <div class="card-title">
-              <h3>Parties &amp; celebrations</h3>
-              <span aria-hidden="true">→</span>
-            </div>
-            <p>Birthdays, showers &amp; milestones</p></a
-          ><a class="occasion-card" href="#brief" data-occasion="Company outing"
-            ><img
-              src="/outings.webp"
-              alt=""
-              loading="lazy"
-              width="700"
-              height="440"
-            />
-            <div class="card-title">
-              <h3>Team outings</h3>
-              <span aria-hidden="true">→</span>
-            </div>
-            <p>Company socials &amp; group activities</p></a
-          ><a
-            class="occasion-card"
-            href="#brief"
-            data-occasion="Wedding-related event"
-            ><img
-              src="/weddings.webp"
-              alt=""
-              loading="lazy"
-              width="700"
-              height="440"
-            />
-            <div class="card-title">
-              <h3>Wedding events</h3>
-              <span aria-hidden="true">→</span>
-            </div>
-            <p>Rehearsal dinners &amp; receptions</p></a
-          >
+
+      <section class="home-sec wrap" id="occasions" aria-labelledby="occasion-title">
+        <div class="sec-head">
+          <div><p class="eyebrow">Occasions</p><h2 id="occasion-title">What are you planning?</h2></div>
+          <a class="btn btn-line btn-sm" href="/occasions">All occasion guides</a>
         </div>
-        <p class="guide-links">
-          <a href="/birthday-party-venues/oakland">Oakland birthday venues</a>
-          · <a href="/birthday-party-venues/los-angeles">Los Angeles birthday venues</a>
-          · <a href="/baby-bridal-shower-venues/san-jose">San Jose shower venues</a>
-          · <a href="/event-spaces/manhattan-beach">Manhattan Beach event spaces</a>
-          · <a href="/restaurant-private-rooms/los-altos">Los Altos restaurant rooms</a>
-          · <a href="/venues/sea-0142">Gibson Hall</a>
-          · <a href="/venues/pdx-0505">Departure</a>
-          · <a href="/occasions">All occasion guides</a>
-        </p>
-      </section>
-      <section class="hubs wrap" id="cities" aria-labelledby="city-title">
-        <h2 id="city-title">West Coast city guides</h2>
-        <p>
-          Start with a city hub, then open occasion, restaurant, and event-space
-          guides. Each hub uses listings from our venue directory.
-        </p>
-        <ul class="hub-list">
-          <li><a href="/cities/san-francisco">San Francisco</a></li>
-          <li><a href="/cities/los-angeles">Los Angeles</a></li>
-          <li><a href="/cities/san-diego">San Diego</a></li>
-          <li><a href="/cities/seattle">Seattle</a></li>
-          <li><a href="/cities/portland">Portland</a></li>
-          <li><a href="/cities/san-jose">San Jose</a></li>
-          <li><a href="/cities/oakland">Oakland</a></li>
-          <li><a href="/cities/sacramento">Sacramento</a></li>
-          <li><a href="/cities/manhattan-beach">Manhattan Beach</a></li>
-          <li><a href="/cities/los-altos">Los Altos</a></li>
-          <li><a href="/metros/bay-area">Bay Area</a></li>
-          <li><a href="/cities">All city guides</a></li>
+        <div class="occ-grid">
+          <a class="occasion-card" href="#brief" data-occasion="Group dinner"><img src="/dinner.webp" alt="" loading="lazy" width="700" height="440" /><span><strong>Group dining</strong><span>Private rooms &amp; shared tables</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="occasion-card" href="#brief" data-occasion="Birthday or celebration"><img src="/celebrations.webp" alt="" loading="lazy" width="700" height="440" /><span><strong>Parties &amp; celebrations</strong><span>Birthdays, showers &amp; milestones</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="occasion-card" href="#brief" data-occasion="Company outing"><img src="/outings.webp" alt="" loading="lazy" width="700" height="440" /><span><strong>Team outings</strong><span>Company socials &amp; group activities</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="occasion-card" href="#brief" data-occasion="Wedding-related event"><img src="/weddings.webp" alt="" loading="lazy" width="700" height="440" /><span><strong>Wedding events</strong><span>Rehearsal dinners &amp; receptions</span></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <h3 class="mini-h">Popular guides</h3>
+        <ul class="chips guide-links">
+          <li><a href="/birthday-party-venues/oakland">Oakland birthday venues</a></li>
+          <li><a href="/birthday-party-venues/los-angeles">Los Angeles birthday venues</a></li>
+          <li><a href="/baby-bridal-shower-venues/san-jose">San Jose shower venues</a></li>
+          <li><a href="/event-spaces/manhattan-beach">Manhattan Beach event spaces</a></li>
+          <li><a href="/restaurant-private-rooms/los-altos">Los Altos restaurant rooms</a></li>
+          <li><a href="/venues/sea-0142">Gibson Hall</a></li>
+          <li><a href="/venues/pdx-0505">Departure</a></li>
         </ul>
       </section>
-      <section class="how" id="how" aria-labelledby="how-title">
-        <div class="how-inner wrap">
-          <div>
-            <h2 id="how-title">How it works</h2>
-            <p class="availability">
-              Browse listings for six West Coast metros. A brief goes only to verified venues that opted in. Free for venues and organizers during launch.
-            </p>
+
+      <section class="home-sec wrap" id="how" aria-labelledby="how-title">
+        <div class="how-card">
+          <div class="how-intro">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">One brief instead of twenty phone calls.</h2>
+            <p>Browse listings for six West Coast metros. A brief goes only to verified venues that opted in. Free for venues and organizers during launch.</p>
           </div>
-          <dl>
-            <div>
-              <dt>Build your brief</dt>
-              <dd>
-                Describe your group, dates, budget, and must-haves. Download a
-                copy to keep or share.
-              </dd>
-            </div>
-            <div>
-              <dt>Hear from venues</dt>
-              <dd>
-                Submit once. Verified venues that match your city, group size, and
-                occasion can send availability and pricing.
-              </dd>
-            </div>
-            <div>
-              <dt>Choose your space</dt>
-              <dd>Compare the terms and decide which venue fits your event.</dd>
-            </div>
-          </dl>
+          <ol class="how-steps">
+            <li><span class="how-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"></use></svg></span><strong>Build your brief</strong><span>Describe your group, dates, budget, and must-haves. Download a copy to keep or share.</span></li>
+            <li><span class="how-ico"><svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg></span><strong>Hear from venues</strong><span>Submit once. Verified venues that match your city, group size, and occasion can send availability and pricing.</span></li>
+            <li><span class="how-ico"><svg class="ico" aria-hidden="true"><use href="#i-compare"></use></svg></span><strong>Choose your space</strong><span>Compare the terms and decide which venue fits your event.</span></li>
+          </ol>
         </div>
       </section>
-      <section class="builder wrap" id="brief" aria-labelledby="formtitle">
-        <div class="aside">
-          <h2 id="formtitle" tabindex="-1">Your event brief</h2>
-          <p>
-            Give venues the details they need for a quote. Preview your draft,
-            save it to your account, and choose when to share it with matching
-            venues.
-          </p>
+
+      <section class="home-sec home-cities" id="cities" aria-labelledby="city-title">
+        <div class="wrap">
+          <div class="sec-head">
+            <div><p class="eyebrow">Cities</p><h2 id="city-title">West Coast city guides</h2></div>
+            <a class="btn btn-line btn-sm" href="/cities">All city guides</a>
+          </div>
+          <p class="sec-lede">Start with a city hub, then open occasion, restaurant, and event-space guides. Each hub uses listings from our venue directory.</p>
+          <ul class="city-grid">
+            <li><a href="/cities/san-francisco"><strong>San Francisco</strong><span>Bay Area</span></a></li>
+            <li><a href="/cities/los-angeles"><strong>Los Angeles</strong><span>Los Angeles</span></a></li>
+            <li><a href="/cities/san-diego"><strong>San Diego</strong><span>San Diego</span></a></li>
+            <li><a href="/cities/seattle"><strong>Seattle</strong><span>Seattle</span></a></li>
+            <li><a href="/cities/portland"><strong>Portland</strong><span>Portland</span></a></li>
+            <li><a href="/cities/san-jose"><strong>San Jose</strong><span>Bay Area</span></a></li>
+            <li><a href="/cities/oakland"><strong>Oakland</strong><span>Bay Area</span></a></li>
+            <li><a href="/cities/sacramento"><strong>Sacramento</strong><span>Sacramento</span></a></li>
+            <li><a href="/cities/manhattan-beach"><strong>Manhattan Beach</strong><span>Los Angeles</span></a></li>
+            <li><a href="/cities/los-altos"><strong>Los Altos</strong><span>Bay Area</span></a></li>
+            <li><a href="/metros/bay-area"><strong>Bay Area</strong><span>All listings</span></a></li>
+          </ul>
         </div>
-        <div>
+      </section>
+
+      <section class="home-sec wrap builder" id="brief" aria-labelledby="formtitle">
+        <div class="aside">
+          <p class="eyebrow">Free during launch</p>
+          <h2 id="formtitle" tabindex="-1">Your event brief</h2>
+          <p>Give venues the details they need for a quote. Preview your draft, save it to your account, and choose when to share it with matching venues.</p>
+          <p class="fine"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg>Your name and contact details are not shown to venues until you choose one.</p>
+        </div>
+        <div class="builder-card">
           <form id="draft">
             <div class="fields">
-              <label
-                >Event type<select name="event" aria-label="Event type">
+              <label>Event type<select name="event">
                   <option>Group dinner</option>
                   <option>Birthday or celebration</option>
                   <option>Company outing</option>
                   <option>Wedding-related event</option>
                   <option>Meeting or workshop</option>
                   <option>Other gathering</option>
-                </select></label
-              >
-              <label
-                >Guest count<input
-                  required
-                  name="guests"
-                  type="number"
-                  min="1"
-                  max="100000"
-                  step="1"
-                  inputmode="numeric"
-                  placeholder="e.g. 24"
-              /></label>
-              <label
-                >City or neighborhood<input
-                  required
-                  name="city"
-                  maxlength="120"
-                  placeholder="e.g. Portland, OR"
-              /></label>
-              <label
-                >Date or date range<input
-                  name="date"
-                  maxlength="120"
-                  placeholder="e.g. Any Thursday in June"
-              /></label>
-              <label class="wide"
-                >Budget and who pays<input
-                  name="budget"
-                  maxlength="200"
-                  placeholder="e.g. $1,500 total, company pays"
-              /></label>
-              <label class="wide"
-                >What should venues know?<textarea
-                  name="notes"
-                  rows="3"
-                  maxlength="2500"
-                  placeholder="Private room, accessibility, separate checks, equipment…"
-                ></textarea>
-              </label>
+                </select></label>
+              <label>Guest count<input required name="guests" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="e.g. 24" /></label>
+              <label>City or neighborhood<input required name="city" maxlength="120" placeholder="e.g. Portland, OR" /></label>
+              <label>Date or date range<input name="date" maxlength="120" placeholder="e.g. Any Thursday in June" /></label>
+              <label class="wide">Budget and who pays<input name="budget" maxlength="200" placeholder="e.g. $1,500 total, company pays" /></label>
+              <label class="wide">What should venues know?<textarea name="notes" rows="3" maxlength="2500" placeholder="Private room, accessibility, separate checks, equipment…"></textarea></label>
             </div>
             <div class="actions">
-              <button class="primary" type="submit">
-                Preview brief <span aria-hidden="true">→</span></button
-              ><button type="button" id="clear" class="plain">
-                Clear draft
-              </button>
+              <button class="btn" type="submit">Preview brief <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+              <button type="button" id="clear" class="plain">Clear draft</button>
             </div>
           </form>
           <div id="preview" hidden>
             <h3 tabindex="-1" id="preview-title">Your brief is ready</h3>
             <pre id="output"></pre>
             <div class="actions">
-              <a href="/for-venues" class="primary">Save to my account</a
-              ><button class="secondary" id="download" type="button">
-                Download brief</button
-              ><button class="plain" id="edit" type="button">
-                Edit details
-              </button>
+              <a href="/for-venues" class="btn">Save to my account</a>
+              <button class="btn btn-line" id="download" type="button">Download brief</button>
+              <button class="plain" id="edit" type="button">Edit details</button>
             </div>
           </div>
           <p role="status" id="notice"></p>
         </div>
       </section>
+
+      <section class="home-sec wrap">
+        <div class="venue-band">
+          <div>
+            <p class="eyebrow">For venues</p>
+            <h2>Your venue may already be listed.</h2>
+            <p>Claim it to reply to party requests that fit your rooms. Free during launch.</p>
+          </div>
+          <div class="band-actions">
+            <a class="btn btn-gold" href="/venues">Find your venue</a>
+            <a class="band-link" href="/for-venues" id="home-login">Venue log in</a>
+          </div>
+        </div>
+      </section>
     </main>
-    <footer>
-      <div class="wrap footer-inner">
-        <strong>Party Venue Finder</strong
-        ><a href="/venues">Browse venues</a
-        ><a href="/cities">Cities</a
-        ><a href="/occasions">Occasions</a
-        ><a href="/pricing">Pricing</a
-        ><a href="/for-venues">For venues</a>
-        ><a href="#main">Back to top ↑</a>
-      </div>
-    </footer>
+<!--shell:footer-->
+<footer class="site-foot">
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p></div>
+<div class="foot-cols"><div><h2>Occasions</h2><ul><li><a href="/occasions#birthday">Birthday parties</a></li><li><a href="/occasions#team-offsite">Team offsites</a></li><li><a href="/occasions#holiday">Holiday parties</a></li><li><a href="/occasions#rehearsal">Rehearsal dinners</a></li><li><a href="/occasions#shower">Baby and bridal showers</a></li><li><a href="/occasions#private-dining">Private dining</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/cities/los-angeles">Los Angeles</a></li><li><a href="/cities/san-francisco">San Francisco</a></li><li><a href="/cities/seattle">Seattle</a></li><li><a href="/cities/san-diego">San Diego</a></li><li><a href="/cities/portland">Portland</a></li><li><a href="/cities/sacramento">Sacramento</a></li></ul></div><div><h2>Browse</h2><ul><li><a href="/venues">All venues</a></li><li><a href="/occasions">All occasions</a></li><li><a href="/cities">All cities</a></li><li><a href="/pricing">Published prices</a></li><li><a href="/for-venues">For venues</a></li></ul></div></div>
+</div>
+<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="#main">Back to top ↑</a></div>
+</div>
+</footer>
+<!--/shell:footer-->
   </body>
 </html>

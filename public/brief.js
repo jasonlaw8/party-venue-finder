@@ -128,6 +128,7 @@ fetch("/api/v1/session", { credentials: "same-origin", cache: "no-store" })
   .then(async (r) => {
     if (r.ok) {
       const a = document.querySelector("#home-login");
+      if (!a) return;
       a.textContent = "Account";
       a.href = "/for-venues";
     }
