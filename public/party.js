@@ -53,3 +53,15 @@ if (form) {
   });
 }
 })();
+(() => {
+  // Hide the mobile "Get offers" bar while the party form itself is on screen.
+  const bar = document.querySelector("#sticky-cta");
+  const box = document.querySelector("#post-party");
+  if (!bar || !box || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => bar.classList.toggle("off", entry.isIntersecting), {
+    rootMargin: "0px 0px -20% 0px",
+  }).observe(box);
+  bar.querySelector("a")?.addEventListener("click", () => {
+    if (typeof window.pvfEvent === "function") window.pvfEvent("sticky_cta_clicked");
+  });
+})();
