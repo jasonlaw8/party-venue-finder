@@ -1,5 +1,5 @@
 import { isLogoImage } from "./clean.mjs";
-import { categoryLabel, esc, fmt, metroSlug, SITE } from "./format.mjs";
+import { categoryLabel, esc, fmt, METROS, metroSlug, SITE } from "./format.mjs";
 import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
 import { dollarAmounts, summarizePrices } from "./prices.mjs";
 
@@ -407,12 +407,7 @@ export function collectSitemapEntries({
     ["/occasions", lastmod],
     ["/cities", lastmod],
     ["/pricing", lastmod],
-    ["/metros/portland", lastmod],
-    ["/metros/bay-area", lastmod],
-    ["/metros/seattle", lastmod],
-    ["/metros/los-angeles", lastmod],
-    ["/metros/san-diego", lastmod],
-    ["/metros/sacramento", lastmod],
+    ...METROS.map(([, , slug]) => [`/metros/${slug}`, lastmod]),
     ...pages
       .filter((page) => !noindexHubs.has(page.path))
       .map((page) => [page.path, fresherDate(latestChecked(page.venues), CONTENT_LASTMOD)]),
@@ -446,14 +441,7 @@ export function buildSitemaps({ listings, staticEntries, metroEntries }) {
       body: renderUrlSet(staticEntries),
     },
   ];
-  for (const [id, , slug] of [
-    ["portland", "Portland", "portland"],
-    ["bay_area", "Bay Area", "bay-area"],
-    ["seattle", "Seattle", "seattle"],
-    ["los_angeles", "Los Angeles", "los-angeles"],
-    ["san_diego", "San Diego", "san-diego"],
-    ["sacramento", "Sacramento", "sacramento"],
-  ]) {
+  for (const [id, , slug] of METROS) {
     const entries = metroEntries.get(id) || [];
     files.push({
       name: `sitemap-${slug}.xml`,

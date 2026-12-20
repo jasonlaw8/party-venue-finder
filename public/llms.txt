@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
+> Public directory of restaurants, bars, and event spaces in major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, and Dallas–Fort Worth. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
 
 ## Browse
 
@@ -15,6 +15,11 @@
 - [Los Angeles](https://partyvenuefinder.com/metros/los-angeles)
 - [San Diego](https://partyvenuefinder.com/metros/san-diego)
 - [Sacramento](https://partyvenuefinder.com/metros/sacramento)
+- [New York City](https://partyvenuefinder.com/metros/new-york)
+- [Chicago](https://partyvenuefinder.com/metros/chicago)
+- [Austin](https://partyvenuefinder.com/metros/austin)
+- [Miami](https://partyvenuefinder.com/metros/miami)
+- [Dallas–Fort Worth](https://partyvenuefinder.com/metros/dallas-fort-worth)
 - [Sitemap](https://partyvenuefinder.com/sitemap.xml)
 
 ## Occasion and city guides
@@ -545,12 +550,131 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Roseville](https://partyvenuefinder.com/team-offsite-venues/roseville) — 11 venues
 - [Private dining venues in Roseville](https://partyvenuefinder.com/private-dining-venues/roseville) — 8 venues
 
+### New York
+
+- [Birthday party venues in New York](https://partyvenuefinder.com/birthday-party-venues/new-york) — 103 venues
+- [Team offsite venues in New York](https://partyvenuefinder.com/team-offsite-venues/new-york) — 77 venues
+- [Holiday party venues in New York](https://partyvenuefinder.com/holiday-party-venues/new-york) — 54 venues
+- [Rehearsal dinner venues in New York](https://partyvenuefinder.com/rehearsal-dinner-venues/new-york) — 21 venues
+- [Baby and bridal shower venues in New York](https://partyvenuefinder.com/baby-bridal-shower-venues/new-york) — 6 venues
+- [Graduation party venues in New York](https://partyvenuefinder.com/graduation-party-venues/new-york) — 19 venues
+- [Anniversary venues in New York](https://partyvenuefinder.com/anniversary-party-venues/new-york) — 37 venues
+- [Private dining venues in New York](https://partyvenuefinder.com/private-dining-venues/new-york) — 115 venues
+
+### Astoria
+
+
+### Brooklyn
+
+- [Birthday party venues in Brooklyn](https://partyvenuefinder.com/birthday-party-venues/brooklyn) — 6 venues
+
+### Hoboken
+
+- [Birthday party venues in Hoboken](https://partyvenuefinder.com/birthday-party-venues/hoboken) — 8 venues
+- [Team offsite venues in Hoboken](https://partyvenuefinder.com/team-offsite-venues/hoboken) — 7 venues
+- [Private dining venues in Hoboken](https://partyvenuefinder.com/private-dining-venues/hoboken) — 9 venues
+
+### Jersey City
+
+- [Birthday party venues in Jersey City](https://partyvenuefinder.com/birthday-party-venues/jersey-city) — 10 venues
+- [Team offsite venues in Jersey City](https://partyvenuefinder.com/team-offsite-venues/jersey-city) — 7 venues
+- [Holiday party venues in Jersey City](https://partyvenuefinder.com/holiday-party-venues/jersey-city) — 6 venues
+- [Anniversary venues in Jersey City](https://partyvenuefinder.com/anniversary-party-venues/jersey-city) — 8 venues
+- [Private dining venues in Jersey City](https://partyvenuefinder.com/private-dining-venues/jersey-city) — 10 venues
+
+### Long Island City
+
+- [Birthday party venues in Long Island City](https://partyvenuefinder.com/birthday-party-venues/long-island-city) — 18 venues
+- [Team offsite venues in Long Island City](https://partyvenuefinder.com/team-offsite-venues/long-island-city) — 14 venues
+- [Private dining venues in Long Island City](https://partyvenuefinder.com/private-dining-venues/long-island-city) — 9 venues
+
+### Chicago
+
+- [Birthday party venues in Chicago](https://partyvenuefinder.com/birthday-party-venues/chicago) — 100 venues
+- [Team offsite venues in Chicago](https://partyvenuefinder.com/team-offsite-venues/chicago) — 63 venues
+- [Holiday party venues in Chicago](https://partyvenuefinder.com/holiday-party-venues/chicago) — 54 venues
+- [Rehearsal dinner venues in Chicago](https://partyvenuefinder.com/rehearsal-dinner-venues/chicago) — 25 venues
+- [Baby and bridal shower venues in Chicago](https://partyvenuefinder.com/baby-bridal-shower-venues/chicago) — 12 venues
+- [Graduation party venues in Chicago](https://partyvenuefinder.com/graduation-party-venues/chicago) — 12 venues
+- [Anniversary venues in Chicago](https://partyvenuefinder.com/anniversary-party-venues/chicago) — 29 venues
+- [Private dining venues in Chicago](https://partyvenuefinder.com/private-dining-venues/chicago) — 108 venues
+
+### Austin
+
+- [Birthday party venues in Austin](https://partyvenuefinder.com/birthday-party-venues/austin) — 68 venues
+- [Team offsite venues in Austin](https://partyvenuefinder.com/team-offsite-venues/austin) — 62 venues
+- [Holiday party venues in Austin](https://partyvenuefinder.com/holiday-party-venues/austin) — 33 venues
+- [Rehearsal dinner venues in Austin](https://partyvenuefinder.com/rehearsal-dinner-venues/austin) — 21 venues
+- [Baby and bridal shower venues in Austin](https://partyvenuefinder.com/baby-bridal-shower-venues/austin) — 7 venues
+- [Graduation party venues in Austin](https://partyvenuefinder.com/graduation-party-venues/austin) — 12 venues
+- [Anniversary venues in Austin](https://partyvenuefinder.com/anniversary-party-venues/austin) — 28 venues
+- [Private dining venues in Austin](https://partyvenuefinder.com/private-dining-venues/austin) — 47 venues
+
+### Dripping Springs
+
+
+### Georgetown
+
+
+### Miami
+
+- [Birthday party venues in Miami](https://partyvenuefinder.com/birthday-party-venues/miami) — 65 venues
+- [Team offsite venues in Miami](https://partyvenuefinder.com/team-offsite-venues/miami) — 53 venues
+- [Holiday party venues in Miami](https://partyvenuefinder.com/holiday-party-venues/miami) — 33 venues
+- [Baby and bridal shower venues in Miami](https://partyvenuefinder.com/baby-bridal-shower-venues/miami) — 12 venues
+- [Graduation party venues in Miami](https://partyvenuefinder.com/graduation-party-venues/miami) — 7 venues
+- [Anniversary venues in Miami](https://partyvenuefinder.com/anniversary-party-venues/miami) — 27 venues
+- [Private dining venues in Miami](https://partyvenuefinder.com/private-dining-venues/miami) — 47 venues
+
+### Miami Beach
+
+- [Birthday party venues in Miami Beach](https://partyvenuefinder.com/birthday-party-venues/miami-beach) — 10 venues
+- [Team offsite venues in Miami Beach](https://partyvenuefinder.com/team-offsite-venues/miami-beach) — 8 venues
+- [Private dining venues in Miami Beach](https://partyvenuefinder.com/private-dining-venues/miami-beach) — 10 venues
+
+### Dallas
+
+- [Birthday party venues in Dallas](https://partyvenuefinder.com/birthday-party-venues/dallas) — 71 venues
+- [Team offsite venues in Dallas](https://partyvenuefinder.com/team-offsite-venues/dallas) — 48 venues
+- [Holiday party venues in Dallas](https://partyvenuefinder.com/holiday-party-venues/dallas) — 46 venues
+- [Rehearsal dinner venues in Dallas](https://partyvenuefinder.com/rehearsal-dinner-venues/dallas) — 14 venues
+- [Baby and bridal shower venues in Dallas](https://partyvenuefinder.com/baby-bridal-shower-venues/dallas) — 10 venues
+- [Graduation party venues in Dallas](https://partyvenuefinder.com/graduation-party-venues/dallas) — 13 venues
+- [Anniversary venues in Dallas](https://partyvenuefinder.com/anniversary-party-venues/dallas) — 31 venues
+- [Private dining venues in Dallas](https://partyvenuefinder.com/private-dining-venues/dallas) — 34 venues
+
+### Fort Worth
+
+- [Birthday party venues in Fort Worth](https://partyvenuefinder.com/birthday-party-venues/fort-worth) — 6 venues
+- [Private dining venues in Fort Worth](https://partyvenuefinder.com/private-dining-venues/fort-worth) — 6 venues
+
+### Arlington
+
+
+### Frisco
+
+- [Birthday party venues in Frisco](https://partyvenuefinder.com/birthday-party-venues/frisco) — 11 venues
+- [Team offsite venues in Frisco](https://partyvenuefinder.com/team-offsite-venues/frisco) — 9 venues
+- [Holiday party venues in Frisco](https://partyvenuefinder.com/holiday-party-venues/frisco) — 6 venues
+- [Private dining venues in Frisco](https://partyvenuefinder.com/private-dining-venues/frisco) — 7 venues
+
+### Plano
+
+- [Team offsite venues in Plano](https://partyvenuefinder.com/team-offsite-venues/plano) — 9 venues
+- [Private dining venues in Plano](https://partyvenuefinder.com/private-dining-venues/plano) — 7 venues
+
 ## Capacity and category hubs
 
 These pages exist only when at least six venues match.
 
+- [Private rooms for 10–20 guests in Austin](https://partyvenuefinder.com/private-rooms-10-20/austin) — 6 venues
+- [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 8 venues
+- [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 9 venues
+- [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 10 venues
 - [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 11 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 24 venues
+- [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 11 venues
+- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 13 venues
 - [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
 - [Private rooms for 20–40 guests in Sacramento](https://partyvenuefinder.com/private-rooms-20-40/sacramento) — 6 venues
@@ -565,6 +689,23 @@ These pages exist only when at least six venues match.
 - [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 12 venues
 - [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 22 venues
 - [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues
+- [Restaurant private rooms in Austin](https://partyvenuefinder.com/restaurant-private-rooms/austin) — 30 venues
+- [Bars in Austin](https://partyvenuefinder.com/bars/austin) — 18 venues
+- [Breweries and wineries in Austin](https://partyvenuefinder.com/breweries-wineries/austin) — 7 venues
+- [Event spaces in Austin](https://partyvenuefinder.com/event-spaces/austin) — 113 venues
+- [Event spaces in Georgetown](https://partyvenuefinder.com/event-spaces/georgetown) — 9 venues
+- [Event spaces in Dripping Springs](https://partyvenuefinder.com/event-spaces/dripping-springs) — 8 venues
+- [Restaurant private rooms in Chicago](https://partyvenuefinder.com/restaurant-private-rooms/chicago) — 80 venues
+- [Bars in Chicago](https://partyvenuefinder.com/bars/chicago) — 25 venues
+- [Breweries and wineries in Chicago](https://partyvenuefinder.com/breweries-wineries/chicago) — 16 venues
+- [Event spaces in Chicago](https://partyvenuefinder.com/event-spaces/chicago) — 105 venues
+- [Event spaces in Fort Worth](https://partyvenuefinder.com/event-spaces/fort-worth) — 10 venues
+- [Restaurant private rooms in Dallas](https://partyvenuefinder.com/restaurant-private-rooms/dallas) — 30 venues
+- [Bars in Dallas](https://partyvenuefinder.com/bars/dallas) — 9 venues
+- [Event spaces in Dallas](https://partyvenuefinder.com/event-spaces/dallas) — 122 venues
+- [Event spaces in Arlington](https://partyvenuefinder.com/event-spaces/arlington) — 11 venues
+- [Event spaces in Plano](https://partyvenuefinder.com/event-spaces/plano) — 8 venues
+- [Event spaces in Frisco](https://partyvenuefinder.com/event-spaces/frisco) — 11 venues
 - [Restaurant private rooms in Anaheim](https://partyvenuefinder.com/restaurant-private-rooms/anaheim) — 8 venues
 - [Breweries and wineries in Anaheim](https://partyvenuefinder.com/breweries-wineries/anaheim) — 7 venues
 - [Event spaces in Anaheim](https://partyvenuefinder.com/event-spaces/anaheim) — 49 venues
@@ -599,6 +740,23 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in West Hollywood](https://partyvenuefinder.com/restaurant-private-rooms/west-hollywood) — 20 venues
 - [Bars in West Hollywood](https://partyvenuefinder.com/bars/west-hollywood) — 13 venues
 - [Event spaces in West Hollywood](https://partyvenuefinder.com/event-spaces/west-hollywood) — 26 venues
+- [Restaurant private rooms in Miami](https://partyvenuefinder.com/restaurant-private-rooms/miami) — 40 venues
+- [Bars in Miami](https://partyvenuefinder.com/bars/miami) — 14 venues
+- [Breweries and wineries in Miami](https://partyvenuefinder.com/breweries-wineries/miami) — 8 venues
+- [Event spaces in Miami](https://partyvenuefinder.com/event-spaces/miami) — 112 venues
+- [Restaurant private rooms in Miami Beach](https://partyvenuefinder.com/restaurant-private-rooms/miami-beach) — 6 venues
+- [Event spaces in Miami Beach](https://partyvenuefinder.com/event-spaces/miami-beach) — 9 venues
+- [Event spaces in Brooklyn](https://partyvenuefinder.com/event-spaces/brooklyn) — 15 venues
+- [Restaurant private rooms in New York](https://partyvenuefinder.com/restaurant-private-rooms/new-york) — 92 venues
+- [Bars in New York](https://partyvenuefinder.com/bars/new-york) — 36 venues
+- [Breweries and wineries in New York](https://partyvenuefinder.com/breweries-wineries/new-york) — 13 venues
+- [Event spaces in New York](https://partyvenuefinder.com/event-spaces/new-york) — 129 venues
+- [Event spaces in Long Island City](https://partyvenuefinder.com/event-spaces/long-island-city) — 13 venues
+- [Restaurant private rooms in Astoria](https://partyvenuefinder.com/restaurant-private-rooms/astoria) — 7 venues
+- [Event spaces in Astoria](https://partyvenuefinder.com/event-spaces/astoria) — 7 venues
+- [Restaurant private rooms in Hoboken](https://partyvenuefinder.com/restaurant-private-rooms/hoboken) — 7 venues
+- [Restaurant private rooms in Jersey City](https://partyvenuefinder.com/restaurant-private-rooms/jersey-city) — 7 venues
+- [Event spaces in Jersey City](https://partyvenuefinder.com/event-spaces/jersey-city) — 7 venues
 - [Restaurant private rooms in Beaverton](https://partyvenuefinder.com/restaurant-private-rooms/beaverton) — 22 venues
 - [Bars in Beaverton](https://partyvenuefinder.com/bars/beaverton) — 7 venues
 - [Event spaces in Beaverton](https://partyvenuefinder.com/event-spaces/beaverton) — 10 venues

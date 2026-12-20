@@ -5,6 +5,11 @@ const METROS = {
   los_angeles: "Los Angeles",
   san_diego: "San Diego",
   sacramento: "Sacramento",
+  new_york: "New York City",
+  chicago: "Chicago",
+  austin: "Austin",
+  miami: "Miami",
+  dallas_fort_worth: "Dallas–Fort Worth",
 };
 const CATEGORIES = {
   restaurant: "Restaurant",

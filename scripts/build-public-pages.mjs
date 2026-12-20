@@ -46,6 +46,15 @@ const doc = renderApplyDoc(expected, {
   images: seed.images.length,
   nullWebsites: seed.listings.filter((row) => !row.website_url).length,
   httpWebsites: seed.listings.filter((row) => row.website_url?.startsWith("http://")).length,
+  organizations: seed.organizations.length,
+  sources: seed.sources.length,
+  missingCapacity: seed.listings.filter(
+    (row) =>
+      row.max_seated_capacity == null &&
+      row.max_standing_capacity == null &&
+      row.max_capacity_any == null &&
+      row.listing_max_capacity == null,
+  ).length,
 });
 const seedDir = path.join(root, "supabase/seed");
 const committed = fs

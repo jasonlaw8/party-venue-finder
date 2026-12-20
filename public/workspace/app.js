@@ -783,7 +783,7 @@ function render() {
     main.innerHTML =
       heading(
         "Verified venues",
-        "These operators are verified and can receive event briefs. The public directory also lists venues in six West Coast metros.",
+        "These operators are verified and can receive event briefs. The public directory also lists venues in major US metros.",
       ) +
       '<p class="row">' +
       link("/venues", "Public directory") +

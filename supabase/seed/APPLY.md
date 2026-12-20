@@ -14,7 +14,7 @@ node scripts/check-directory.mjs
 
 ## 1. Migrations
 
-On a database that already has the directory tables, run migrations that are not applied yet, including `supabase/migrations/20261206180000_listing_search.sql` and `supabase/migrations/20261206223000_launch_leads.sql`. The launch migration adds party posts and pending claims. It is in the repo and is not applied by the page build.
+On a database that already has the directory tables, run migrations that are not applied yet, including `supabase/migrations/20261206180000_listing_search.sql`, `supabase/migrations/20261206223000_launch_leads.sql`, and `supabase/migrations/20261220120000_wave2_metros.sql`. The launch migration adds party posts and pending claims. The Wave 2 metros migration expands the listing metro check. They are in the repo and are not applied by the page build.
 
 A brand-new database still needs `supabase/migrations/20261206153000_public_listings.sql` first. Do not run that file again on production; the tables already exist.
 
@@ -34,31 +34,38 @@ A brand-new database still needs `supabase/migrations/20261206153000_public_list
 12. `supabase/seed/01_listings_010.sql`
 13. `supabase/seed/01_listings_011.sql`
 14. `supabase/seed/01_listings_012.sql`
-15. `supabase/seed/02_spaces_001.sql`
-16. `supabase/seed/02_spaces_002.sql`
-17. `supabase/seed/02_spaces_003.sql`
-18. `supabase/seed/02_spaces_004.sql`
-19. `supabase/seed/02_spaces_005.sql`
-20. `supabase/seed/03_images_001.sql`
-21. `supabase/seed/03_images_002.sql`
-22. `supabase/seed/03_images_003.sql`
-23. `supabase/seed/03_images_004.sql`
-24. `supabase/seed/03_images_005.sql`
-25. `supabase/seed/04_sources_001.sql`
-26. `supabase/seed/04_sources_002.sql`
-27. `supabase/seed/04_sources_003.sql`
-28. `supabase/seed/04_sources_004.sql`
-29. `supabase/seed/04_sources_005.sql`
-30. `supabase/seed/04_sources_006.sql`
-31. `supabase/seed/04_sources_007.sql`
-32. `supabase/seed/04_sources_008.sql`
-33. `supabase/seed/04_sources_009.sql`
-34. `supabase/seed/04_sources_010.sql`
-35. `supabase/seed/99_cleanup.sql`
+15. `supabase/seed/01_listings_013.sql`
+16. `supabase/seed/01_listings_014.sql`
+17. `supabase/seed/02_spaces_001.sql`
+18. `supabase/seed/02_spaces_002.sql`
+19. `supabase/seed/02_spaces_003.sql`
+20. `supabase/seed/02_spaces_004.sql`
+21. `supabase/seed/02_spaces_005.sql`
+22. `supabase/seed/02_spaces_006.sql`
+23. `supabase/seed/03_images_001.sql`
+24. `supabase/seed/03_images_002.sql`
+25. `supabase/seed/03_images_003.sql`
+26. `supabase/seed/03_images_004.sql`
+27. `supabase/seed/03_images_005.sql`
+28. `supabase/seed/03_images_006.sql`
+29. `supabase/seed/03_images_007.sql`
+30. `supabase/seed/04_sources_001.sql`
+31. `supabase/seed/04_sources_002.sql`
+32. `supabase/seed/04_sources_003.sql`
+33. `supabase/seed/04_sources_004.sql`
+34. `supabase/seed/04_sources_005.sql`
+35. `supabase/seed/04_sources_006.sql`
+36. `supabase/seed/04_sources_007.sql`
+37. `supabase/seed/04_sources_008.sql`
+38. `supabase/seed/04_sources_009.sql`
+39. `supabase/seed/04_sources_010.sql`
+40. `supabase/seed/04_sources_011.sql`
+41. `supabase/seed/99_cleanup.sql`
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206223000_launch_leads.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261220120000_wave2_metros.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt
@@ -76,22 +83,22 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **5,732 venues, 9,218 spaces, 10,736 images**.
+Expected after this reseed: **7,147 venues, 12,040 spaces, 14,376 images**.
 
 Also expected:
 
 ```sql
-select count(*) from pvf.listing_organizations; -- 4713
-select count(*) from pvf.listing_sources; -- 23464
-select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 5732
+select count(*) from pvf.listing_organizations; -- 6042
+select count(*) from pvf.listing_sources; -- 25823
+select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 7147
 select count(*) from pvf.listings where website_url is null; -- 36
-select count(*) from pvf.listings where website_url like 'http://%'; -- 81
+select count(*) from pvf.listings where website_url like 'http://%'; -- 98
 select count(*) from pvf.listing_images where image_url like 'http://%'; -- 0
 select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null
    and max_capacity_any is null
-   and listing_max_capacity is null; -- 1844
+   and listing_max_capacity is null; -- 1892
 select count(*) from pvf.listings l
   join pvf.venues v on v.external_id = l.id; -- 0
 ```

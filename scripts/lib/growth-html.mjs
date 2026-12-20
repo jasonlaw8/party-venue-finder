@@ -279,7 +279,7 @@ export function renderOccasionsHub(pages) {
   const main = `${hero({
     crumbItems: [{ href: "/", label: "Home" }, { label: "Occasions" }],
     h1: "Party venues by occasion",
-    lede: "Guides for West Coast cities where at least six venues name the occasion, or, for private dining, publish a dining category and an events page. Compare quotes from local venues — free. Availability is not confirmed.",
+    lede: "Guides for major US cities where at least six venues name the occasion, or, for private dining, publish a dining category and an events page. Compare quotes from local venues — free. Availability is not confirmed.",
   })}
 <nav class="jump wrap" aria-label="Occasions">${chipLinks(groups.map((group) => ({ href: `#${group.occasion.id}`, label: group.occasion.label, count: group.rows.length })))}</nav>
 <div class="wrap layout">
@@ -335,7 +335,7 @@ ${groups
   return renderDocument({
     title: brandTitle("Party venues by occasion for 8–40 guests"),
     description: clampDescription(
-      "Birthday, shower, anniversary, holiday, and private dining guides for West Coast parties of 8–40. Compare quotes from local venues — free.",
+      "Birthday, shower, anniversary, holiday, and private dining guides for parties of 8–40 in major US metros. Compare quotes from local venues — free.",
     ),
     canonical,
     jsonLdText: ld,
@@ -357,7 +357,7 @@ export function renderCitiesHub(pages, extraHubs = []) {
   const main = `${hero({
     crumbItems: [{ href: "/", label: "Home" }, { label: "Cities" }],
     h1: "Party venues by city",
-    lede: "City guides for West Coast parties of 8–40 guests. Bay Area cities are listed first. Compare quotes from local venues — free.",
+    lede: "City guides for parties of 8–40 guests in major US metros. Bay Area cities are listed first. Compare quotes from local venues — free.",
   })}
 <div class="wrap layout">
 <div class="main-col">
@@ -377,9 +377,9 @@ ${[...byMetro.entries()]
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle("West Coast party venues by city"),
+    title: brandTitle("Party venues by city in major US metros"),
     description: clampDescription(
-      "City guides for party venues in San Francisco, Los Angeles, Seattle, Portland, San Diego, and Sacramento. Compare quotes from local venues — free.",
+      "City guides for party venues in major US metros, including New York, Chicago, Austin, Miami, Dallas, and the West Coast. Compare quotes — free.",
     ),
     canonical,
     active: "/cities",
@@ -800,7 +800,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
   const lines = [
     "# Party Venue Finder",
     "",
-    "> Public directory of restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
+    "> Public directory of restaurants, bars, and event spaces in major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, and Dallas–Fort Worth. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
     "",
     "## Browse",
     "",
@@ -815,6 +815,11 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
     "- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles)",
     "- [San Diego](https://partyvenuefinder.com/metros/san-diego)",
     "- [Sacramento](https://partyvenuefinder.com/metros/sacramento)",
+    "- [New York City](https://partyvenuefinder.com/metros/new-york)",
+    "- [Chicago](https://partyvenuefinder.com/metros/chicago)",
+    "- [Austin](https://partyvenuefinder.com/metros/austin)",
+    "- [Miami](https://partyvenuefinder.com/metros/miami)",
+    "- [Dallas–Fort Worth](https://partyvenuefinder.com/metros/dallas-fort-worth)",
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",
     "## Occasion and city guides",

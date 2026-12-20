@@ -6,12 +6,12 @@
     <title>Browse party venues for 8–40 guests | PartyVenueFinder.com</title>
     <meta
       name="description"
-      content="Browse West Coast restaurants, bars, and event spaces for parties of 8–40. Compare quotes from local venues — free during launch."
+      content="Browse party venues in major US metros, including New York, Chicago, Austin, Miami, Dallas–Fort Worth, and the West Coast. Compare quotes — free."
     />
     <link rel="canonical" href="https://partyvenuefinder.com/venues" />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="Browse party venues for 8–40 guests | PartyVenueFinder.com" />
-    <meta property="og:description" content="Browse West Coast restaurants, bars, and event spaces for parties of 8–40. Compare quotes from local venues — free during launch." />
+    <meta property="og:description" content="Browse party venues in major US metros, including New York, Chicago, Austin, Miami, Dallas–Fort Worth, and the West Coast. Compare quotes — free." />
     <meta property="og:url" content="https://partyvenuefinder.com/venues" />
     <meta property="og:image" content="https://partyvenuefinder.com/og-default.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -28,14 +28,19 @@
           },
           {
             "@type": "ItemList",
-            "name": "West Coast event venues",
+            "name": "Event venues in major US metros",
             "itemListElement": [
               { "@type": "ListItem", "position": 1, "name": "Portland", "url": "https://partyvenuefinder.com/metros/portland" },
               { "@type": "ListItem", "position": 2, "name": "Bay Area", "url": "https://partyvenuefinder.com/metros/bay-area" },
               { "@type": "ListItem", "position": 3, "name": "Seattle", "url": "https://partyvenuefinder.com/metros/seattle" },
               { "@type": "ListItem", "position": 4, "name": "Los Angeles", "url": "https://partyvenuefinder.com/metros/los-angeles" },
               { "@type": "ListItem", "position": 5, "name": "San Diego", "url": "https://partyvenuefinder.com/metros/san-diego" },
-              { "@type": "ListItem", "position": 6, "name": "Sacramento", "url": "https://partyvenuefinder.com/metros/sacramento" }
+              { "@type": "ListItem", "position": 6, "name": "Sacramento", "url": "https://partyvenuefinder.com/metros/sacramento" },
+              { "@type": "ListItem", "position": 7, "name": "New York City", "url": "https://partyvenuefinder.com/metros/new-york" },
+              { "@type": "ListItem", "position": 8, "name": "Chicago", "url": "https://partyvenuefinder.com/metros/chicago" },
+              { "@type": "ListItem", "position": 9, "name": "Austin", "url": "https://partyvenuefinder.com/metros/austin" },
+              { "@type": "ListItem", "position": 10, "name": "Miami", "url": "https://partyvenuefinder.com/metros/miami" },
+              { "@type": "ListItem", "position": 11, "name": "Dallas–Fort Worth", "url": "https://partyvenuefinder.com/metros/dallas-fort-worth" }
             ]
           }
         ]
@@ -68,7 +73,7 @@
         <div class="wrap hero-text">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Venues</span></nav>
           <h1>Event venues</h1>
-          <p class="lede">Restaurants, bars, and event spaces in Portland, the Bay Area, Seattle, Los Angeles, San Diego, and Sacramento. Posting a brief reaches verified venues only. Availability is not confirmed. Free for venues and organizers during launch.</p>
+          <p class="lede">Restaurants, bars, and event spaces in major US metros, including the West Coast, New York City, Chicago, Austin, Miami, and Dallas–Fort Worth. Posting a brief reaches verified venues only. Availability is not confirmed. Free for venues and organizers during launch.</p>
           <form class="filters dir-filters" id="filters" action="/venues" method="get">
             <label class="search-field dir-q"><span class="sr-only">Search</span><input name="q" maxlength="80" placeholder="Venue name, neighborhood, or type" /></label>
             <label class="dir-sel"><span>Metro</span><select name="metro">
@@ -79,6 +84,11 @@
                 <option value="los_angeles">Los Angeles</option>
                 <option value="san_diego">San Diego</option>
                 <option value="sacramento">Sacramento</option>
+                <option value="new_york">New York City</option>
+                <option value="chicago">Chicago</option>
+                <option value="austin">Austin</option>
+                <option value="miami">Miami</option>
+                <option value="dallas_fort_worth">Dallas–Fort Worth</option>
               </select></label>
             <label class="dir-sel"><span>City</span><select name="city" id="city">
                 <option value="">All cities</option>
@@ -92,6 +102,11 @@
             <li><a href="/metros/los-angeles">Los Angeles</a></li>
             <li><a href="/metros/san-diego">San Diego</a></li>
             <li><a href="/metros/sacramento">Sacramento</a></li>
+            <li><a href="/metros/new-york">New York City</a></li>
+            <li><a href="/metros/chicago">Chicago</a></li>
+            <li><a href="/metros/austin">Austin</a></li>
+            <li><a href="/metros/miami">Miami</a></li>
+            <li><a href="/metros/dallas-fort-worth">Dallas–Fort Worth</a></li>
           </ul>
         </div>
       </section>
@@ -113,7 +128,7 @@
 <div class="wrap">
 <div class="foot-top">
 <div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p></div>
-<div class="foot-cols"><div><h2>Occasions</h2><ul><li><a href="/occasions#birthday">Birthday parties</a></li><li><a href="/occasions#team-offsite">Team offsites</a></li><li><a href="/occasions#holiday">Holiday parties</a></li><li><a href="/occasions#rehearsal">Rehearsal dinners</a></li><li><a href="/occasions#shower">Baby and bridal showers</a></li><li><a href="/occasions#private-dining">Private dining</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/cities/los-angeles">Los Angeles</a></li><li><a href="/cities/san-francisco">San Francisco</a></li><li><a href="/cities/seattle">Seattle</a></li><li><a href="/cities/san-diego">San Diego</a></li><li><a href="/cities/portland">Portland</a></li><li><a href="/cities/sacramento">Sacramento</a></li></ul></div><div><h2>Browse</h2><ul><li><a href="/venues">All venues</a></li><li><a href="/occasions">All occasions</a></li><li><a href="/cities">All cities</a></li><li><a href="/pricing">Published prices</a></li><li><a href="/for-venues">For venues</a></li></ul></div></div>
+<div class="foot-cols"><div><h2>Occasions</h2><ul><li><a href="/occasions#birthday">Birthday parties</a></li><li><a href="/occasions#team-offsite">Team offsites</a></li><li><a href="/occasions#holiday">Holiday parties</a></li><li><a href="/occasions#rehearsal">Rehearsal dinners</a></li><li><a href="/occasions#shower">Baby and bridal showers</a></li><li><a href="/occasions#private-dining">Private dining</a></li></ul></div><div><h2>Cities</h2><ul><li><a href="/cities/los-angeles">Los Angeles</a></li><li><a href="/cities/san-francisco">San Francisco</a></li><li><a href="/cities/seattle">Seattle</a></li><li><a href="/cities/san-diego">San Diego</a></li><li><a href="/cities/portland">Portland</a></li><li><a href="/cities/sacramento">Sacramento</a></li><li><a href="/cities/new-york">New York</a></li><li><a href="/cities/chicago">Chicago</a></li><li><a href="/cities/austin">Austin</a></li><li><a href="/cities/miami">Miami</a></li><li><a href="/cities/dallas">Dallas</a></li></ul></div><div><h2>Browse</h2><ul><li><a href="/venues">All venues</a></li><li><a href="/occasions">All occasions</a></li><li><a href="/cities">All cities</a></li><li><a href="/pricing">Published prices</a></li><li><a href="/for-venues">For venues</a></li></ul></div></div>
 </div>
 <div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="#main">Back to top ↑</a></div>
 </div>

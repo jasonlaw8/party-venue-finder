@@ -347,12 +347,18 @@ export function isGoogleMapsImage(value) {
   return /^https?:\/\/maps\.googleapis\.com\//i.test(String(value || ""));
 }
 
+// Presigned S3 URLs embed an access key id and expire. They are not stable venue photos.
+export function hasAwsCredential(value) {
+  return /(?:AKIA|ASIA)[0-9A-Z]{16}/.test(String(value || "")) || /X-Amz-Credential=/i.test(String(value || ""));
+}
+
 export function cleanImageRow(row, venue) {
   let imageUrl = (row.image_url || "").trim();
   let source = (row.source_page_url || "").trim();
   if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
   if (isLogoImage(imageUrl)) return null;
   if (hasGoogleApiKey(imageUrl) || hasGoogleApiKey(source) || isGoogleMapsImage(imageUrl)) return null;
+  if (hasAwsCredential(imageUrl) || hasAwsCredential(source)) return null;
   if (isCompetitorUrl(imageUrl) || isCompetitorUrl(source)) return null;
   source = stripEventectiveTracking(source);
   if (imageUrl.startsWith("http://")) {
