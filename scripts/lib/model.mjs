@@ -168,6 +168,23 @@ export function loadSeed(dir) {
     },
     (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
+  const spacesDeduped = [];
+  const seenSpaces = new Map();
+  for (const space of spaces) {
+    const key = `${space.listing_id}\0${space.name.trim().toLowerCase()}`;
+    const current = seenSpaces.get(key);
+    if (!current) {
+      seenSpaces.set(key, space);
+      continue;
+    }
+    const score = (row) =>
+      [row.seated_capacity, row.standing_capacity, row.max_capacity].filter((n) => n != null).length +
+      (row.confidence === "high" ? 2 : row.confidence === "medium" ? 1 : 0) +
+      (row.capacity_evidence ? 1 : 0);
+    if (score(space) > score(current)) seenSpaces.set(key, space);
+  }
+  spacesDeduped.push(...seenSpaces.values());
+  spacesDeduped.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const images = read("images.csv")
     .map((row) => cleanImageRow(row, venueById.get(row.venue_id)))
     .filter(Boolean)
@@ -213,7 +230,7 @@ export function loadSeed(dir) {
   };
   seen(organizations, "id");
   seen(listings, "id");
-  seen(spaces, "id");
+  seen(spacesDeduped, "id");
   seen(sources, "id");
   const imageKeys = new Set();
   const uniqueImages = [];
@@ -233,7 +250,7 @@ export function loadSeed(dir) {
     slugs.add(listing.slug);
   }
 
-  return { organizations, listings, spaces, images, sources };
+  return { organizations, listings, spaces: spacesDeduped, images, sources };
 }
 
 export function groupBy(rows, key) {

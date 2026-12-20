@@ -149,6 +149,11 @@ export function rewriteProvenance(text) {
   return out.trim();
 }
 
+const AGE_SIGNAL =
+  /\b(?:ages?|all ages|family[- ]friendly|kid[- ]friendly|child(?:ren)?|minors?|21\s*\+|18\s*\+|under\s+\d+|over\s+\d+)\b/i;
+const AGE_OFFTOPIC =
+  /\b(?:hiking|trails?|paraglid|comedy|drag queen|toys for kids|holiday season|mariners|rainiers|gardens?|urban oasis)\b/i;
+
 export function cleanAgeText(text) {
   if (!text) return "";
   const seen = new Set();
@@ -160,9 +165,34 @@ export function cleanAgeText(text) {
     if (seen.has(key)) continue;
     seen.add(key);
     if (AGE_MARKETING.some((pattern) => pattern.test(trimmed))) continue;
+    if (AGE_OFFTOPIC.test(trimmed) && !/\b(?:21\s*\+|18\s*\+|all ages)\b/i.test(trimmed)) continue;
+    if (!AGE_SIGNAL.test(trimmed) && trimmed.length > 40) continue;
     kept.push(trimmed);
   }
   return kept.join(" | ");
+}
+
+const PRICE_SIGNAL =
+  /\$\s?\d|\d+\s?\$|\b(?:minimum|deposit|rental|per person|per guest|prix[- ]fixe|room fee|hourly|package|spend)\b/i;
+const PRICE_OFFTOPIC =
+  /\b(?:paraglid|free flight|tandem|comedy|drag queen|hiking|trails?|cookie|subscribe|sign up|follow us|add to cart|hero gallery)\b/i;
+
+export function cleanPricingText(text) {
+  const cleaned = rewriteProvenance(text);
+  if (!cleaned) return "";
+  const kept = [];
+  const seen = new Set();
+  for (const part of cleaned.split("||")) {
+    const line = part.trim();
+    if (!line) continue;
+    if (PRICE_OFFTOPIC.test(line)) continue;
+    if (!PRICE_SIGNAL.test(line)) continue;
+    const key = line.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(line.replace(/\$(\d+(?:,\d{3})*(?:\.\d{1,2})?)-\$\1/g, "$$$1"));
+  }
+  return kept.join(" || ");
 }
 
 export function cleanVenueRow(row) {
@@ -175,9 +205,19 @@ export function cleanVenueRow(row) {
     next[field] = cleanFacing(row[field], website);
   }
   next.one_line_summary = rewriteProvenance(row.one_line_summary);
-  next.published_pricing_text = rewriteProvenance(row.published_pricing_text);
+  next.published_pricing_text = cleanPricingText(row.published_pricing_text);
+  if (!next.published_pricing_text && next.one_line_summary) {
+    next.one_line_summary = next.one_line_summary
+      .replace(/\s*Published pricing or minimum info available\.?/i, "")
+      .trim();
+  }
   next.accessibility_notes = rewriteProvenance(row.accessibility_notes);
   next.age_text = cleanAgeText(row.age_text);
+  if (next.age_policy) {
+    next.age_policy = String(next.age_policy).replace(/\s*\(see age_text\)/i, "").trim();
+    if (!next.age_text && /see age_text/i.test(row.age_policy || "") && !next.age_policy)
+      next.age_policy = "";
+  }
   if (/^eventective$/i.test((next.organization_name || "").trim()))
     next.organization_name = "";
   if (next.venue_id === "sfo-0010") {
@@ -236,12 +276,22 @@ function sharesToken(left, right) {
 const DROP_SPACE_IDS = new Set(["sp-sfo-01959", "sp-lax-02239"]);
 const COMPETITOR_ROOM =
   /\b(peerspace|giggster|eventective|partyslate|tagvenue|the\s?knot|weddingwire|yelp|tripadvisor|honeybook|splacer)\b/i;
+const JUNK_ROOM_NAME =
+  /playing hero gallery|press to pause|images slides|click here|free quote|virtual hero|^meta$|carousel slides|javascript|cookie settings|skip to content|^(favorite|get directions|make the room your own|learn more|read more)$/i;
+
+export function isJunkRoomName(name) {
+  return JUNK_ROOM_NAME.test(String(name || "").trim());
+}
 
 export function cleanSpaceRow(row) {
   if (DROP_SPACE_IDS.has(row.space_id)) return null;
   const next = { ...row };
   if (isCompetitorUrl(next.source_url)) next.source_url = "";
   if (COMPETITOR_ROOM.test(next.name || "")) return null;
+  if (isJunkRoomName(next.name)) {
+    next.name = "(name not published)";
+    next.name_published = "false";
+  }
   if (/eventective/i.test(next.name || "")) {
     next.name = "(name not published)";
     next.name_published = "false";

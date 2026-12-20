@@ -1,5 +1,5 @@
 import { isCompetitorUrl } from "./clean.mjs";
-import { renderClaimSection, renderPartyForm } from "./forms.mjs";
+import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import { defaultPartyOption } from "./landings.mjs";
 import {
   SITE,
@@ -15,7 +15,7 @@ import {
   safeUrl,
   telHref,
 } from "./format.mjs";
-import { brandTitle, clampDescription } from "./seo.mjs";
+import { brandTitle, citySlug, clampDescription } from "./seo.mjs";
 
 const SOURCE_LABELS = {
   venue_site: "Venue website",
@@ -77,6 +77,7 @@ ${ld}
 <a class="brand" href="/" aria-label="Party Venue Finder home"><img src="/icon.svg" alt="" width="36" height="36">Party Venue Finder</a>
 <nav aria-label="Main navigation">
 <a href="/venues">Venues</a>
+<a href="/cities">Cities</a>
 <a href="/occasions">Occasions</a>
 <a href="/pricing">Pricing</a>
 <a href="/for-venues">For venues</a>
@@ -90,6 +91,7 @@ ${main}
 <div class="wrap footer-inner">
 <strong>Party Venue Finder</strong>
 <a href="/venues">Browse venues</a>
+<a href="/cities">Cities</a>
 <a href="/occasions">Occasions</a>
 <a href="/pricing">Pricing</a>
 <a href="/for-venues">For venues</a>
@@ -115,13 +117,9 @@ function needsOsm(listing) {
 }
 
 function spaceNote(space) {
-  if (space.confidence === "high")
-    return "Named room, as published by the venue.";
-  if (space.confidence === "medium")
-    return "Capacity figure as published by the venue.";
   if (space.confidence === "listing_name_only")
     return "Room name from a listing. Capacity was not published by the venue.";
-  return "As published. Not verified by Party Venue Finder.";
+  return "";
 }
 
 export function renderVenuePage(listing, spaces, images, sources, context = {}) {
@@ -131,6 +129,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
       a.image_url.localeCompare(b.image_url),
   );
   const canonical = `${SITE}/venues/${listing.id}`;
+  const cityHub = (context.guides || []).find((guide) => guide.href === `/cities/${citySlug(listing.city)}`);
   const facts = [];
   const add = (label, html) => {
     if (html) facts.push(`<div><dt>${label}</dt><dd>${html}</dd></div>`);
@@ -166,16 +165,10 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   if (gallery) add("Gallery", gallery);
   const map = externalLink(listing.google_maps_search_url, "Search on Google Maps");
   if (map) add("Map", map);
-  if (listing.hours_text)
-    add("Hours", `${esc(listing.hours_text)} <span class="note">As published by the venue, checked ${esc(listing.date_checked)}.</span>`);
-  if (listing.accessibility_notes)
-    add(
-      "Accessibility",
-      `${esc(listing.accessibility_notes)} <span class="note">As published by the venue, checked ${esc(listing.date_checked)}.</span>`,
-    );
+  if (listing.hours_text) add("Hours", esc(listing.hours_text));
+  if (listing.accessibility_notes) add("Accessibility", esc(listing.accessibility_notes));
   if (listing.age_policy) add("Age", esc(listing.age_policy));
-  if (listing.age_text && listing.age_text.length <= 180)
-    add("Age note", `${esc(listing.age_text)} <span class="note">As published by the venue.</span>`);
+  if (listing.age_text && listing.age_text.length <= 180) add("Age note", esc(listing.age_text));
 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
@@ -218,7 +211,10 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
       const source = isCompetitorUrl(space.source_url)
         ? ""
         : externalLink(space.source_url, "Source");
-      return `<li><p>${bits.join(" · ")}</p><p>${esc(spaceNote(space))} ${evidence} ${source}</p></li>`;
+      const note = spaceNote(space);
+      return `<li><p>${bits.join(" · ")}</p>${
+        note || evidence || source ? `<p>${esc(note)} ${evidence} ${source}</p>` : ""
+      }</li>`;
     })
     .join("");
   const sourceHtml = sources
@@ -231,21 +227,28 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     .join("");
 
   const main = `<article class="wrap venue-detail" data-listing="${esc(listing.id)}">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a> <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/venues">Venues</a> <span aria-hidden="true">/</span> <a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a>${
+    cityHub
+      ? ` <span aria-hidden="true">/</span> <a href="${esc(cityHub.href)}">${esc(listing.city)}</a>`
+      : listing.city
+        ? ` <span aria-hidden="true">/</span> <span>${esc(listing.city)}</span>`
+        : ""
+  } <span aria-hidden="true">/</span> <span>${esc(listing.name)}</span></nav>
 <h1>${esc(listing.name)}</h1>
+${renderPostPartyCta()}
 <p class="summary">${esc(listing.summary || "")}</p>
-<p class="note">This is a public reference listing, not a confirmed booking. Party Venue Finder has not verified availability. An event brief is sent only to verified venues.</p>
+<p class="note">Reference listing for a party of 8–40. Availability is not confirmed. Compare quotes from local venues — free.</p>
 ${facts.length ? `<dl class="facts">${facts.join("")}</dl>` : ""}
 ${capacity ? `<section><h2>Capacity</h2>${capacity}</section>` : ""}
 ${
   prices
-    ? `<section><h2>Pricing</h2><ul>${prices}</ul><p>Pricing text as published by the venue, checked ${esc(listing.date_checked)}. Party Venue Finder has not verified this price or whether it is still offered.</p></section>`
+    ? `<section><h2>Pricing</h2><ul>${prices}</ul><p>Pricing text as published by the venue, checked ${esc(listing.date_checked)}.</p></section>`
     : ""
 }
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
 ${
   spaceHtml
-    ? `<section><h2>Spaces</h2><p>Room details are as published and have not been verified by Party Venue Finder.</p><ul class="spaces">${spaceHtml}</ul></section>`
+    ? `<section><h2>Spaces</h2><ul class="spaces">${spaceHtml}</ul></section>`
     : ""
 }
 ${photos ? `<section><h2>Photos from the venue’s site</h2><div class="photo-grid">${photos}</div></section>` : ""}
@@ -258,9 +261,9 @@ ${
 <p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
 ${
   (context.guides || []).length
-    ? `<p class="note">Guides: ${(context.guides || [])
-        .map((guide) => `<a href="${esc(guide.href)}">${esc(guide.label)}</a>`)
-        .join(" · ")}</p>`
+    ? `<section><h2>Related guides in ${esc(listing.city)}</h2>${`<ul class="tags">${(context.guides || [])
+        .map((guide) => `<li><a href="${esc(guide.href)}">${esc(guide.label)}</a></li>`)
+        .join("")}</ul>`}</section>`
     : ""
 }
 ${
@@ -285,14 +288,17 @@ ${renderPartyForm({
 
   const photo = images.find((image) => safeUrl(image.image_url).startsWith("https://"));
   return renderDocument({
-    title: context.title || brandTitle(`${listing.name} in ${listing.city}`),
+    title: context.title || brandTitle(`${listing.name} in ${listing.city} for 8–40 guests`),
     description:
       context.description ||
       clampDescription(
-        `${listing.name} in ${listing.city}. Reference listing. Availability is not confirmed.`,
+        `${listing.name} in ${listing.city} for parties of 8–40. Compare quotes from local venues — free.`,
       ),
     canonical,
-    jsonLdText: jsonLd(listing, images),
+    jsonLdText: jsonLd(listing, images, {
+      cityHref: cityHub ? `${SITE}${cityHub.href}` : "",
+      cityName: listing.city,
+    }),
     robots: context.indexable === false ? "noindex,follow" : "index,follow",
     image: photo ? safeUrl(photo.image_url) : "/og-default.png",
     imageSized: !photo,
@@ -340,7 +346,7 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
         `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc([listing.city, listing.neighborhood].filter(Boolean).join(" · "))}</span></li>`,
     )
     .join("");
-  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label}. Reference listings are shown for context. Event briefs go only to verified venues.`;
+  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label} for parties of 8–40. Compare quotes from local venues — free.`;
   const jsonLdText = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -356,7 +362,7 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
         "@type": "ItemList",
         name: `Event venues in ${label}`,
         numberOfItems: listings.length,
-        itemListElement: listings.map((listing, index) => ({
+        itemListElement: listings.slice(0, 100).map((listing, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: listing.name,
@@ -366,11 +372,12 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
     ],
   }).replaceAll("<", "\\u003c");
   const main = `<div class="wrap directory-page">
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/venues">Venues</a> <span aria-hidden="true">/</span> <span>${esc(label)}</span></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/venues">Venues</a> <span aria-hidden="true">/</span> <span>${esc(label)}</span></nav>
 <h1>Event venues in ${esc(label)}</h1>
+${renderPostPartyCta()}
 <p>${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
 <p>Cities include ${esc(top.join(", "))}.</p>
-<p><a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a></p>
+<p><a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a> · <a href="/cities">City guides</a> · <a href="/occasions">Occasion guides</a></p>
 ${
   cityLinks.length
     ? `<h2>Cities</h2><ul class="tags">${cityLinks
@@ -382,57 +389,43 @@ ${
     : ""
 }
 <ul class="metro-list">${items}</ul>
+${renderPartyForm()}
 </div>`;
   return renderDocument({
-    title: brandTitle(`${label} event venues`),
+    title: brandTitle(`${label} party venues for 8–40 guests`),
     description: clampDescription(description),
     canonical,
     jsonLdText,
+    extra: `<script src="/party.js" defer></script>`,
     main,
   });
 }
 
 export function renderRobots() {
-  return `User-agent: *
+  const agents = [
+    "*",
+    "GPTBot",
+    "ChatGPT-User",
+    "OAI-SearchBot",
+    "Google-Extended",
+    "Googlebot",
+    "Bingbot",
+    "ClaudeBot",
+    "anthropic-ai",
+    "PerplexityBot",
+    "CCBot",
+    "Applebot",
+    "Applebot-Extended",
+  ];
+  const blocks = agents
+    .map(
+      (agent) => `User-agent: ${agent}
 Allow: /
 Disallow: /workspace
-Disallow: /api/
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: Applebot
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
+Disallow: /api/`,
+    )
+    .join("\n\n");
+  return `${blocks}
 
 Sitemap: ${SITE}/sitemap.xml
 

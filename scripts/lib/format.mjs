@@ -110,13 +110,11 @@ export function capacityParagraphs(listing) {
     parts.push(`Largest figure published by the venue: ${fmt(listing.max_capacity_any)}`);
   const out = [];
   if (parts.length) {
-    out.push(
-      `${parts.join(". ")}. As published by the venue, checked ${listing.date_checked}.`,
-    );
+    out.push(`${parts.join(". ")}. Checked ${listing.date_checked}.`);
   }
   if (listing.listing_max_capacity != null) {
     out.push(
-      `A third-party listing shows ${fmt(listing.listing_max_capacity)} guests. Party Venue Finder has not verified that number.`,
+      `A published listing shows ${fmt(listing.listing_max_capacity)} guests. That figure is not confirmed by Party Venue Finder.`,
     );
   }
   return out;
@@ -136,20 +134,32 @@ export function metaDescription(listing) {
     : text.slice(0, 199).replace(/\s+\S*$/, "") + "…";
 }
 
-export function jsonLd(listing, images) {
+export function jsonLd(listing, images, extras = {}) {
   const canonical = `${SITE}/venues/${listing.id}`;
   const httpsImages = images
     .map((image) => safeUrl(image.image_url))
     .filter((url) => url.startsWith("https://"))
     .slice(0, 4);
   const data = {
-    "@context": "https://schema.org",
-    "@type": ["EventVenue", "LocalBusiness"],
+    "@type": ["EventVenue", "LocalBusiness", "Place"],
     "@id": canonical,
     name: listing.name,
     url: canonical,
     description: listing.summary || metaDescription(listing),
   };
+  const cap = [listing.max_capacity_any, listing.max_seated_capacity, listing.max_standing_capacity]
+    .filter((n) => n != null)
+    .map(Number);
+  if (cap.length) data.maximumAttendeeCapacity = Math.max(...cap);
+  if (listing.neighborhood) {
+    data.containedInPlace = {
+      "@type": "Place",
+      name: listing.neighborhood,
+      containedInPlace: { "@type": "City", name: listing.city },
+    };
+  } else if (listing.city) {
+    data.containedInPlace = { "@type": "City", name: listing.city };
+  }
   const address = {
     "@type": "PostalAddress",
     addressLocality: listing.city,
@@ -170,7 +180,34 @@ export function jsonLd(listing, images) {
   if (httpsImages.length) data.image = httpsImages;
   const website = safeUrl(listing.website_url);
   if (website) data.sameAs = [website];
-  return JSON.stringify(data)
+  const crumbs = [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Venues", item: `${SITE}/venues` },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: metroLabel(listing.metro),
+      item: `${SITE}/metros/${metroSlug(listing.metro)}`,
+    },
+  ];
+  if (extras.cityHref && extras.cityName) {
+    crumbs.push({
+      "@type": "ListItem",
+      position: 4,
+      name: extras.cityName,
+      item: extras.cityHref,
+    });
+  }
+  crumbs.push({
+    "@type": "ListItem",
+    position: crumbs.length + 1,
+    name: listing.name,
+    item: canonical,
+  });
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [data, { "@type": "BreadcrumbList", itemListElement: crumbs }],
+  })
     .replaceAll("<", "\\u003c")
     .replaceAll("latitude", "latitude")
     .replace(

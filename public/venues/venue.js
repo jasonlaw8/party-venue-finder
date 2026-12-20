@@ -1,3 +1,4 @@
+(() => {
 const listing = document.querySelector("[data-listing]");
 const id = listing?.dataset.listing || "";
 const form = document.querySelector("#listing-request");
@@ -97,3 +98,4 @@ if (id) {
     })
     .catch(() => {});
 }
+})();

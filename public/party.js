@@ -1,3 +1,4 @@
+(() => {
 const form = document.querySelector("#party-post");
 const status = document.querySelector("#party-status");
 if (form) {
@@ -51,3 +52,4 @@ if (form) {
     }
   });
 }
+})();
