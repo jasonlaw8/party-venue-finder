@@ -40,7 +40,8 @@ start.addEventListener("input", (event) => {
 start.addEventListener("submit", (event) => {
   event.preventDefault();
   saveDraft();
-  location.assign("/for-venues");
+  document.querySelector("#brief")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  form.elements.city.focus();
 });
 for (const card of document.querySelectorAll("[data-occasion]")) {
   card.addEventListener("click", (event) => {
@@ -48,7 +49,8 @@ for (const card of document.querySelectorAll("[data-occasion]")) {
     form.elements.event.value = card.dataset.occasion;
     syncStart();
     saveDraft();
-    location.assign("/for-venues");
+    document.querySelector("#brief")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.elements.guests.focus();
   });
 }
 

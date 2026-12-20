@@ -15,12 +15,13 @@ import {
 } from "./lib/growth-html.mjs";
 import { assertPublicFilesClean } from "./lib/public-guard.mjs";
 import { catalogRecord, renderMetroPage, renderRobots, renderVenuePage } from "./lib/html.mjs";
-import { cityHubs, indexLandings, OCCASIONS, selectLandings } from "./lib/landings.mjs";
+import { cityHubs, indexLandings, mergeCityHubs, OCCASIONS, selectLandings } from "./lib/landings.mjs";
 import { INDEXNOW_KEY } from "./lib/indexnow-key.mjs";
 import {
   buildSitemaps,
   CAPACITY_BANDS,
   CATEGORY_HUBS,
+  classifyHubs,
   collectSitemapEntries,
   prepareVenueContext,
   selectCapacityHubs,
@@ -61,9 +62,14 @@ const venueRoot = path.join(publicDir, "venues");
 const metroRoot = path.join(publicDir, "metros");
 const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
-const hubs = cityHubs(pages);
 const capacityHubs = selectCapacityHubs(seed.listings);
 const categoryHubs = selectCategoryHubs(seed.listings);
+const noindexHubs = classifyHubs(pages, capacityHubs, categoryHubs);
+for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
+  page.indexable = !noindexHubs.has(page.path);
+}
+const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
+const relatedHubs = { pages, capacityHubs, categoryHubs, factHubs: [...capacityHubs, ...categoryHubs] };
 fs.rmSync(metroRoot, { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "cities"), { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "occasions"), { recursive: true, force: true });
@@ -85,7 +91,7 @@ const venueContext = prepareVenueContext(
   seed.listings,
   spaceCounts,
   imageCounts,
-  [...pages, ...capacityHubs, ...categoryHubs],
+  [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
   new Set(hubs.map((hub) => hub.slug)),
 );
 const catalog = [];
@@ -110,33 +116,40 @@ for (const [id] of METROS) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
     path.join(dir, "index.html"),
-    renderMetroPage(id, rows, metroCityLinks(pages, id)),
+    renderMetroPage(id, rows, metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs])),
   );
 }
 for (const page of pages) {
   const dir = path.join(publicDir, page.occasion.slug, page.city.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderLandingPage(page, landingIndex));
+  fs.writeFileSync(path.join(dir, "index.html"), renderLandingPage(page, landingIndex, relatedHubs));
 }
 for (const hub of hubs) {
   const dir = path.join(publicDir, "cities", hub.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderCityHub(hub, seed.listings));
+  fs.writeFileSync(path.join(dir, "index.html"), renderCityHub(hub, seed.listings, relatedHubs));
 }
 fs.mkdirSync(path.join(publicDir, "occasions"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "occasions/index.html"), renderOccasionsHub(pages));
 fs.mkdirSync(path.join(publicDir, "cities"), { recursive: true });
-fs.writeFileSync(path.join(publicDir, "cities/index.html"), renderCitiesHub(pages));
+fs.writeFileSync(path.join(publicDir, "cities/index.html"), renderCitiesHub(pages, [...capacityHubs, ...categoryHubs]));
 for (const hub of [...capacityHubs, ...categoryHubs]) {
   const dir = path.join(publicDir, hub.spec.slug, hub.city.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderFactHub(hub));
+  fs.writeFileSync(path.join(dir, "index.html"), renderFactHub(hub, relatedHubs));
 }
 fs.mkdirSync(path.join(publicDir, "pricing"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "pricing/index.html"), renderPricingPage(seed.listings));
 fs.mkdirSync(path.join(publicDir, "for-venues"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "for-venues/index.html"), renderForVenuesPage());
-fs.writeFileSync(path.join(publicDir, "llms.txt"), renderLlms(pages, capacityHubs, categoryHubs));
+fs.writeFileSync(
+  path.join(publicDir, "llms.txt"),
+  renderLlms(
+    pages.filter((page) => page.indexable !== false),
+    capacityHubs.filter((hub) => hub.indexable !== false),
+    categoryHubs.filter((hub) => hub.indexable !== false),
+  ),
+);
 fs.writeFileSync(path.join(publicDir, "analytics.js"), renderAnalyticsJs(posthogConfig()));
 fs.writeFileSync(path.join(publicDir, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
 fs.writeFileSync(path.join(publicDir, "robots.txt"), renderRobots());
@@ -147,6 +160,7 @@ const { staticEntries, metroEntries } = collectSitemapEntries({
   capacityHubs,
   categoryHubs,
   thin: venueContext.thin,
+  noindexHubs,
 });
 const sitemaps = buildSitemaps({ listings: seed.listings, staticEntries, metroEntries });
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemaps.index);
@@ -168,6 +182,7 @@ console.log(`Indexable venue pages: ${indexableVenues}`);
 console.log(`Noindexed thin venue pages: ${venueContext.thin.size}`);
 console.log(`Capacity hubs: ${capacityHubs.length}`);
 console.log(`Category hubs: ${categoryHubs.length}`);
+console.log(`Noindexed thin or overlapping hubs: ${noindexHubs.size}`);
 console.log(`City hubs: ${hubs.length}`);
 console.log(`Sitemap URLs: ${sitemapUrls}`);
 for (const [slug, count] of byOccasion) console.log(`  ${slug}: ${count} cities`);

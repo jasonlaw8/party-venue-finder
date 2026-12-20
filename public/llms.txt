@@ -38,7 +38,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Oakland](https://partyvenuefinder.com/team-offsite-venues/oakland) — 35 venues
 - [Holiday party venues in Oakland](https://partyvenuefinder.com/holiday-party-venues/oakland) — 12 venues
 - [Rehearsal dinner venues in Oakland](https://partyvenuefinder.com/rehearsal-dinner-venues/oakland) — 10 venues
-- [Baby and bridal shower venues in Oakland](https://partyvenuefinder.com/baby-bridal-shower-venues/oakland) — 6 venues
 - [Graduation party venues in Oakland](https://partyvenuefinder.com/graduation-party-venues/oakland) — 10 venues
 - [Anniversary venues in Oakland](https://partyvenuefinder.com/anniversary-party-venues/oakland) — 7 venues
 - [Private dining venues in Oakland](https://partyvenuefinder.com/private-dining-venues/oakland) — 59 venues
@@ -107,14 +106,9 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Holiday party venues in Campbell](https://partyvenuefinder.com/holiday-party-venues/campbell) — 11 venues
 - [Private dining venues in Campbell](https://partyvenuefinder.com/private-dining-venues/campbell) — 15 venues
 
-### Cupertino
-
-- [Birthday party venues in Cupertino](https://partyvenuefinder.com/birthday-party-venues/cupertino) — 8 venues
-
 ### Emeryville
 
 - [Birthday party venues in Emeryville](https://partyvenuefinder.com/birthday-party-venues/emeryville) — 7 venues
-- [Team offsite venues in Emeryville](https://partyvenuefinder.com/team-offsite-venues/emeryville) — 6 venues
 
 ### Los Altos
 
@@ -124,7 +118,6 @@ A guide is published only when at least six venues match. Private dining pages a
 
 - [Birthday party venues in Los Gatos](https://partyvenuefinder.com/birthday-party-venues/los-gatos) — 11 venues
 - [Team offsite venues in Los Gatos](https://partyvenuefinder.com/team-offsite-venues/los-gatos) — 15 venues
-- [Holiday party venues in Los Gatos](https://partyvenuefinder.com/holiday-party-venues/los-gatos) — 6 venues
 - [Anniversary venues in Los Gatos](https://partyvenuefinder.com/anniversary-party-venues/los-gatos) — 8 venues
 - [Private dining venues in Los Gatos](https://partyvenuefinder.com/private-dining-venues/los-gatos) — 13 venues
 
@@ -146,7 +139,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Holiday party venues in Mountain View](https://partyvenuefinder.com/holiday-party-venues/mountain-view) — 9 venues
 - [Rehearsal dinner venues in Mountain View](https://partyvenuefinder.com/rehearsal-dinner-venues/mountain-view) — 7 venues
 - [Graduation party venues in Mountain View](https://partyvenuefinder.com/graduation-party-venues/mountain-view) — 7 venues
-- [Private dining venues in Mountain View](https://partyvenuefinder.com/private-dining-venues/mountain-view) — 20 venues
 
 ### Redwood City
 
@@ -157,7 +149,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### San Carlos
 
 - [Birthday party venues in San Carlos](https://partyvenuefinder.com/birthday-party-venues/san-carlos) — 7 venues
-- [Team offsite venues in San Carlos](https://partyvenuefinder.com/team-offsite-venues/san-carlos) — 6 venues
 
 ### Santa Clara
 
@@ -167,13 +158,14 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### Saratoga
 
-- [Team offsite venues in Saratoga](https://partyvenuefinder.com/team-offsite-venues/saratoga) — 6 venues
+
+### South San Francisco
+
 
 ### Sunnyvale
 
 - [Birthday party venues in Sunnyvale](https://partyvenuefinder.com/birthday-party-venues/sunnyvale) — 13 venues
 - [Team offsite venues in Sunnyvale](https://partyvenuefinder.com/team-offsite-venues/sunnyvale) — 17 venues
-- [Graduation party venues in Sunnyvale](https://partyvenuefinder.com/graduation-party-venues/sunnyvale) — 6 venues
 - [Private dining venues in Sunnyvale](https://partyvenuefinder.com/private-dining-venues/sunnyvale) — 22 venues
 
 ### Los Angeles
@@ -199,15 +191,12 @@ A guide is published only when at least six venues match. Private dining pages a
 
 - [Birthday party venues in Beverly Hills](https://partyvenuefinder.com/birthday-party-venues/beverly-hills) — 29 venues
 - [Team offsite venues in Beverly Hills](https://partyvenuefinder.com/team-offsite-venues/beverly-hills) — 9 venues
-- [Private dining venues in Beverly Hills](https://partyvenuefinder.com/private-dining-venues/beverly-hills) — 10 venues
 
 ### Burbank
 
 - [Birthday party venues in Burbank](https://partyvenuefinder.com/birthday-party-venues/burbank) — 32 venues
 - [Team offsite venues in Burbank](https://partyvenuefinder.com/team-offsite-venues/burbank) — 14 venues
 - [Holiday party venues in Burbank](https://partyvenuefinder.com/holiday-party-venues/burbank) — 7 venues
-- [Baby and bridal shower venues in Burbank](https://partyvenuefinder.com/baby-bridal-shower-venues/burbank) — 6 venues
-- [Graduation party venues in Burbank](https://partyvenuefinder.com/graduation-party-venues/burbank) — 6 venues
 - [Anniversary venues in Burbank](https://partyvenuefinder.com/anniversary-party-venues/burbank) — 9 venues
 - [Private dining venues in Burbank](https://partyvenuefinder.com/private-dining-venues/burbank) — 10 venues
 
@@ -232,20 +221,14 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in Glendale](https://partyvenuefinder.com/baby-bridal-shower-venues/glendale) — 8 venues
 - [Anniversary venues in Glendale](https://partyvenuefinder.com/anniversary-party-venues/glendale) — 7 venues
 
-### Hermosa Beach
-
-- [Birthday party venues in Hermosa Beach](https://partyvenuefinder.com/birthday-party-venues/hermosa-beach) — 6 venues
-
 ### Huntington Beach
 
 - [Birthday party venues in Huntington Beach](https://partyvenuefinder.com/birthday-party-venues/huntington-beach) — 22 venues
-- [Team offsite venues in Huntington Beach](https://partyvenuefinder.com/team-offsite-venues/huntington-beach) — 6 venues
 
 ### Irvine
 
 - [Birthday party venues in Irvine](https://partyvenuefinder.com/birthday-party-venues/irvine) — 44 venues
 - [Team offsite venues in Irvine](https://partyvenuefinder.com/team-offsite-venues/irvine) — 19 venues
-- [Holiday party venues in Irvine](https://partyvenuefinder.com/holiday-party-venues/irvine) — 6 venues
 - [Private dining venues in Irvine](https://partyvenuefinder.com/private-dining-venues/irvine) — 14 venues
 
 ### Long Beach
@@ -279,7 +262,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Orange
 
 - [Birthday party venues in Orange](https://partyvenuefinder.com/birthday-party-venues/orange) — 17 venues
-- [Team offsite venues in Orange](https://partyvenuefinder.com/team-offsite-venues/orange) — 6 venues
 - [Private dining venues in Orange](https://partyvenuefinder.com/private-dining-venues/orange) — 8 venues
 
 ### Pasadena
@@ -358,21 +340,15 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Del Mar
 
 - [Birthday party venues in Del Mar](https://partyvenuefinder.com/birthday-party-venues/del-mar) — 7 venues
-- [Private dining venues in Del Mar](https://partyvenuefinder.com/private-dining-venues/del-mar) — 6 venues
 
 ### El Cajon
 
 - [Birthday party venues in El Cajon](https://partyvenuefinder.com/birthday-party-venues/el-cajon) — 10 venues
 
-### Encinitas
-
-- [Birthday party venues in Encinitas](https://partyvenuefinder.com/birthday-party-venues/encinitas) — 6 venues
-
 ### Escondido
 
 - [Birthday party venues in Escondido](https://partyvenuefinder.com/birthday-party-venues/escondido) — 22 venues
 - [Team offsite venues in Escondido](https://partyvenuefinder.com/team-offsite-venues/escondido) — 7 venues
-- [Anniversary venues in Escondido](https://partyvenuefinder.com/anniversary-party-venues/escondido) — 6 venues
 - [Private dining venues in Escondido](https://partyvenuefinder.com/private-dining-venues/escondido) — 7 venues
 
 ### La Mesa
@@ -383,13 +359,11 @@ A guide is published only when at least six venues match. Private dining pages a
 
 - [Birthday party venues in Oceanside](https://partyvenuefinder.com/birthday-party-venues/oceanside) — 20 venues
 - [Team offsite venues in Oceanside](https://partyvenuefinder.com/team-offsite-venues/oceanside) — 10 venues
-- [Private dining venues in Oceanside](https://partyvenuefinder.com/private-dining-venues/oceanside) — 6 venues
 
 ### Poway
 
 - [Birthday party venues in Poway](https://partyvenuefinder.com/birthday-party-venues/poway) — 9 venues
 - [Team offsite venues in Poway](https://partyvenuefinder.com/team-offsite-venues/poway) — 7 venues
-- [Private dining venues in Poway](https://partyvenuefinder.com/private-dining-venues/poway) — 7 venues
 
 ### San Marcos
 
@@ -418,10 +392,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Beaverton](https://partyvenuefinder.com/team-offsite-venues/beaverton) — 19 venues
 - [Private dining venues in Beaverton](https://partyvenuefinder.com/private-dining-venues/beaverton) — 30 venues
 
-### Forest Grove
-
-- [Private dining venues in Forest Grove](https://partyvenuefinder.com/private-dining-venues/forest-grove) — 6 venues
-
 ### Hillsboro
 
 - [Birthday party venues in Hillsboro](https://partyvenuefinder.com/birthday-party-venues/hillsboro) — 14 venues
@@ -430,7 +400,6 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### Lake Oswego
 
-- [Birthday party venues in Lake Oswego](https://partyvenuefinder.com/birthday-party-venues/lake-oswego) — 6 venues
 - [Private dining venues in Lake Oswego](https://partyvenuefinder.com/private-dining-venues/lake-oswego) — 13 venues
 
 ### Tigard
@@ -480,7 +449,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Edmonds
 
 - [Birthday party venues in Edmonds](https://partyvenuefinder.com/birthday-party-venues/edmonds) — 13 venues
-- [Team offsite venues in Edmonds](https://partyvenuefinder.com/team-offsite-venues/edmonds) — 6 venues
 - [Private dining venues in Edmonds](https://partyvenuefinder.com/private-dining-venues/edmonds) — 14 venues
 
 ### Everett
@@ -497,13 +465,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Issaquah
 
 - [Birthday party venues in Issaquah](https://partyvenuefinder.com/birthday-party-venues/issaquah) — 13 venues
-- [Team offsite venues in Issaquah](https://partyvenuefinder.com/team-offsite-venues/issaquah) — 6 venues
-- [Private dining venues in Issaquah](https://partyvenuefinder.com/private-dining-venues/issaquah) — 6 venues
-
-### Kent
-
-- [Birthday party venues in Kent](https://partyvenuefinder.com/birthday-party-venues/kent) — 6 venues
-- [Private dining venues in Kent](https://partyvenuefinder.com/private-dining-venues/kent) — 6 venues
 
 ### Kirkland
 
@@ -541,16 +502,10 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Anniversary venues in Tacoma](https://partyvenuefinder.com/anniversary-party-venues/tacoma) — 6 venues
 - [Private dining venues in Tacoma](https://partyvenuefinder.com/private-dining-venues/tacoma) — 20 venues
 
-### Tukwila
-
-- [Birthday party venues in Tukwila](https://partyvenuefinder.com/birthday-party-venues/tukwila) — 6 venues
-- [Team offsite venues in Tukwila](https://partyvenuefinder.com/team-offsite-venues/tukwila) — 6 venues
-
 ### Woodinville
 
 - [Birthday party venues in Woodinville](https://partyvenuefinder.com/birthday-party-venues/woodinville) — 28 venues
 - [Team offsite venues in Woodinville](https://partyvenuefinder.com/team-offsite-venues/woodinville) — 14 venues
-- [Anniversary venues in Woodinville](https://partyvenuefinder.com/anniversary-party-venues/woodinville) — 6 venues
 - [Private dining venues in Woodinville](https://partyvenuefinder.com/private-dining-venues/woodinville) — 26 venues
 
 ### Sacramento
@@ -564,10 +519,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Anniversary venues in Sacramento](https://partyvenuefinder.com/anniversary-party-venues/sacramento) — 14 venues
 - [Private dining venues in Sacramento](https://partyvenuefinder.com/private-dining-venues/sacramento) — 28 venues
 
-### Citrus Heights
-
-- [Birthday party venues in Citrus Heights](https://partyvenuefinder.com/birthday-party-venues/citrus-heights) — 6 venues
-
 ### Davis
 
 - [Birthday party venues in Davis](https://partyvenuefinder.com/birthday-party-venues/davis) — 13 venues
@@ -575,8 +526,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Elk Grove
 
 - [Birthday party venues in Elk Grove](https://partyvenuefinder.com/birthday-party-venues/elk-grove) — 19 venues
-- [Team offsite venues in Elk Grove](https://partyvenuefinder.com/team-offsite-venues/elk-grove) — 6 venues
-- [Private dining venues in Elk Grove](https://partyvenuefinder.com/private-dining-venues/elk-grove) — 6 venues
 
 ### Folsom
 
@@ -585,11 +534,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Lincoln
 
 - [Birthday party venues in Lincoln](https://partyvenuefinder.com/birthday-party-venues/lincoln) — 9 venues
-- [Private dining venues in Lincoln](https://partyvenuefinder.com/private-dining-venues/lincoln) — 6 venues
-
-### Rancho Cordova
-
-- [Birthday party venues in Rancho Cordova](https://partyvenuefinder.com/birthday-party-venues/rancho-cordova) — 8 venues
 
 ### Rocklin
 
@@ -607,7 +551,6 @@ These pages exist only when at least six venues match.
 
 - [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 11 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 24 venues
-- [Private rooms for 20–40 guests in Pasadena](https://partyvenuefinder.com/private-rooms-20-40/pasadena) — 6 venues
 - [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
 - [Private rooms for 20–40 guests in Sacramento](https://partyvenuefinder.com/private-rooms-20-40/sacramento) — 6 venues
@@ -627,11 +570,9 @@ These pages exist only when at least six venues match.
 - [Event spaces in Anaheim](https://partyvenuefinder.com/event-spaces/anaheim) — 49 venues
 - [Restaurant private rooms in Beverly Hills](https://partyvenuefinder.com/restaurant-private-rooms/beverly-hills) — 10 venues
 - [Event spaces in Beverly Hills](https://partyvenuefinder.com/event-spaces/beverly-hills) — 22 venues
-- [Restaurant private rooms in Burbank](https://partyvenuefinder.com/restaurant-private-rooms/burbank) — 8 venues
 - [Event spaces in Burbank](https://partyvenuefinder.com/event-spaces/burbank) — 25 venues
 - [Event spaces in Costa Mesa](https://partyvenuefinder.com/event-spaces/costa-mesa) — 24 venues
 - [Event spaces in Culver City](https://partyvenuefinder.com/event-spaces/culver-city) — 16 venues
-- [Event spaces in Fountain Valley](https://partyvenuefinder.com/event-spaces/fountain-valley) — 6 venues
 - [Event spaces in Glendale](https://partyvenuefinder.com/event-spaces/glendale) — 23 venues
 - [Event spaces in Huntington Beach](https://partyvenuefinder.com/event-spaces/huntington-beach) — 20 venues
 - [Restaurant private rooms in Irvine](https://partyvenuefinder.com/restaurant-private-rooms/irvine) — 12 venues
@@ -651,7 +592,6 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in Pasadena](https://partyvenuefinder.com/restaurant-private-rooms/pasadena) — 44 venues
 - [Event spaces in Pasadena](https://partyvenuefinder.com/event-spaces/pasadena) — 38 venues
 - [Event spaces in Redondo Beach](https://partyvenuefinder.com/event-spaces/redondo-beach) — 17 venues
-- [Event spaces in Santa Ana](https://partyvenuefinder.com/event-spaces/santa-ana) — 30 venues
 - [Restaurant private rooms in Santa Monica](https://partyvenuefinder.com/restaurant-private-rooms/santa-monica) — 12 venues
 - [Event spaces in Santa Monica](https://partyvenuefinder.com/event-spaces/santa-monica) — 46 venues
 - [Event spaces in Torrance](https://partyvenuefinder.com/event-spaces/torrance) — 19 venues
@@ -663,7 +603,6 @@ These pages exist only when at least six venues match.
 - [Bars in Beaverton](https://partyvenuefinder.com/bars/beaverton) — 7 venues
 - [Event spaces in Beaverton](https://partyvenuefinder.com/event-spaces/beaverton) — 10 venues
 - [Restaurant private rooms in Hillsboro](https://partyvenuefinder.com/restaurant-private-rooms/hillsboro) — 14 venues
-- [Bars in Hillsboro](https://partyvenuefinder.com/bars/hillsboro) — 6 venues
 - [Event spaces in Hillsboro](https://partyvenuefinder.com/event-spaces/hillsboro) — 21 venues
 - [Restaurant private rooms in Lake Oswego](https://partyvenuefinder.com/restaurant-private-rooms/lake-oswego) — 9 venues
 - [Event spaces in Lake Oswego](https://partyvenuefinder.com/event-spaces/lake-oswego) — 13 venues
@@ -672,14 +611,9 @@ These pages exist only when at least six venues match.
 - [Breweries and wineries in Portland](https://partyvenuefinder.com/breweries-wineries/portland) — 39 venues
 - [Event spaces in Portland](https://partyvenuefinder.com/event-spaces/portland) — 200 venues
 - [Restaurant private rooms in Tigard](https://partyvenuefinder.com/restaurant-private-rooms/tigard) — 8 venues
-- [Bars in Tigard](https://partyvenuefinder.com/bars/tigard) — 6 venues
-- [Event spaces in West Linn](https://partyvenuefinder.com/event-spaces/west-linn) — 6 venues
-- [Event spaces in Davis](https://partyvenuefinder.com/event-spaces/davis) — 13 venues
 - [Event spaces in Elk Grove](https://partyvenuefinder.com/event-spaces/elk-grove) — 14 venues
 - [Event spaces in Folsom](https://partyvenuefinder.com/event-spaces/folsom) — 11 venues
-- [Event spaces in Rancho Cordova](https://partyvenuefinder.com/event-spaces/rancho-cordova) — 8 venues
 - [Event spaces in Rocklin](https://partyvenuefinder.com/event-spaces/rocklin) — 9 venues
-- [Restaurant private rooms in Roseville](https://partyvenuefinder.com/restaurant-private-rooms/roseville) — 6 venues
 - [Event spaces in Roseville](https://partyvenuefinder.com/event-spaces/roseville) — 28 venues
 - [Restaurant private rooms in Sacramento](https://partyvenuefinder.com/restaurant-private-rooms/sacramento) — 18 venues
 - [Breweries and wineries in Sacramento](https://partyvenuefinder.com/breweries-wineries/sacramento) — 7 venues
@@ -687,12 +621,9 @@ These pages exist only when at least six venues match.
 - [Event spaces in Carlsbad](https://partyvenuefinder.com/event-spaces/carlsbad) — 29 venues
 - [Event spaces in Chula Vista](https://partyvenuefinder.com/event-spaces/chula-vista) — 15 venues
 - [Event spaces in Coronado](https://partyvenuefinder.com/event-spaces/coronado) — 7 venues
-- [Restaurant private rooms in Del Mar](https://partyvenuefinder.com/restaurant-private-rooms/del-mar) — 6 venues
 - [Event spaces in El Cajon](https://partyvenuefinder.com/event-spaces/el-cajon) — 8 venues
-- [Breweries and wineries in Escondido](https://partyvenuefinder.com/breweries-wineries/escondido) — 6 venues
 - [Event spaces in Escondido](https://partyvenuefinder.com/event-spaces/escondido) — 16 venues
 - [Event spaces in La Mesa](https://partyvenuefinder.com/event-spaces/la-mesa) — 8 venues
-- [Restaurant private rooms in Oceanside](https://partyvenuefinder.com/restaurant-private-rooms/oceanside) — 6 venues
 - [Event spaces in Oceanside](https://partyvenuefinder.com/event-spaces/oceanside) — 16 venues
 - [Restaurant private rooms in Poway](https://partyvenuefinder.com/restaurant-private-rooms/poway) — 7 venues
 - [Restaurant private rooms in San Diego](https://partyvenuefinder.com/restaurant-private-rooms/san-diego) — 126 venues
@@ -704,14 +635,10 @@ These pages exist only when at least six venues match.
 - [Event spaces in Auburn](https://partyvenuefinder.com/event-spaces/auburn) — 7 venues
 - [Restaurant private rooms in Bellevue](https://partyvenuefinder.com/restaurant-private-rooms/bellevue) — 21 venues
 - [Event spaces in Bellevue](https://partyvenuefinder.com/event-spaces/bellevue) — 26 venues
-- [Restaurant private rooms in Bothell](https://partyvenuefinder.com/restaurant-private-rooms/bothell) — 6 venues
-- [Event spaces in Bothell](https://partyvenuefinder.com/event-spaces/bothell) — 6 venues
 - [Restaurant private rooms in Edmonds](https://partyvenuefinder.com/restaurant-private-rooms/edmonds) — 12 venues
-- [Event spaces in Edmonds](https://partyvenuefinder.com/event-spaces/edmonds) — 6 venues
 - [Restaurant private rooms in Everett](https://partyvenuefinder.com/restaurant-private-rooms/everett) — 11 venues
 - [Event spaces in Everett](https://partyvenuefinder.com/event-spaces/everett) — 15 venues
 - [Event spaces in Issaquah](https://partyvenuefinder.com/event-spaces/issaquah) — 9 venues
-- [Restaurant private rooms in Kent](https://partyvenuefinder.com/restaurant-private-rooms/kent) — 6 venues
 - [Restaurant private rooms in Kirkland](https://partyvenuefinder.com/restaurant-private-rooms/kirkland) — 13 venues
 - [Event spaces in Kirkland](https://partyvenuefinder.com/event-spaces/kirkland) — 7 venues
 - [Event spaces in Lynnwood](https://partyvenuefinder.com/event-spaces/lynnwood) — 8 venues
@@ -735,14 +662,12 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in Burlingame](https://partyvenuefinder.com/restaurant-private-rooms/burlingame) — 11 venues
 - [Event spaces in Burlingame](https://partyvenuefinder.com/event-spaces/burlingame) — 11 venues
 - [Restaurant private rooms in Campbell](https://partyvenuefinder.com/restaurant-private-rooms/campbell) — 13 venues
-- [Event spaces in Cupertino](https://partyvenuefinder.com/event-spaces/cupertino) — 8 venues
 - [Event spaces in Emeryville](https://partyvenuefinder.com/event-spaces/emeryville) — 8 venues
 - [Restaurant private rooms in Los Altos](https://partyvenuefinder.com/restaurant-private-rooms/los-altos) — 7 venues
 - [Restaurant private rooms in Los Gatos](https://partyvenuefinder.com/restaurant-private-rooms/los-gatos) — 8 venues
 - [Event spaces in Los Gatos](https://partyvenuefinder.com/event-spaces/los-gatos) — 12 venues
 - [Restaurant private rooms in Menlo Park](https://partyvenuefinder.com/restaurant-private-rooms/menlo-park) — 8 venues
 - [Event spaces in Menlo Park](https://partyvenuefinder.com/event-spaces/menlo-park) — 9 venues
-- [Event spaces in Milpitas](https://partyvenuefinder.com/event-spaces/milpitas) — 7 venues
 - [Restaurant private rooms in Mountain View](https://partyvenuefinder.com/restaurant-private-rooms/mountain-view) — 19 venues
 - [Event spaces in Mountain View](https://partyvenuefinder.com/event-spaces/mountain-view) — 11 venues
 - [Restaurant private rooms in Oakland](https://partyvenuefinder.com/restaurant-private-rooms/oakland) — 47 venues
@@ -751,7 +676,6 @@ These pages exist only when at least six venues match.
 - [Event spaces in Oakland](https://partyvenuefinder.com/event-spaces/oakland) — 53 venues
 - [Restaurant private rooms in Palo Alto](https://partyvenuefinder.com/restaurant-private-rooms/palo-alto) — 16 venues
 - [Event spaces in Palo Alto](https://partyvenuefinder.com/event-spaces/palo-alto) — 21 venues
-- [Restaurant private rooms in Redwood City](https://partyvenuefinder.com/restaurant-private-rooms/redwood-city) — 6 venues
 - [Event spaces in Redwood City](https://partyvenuefinder.com/event-spaces/redwood-city) — 11 venues
 - [Restaurant private rooms in San Francisco](https://partyvenuefinder.com/restaurant-private-rooms/san-francisco) — 207 venues
 - [Bars in San Francisco](https://partyvenuefinder.com/bars/san-francisco) — 92 venues
@@ -762,7 +686,6 @@ These pages exist only when at least six venues match.
 - [Event spaces in San Jose](https://partyvenuefinder.com/event-spaces/san-jose) — 78 venues
 - [Restaurant private rooms in San Mateo](https://partyvenuefinder.com/restaurant-private-rooms/san-mateo) — 9 venues
 - [Event spaces in San Mateo](https://partyvenuefinder.com/event-spaces/san-mateo) — 16 venues
-- [Restaurant private rooms in Santa Clara](https://partyvenuefinder.com/restaurant-private-rooms/santa-clara) — 8 venues
 - [Event spaces in Santa Clara](https://partyvenuefinder.com/event-spaces/santa-clara) — 14 venues
 - [Event spaces in Saratoga](https://partyvenuefinder.com/event-spaces/saratoga) — 7 venues
 - [Event spaces in South San Francisco](https://partyvenuefinder.com/event-spaces/south-san-francisco) — 12 venues

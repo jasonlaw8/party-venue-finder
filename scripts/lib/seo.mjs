@@ -4,8 +4,18 @@ import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
 import { dollarAmounts, summarizePrices } from "./prices.mjs";
 
 export const TITLE_SUFFIX = " | PartyVenueFinder.com";
+export const CONTENT_LASTMOD = new Date().toISOString().slice(0, 10);
 
 const THIN_FACT_LIMIT = 2;
+
+export function indefinite(noun) {
+  const text = String(noun || "").trim();
+  return /^[aeiou]/i.test(text) ? `an ${text}` : `a ${text}`;
+}
+
+export function fresherDate(...dates) {
+  return dates.filter(Boolean).sort().at(-1) || CONTENT_LASTMOD;
+}
 
 export function isThinListing(listing, counts = {}) {
   const facts = [
@@ -29,18 +39,21 @@ export function brandTitle(lead) {
 export function clampDescription(text) {
   let value = String(text || "").replace(/\s+/g, " ").trim();
   const pads = [
-    " Availability is not confirmed.",
-    " Party Venue Finder has not verified the details.",
-    " Reference listing for the West Coast directory.",
+    " Compare quotes from local venues — free.",
+    " Built for parties of 8–40 guests.",
+    " Free for organizers during launch.",
   ];
   for (const pad of pads) {
     if (value.length >= 120) break;
+    if (value.includes(pad.trim())) continue;
     value = `${value}${pad}`.replace(/\s+/g, " ").trim();
   }
   if (value.length > 155) {
     const cut = value.slice(0, 155);
+    const sentence = cut.replace(/[^.!?]*$/, "").trim();
     const word = cut.replace(/\s+\S*$/, "").trim();
-    value = word.length >= 120 ? word : cut.trim();
+    if (sentence.length >= 120) value = sentence;
+    else value = word.length >= 120 ? word : cut.trim();
   }
   return value;
 }
@@ -55,7 +68,7 @@ export function assignVenueTitles(listings) {
   const titles = new Map();
   for (const group of groups.values()) {
     if (group.length === 1) {
-      titles.set(group[0].id, brandTitle(`${group[0].name} in ${group[0].city}`));
+      titles.set(group[0].id, brandTitle(`${group[0].name} in ${group[0].city} for 8–40 guests`));
       continue;
     }
     const byHood = new Map();
@@ -66,7 +79,7 @@ export function assignVenueTitles(listings) {
     }
     for (const rows of byHood.values()) {
       if (rows.length === 1 && rows[0].neighborhood) {
-        titles.set(rows[0].id, brandTitle(`${rows[0].name}, ${rows[0].neighborhood}`));
+        titles.set(rows[0].id, brandTitle(`${rows[0].name}, ${rows[0].neighborhood} for 8–40 guests`));
       } else {
         for (const listing of rows) {
           const place = listing.neighborhood || listing.city;
@@ -99,12 +112,9 @@ export function assignVenueDescriptions(listings) {
       : listing.city;
     const kind = categoryLabel(listing.category).toLowerCase();
     const cap = publishedCapacity(listing);
-    const parts = [`${listing.name} in ${place} is a ${kind} listing.`];
-    if (cap) parts.push(`A published capacity reaches ${fmt(cap)} guests.`);
-    else parts.push("A guest count is shown only when the venue published one.");
-    if ((listing.published_pricing_text || "").trim())
-      parts.push("The venue also published a price or minimum.");
-    parts.push("Availability is not confirmed.");
+    const parts = [`${listing.name} is ${indefinite(kind)} in ${place} for parties of 8–40.`];
+    if (cap) parts.push(`Published capacity reaches ${fmt(cap)} guests.`);
+    parts.push("Compare quotes from local venues — free.");
     drafts.set(listing.id, clampDescription(parts.join(" ")));
   }
   const seen = new Map();
@@ -272,7 +282,7 @@ export function bayAreaPrices(listings, occasions) {
 
 export function latestChecked(listings) {
   const dates = listings.map((listing) => listing.date_checked).filter(Boolean).sort();
-  return dates.at(-1) || "2026-12-06";
+  return fresherDate(dates.at(-1), CONTENT_LASTMOD);
 }
 
 export function renderUrlSet(entries) {
@@ -295,7 +305,101 @@ export function renderSitemapIndex(files) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`;
 }
 
-export function collectSitemapEntries({ listings, pages, hubs, capacityHubs, categoryHubs, thin }) {
+const KEEP_HUB_PATHS = new Set([
+  "/event-spaces/manhattan-beach",
+  "/baby-bridal-shower-venues/san-jose",
+  "/restaurant-private-rooms/los-altos",
+  "/birthday-party-venues/oakland",
+  "/birthday-party-venues/manhattan-beach",
+]);
+
+const HUB_PRIORITY = [
+  "birthday",
+  "shower",
+  "anniversary",
+  "event-spaces",
+  "restaurant-rooms",
+  "holiday",
+  "rehearsal",
+  "graduation",
+  "team-offsite",
+  "private-dining",
+  "bars",
+  "breweries",
+  "10-20",
+  "20-40",
+];
+
+function hubKind(page) {
+  return page.occasion?.id || page.spec?.id || "";
+}
+
+function venueIds(page) {
+  return new Set((page.venues || []).map((venue) => venue.id));
+}
+
+function jaccard(left, right) {
+  let inter = 0;
+  for (const id of left) if (right.has(id)) inter += 1;
+  const union = left.size + right.size - inter;
+  return union ? inter / union : 0;
+}
+
+function hubFactsScore(page) {
+  const venues = page.venues || [];
+  const hoods = venues.filter((venue) => venue.neighborhood).length;
+  const caps = venues.filter((venue) => publishedCapacity(venue) != null).length;
+  return venues.length * 3 + hoods + caps;
+}
+
+export function isThinHub(page) {
+  if (KEEP_HUB_PATHS.has(page.path)) return false;
+  const venues = page.venues || [];
+  const hoods = venues.filter((venue) => venue.neighborhood).length;
+  const caps = venues.filter((venue) => publishedCapacity(venue) != null).length;
+  if (venues.length <= 6 && (hoods < 2 || caps < 3)) return true;
+  if (venues.length <= 8 && hoods === 0 && caps < 3) return true;
+  return false;
+}
+
+export function classifyHubs(pages, capacityHubs, categoryHubs) {
+  const all = [...pages, ...capacityHubs, ...categoryHubs];
+  const noindex = new Set();
+  for (const page of all) {
+    if (isThinHub(page)) noindex.add(page.path);
+  }
+  const byCity = new Map();
+  for (const page of all) {
+    if (!byCity.has(page.city.slug)) byCity.set(page.city.slug, []);
+    byCity.get(page.city.slug).push(page);
+  }
+  for (const hubs of byCity.values()) {
+    for (let i = 0; i < hubs.length; i += 1) {
+      for (let j = i + 1; j < hubs.length; j += 1) {
+        const left = hubs[i];
+        const right = hubs[j];
+        if (jaccard(venueIds(left), venueIds(right)) < 0.92) continue;
+        const leftRank = HUB_PRIORITY.indexOf(hubKind(left));
+        const rightRank = HUB_PRIORITY.indexOf(hubKind(right));
+        const leftScore = (leftRank < 0 ? 50 : leftRank) * 1000 - hubFactsScore(left);
+        const rightScore = (rightRank < 0 ? 50 : rightRank) * 1000 - hubFactsScore(right);
+        const weaker = leftScore > rightScore ? left : right;
+        if (!KEEP_HUB_PATHS.has(weaker.path)) noindex.add(weaker.path);
+      }
+    }
+  }
+  return noindex;
+}
+
+export function collectSitemapEntries({
+  listings,
+  pages,
+  hubs,
+  capacityHubs,
+  categoryHubs,
+  thin,
+  noindexHubs = new Set(),
+}) {
   const lastmod = latestChecked(listings);
   const paths = [
     ["/", lastmod],
@@ -309,10 +413,16 @@ export function collectSitemapEntries({ listings, pages, hubs, capacityHubs, cat
     ["/metros/los-angeles", lastmod],
     ["/metros/san-diego", lastmod],
     ["/metros/sacramento", lastmod],
-    ...pages.map((page) => [page.path, latestChecked(page.venues)]),
+    ...pages
+      .filter((page) => !noindexHubs.has(page.path))
+      .map((page) => [page.path, fresherDate(latestChecked(page.venues), CONTENT_LASTMOD)]),
     ...hubs.map((hub) => [`/cities/${hub.slug}`, lastmod]),
-    ...capacityHubs.map((hub) => [hub.path, latestChecked(hub.venues)]),
-    ...categoryHubs.map((hub) => [hub.path, latestChecked(hub.venues)]),
+    ...capacityHubs
+      .filter((hub) => !noindexHubs.has(hub.path))
+      .map((hub) => [hub.path, fresherDate(latestChecked(hub.venues), CONTENT_LASTMOD)]),
+    ...categoryHubs
+      .filter((hub) => !noindexHubs.has(hub.path))
+      .map((hub) => [hub.path, fresherDate(latestChecked(hub.venues), CONTENT_LASTMOD)]),
   ];
   const staticEntries = paths.map(([pathName, date]) => ({ loc: `${SITE}${pathName}`, lastmod: date }));
   const metroEntries = new Map();
@@ -321,7 +431,7 @@ export function collectSitemapEntries({ listings, pages, hubs, capacityHubs, cat
     if (!metroEntries.has(listing.metro)) metroEntries.set(listing.metro, []);
     metroEntries.get(listing.metro).push({
       loc: `${SITE}/venues/${listing.id}`,
-      lastmod: listing.date_checked || lastmod,
+      lastmod: fresherDate(listing.date_checked, CONTENT_LASTMOD),
     });
   }
   return { staticEntries, metroEntries, lastmod };
@@ -352,6 +462,33 @@ export function buildSitemaps({ listings, staticEntries, metroEntries }) {
     });
   }
   return { index: renderSitemapIndex(files), files };
+}
+
+export function relatedHubLinks(citySlugValue, { pages = [], capacityHubs = [], categoryHubs = [], currentPath = "" } = {}) {
+  const links = [];
+  const seen = new Set(currentPath ? [currentPath] : []);
+  const push = (href, label) => {
+    if (!href || seen.has(href)) return;
+    seen.add(href);
+    links.push({ href, label });
+  };
+  push(`/cities/${citySlugValue}`, "City guide");
+  for (const page of pages.filter((item) => item.city.slug === citySlugValue && item.indexable !== false)) {
+    push(page.path, page.occasion?.label || page.spec?.label || "Guide");
+  }
+  for (const hub of [...categoryHubs, ...capacityHubs].filter(
+    (item) => item.city.slug === citySlugValue && item.indexable !== false,
+  )) {
+    push(hub.path, hub.spec.label);
+  }
+  return links;
+}
+
+export function nearbyFactHubs(page, hubs, limit = 8) {
+  return hubs
+    .filter((item) => item.spec.id === page.spec.id && item.city.slug !== page.city.slug && item.city.metro === page.city.metro)
+    .sort((a, b) => b.venues.length - a.venues.length || a.city.name.localeCompare(b.city.name))
+    .slice(0, limit);
 }
 
 export function prepareVenueContext(listings, spaceCounts, imageCounts, guidePages, cityHubSlugs) {
@@ -390,13 +527,24 @@ export function prepareVenueContext(listings, spaceCounts, imageCounts, guidePag
     if (cityHubSlugs.has(citySlug(listing.city))) {
       guides.push({ href: `/cities/${citySlug(listing.city)}`, label: `${listing.city} venues` });
     }
-    for (const page of guidesByCity.get(citySlug(listing.city)) || []) {
+    const cityGuides = guidesByCity.get(citySlug(listing.city)) || [];
+    for (const page of cityGuides) {
       if (!page.venues?.some((venue) => venue.id === listing.id)) continue;
       guides.push({
         href: page.path,
         label: page.occasion?.label || page.spec?.label || "Guide",
       });
       if (guides.length >= 6) break;
+    }
+    if (guides.length < 6) {
+      for (const page of cityGuides) {
+        if (guides.some((guide) => guide.href === page.path)) continue;
+        guides.push({
+          href: page.path,
+          label: page.occasion?.label || page.spec?.label || "Guide",
+        });
+        if (guides.length >= 6) break;
+      }
     }
     return {
       title: titles.get(listing.id),

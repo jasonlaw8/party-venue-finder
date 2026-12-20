@@ -146,10 +146,35 @@
   background: var(--pale);
   padding: 16px;
 }
-.own-venue {
-  margin-top: 36px;
-  font-size: 14px;
+.cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 16px 0 20px;
+}
+.cta-bar span {
   color: var(--muted);
+  max-width: 46ch;
+}
+.claim-cta,
+#claim-form {
+  scroll-margin-top: 88px;
+}
+.claim-cta {
+  margin-top: 36px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: white;
+}
+.own-venue {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.own-venue a {
+  color: var(--green);
 }
 .related {
   display: flex;

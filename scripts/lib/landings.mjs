@@ -241,6 +241,18 @@ export function cityHubs(pages) {
   return [...map.values()].sort(compareRank);
 }
 
+export function mergeCityHubs(occasionHubs, extraPages = []) {
+  const map = new Map(
+    occasionHubs.map((hub) => [hub.slug, { ...hub, pages: [...hub.pages] }]),
+  );
+  for (const page of extraPages) {
+    const city = page.city;
+    if (!city?.slug || map.has(city.slug)) continue;
+    map.set(city.slug, { name: city.name, slug: city.slug, metro: city.metro, pages: [] });
+  }
+  return [...map.values()].sort(compareRank);
+}
+
 function listNames(items) {
   if (items.length === 1) return items[0];
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
@@ -331,15 +343,62 @@ export function venueFacts(venues, place) {
   const events = withEvents && withEvents < venues.length
     ? `${fmt(withEvents)} of these ${fmt(venues.length)} listings link to an events or private-party page on the venue's own site.`
     : "";
+  const neighborhoodRows = topCounts(
+    venues.map((venue) => venue.neighborhood).filter(Boolean),
+    8,
+  );
+  const typeRows = topCounts(venues.map((venue) => venue.category).filter(Boolean), 6);
+  const tiers = [
+    ["8–15 guests", 8, 15],
+    ["16–24 guests", 16, 24],
+    ["25–40 guests", 25, 40],
+    ["41 or more guests", 41, Infinity],
+  ].map(([label, min, max]) => ({
+    label,
+    count: published.filter((n) => n >= min && n <= max).length,
+  }));
+  const fitSmall = published.filter((n) => n >= 8 && n <= 40).length;
+  const fitLarge = published.filter((n) => n > 40).length;
+  const planning = [];
+  if (published.length) {
+    planning.push(
+      `${fmt(fitSmall)} venue${fitSmall === 1 ? "" : "s"} ${fitSmall === 1 ? "publishes" : "publish"} a largest capacity between 8 and 40 guests, which is the group size this site is built around. ${fmt(fitLarge)} ${fitLarge === 1 ? "publishes" : "publish"} 41 or more, which can still work when a smaller room is available.`,
+    );
+  } else {
+    planning.push(
+      "Ask each venue for a seated count for 8–40 guests. Many listings here have not published a capacity on their own site.",
+    );
+  }
+  if (summary.range) {
+    planning.push(
+      `Published dollar amounts on this page cluster around a median of $${Math.round(summary.median).toLocaleString("en-US")}. Those figures mix per-person prices, room fees, and minimums, so treat them as a planning range and ask venues to quote the same guest count.`,
+    );
+  }
+  if (neighborhoodRows.length) {
+    planning.push(
+      `Start with the neighborhoods that appear most often, then post one party so matching venues can reply with a room, a time, and a price.`,
+    );
+  } else {
+    planning.push(
+      "These listings do not name a neighborhood, so compare venues by published capacity, category, and pricing text, then post one party for quotes.",
+    );
+  }
   return {
     published,
     capacity,
     neighborhood,
+    neighborhoodRows,
+    typeRows,
+    tiers,
     types: types.length ? `Listing types: ${types.join(", ")}.` : "",
     groupSize,
     events,
     price: priceSentence(summary),
+    priceSummary: summary,
     priced: summary.venues,
+    planning,
+    fitSmall,
+    fitLarge,
   };
 }
 
@@ -353,7 +412,7 @@ export function pageFacts(page) {
     capacity,
     neighborhood,
     price,
-    "These are reference listings. Availability is not confirmed. A party brief goes only to verified venues. Free for venues and organizers during launch.",
+    "Post your party once and compare quotes from local venues — free. These are reference listings. Availability is not confirmed. A party brief goes only to verified venues.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -414,10 +473,10 @@ export function pageCopy(page) {
       a: facts.price,
     });
   }
-  const description =
-    facts.intro.length <= 180
-      ? facts.intro
-      : facts.intro.slice(0, 179).replace(/\s+\S*$/, "") + "…";
+  const priceBit = facts.priceSummary?.range
+    ? ` Typical published prices center near $${Math.round(facts.priceSummary.median).toLocaleString("en-US")}.`
+    : "";
+  const description = `${fmt(page.venues.length)} ${noun} in ${city} for parties of 8–40.${priceBit} Compare quotes from local venues — free.`;
   return { ...facts, faqs, description };
 }
 
