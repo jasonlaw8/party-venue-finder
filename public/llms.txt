@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, and Dallas–Fort Worth. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
+> Public directory of restaurants, bars, and event spaces in 16 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, and Phoenix. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
 
 ## Browse
 
@@ -20,6 +20,11 @@
 - [Austin](https://partyvenuefinder.com/metros/austin)
 - [Miami](https://partyvenuefinder.com/metros/miami)
 - [Dallas–Fort Worth](https://partyvenuefinder.com/metros/dallas-fort-worth)
+- [Denver](https://partyvenuefinder.com/metros/denver)
+- [Nashville](https://partyvenuefinder.com/metros/nashville)
+- [Boston](https://partyvenuefinder.com/metros/boston)
+- [Atlanta](https://partyvenuefinder.com/metros/atlanta)
+- [Phoenix](https://partyvenuefinder.com/metros/phoenix)
 - [Sitemap](https://partyvenuefinder.com/sitemap.xml)
 
 ## Occasion and city guides
@@ -663,12 +668,106 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Plano](https://partyvenuefinder.com/team-offsite-venues/plano) — 9 venues
 - [Private dining venues in Plano](https://partyvenuefinder.com/private-dining-venues/plano) — 7 venues
 
+### Denver
+
+- [Birthday party venues in Denver](https://partyvenuefinder.com/birthday-party-venues/denver) — 68 venues
+- [Team offsite venues in Denver](https://partyvenuefinder.com/team-offsite-venues/denver) — 69 venues
+- [Holiday party venues in Denver](https://partyvenuefinder.com/holiday-party-venues/denver) — 62 venues
+- [Rehearsal dinner venues in Denver](https://partyvenuefinder.com/rehearsal-dinner-venues/denver) — 14 venues
+- [Baby and bridal shower venues in Denver](https://partyvenuefinder.com/baby-bridal-shower-venues/denver) — 9 venues
+- [Graduation party venues in Denver](https://partyvenuefinder.com/graduation-party-venues/denver) — 23 venues
+- [Anniversary venues in Denver](https://partyvenuefinder.com/anniversary-party-venues/denver) — 30 venues
+- [Private dining venues in Denver](https://partyvenuefinder.com/private-dining-venues/denver) — 55 venues
+
+### Aurora
+
+- [Team offsite venues in Aurora](https://partyvenuefinder.com/team-offsite-venues/aurora) — 8 venues
+
+### Boulder
+
+- [Private dining venues in Boulder](https://partyvenuefinder.com/private-dining-venues/boulder) — 6 venues
+
+### Nashville
+
+- [Birthday party venues in Nashville](https://partyvenuefinder.com/birthday-party-venues/nashville) — 48 venues
+- [Team offsite venues in Nashville](https://partyvenuefinder.com/team-offsite-venues/nashville) — 47 venues
+- [Holiday party venues in Nashville](https://partyvenuefinder.com/holiday-party-venues/nashville) — 35 venues
+- [Rehearsal dinner venues in Nashville](https://partyvenuefinder.com/rehearsal-dinner-venues/nashville) — 12 venues
+- [Graduation party venues in Nashville](https://partyvenuefinder.com/graduation-party-venues/nashville) — 7 venues
+- [Anniversary venues in Nashville](https://partyvenuefinder.com/anniversary-party-venues/nashville) — 14 venues
+- [Private dining venues in Nashville](https://partyvenuefinder.com/private-dining-venues/nashville) — 48 venues
+
+### Franklin
+
+- [Birthday party venues in Franklin](https://partyvenuefinder.com/birthday-party-venues/franklin) — 9 venues
+- [Team offsite venues in Franklin](https://partyvenuefinder.com/team-offsite-venues/franklin) — 9 venues
+- [Holiday party venues in Franklin](https://partyvenuefinder.com/holiday-party-venues/franklin) — 7 venues
+
+### Murfreesboro
+
+
+### Boston
+
+- [Birthday party venues in Boston](https://partyvenuefinder.com/birthday-party-venues/boston) — 52 venues
+- [Team offsite venues in Boston](https://partyvenuefinder.com/team-offsite-venues/boston) — 41 venues
+- [Holiday party venues in Boston](https://partyvenuefinder.com/holiday-party-venues/boston) — 41 venues
+- [Rehearsal dinner venues in Boston](https://partyvenuefinder.com/rehearsal-dinner-venues/boston) — 17 venues
+- [Baby and bridal shower venues in Boston](https://partyvenuefinder.com/baby-bridal-shower-venues/boston) — 7 venues
+- [Graduation party venues in Boston](https://partyvenuefinder.com/graduation-party-venues/boston) — 17 venues
+- [Anniversary venues in Boston](https://partyvenuefinder.com/anniversary-party-venues/boston) — 27 venues
+- [Private dining venues in Boston](https://partyvenuefinder.com/private-dining-venues/boston) — 56 venues
+
+### Cambridge
+
+- [Birthday party venues in Cambridge](https://partyvenuefinder.com/birthday-party-venues/cambridge) — 6 venues
+- [Holiday party venues in Cambridge](https://partyvenuefinder.com/holiday-party-venues/cambridge) — 6 venues
+- [Private dining venues in Cambridge](https://partyvenuefinder.com/private-dining-venues/cambridge) — 7 venues
+
+### Atlanta
+
+- [Birthday party venues in Atlanta](https://partyvenuefinder.com/birthday-party-venues/atlanta) — 72 venues
+- [Team offsite venues in Atlanta](https://partyvenuefinder.com/team-offsite-venues/atlanta) — 62 venues
+- [Holiday party venues in Atlanta](https://partyvenuefinder.com/holiday-party-venues/atlanta) — 44 venues
+- [Rehearsal dinner venues in Atlanta](https://partyvenuefinder.com/rehearsal-dinner-venues/atlanta) — 20 venues
+- [Baby and bridal shower venues in Atlanta](https://partyvenuefinder.com/baby-bridal-shower-venues/atlanta) — 10 venues
+- [Graduation party venues in Atlanta](https://partyvenuefinder.com/graduation-party-venues/atlanta) — 11 venues
+- [Anniversary venues in Atlanta](https://partyvenuefinder.com/anniversary-party-venues/atlanta) — 28 venues
+- [Private dining venues in Atlanta](https://partyvenuefinder.com/private-dining-venues/atlanta) — 57 venues
+
+### Decatur
+
+
+### Phoenix
+
+- [Birthday party venues in Phoenix](https://partyvenuefinder.com/birthday-party-venues/phoenix) — 43 venues
+- [Team offsite venues in Phoenix](https://partyvenuefinder.com/team-offsite-venues/phoenix) — 36 venues
+- [Holiday party venues in Phoenix](https://partyvenuefinder.com/holiday-party-venues/phoenix) — 22 venues
+- [Graduation party venues in Phoenix](https://partyvenuefinder.com/graduation-party-venues/phoenix) — 11 venues
+- [Anniversary venues in Phoenix](https://partyvenuefinder.com/anniversary-party-venues/phoenix) — 17 venues
+- [Private dining venues in Phoenix](https://partyvenuefinder.com/private-dining-venues/phoenix) — 25 venues
+
+### Scottsdale
+
+- [Birthday party venues in Scottsdale](https://partyvenuefinder.com/birthday-party-venues/scottsdale) — 34 venues
+- [Team offsite venues in Scottsdale](https://partyvenuefinder.com/team-offsite-venues/scottsdale) — 33 venues
+- [Holiday party venues in Scottsdale](https://partyvenuefinder.com/holiday-party-venues/scottsdale) — 18 venues
+- [Anniversary venues in Scottsdale](https://partyvenuefinder.com/anniversary-party-venues/scottsdale) — 14 venues
+- [Private dining venues in Scottsdale](https://partyvenuefinder.com/private-dining-venues/scottsdale) — 19 venues
+
+### Tempe
+
+- [Birthday party venues in Tempe](https://partyvenuefinder.com/birthday-party-venues/tempe) — 8 venues
+- [Team offsite venues in Tempe](https://partyvenuefinder.com/team-offsite-venues/tempe) — 7 venues
+
 ## Capacity and category hubs
 
 These pages exist only when at least six venues match.
 
+- [Private rooms for 20–40 guests in Atlanta](https://partyvenuefinder.com/private-rooms-20-40/atlanta) — 6 venues
 - [Private rooms for 10–20 guests in Austin](https://partyvenuefinder.com/private-rooms-10-20/austin) — 6 venues
 - [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 8 venues
+- [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 9 venues
+- [Private rooms for 20–40 guests in Boston](https://partyvenuefinder.com/private-rooms-20-40/boston) — 6 venues
 - [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 9 venues
 - [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 10 venues
 - [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 11 venues
@@ -677,6 +776,7 @@ These pages exist only when at least six venues match.
 - [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 13 venues
 - [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
+- [Private rooms for 20–40 guests in Scottsdale](https://partyvenuefinder.com/private-rooms-20-40/scottsdale) — 6 venues
 - [Private rooms for 20–40 guests in Sacramento](https://partyvenuefinder.com/private-rooms-20-40/sacramento) — 6 venues
 - [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 21 venues
 - [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 18 venues
@@ -689,16 +789,38 @@ These pages exist only when at least six venues match.
 - [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 12 venues
 - [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 22 venues
 - [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues
+- [Restaurant private rooms in Atlanta](https://partyvenuefinder.com/restaurant-private-rooms/atlanta) — 43 venues
+- [Bars in Atlanta](https://partyvenuefinder.com/bars/atlanta) — 16 venues
+- [Breweries and wineries in Atlanta](https://partyvenuefinder.com/breweries-wineries/atlanta) — 11 venues
+- [Event spaces in Atlanta](https://partyvenuefinder.com/event-spaces/atlanta) — 128 venues
+- [Event spaces in Decatur](https://partyvenuefinder.com/event-spaces/decatur) — 8 venues
 - [Restaurant private rooms in Austin](https://partyvenuefinder.com/restaurant-private-rooms/austin) — 30 venues
 - [Bars in Austin](https://partyvenuefinder.com/bars/austin) — 18 venues
 - [Breweries and wineries in Austin](https://partyvenuefinder.com/breweries-wineries/austin) — 7 venues
 - [Event spaces in Austin](https://partyvenuefinder.com/event-spaces/austin) — 113 venues
 - [Event spaces in Georgetown](https://partyvenuefinder.com/event-spaces/georgetown) — 9 venues
 - [Event spaces in Dripping Springs](https://partyvenuefinder.com/event-spaces/dripping-springs) — 8 venues
+- [Restaurant private rooms in Nashville](https://partyvenuefinder.com/restaurant-private-rooms/nashville) — 32 venues
+- [Bars in Nashville](https://partyvenuefinder.com/bars/nashville) — 11 venues
+- [Breweries and wineries in Nashville](https://partyvenuefinder.com/breweries-wineries/nashville) — 14 venues
+- [Event spaces in Nashville](https://partyvenuefinder.com/event-spaces/nashville) — 101 venues
+- [Event spaces in Franklin](https://partyvenuefinder.com/event-spaces/franklin) — 22 venues
+- [Event spaces in Murfreesboro](https://partyvenuefinder.com/event-spaces/murfreesboro) — 14 venues
+- [Restaurant private rooms in Boston](https://partyvenuefinder.com/restaurant-private-rooms/boston) — 46 venues
+- [Bars in Boston](https://partyvenuefinder.com/bars/boston) — 10 venues
+- [Breweries and wineries in Boston](https://partyvenuefinder.com/breweries-wineries/boston) — 7 venues
+- [Event spaces in Boston](https://partyvenuefinder.com/event-spaces/boston) — 81 venues
+- [Restaurant private rooms in Cambridge](https://partyvenuefinder.com/restaurant-private-rooms/cambridge) — 8 venues
+- [Event spaces in Cambridge](https://partyvenuefinder.com/event-spaces/cambridge) — 15 venues
 - [Restaurant private rooms in Chicago](https://partyvenuefinder.com/restaurant-private-rooms/chicago) — 80 venues
 - [Bars in Chicago](https://partyvenuefinder.com/bars/chicago) — 25 venues
 - [Breweries and wineries in Chicago](https://partyvenuefinder.com/breweries-wineries/chicago) — 16 venues
 - [Event spaces in Chicago](https://partyvenuefinder.com/event-spaces/chicago) — 105 venues
+- [Restaurant private rooms in Denver](https://partyvenuefinder.com/restaurant-private-rooms/denver) — 41 venues
+- [Bars in Denver](https://partyvenuefinder.com/bars/denver) — 12 venues
+- [Breweries and wineries in Denver](https://partyvenuefinder.com/breweries-wineries/denver) — 14 venues
+- [Event spaces in Denver](https://partyvenuefinder.com/event-spaces/denver) — 107 venues
+- [Event spaces in Boulder](https://partyvenuefinder.com/event-spaces/boulder) — 11 venues
 - [Event spaces in Fort Worth](https://partyvenuefinder.com/event-spaces/fort-worth) — 10 venues
 - [Restaurant private rooms in Dallas](https://partyvenuefinder.com/restaurant-private-rooms/dallas) — 30 venues
 - [Bars in Dallas](https://partyvenuefinder.com/bars/dallas) — 9 venues
@@ -769,6 +891,11 @@ These pages exist only when at least six venues match.
 - [Breweries and wineries in Portland](https://partyvenuefinder.com/breweries-wineries/portland) — 39 venues
 - [Event spaces in Portland](https://partyvenuefinder.com/event-spaces/portland) — 200 venues
 - [Restaurant private rooms in Tigard](https://partyvenuefinder.com/restaurant-private-rooms/tigard) — 8 venues
+- [Restaurant private rooms in Scottsdale](https://partyvenuefinder.com/restaurant-private-rooms/scottsdale) — 19 venues
+- [Event spaces in Scottsdale](https://partyvenuefinder.com/event-spaces/scottsdale) — 33 venues
+- [Restaurant private rooms in Phoenix](https://partyvenuefinder.com/restaurant-private-rooms/phoenix) — 19 venues
+- [Event spaces in Phoenix](https://partyvenuefinder.com/event-spaces/phoenix) — 71 venues
+- [Event spaces in Tempe](https://partyvenuefinder.com/event-spaces/tempe) — 12 venues
 - [Event spaces in Elk Grove](https://partyvenuefinder.com/event-spaces/elk-grove) — 14 venues
 - [Event spaces in Folsom](https://partyvenuefinder.com/event-spaces/folsom) — 11 venues
 - [Event spaces in Rocklin](https://partyvenuefinder.com/event-spaces/rocklin) — 9 venues
