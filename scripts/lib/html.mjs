@@ -70,6 +70,11 @@ const FOOT_CITIES = [
   ["/cities/san-diego", "San Diego"],
   ["/cities/portland", "Portland"],
   ["/cities/sacramento", "Sacramento"],
+  ["/cities/new-york", "New York"],
+  ["/cities/chicago", "Chicago"],
+  ["/cities/austin", "Austin"],
+  ["/cities/miami", "Miami"],
+  ["/cities/dallas", "Dallas"],
 ];
 const FOOT_BROWSE = [
   ["/venues", "All venues"],

@@ -317,7 +317,7 @@ node scripts/check-directory.mjs
 
 ## 1. Migrations
 
-On a database that already has the directory tables, run migrations that are not applied yet, including \`supabase/migrations/20261206180000_listing_search.sql\` and \`supabase/migrations/20261206223000_launch_leads.sql\`. The launch migration adds party posts and pending claims. It is in the repo and is not applied by the page build.
+On a database that already has the directory tables, run migrations that are not applied yet, including \`supabase/migrations/20261206180000_listing_search.sql\`, \`supabase/migrations/20261206223000_launch_leads.sql\`, and \`supabase/migrations/20261220120000_wave2_metros.sql\`. The launch migration adds party posts and pending claims. The Wave 2 metros migration expands the listing metro check. They are in the repo and are not applied by the page build.
 
 A brand-new database still needs \`supabase/migrations/20261206153000_public_listings.sql\` first. Do not run that file again on production; the tables already exist.
 
@@ -328,6 +328,7 @@ ${list}
 \`\`\`bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206223000_launch_leads.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261220120000_wave2_metros.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt
@@ -350,9 +351,9 @@ Expected after this reseed: **${stats.venues.toLocaleString("en-US")} venues, ${
 Also expected:
 
 \`\`\`sql
-select count(*) from pvf.listing_organizations; -- 4713
-select count(*) from pvf.listing_sources; -- 23464
-select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 5732
+select count(*) from pvf.listing_organizations; -- ${stats.organizations ?? ""}
+select count(*) from pvf.listing_sources; -- ${stats.sources ?? ""}
+select count(*) from pvf.listings where claim_status = 'unclaimed'; -- ${stats.venues}
 select count(*) from pvf.listings where website_url is null; -- ${stats.nullWebsites}
 select count(*) from pvf.listings where website_url like 'http://%'; -- ${stats.httpWebsites}
 select count(*) from pvf.listing_images where image_url like 'http://%'; -- 0
@@ -360,7 +361,7 @@ select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null
    and max_capacity_any is null
-   and listing_max_capacity is null; -- 1844
+   and listing_max_capacity is null; -- ${stats.missingCapacity ?? ""}
 select count(*) from pvf.listings l
   join pvf.venues v on v.external_id = l.id; -- 0
 \`\`\`

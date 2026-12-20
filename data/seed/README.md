@@ -4,7 +4,7 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06). **5,732 venues and 9,519 space rows** across six metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20). **7,147 venues and 12,341 space rows** across eleven metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
@@ -14,6 +14,11 @@ Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 20
 | `los_angeles` | `lax-` | 1,466 | 2,740 | 977 (66.6%) |
 | `san_diego` | `san-` | 699 | 1,389 | 629 (90.0%) |
 | `sacramento` | `sac-` | 304 | 482 | 119 (39.1%) |
+| `new_york` | `nyc-` | 366 | 770 | 331 (90.4%) |
+| `chicago` | `chi-` | 299 | 655 | 197 (65.9%) |
+| `austin` | `aus-` | 235 | 456 | 135 (57.4%) |
+| `miami` | `mia-` | 227 | 405 | 146 (64.3%) |
+| `dallas_fort_worth` | `dfw-` | 288 | 536 | 143 (49.7%) |
 
 Every venue has `status = unclaimed`: none has been verified or opted in, so none may be shown as a participating venue until the operator claims and verifies it (HANDOFF.md section 1). Unclaimed rows are recruiting pipeline and profile seed data.
 
@@ -28,7 +33,7 @@ Every venue has `status = unclaimed`: none has been verified or opted in, so non
 | `images.csv` | image URLs published on the venue's own website (never downloaded) | n/a |
 | `ratings.csv` | star rating / review count only where actually seen on a page or search result | n/a |
 
-All planned West Coast metros are in these CSVs.
+West Coast metros and the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth) are in these CSVs.
 
 ## Rules the data follows
 - Nothing is estimated or invented. A blank means unknown. Booleans are `true` or blank.
@@ -112,3 +117,48 @@ Spaces: 290 high confidence, 51 medium, 141 listing_name_only.
 Competitor listings matched: Eventective 209, PartySlate 23, Peerspace 0 (city pages loaded where available; listings are anonymous host spaces and were not matched).
 Images: 388 venue-site URLs (75 `og_image`, 313 `events_page`). No third-party or Instagram CDN URLs.
 Notes: Neighborhood fill is thinner here (39.1%), especially in the suburbs, because Nominatim often has no neighbourhood/suburb tag. A few Sacramento-city rows have an Arden-Arcade neighborhood tag from Nominatim; those mailing addresses were recorded as Sacramento. The Firehouse (Old Sacramento) official events URL was empty/404, The Hall Midtown failed with an SSL error, and the Sudwerk events URL was 404 — they were left out, with no workaround. Some PartySlate city pages returned 202 with an empty body (for example Lincoln page 1) and were left as-is. date_checked is 2026-12-06.
+
+### New York City (`metro=new_york`)
+Cities: New York 274, Long Island City 22, Jersey City 20, Brooklyn 18, Astoria 15, Hoboken 12, Bronx 1, Little Neck 1, Richmond Hill 1, South Richmond Hill 1, Staten Island 1.
+Categories: event_space 154, restaurant 119, bar_pub 44, hotel_event_space 24, brewery_taproom 9, winery_wine_bar 7, activity_bowling_arcade 5, activity_golf 2, activity_axe_throwing 1, distillery_cidery 1.
+Tiers: A 210, B 109, C 47.
+Fields filled (of 366): phone 348, contact email 193, events page 236, inquiry URL 242, capacity from the venue's site 141, neighborhood 331.
+Spaces: 409 high, 361 medium.
+Images: 910 venue-site URLs (228 `og_image`, 682 `events_page`).
+Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Chicago (`metro=chicago`)
+Cities: Chicago 239, Naperville 11, Schaumburg 11, Evanston 9, Oak Park 8, Rosemont 8, Oak Brook 7, Highwood 1, Lombard 1, Melrose Park 1, Orland Park 1, Roselle 1, Saint Charles 1.
+Categories: event_space 112, restaurant 99, bar_pub 27, hotel_event_space 21, activity_golf 10, activity_bowling_arcade 10, brewery_taproom 10, winery_wine_bar 9, activity_escape_room 1.
+Tiers: A 192, B 86, C 21.
+Fields filled (of 299): phone 291, contact email 128, events page 217, inquiry URL 205, capacity from the venue's site 99, neighborhood 197.
+Spaces: 247 high, 408 medium.
+Images: 778 venue-site URLs (162 `og_image`, 616 `events_page`).
+Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Austin (`metro=austin`)
+Cities: Austin 190, Dripping Springs 12, Georgetown 12, Round Rock 10, Leander 4, Cedar Park 3, Bastrop 1, Buda 1, New Braunfels 1, Pflugerville 1.
+Categories: event_space 111, hotel_event_space 34, restaurant 31, bar_pub 18, activity_golf 15, activity_bowling_arcade 13, brewery_taproom 7, winery_wine_bar 5, activity_escape_room 1.
+Tiers: A 138, B 60, C 37.
+Fields filled (of 235): phone 233, contact email 106, events page 161, inquiry URL 161, capacity from the venue's site 77, neighborhood 135.
+Spaces: 187 high, 269 medium.
+Images: 621 venue-site URLs (141 `og_image`, 480 `events_page`). One presigned S3 URL that embedded an access key id was dropped.
+Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Miami (`metro=miami`)
+Cities: Miami 193, Miami Beach 19, Fort Lauderdale 7, Hialeah 4, Key Biscayne 2, Davie 1, North Miami Beach 1.
+Categories: event_space 105, restaurant 48, hotel_event_space 27, bar_pub 18, activity_golf 11, activity_bowling_arcade 8, brewery_taproom 4, winery_wine_bar 3, distillery_cidery 2, activity_axe_throwing 1.
+Tiers: A 134, B 61, C 32.
+Fields filled (of 227): phone 225, contact email 108, events page 152, inquiry URL 150, capacity from the venue's site 71, neighborhood 146.
+Spaces: 141 high, 264 medium.
+Images: 634 venue-site URLs (139 `og_image`, 495 `events_page`).
+Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Dallas–Fort Worth (`metro=dallas_fort_worth`)
+Cities: Dallas 180, Frisco 20, Plano 19, Fort Worth 18, Grapevine 15, Arlington 14, Irving 7, Addison 6, Garland 2, Mansfield 2, Denton 1, Duncanville 1, Grand Prairie 1, Hutchins 1, Midlothian 1.
+Categories: event_space 146, restaurant 52, hotel_event_space 35, bar_pub 16, activity_bowling_arcade 14, activity_golf 11, winery_wine_bar 7, brewery_taproom 4, distillery_cidery 1, activity_axe_throwing 1, activity_escape_room 1.
+Tiers: A 170, B 72, C 46.
+Fields filled (of 288): phone 282, contact email 125, events page 186, inquiry URL 192, capacity from the venue's site 84, neighborhood 143.
+Spaces: 209 high, 327 medium.
+Images: 697 venue-site URLs (155 `og_image`, 542 `events_page`).
+Notes: Wave 2A seed appended 2026-12-20. date_checked is 2026-12-20.
