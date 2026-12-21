@@ -46,11 +46,11 @@ function check(name, ok) {
 }
 
 const seed = loadSeed(path.join(root, "data/seed"));
-check("8431 venues", seed.listings.length === 8431);
-check("14730 spaces", seed.spaces.length === 14730);
+check("9729 venues", seed.listings.length === 9729);
+check("16994 spaces", seed.spaces.length === 16994);
 check(
   "logo images removed",
-  seed.images.length === 17560 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 20809 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -69,15 +69,15 @@ check(
       !/X-Amz-Credential=/i.test(`${row.image_url} ${row.source_page_url}`),
   ),
 );
-check("7235 organizations", seed.organizations.length === 7235);
-check("27982 sources", seed.sources.length === 27982);
+check("8441 organizations", seed.organizations.length === 8441);
+check("30305 sources", seed.sources.length === 30305);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
 );
 check(
   "http websites included",
-    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 110,
+    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 132,
 );
 check(
   "missing capacity included",
@@ -87,7 +87,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 1952,
+  ).length === 1995,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -204,6 +204,11 @@ check(
     home.includes("Boston") &&
     home.includes("Atlanta") &&
     home.includes("Phoenix") &&
+    home.includes("Washington, DC") &&
+    home.includes("Philadelphia") &&
+    home.includes("Houston") &&
+    home.includes("Las Vegas") &&
+    home.includes("New Orleans") &&
     !home.includes("Portland, Oregon pilot"),
 );
 check(
@@ -220,6 +225,11 @@ check(
     home.includes('href="/cities/atlanta"') &&
     home.includes('href="/cities/phoenix"') &&
     home.includes('href="/cities/scottsdale"') &&
+    home.includes('href="/cities/washington"') &&
+    home.includes('href="/cities/philadelphia"') &&
+    home.includes('href="/cities/houston"') &&
+    home.includes('href="/cities/las-vegas"') &&
+    home.includes('href="/cities/new-orleans"') &&
     home.includes('href="/cities/manhattan-beach"') &&
     home.includes('href="/event-spaces/manhattan-beach"') &&
     home.includes('href="/baby-bridal-shower-venues/san-jose"') &&
@@ -858,6 +868,7 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/20261206223000_launch_leads.sql",
         "supabase/migrations/20261206224500_launch_leads_domain_match_grant.sql",
         "supabase/migrations/20261220120000_wave2_metros.sql",
+        "supabase/migrations/20261221180000_wave2c_metros.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);
@@ -870,7 +881,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `8431,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `9729,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -890,7 +901,7 @@ if (process.argv.includes("--sql")) {
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},110,8431,2`,
+        extras === `${nullWebsites},132,9729,2`,
       );
       run(
         [],
@@ -918,7 +929,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "8431");
+      check("unapproved operator is hidden", before === "9729");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -932,7 +943,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|8432|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|9730|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)

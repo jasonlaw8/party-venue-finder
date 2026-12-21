@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 16 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, and Phoenix. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
+> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.
 
 ## Browse
 
@@ -25,6 +25,11 @@
 - [Boston](https://partyvenuefinder.com/metros/boston)
 - [Atlanta](https://partyvenuefinder.com/metros/atlanta)
 - [Phoenix](https://partyvenuefinder.com/metros/phoenix)
+- [Washington, DC](https://partyvenuefinder.com/metros/washington-dc)
+- [Philadelphia](https://partyvenuefinder.com/metros/philadelphia)
+- [Houston](https://partyvenuefinder.com/metros/houston)
+- [Las Vegas](https://partyvenuefinder.com/metros/las-vegas)
+- [New Orleans](https://partyvenuefinder.com/metros/new-orleans)
 - [Sitemap](https://partyvenuefinder.com/sitemap.xml)
 
 ## Occasion and city guides
@@ -653,9 +658,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Birthday party venues in Fort Worth](https://partyvenuefinder.com/birthday-party-venues/fort-worth) — 6 venues
 - [Private dining venues in Fort Worth](https://partyvenuefinder.com/private-dining-venues/fort-worth) — 6 venues
 
-### Arlington
-
-
 ### Frisco
 
 - [Birthday party venues in Frisco](https://partyvenuefinder.com/birthday-party-venues/frisco) — 11 venues
@@ -759,6 +761,88 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Birthday party venues in Tempe](https://partyvenuefinder.com/birthday-party-venues/tempe) — 8 venues
 - [Team offsite venues in Tempe](https://partyvenuefinder.com/team-offsite-venues/tempe) — 7 venues
 
+### Washington
+
+- [Birthday party venues in Washington](https://partyvenuefinder.com/birthday-party-venues/washington) — 65 venues
+- [Team offsite venues in Washington](https://partyvenuefinder.com/team-offsite-venues/washington) — 57 venues
+- [Holiday party venues in Washington](https://partyvenuefinder.com/holiday-party-venues/washington) — 39 venues
+- [Rehearsal dinner venues in Washington](https://partyvenuefinder.com/rehearsal-dinner-venues/washington) — 23 venues
+- [Graduation party venues in Washington](https://partyvenuefinder.com/graduation-party-venues/washington) — 18 venues
+- [Anniversary venues in Washington](https://partyvenuefinder.com/anniversary-party-venues/washington) — 34 venues
+- [Private dining venues in Washington](https://partyvenuefinder.com/private-dining-venues/washington) — 88 venues
+
+### Alexandria
+
+- [Private dining venues in Alexandria](https://partyvenuefinder.com/private-dining-venues/alexandria) — 6 venues
+
+### Arlington
+
+- [Birthday party venues in Arlington](https://partyvenuefinder.com/birthday-party-venues/arlington) — 8 venues
+- [Private dining venues in Arlington](https://partyvenuefinder.com/private-dining-venues/arlington) — 10 venues
+
+### Philadelphia
+
+- [Birthday party venues in Philadelphia](https://partyvenuefinder.com/birthday-party-venues/philadelphia) — 65 venues
+- [Team offsite venues in Philadelphia](https://partyvenuefinder.com/team-offsite-venues/philadelphia) — 55 venues
+- [Holiday party venues in Philadelphia](https://partyvenuefinder.com/holiday-party-venues/philadelphia) — 33 venues
+- [Rehearsal dinner venues in Philadelphia](https://partyvenuefinder.com/rehearsal-dinner-venues/philadelphia) — 12 venues
+- [Baby and bridal shower venues in Philadelphia](https://partyvenuefinder.com/baby-bridal-shower-venues/philadelphia) — 13 venues
+- [Graduation party venues in Philadelphia](https://partyvenuefinder.com/graduation-party-venues/philadelphia) — 14 venues
+- [Anniversary venues in Philadelphia](https://partyvenuefinder.com/anniversary-party-venues/philadelphia) — 29 venues
+- [Private dining venues in Philadelphia](https://partyvenuefinder.com/private-dining-venues/philadelphia) — 56 venues
+
+### King of Prussia
+
+- [Private dining venues in King of Prussia](https://partyvenuefinder.com/private-dining-venues/king-of-prussia) — 7 venues
+
+### Houston
+
+- [Birthday party venues in Houston](https://partyvenuefinder.com/birthday-party-venues/houston) — 106 venues
+- [Team offsite venues in Houston](https://partyvenuefinder.com/team-offsite-venues/houston) — 77 venues
+- [Holiday party venues in Houston](https://partyvenuefinder.com/holiday-party-venues/houston) — 53 venues
+- [Rehearsal dinner venues in Houston](https://partyvenuefinder.com/rehearsal-dinner-venues/houston) — 15 venues
+- [Baby and bridal shower venues in Houston](https://partyvenuefinder.com/baby-bridal-shower-venues/houston) — 27 venues
+- [Graduation party venues in Houston](https://partyvenuefinder.com/graduation-party-venues/houston) — 40 venues
+- [Anniversary venues in Houston](https://partyvenuefinder.com/anniversary-party-venues/houston) — 52 venues
+- [Private dining venues in Houston](https://partyvenuefinder.com/private-dining-venues/houston) — 45 venues
+
+### Katy
+
+- [Birthday party venues in Katy](https://partyvenuefinder.com/birthday-party-venues/katy) — 16 venues
+- [Team offsite venues in Katy](https://partyvenuefinder.com/team-offsite-venues/katy) — 9 venues
+
+### Sugar Land
+
+- [Birthday party venues in Sugar Land](https://partyvenuefinder.com/birthday-party-venues/sugar-land) — 7 venues
+
+### Las Vegas
+
+- [Birthday party venues in Las Vegas](https://partyvenuefinder.com/birthday-party-venues/las-vegas) — 98 venues
+- [Team offsite venues in Las Vegas](https://partyvenuefinder.com/team-offsite-venues/las-vegas) — 76 venues
+- [Holiday party venues in Las Vegas](https://partyvenuefinder.com/holiday-party-venues/las-vegas) — 49 venues
+- [Rehearsal dinner venues in Las Vegas](https://partyvenuefinder.com/rehearsal-dinner-venues/las-vegas) — 13 venues
+- [Baby and bridal shower venues in Las Vegas](https://partyvenuefinder.com/baby-bridal-shower-venues/las-vegas) — 9 venues
+- [Graduation party venues in Las Vegas](https://partyvenuefinder.com/graduation-party-venues/las-vegas) — 14 venues
+- [Anniversary venues in Las Vegas](https://partyvenuefinder.com/anniversary-party-venues/las-vegas) — 35 venues
+- [Private dining venues in Las Vegas](https://partyvenuefinder.com/private-dining-venues/las-vegas) — 93 venues
+
+### Henderson
+
+- [Birthday party venues in Henderson](https://partyvenuefinder.com/birthday-party-venues/henderson) — 12 venues
+- [Team offsite venues in Henderson](https://partyvenuefinder.com/team-offsite-venues/henderson) — 6 venues
+- [Holiday party venues in Henderson](https://partyvenuefinder.com/holiday-party-venues/henderson) — 10 venues
+- [Anniversary venues in Henderson](https://partyvenuefinder.com/anniversary-party-venues/henderson) — 9 venues
+
+### New Orleans
+
+- [Birthday party venues in New Orleans](https://partyvenuefinder.com/birthday-party-venues/new-orleans) — 47 venues
+- [Team offsite venues in New Orleans](https://partyvenuefinder.com/team-offsite-venues/new-orleans) — 43 venues
+- [Holiday party venues in New Orleans](https://partyvenuefinder.com/holiday-party-venues/new-orleans) — 25 venues
+- [Rehearsal dinner venues in New Orleans](https://partyvenuefinder.com/rehearsal-dinner-venues/new-orleans) — 17 venues
+- [Graduation party venues in New Orleans](https://partyvenuefinder.com/graduation-party-venues/new-orleans) — 11 venues
+- [Anniversary venues in New Orleans](https://partyvenuefinder.com/anniversary-party-venues/new-orleans) — 23 venues
+- [Private dining venues in New Orleans](https://partyvenuefinder.com/private-dining-venues/new-orleans) — 52 venues
+
 ## Capacity and category hubs
 
 These pages exist only when at least six venues match.
@@ -770,12 +854,21 @@ These pages exist only when at least six venues match.
 - [Private rooms for 20–40 guests in Boston](https://partyvenuefinder.com/private-rooms-20-40/boston) — 6 venues
 - [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 9 venues
 - [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 10 venues
+- [Private rooms for 10–20 guests in Washington](https://partyvenuefinder.com/private-rooms-10-20/washington) — 7 venues
+- [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 11 venues
+- [Private rooms for 10–20 guests in Houston](https://partyvenuefinder.com/private-rooms-10-20/houston) — 8 venues
+- [Private rooms for 20–40 guests in Houston](https://partyvenuefinder.com/private-rooms-20-40/houston) — 7 venues
+- [Private rooms for 10–20 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-10-20/las-vegas) — 7 venues
+- [Private rooms for 20–40 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-20-40/las-vegas) — 8 venues
 - [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 11 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 24 venues
+- [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 11 venues
 - [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 11 venues
 - [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 13 venues
 - [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
+- [Private rooms for 10–20 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-10-20/philadelphia) — 7 venues
+- [Private rooms for 20–40 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-20-40/philadelphia) — 8 venues
 - [Private rooms for 20–40 guests in Scottsdale](https://partyvenuefinder.com/private-rooms-20-40/scottsdale) — 6 venues
 - [Private rooms for 20–40 guests in Sacramento](https://partyvenuefinder.com/private-rooms-20-40/sacramento) — 6 venues
 - [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 21 venues
@@ -816,6 +909,12 @@ These pages exist only when at least six venues match.
 - [Bars in Chicago](https://partyvenuefinder.com/bars/chicago) — 25 venues
 - [Breweries and wineries in Chicago](https://partyvenuefinder.com/breweries-wineries/chicago) — 16 venues
 - [Event spaces in Chicago](https://partyvenuefinder.com/event-spaces/chicago) — 105 venues
+- [Restaurant private rooms in Washington](https://partyvenuefinder.com/restaurant-private-rooms/washington) — 68 venues
+- [Bars in Washington](https://partyvenuefinder.com/bars/washington) — 18 venues
+- [Breweries and wineries in Washington](https://partyvenuefinder.com/breweries-wineries/washington) — 9 venues
+- [Event spaces in Washington](https://partyvenuefinder.com/event-spaces/washington) — 89 venues
+- [Restaurant private rooms in Alexandria](https://partyvenuefinder.com/restaurant-private-rooms/alexandria) — 6 venues
+- [Event spaces in Alexandria](https://partyvenuefinder.com/event-spaces/alexandria) — 6 venues
 - [Restaurant private rooms in Denver](https://partyvenuefinder.com/restaurant-private-rooms/denver) — 41 venues
 - [Bars in Denver](https://partyvenuefinder.com/bars/denver) — 12 venues
 - [Breweries and wineries in Denver](https://partyvenuefinder.com/breweries-wineries/denver) — 14 venues
@@ -828,6 +927,17 @@ These pages exist only when at least six venues match.
 - [Event spaces in Arlington](https://partyvenuefinder.com/event-spaces/arlington) — 11 venues
 - [Event spaces in Plano](https://partyvenuefinder.com/event-spaces/plano) — 8 venues
 - [Event spaces in Frisco](https://partyvenuefinder.com/event-spaces/frisco) — 11 venues
+- [Restaurant private rooms in Houston](https://partyvenuefinder.com/restaurant-private-rooms/houston) — 35 venues
+- [Bars in Houston](https://partyvenuefinder.com/bars/houston) — 12 venues
+- [Breweries and wineries in Houston](https://partyvenuefinder.com/breweries-wineries/houston) — 7 venues
+- [Event spaces in Houston](https://partyvenuefinder.com/event-spaces/houston) — 135 venues
+- [Event spaces in Katy](https://partyvenuefinder.com/event-spaces/katy) — 13 venues
+- [Event spaces in Sugar Land](https://partyvenuefinder.com/event-spaces/sugar-land) — 6 venues
+- [Restaurant private rooms in Las Vegas](https://partyvenuefinder.com/restaurant-private-rooms/las-vegas) — 76 venues
+- [Bars in Las Vegas](https://partyvenuefinder.com/bars/las-vegas) — 23 venues
+- [Breweries and wineries in Las Vegas](https://partyvenuefinder.com/breweries-wineries/las-vegas) — 10 venues
+- [Event spaces in Las Vegas](https://partyvenuefinder.com/event-spaces/las-vegas) — 107 venues
+- [Event spaces in Henderson](https://partyvenuefinder.com/event-spaces/henderson) — 13 venues
 - [Restaurant private rooms in Anaheim](https://partyvenuefinder.com/restaurant-private-rooms/anaheim) — 8 venues
 - [Breweries and wineries in Anaheim](https://partyvenuefinder.com/breweries-wineries/anaheim) — 7 venues
 - [Event spaces in Anaheim](https://partyvenuefinder.com/event-spaces/anaheim) — 49 venues
@@ -868,6 +978,9 @@ These pages exist only when at least six venues match.
 - [Event spaces in Miami](https://partyvenuefinder.com/event-spaces/miami) — 112 venues
 - [Restaurant private rooms in Miami Beach](https://partyvenuefinder.com/restaurant-private-rooms/miami-beach) — 6 venues
 - [Event spaces in Miami Beach](https://partyvenuefinder.com/event-spaces/miami-beach) — 9 venues
+- [Restaurant private rooms in New Orleans](https://partyvenuefinder.com/restaurant-private-rooms/new-orleans) — 47 venues
+- [Bars in New Orleans](https://partyvenuefinder.com/bars/new-orleans) — 8 venues
+- [Event spaces in New Orleans](https://partyvenuefinder.com/event-spaces/new-orleans) — 104 venues
 - [Event spaces in Brooklyn](https://partyvenuefinder.com/event-spaces/brooklyn) — 15 venues
 - [Restaurant private rooms in New York](https://partyvenuefinder.com/restaurant-private-rooms/new-york) — 92 venues
 - [Bars in New York](https://partyvenuefinder.com/bars/new-york) — 36 venues
@@ -891,6 +1004,10 @@ These pages exist only when at least six venues match.
 - [Breweries and wineries in Portland](https://partyvenuefinder.com/breweries-wineries/portland) — 39 venues
 - [Event spaces in Portland](https://partyvenuefinder.com/event-spaces/portland) — 200 venues
 - [Restaurant private rooms in Tigard](https://partyvenuefinder.com/restaurant-private-rooms/tigard) — 8 venues
+- [Restaurant private rooms in Philadelphia](https://partyvenuefinder.com/restaurant-private-rooms/philadelphia) — 46 venues
+- [Bars in Philadelphia](https://partyvenuefinder.com/bars/philadelphia) — 11 venues
+- [Breweries and wineries in Philadelphia](https://partyvenuefinder.com/breweries-wineries/philadelphia) — 12 venues
+- [Event spaces in Philadelphia](https://partyvenuefinder.com/event-spaces/philadelphia) — 82 venues
 - [Restaurant private rooms in Scottsdale](https://partyvenuefinder.com/restaurant-private-rooms/scottsdale) — 19 venues
 - [Event spaces in Scottsdale](https://partyvenuefinder.com/event-spaces/scottsdale) — 33 venues
 - [Restaurant private rooms in Phoenix](https://partyvenuefinder.com/restaurant-private-rooms/phoenix) — 19 venues
