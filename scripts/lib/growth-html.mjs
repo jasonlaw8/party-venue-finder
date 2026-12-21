@@ -1,4 +1,17 @@
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
 import { categoryLabel, esc, fmt, metroLabel, metroSlug, SITE } from "./format.mjs";
+import {
+  cityGuide,
+  featuredVenues,
+  guideDescription,
+  guideH1,
+  guideTitle,
+  localFaqs,
+  localPlanning,
+  nearbyCityLinks,
+  templateGuideDescription,
+  templateGuideTitle,
+} from "./local-guides.mjs";
 import {
   bayAreaPrices,
   brandTitle,
@@ -139,6 +152,29 @@ function aboutHtml(intro, planning = []) {
     .join("")}</section>`;
 }
 
+function planningHtml(city, lines) {
+  if (!lines.length) return "";
+  return `<section class="about" aria-labelledby="plan-h"><h2 id="plan-h">Planning a party in ${esc(city)}</h2>${lines
+    .map((line) => `<p>${esc(line)}</p>`)
+    .join("")}</section>`;
+}
+
+function featuredHtml(title, venues) {
+  if (!venues.length) return "";
+  return `<section aria-labelledby="feat-local-h"><h2 id="feat-local-h">${esc(title)}</h2>${venueGrid(venues)}</section>`;
+}
+
+function mergeFaqs(base, extra) {
+  const seen = new Set(base.map((item) => item.q));
+  const faqs = [...base];
+  for (const item of extra) {
+    if (!item?.q || seen.has(item.q)) continue;
+    seen.add(item.q);
+    faqs.push(item);
+  }
+  return faqs;
+}
+
 function trustRow() {
   return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Amounts mix per-person prices, room fees and minimums.</span></li><li>${icon("shield")}<span><strong>Verified venues only.</strong> A brief goes only to verified venues.</span></li></ul>`;
 }
@@ -178,6 +214,9 @@ export function renderLandingPage(page, index, related = {}) {
   const canonical = `${SITE}${page.path}`;
   const nearby = nearbyPages(page, index);
   const siblings = siblingPages(page, index);
+  const faqs = mergeFaqs(copy.faqs, localFaqs(page));
+  const featured = featuredVenues(page, related.thin || new Set());
+  const h1 = guideH1(page, copy.h1);
   const cityLinks = relatedHubLinks(page.city.slug, {
     pages: [],
     capacityHubs: related.capacityHubs || [],
@@ -202,7 +241,7 @@ export function renderLandingPage(page, index, related = {}) {
     },
     {
       "@type": "ItemList",
-      name: copy.h1,
+      name: h1,
       numberOfItems: page.venues.length,
       itemListElement: page.venues.map((venue, index) => ({
         "@type": "ListItem",
@@ -213,7 +252,7 @@ export function renderLandingPage(page, index, related = {}) {
     },
     {
       "@type": "FAQPage",
-      mainEntity: copy.faqs.map((item) => ({
+      mainEntity: faqs.map((item) => ({
         "@type": "Question",
         name: item.q,
         acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -227,7 +266,7 @@ export function renderLandingPage(page, index, related = {}) {
       { href: `/occasions#${page.occasion.id}`, label: page.occasion.label },
       { label: page.city.name },
     ],
-    h1: copy.h1,
+    h1,
     lede: `${firstSentence(copy.intro)} Compare what each one publishes, then post your party once.`,
     image: OCCASION_IMAGES[page.occasion.id],
   })}
@@ -235,8 +274,10 @@ export function renderLandingPage(page, index, related = {}) {
 <div class="main-col">
 <section aria-label="At a glance">${guideTiles(page.venues, copy, `venues name ${page.occasion.label.toLowerCase()} or a related event`)}</section>
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
+${featuredHtml(`Featured ${page.city.name} venues`, featured)}
 ${trustRow()}
 ${guideExtras(copy, page.city.name)}
+${planningHtml(page.city.name, localPlanning(page))}
 ${relatedHtml(
   `Other occasions in ${page.city.name}`,
   siblings.map((item) => ({ href: item.path, label: item.occasion.label, count: item.venues.length })),
@@ -250,15 +291,16 @@ ${relatedHtml(
     count: item.venues.length,
   })),
 )}
+${relatedHtml(`Nearby city guides`, nearbyCityLinks(page))}
 <p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a></p>
 ${aboutHtml(copy.intro, copy.planning)}
-${faqHtml(copy.faqs)}
+${faqHtml(faqs)}
 </div>
 <aside class="side">${renderPartyForm({ occasion: page.occasion.formValue, city: page.city.name })}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(`${copy.h1} for 8–40 guests`),
-    description: clampDescription(copy.description),
+    title: brandTitle(guideTitle(page, templateGuideTitle(page))),
+    description: clampDescription(guideDescription(page, templateGuideDescription(page, copy))),
     canonical,
     jsonLdText: ld,
     body: ` data-page="occasion_city" data-occasion="${esc(page.occasion.formValue)}" data-city="${esc(page.city.name)}"`,
@@ -415,25 +457,28 @@ export function renderCityHub(hub, listings, related = {}) {
   const occasionLine = hub.pages.length
     ? `Guides with at least six matching venues: ${hub.pages.map((page) => `${page.occasion.label} (${fmt(page.venues.length)})`).join(", ")}.`
     : `No occasion guide in ${hub.name} has six matching venues yet. Category and capacity guides are listed on this page when they exist.`;
-  const faqs = [
-    {
-      q: `How many venues are listed in ${hub.name}?`,
-      a: `${fmt(inCity.length)} restaurants, bars, and event spaces in ${hub.name} are in the Party Venue Finder directory.`,
-    },
-    {
-      q: `Which occasions have a guide for ${hub.name}?`,
-      a: occasionLine,
-    },
-    ...extra,
-    {
-      q: `Are these ${hub.name} venues confirmed for a date?`,
-      a: "No. Listings are reference pages. A brief goes only to verified venues, and availability is not confirmed.",
-    },
-    {
-      q: `What does it cost to post a party or claim a venue?`,
-      a: "Free for venues and organizers during launch. There is no monthly fee and no proposal cap.",
-    },
-  ];
+  const faqs = mergeFaqs(
+    [
+      {
+        q: `How many venues are listed in ${hub.name}?`,
+        a: `${fmt(inCity.length)} restaurants, bars, and event spaces in ${hub.name} are in the Party Venue Finder directory.`,
+      },
+      {
+        q: `Which occasions have a guide for ${hub.name}?`,
+        a: occasionLine,
+      },
+      ...extra,
+      {
+        q: `Are these ${hub.name} venues confirmed for a date?`,
+        a: "No. Listings are reference pages. A brief goes only to verified venues, and availability is not confirmed.",
+      },
+      {
+        q: `What does it cost to post a party or claim a venue?`,
+        a: "Free for venues and organizers during launch. There is no monthly fee and no proposal cap.",
+      },
+    ],
+    cityGuide(hub)?.faqs || [],
+  );
   const typeLinks = relatedHubLinks(hub.slug, {
     pages: [],
     capacityHubs: related.capacityHubs || [],
@@ -482,6 +527,8 @@ ${
 }
 ${trustRow()}
 ${guideExtras(facts, hub.name)}
+${planningHtml(hub.name, cityGuide(hub)?.planning || [])}
+${relatedHtml("Nearby city guides", cityGuide(hub)?.nearby || [])}
 <p class="hub-links"><a href="/metros/${esc(metroSlug(hub.metro))}">All ${esc(metroName(hub.metro))} listings</a> · <a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">Filter ${esc(hub.name)}</a> · <a href="/occasions">Occasion guides</a></p>
 ${facts.planning?.length ? aboutHtml(occasionLine, facts.planning) : ""}
 ${faqHtml(faqs)}
@@ -546,19 +593,22 @@ export function renderFactHub(page, related = {}) {
   const facts = venueFacts(page.venues, page.city.name);
   const lead = `${fmt(page.venues.length)} ${page.spec.noun} in ${page.city.name} are listed here for parties of 8–40.`;
   const { capacity, neighborhood, price } = facts;
-  const faqs = [
-    { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
-    { q: `What guest counts are published?`, a: capacity },
-    { q: `Which neighborhoods show up most often?`, a: neighborhood },
-    {
-      q: "Does this page confirm a date is open?",
-      a: "No. Party Venue Finder has not verified availability. Counts and prices are only what the venues published.",
-    },
-    {
-      q: "Who can respond to a party posted from this page?",
-      a: "Verified venues that match the city, guest count, and occasion can respond. Free for venues and organizers during launch.",
-    },
-  ];
+  const faqs = mergeFaqs(
+    [
+      { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
+      { q: `What guest counts are published?`, a: capacity },
+      { q: `Which neighborhoods show up most often?`, a: neighborhood },
+      {
+        q: "Does this page confirm a date is open?",
+        a: "No. Party Venue Finder has not verified availability. Counts and prices are only what the venues published.",
+      },
+      {
+        q: "Who can respond to a party posted from this page?",
+        a: "Verified venues that match the city, guest count, and occasion can respond. Free for venues and organizers during launch.",
+      },
+    ],
+    localFaqs(page),
+  );
   if (facts.types) faqs.push({ q: `What kinds of venues are on this page?`, a: facts.types });
   if (facts.groupSize && !page.spec.slug.startsWith("private-rooms-"))
     faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
@@ -573,6 +623,8 @@ export function renderFactHub(page, related = {}) {
   ]
     .filter(Boolean)
     .join(" ");
+  const featured = featuredVenues(page, related.thin || new Set());
+  const h1 = guideH1(page, page.h1);
   const siblingTypes = relatedHubLinks(page.city.slug, {
     pages: related.pages || [],
     capacityHubs: related.capacityHubs || [],
@@ -580,9 +632,6 @@ export function renderFactHub(page, related = {}) {
     currentPath: page.path,
   });
   const nearby = nearbyFactHubs(page, related.factHubs || []);
-  const priceBit = facts.priceSummary?.range
-    ? ` Typical published prices center near ${money(facts.priceSummary.median)}.`
-    : "";
   const roomNote =
     page.spec.slug === "restaurant-private-rooms"
       ? " These are restaurant listings. A private room is confirmed only when the venue published one."
@@ -593,15 +642,17 @@ export function renderFactHub(page, related = {}) {
       { href: `/cities/${page.city.slug}`, label: page.city.name },
       { label: page.spec.label },
     ],
-    h1: page.h1,
+    h1,
     lede: `${lead}${roomNote} Post your party once and compare quotes from local venues — free.`,
   })}
 <div class="wrap layout">
 <div class="main-col">
 <section aria-label="At a glance">${guideTiles(page.venues, facts, `${page.spec.label.toLowerCase()} in this guide`)}</section>
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
+${featuredHtml(`Featured ${page.city.name} venues`, featured)}
 ${trustRow()}
 ${guideExtras(facts, page.city.name)}
+${planningHtml(page.city.name, localPlanning(page))}
 ${relatedHtml(`Related guides in ${page.city.name}`, siblingTypes)}
 ${relatedHtml(
   `${page.spec.label} in nearby cities`,
@@ -611,16 +662,15 @@ ${relatedHtml(
     count: item.venues.length,
   })),
 )}
+${relatedHtml("Nearby city guides", nearbyCityLinks(page))}
 ${aboutHtml(intro + roomNote, facts.planning)}
 ${faqHtml(faqs)}
 </div>
 <aside class="side">${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(`${page.h1} for 8–40 guests`),
-    description: clampDescription(
-      `${fmt(page.venues.length)} ${page.spec.label.toLowerCase()} in ${page.city.name} for parties of 8–40.${priceBit} Compare quotes from local venues — free. Post your party today.`,
-    ),
+    title: brandTitle(guideTitle(page, templateGuideTitle(page))),
+    description: clampDescription(guideDescription(page, templateGuideDescription(page, facts))),
     canonical,
     jsonLdText: graphLd([
       {
@@ -633,7 +683,7 @@ ${faqHtml(faqs)}
       },
       {
         "@type": "ItemList",
-        name: page.h1,
+        name: h1,
         numberOfItems: page.venues.length,
         itemListElement: page.venues.map((venue, index) => ({
           "@type": "ListItem",
@@ -684,7 +734,7 @@ export function renderForVenuesPage() {
 <div class="hero-text">
 <p class="eyebrow">For restaurants, bars and event spaces</p>
 <h1>For venues and accounts</h1>
-<p class="lede">${esc(description)} Free for venues and organizers during launch.</p>
+<p class="lede">${esc(description)} Free for venues and organizers during launch. Claim questions? Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</p>
 <div class="cta-bar"><a class="btn" href="/workspace/venues">Open the venue workspace ${icon("arrow")}</a><a class="btn btn-line" href="/workspace/login">Log in</a></div>
 </div>
 <div class="sample-brief" aria-label="Example party request">
@@ -698,7 +748,7 @@ export function renderForVenuesPage() {
 <section aria-labelledby="how-v"><h2 id="how-v">How it works for venues</h2>
 <ol class="steps">
 <li>${icon("search")}<strong>Find your listing</strong><span>Search the <a href="/venues">public directory</a> and open your venue page.</span></li>
-<li>${icon("shield")}<strong>Claim it</strong><span>Use “Own this venue?” on the page. A reviewer checks that you run it.</span></li>
+<li>${icon("shield")}<strong>Claim it</strong><span>Use “Own this venue?” on the page. A reviewer checks that you run it. Need help? Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</span></li>
 <li>${icon("send")}<strong>Get matching briefs</strong><span>Verified venues hear from organizers whose city, group size and occasion fit.</span></li>
 <li>${icon("compare")}<strong>Send a proposal</strong><span>Quote your room, minimums and terms. The organizer compares and chooses.</span></li>
 </ol>
@@ -867,6 +917,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
   lines.push("- Venue pages include a way to claim the listing or ask for it to be removed.");
   lines.push("- Listings do not receive organizer briefs until the venue is verified.");
   lines.push("- Free for venues and organizers during launch.");
+  lines.push(`- Contact and listing support: ${SUPPORT_EMAIL}`);
   lines.push("");
   lines.push("## Search");
   lines.push("");

@@ -1385,6 +1385,10 @@ thead th {
   color: #c9cec8;
   font-size: 14px;
 }
+.foot-brand a.foot-mail,
+.foot-bottom a[href^="mailto:"] {
+  color: #fff;
+}
 .foot-cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

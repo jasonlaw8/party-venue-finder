@@ -1,3 +1,4 @@
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
 import { esc } from "./format.mjs";
 import { PARTY_OPTIONS } from "./landings.mjs";
 import { icon } from "./ui.mjs";
@@ -39,7 +40,7 @@ ${listing}
 export function renderClaimSection() {
   return `<section id="claim" class="owner" aria-label="For the venue">
 <p class="own-venue"><a href="#claim-form">Own this venue? Claim &amp; reply to party requests</a></p>
-<p class="note">Claiming is free during launch. After verification, the venue can reply to matching party requests.</p>
+<p class="note">Claiming is free during launch. After verification, the venue can reply to matching party requests. Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> for listing help.</p>
 <details class="drawer" id="claim-drawer"><summary>Claim this venue</summary>
 <form id="claim-form" class="quiet-form">
 <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>

@@ -85,7 +85,6 @@ for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
   page.indexable = !noindexHubs.has(page.path);
 }
 const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
-const relatedHubs = { pages, capacityHubs, categoryHubs, factHubs: [...capacityHubs, ...categoryHubs] };
 fs.rmSync(metroRoot, { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "cities"), { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "occasions"), { recursive: true, force: true });
@@ -110,6 +109,13 @@ const venueContext = prepareVenueContext(
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
   new Set(hubs.map((hub) => hub.slug)),
 );
+const relatedHubs = {
+  pages,
+  capacityHubs,
+  categoryHubs,
+  factHubs: [...capacityHubs, ...categoryHubs],
+  thin: venueContext.thin,
+};
 const catalog = [];
 for (const listing of seed.listings) {
   const listingImages = images.get(listing.id) || [];
