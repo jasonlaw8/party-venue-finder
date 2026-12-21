@@ -15,6 +15,11 @@ const METROS = {
   boston: "Boston",
   atlanta: "Atlanta",
   phoenix: "Phoenix",
+  washington_dc: "Washington, DC",
+  philadelphia: "Philadelphia",
+  houston: "Houston",
+  las_vegas: "Las Vegas",
+  new_orleans: "New Orleans",
 };
 const CATEGORIES = {
   restaurant: "Restaurant",

@@ -421,7 +421,7 @@ ${[...byMetro.entries()]
   return renderDocument({
     title: brandTitle("Party venues by city in major US metros"),
     description: clampDescription(
-      "City guides for party venues in 16 major US metros, including Denver, Nashville, Boston, Atlanta, and Phoenix. Compare quotes — free.",
+      "City guides for party venues in 21 major US metros, including Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. Compare quotes — free.",
     ),
     canonical,
     active: "/cities",
@@ -850,7 +850,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
   const lines = [
     "# Party Venue Finder",
     "",
-    "> Public directory of restaurants, bars, and event spaces in 16 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, and Phoenix. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
+    "> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
     "",
     "## Browse",
     "",
@@ -875,6 +875,11 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
     "- [Boston](https://partyvenuefinder.com/metros/boston)",
     "- [Atlanta](https://partyvenuefinder.com/metros/atlanta)",
     "- [Phoenix](https://partyvenuefinder.com/metros/phoenix)",
+    "- [Washington, DC](https://partyvenuefinder.com/metros/washington-dc)",
+    "- [Philadelphia](https://partyvenuefinder.com/metros/philadelphia)",
+    "- [Houston](https://partyvenuefinder.com/metros/houston)",
+    "- [Las Vegas](https://partyvenuefinder.com/metros/las-vegas)",
+    "- [New Orleans](https://partyvenuefinder.com/metros/new-orleans)",
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",
     "## Occasion and city guides",

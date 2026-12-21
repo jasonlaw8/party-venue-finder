@@ -118,6 +118,11 @@ const METRO_ORDER = [
   "boston",
   "atlanta",
   "phoenix",
+  "washington_dc",
+  "philadelphia",
+  "houston",
+  "las_vegas",
+  "new_orleans",
 ];
 
 const CITY_ORDER = [
@@ -145,6 +150,11 @@ const CITY_ORDER = [
   "Atlanta",
   "Phoenix",
   "Scottsdale",
+  "Washington",
+  "Philadelphia",
+  "Houston",
+  "Las Vegas",
+  "New Orleans",
 ];
 
 export function citySlug(name) {

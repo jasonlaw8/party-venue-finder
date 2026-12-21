@@ -4,7 +4,7 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20). **8,431 venues and 15,031 space rows** across sixteen metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21). **9,729 venues and 17,295 space rows** across twenty-one metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
@@ -24,6 +24,11 @@ Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 20
 | `boston` | `bos-` | 273 | 580 | 200 (73.3%) |
 | `atlanta` | `atl-` | 236 | 530 | 176 (74.6%) |
 | `phoenix` | `phx-` | 247 | 533 | 177 (71.7%) |
+| `washington_dc` | `dca-` | 275 | 567 | 236 (85.8%) |
+| `philadelphia` | `phl-` | 275 | 556 | 153 (55.6%) |
+| `houston` | `iah-` | 275 | 418 | 165 (60.0%) |
+| `las_vegas` | `las-` | 275 | 428 | 252 (91.6%) |
+| `new_orleans` | `msy-` | 198 | 295 | 167 (84.3%) |
 
 Every venue has `status = unclaimed`: none has been verified or opted in, so none may be shown as a participating venue until the operator claims and verifies it (HANDOFF.md section 1). Unclaimed rows are recruiting pipeline and profile seed data.
 
@@ -38,7 +43,7 @@ Every venue has `status = unclaimed`: none has been verified or opted in, so non
 | `images.csv` | image URLs published on the venue's own website (never downloaded) | n/a |
 | `ratings.csv` | star rating / review count only where actually seen on a page or search result | n/a |
 
-West Coast metros, the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth), and the Wave 2B metros (Denver, Nashville, Boston, Atlanta, and Phoenix) are in these CSVs.
+West Coast metros, the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth), the Wave 2B metros (Denver, Nashville, Boston, Atlanta, and Phoenix), and the Wave 2C metros (Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans) are in these CSVs.
 
 ## Rules the data follows
 - Nothing is estimated or invented. A blank means unknown. Booleans are `true` or blank.
@@ -213,3 +218,48 @@ Fields filled (of 247): phone 246, contact email 96, events page 172, inquiry UR
 Spaces: 533.
 Images: 620 venue-site URLs (144 `og_image`, 476 `events_page`).
 Notes: Wave 2B seed appended 2026-12-20. date_checked is 2026-12-20.
+
+### Washington, DC (`metro=washington_dc`)
+Cities: Washington 193, Arlington 15, Alexandria 14, Bethesda 7, Silver Spring 7, Falls Church 6, Rockville 6, Chevy Chase 4, Oxon Hill 3, Vienna 2, McLean 2, Greenbelt 2, College Park 2, Capitol Heights 1, Centreville 1, Baltimore 1, Nokesville 1, Temple Hills 1, Hyattsville 1, Glen Echo 1, Beltsville 1, Springfield 1, Annandale 1, Potomac 1, Brookeville 1.
+Categories: restaurant 92, event_space 80, hotel_event_space 43, bar_pub 24, activity_bowling_arcade 11, activity_golf 9, brewery_taproom 7, winery_wine_bar 5, activity_axe_throwing 2, activity_escape_room 2.
+Tiers: A 221, B 54.
+Fields filled (of 275): phone 274, contact email 157, events page 244, inquiry URL 216, capacity from the venue's site 124, neighborhood 236.
+Spaces: 567.
+Images: 730 venue-site URLs (172 `og_image`, 558 `events_page`).
+Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
+
+### Philadelphia (`metro=philadelphia`)
+Cities: Philadelphia 162, King of Prussia 8, Cherry Hill 6, Malvern 5, Wayne 5, Feasterville Trevose 4, Conshohocken 3, Huntingdon Valley 3, Bala Cynwyd 3, Maple Shade 3, Glenside 3, Bensalem 3, Lafayette Hill 3, Berwyn 3, Collegeville 3, Newtown Square 3, Camden 2, Merchantville 2, Bryn Athyn 2, Riverside 2, Mount Laurel 2, Elkins Park 2, Blue Bell 2, Ambler 2, Villanova 2, Phoenixville 2, Abington 1, New Hope 1, Oaklyn 1, Flourtown 1, Gloucester City 1, Jenkintown 1, Collingswood 1, Cheltenham 1, Merion Station 1, Fort Washington 1, Croydon 1, Cinnaminson 1, Audubon 1, Moorestown 1, Darby 1, Pottstown 1, Princeton 1, Glassboro 1, Trenton 1, Stone Harbor 1, Atlantic City 1, Avondale 1, West Chester 1, Toms River 1, Kennett Square 1, West Point 1, Marlton 1, Plymouth Meeting 1, Oaks 1, Drexel Hill 1, Bryn Mawr 1, Upper Darby 1, Devon 1, Royersford 1, Bridgeport 1.
+Categories: event_space 88, restaurant 77, hotel_event_space 44, activity_golf 22, brewery_taproom 15, bar_pub 13, winery_wine_bar 10, activity_bowling_arcade 6.
+Tiers: A 211, B 64.
+Fields filled (of 275): phone 274, contact email 136, events page 234, inquiry URL 224, capacity from the venue's site 102, neighborhood 153.
+Spaces: 556.
+Images: 786 venue-site URLs (150 `og_image`, 636 `events_page`).
+Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
+
+### Houston (`metro=houston`)
+Cities: Houston 211, Katy 22, Sugar Land 12, Richmond 5, Stafford 4, Cypress 3, Spring 2, Hockley 2, Montgomery 2, Missouri City 2, Tomball 2, Sealy 1, Humble 1, South Houston 1, Bellaire 1, Magnolia 1, Kingwood 1, Brazoria 1, Pearland 1.
+Categories: event_space 131, hotel_event_space 43, restaurant 40, activity_golf 23, bar_pub 14, activity_bowling_arcade 13, brewery_taproom 7, winery_wine_bar 3, activity_escape_room 1.
+Tiers: A 170, B 105.
+Fields filled (of 275): phone 275, contact email 116, events page 213, inquiry URL 201, capacity from the venue's site 97, neighborhood 165.
+Spaces: 418.
+Images: 641 venue-site URLs (154 `og_image`, 487 `events_page`).
+Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
+
+### Las Vegas (`metro=las_vegas`)
+Cities: Las Vegas 245, Henderson 28, Boulder City 2.
+Categories: event_space 88, restaurant 80, hotel_event_space 33, activity_golf 27, bar_pub 24, activity_bowling_arcade 13, brewery_taproom 5, winery_wine_bar 5.
+Tiers: A 152, B 99, C 24.
+Fields filled (of 275): phone 269, contact email 108, events page 198, inquiry URL 203, capacity from the venue's site 81, neighborhood 252.
+Spaces: 428.
+Images: 643 venue-site URLs (153 `og_image`, 490 `events_page`).
+Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
+
+### New Orleans (`metro=new_orleans`)
+Cities: New Orleans 169, Kenner 8, Metairie 4, Harvey 3, Gretna 3, Madisonville 2, Westwego 2, Slidell 1, Covington 1, Abita Springs 1, Chalmette 1, Marrero 1, Arabi 1, Braithwaite 1.
+Categories: event_space 82, restaurant 55, hotel_event_space 38, bar_pub 8, activity_golf 6, activity_bowling_arcade 4, brewery_taproom 2, winery_wine_bar 2, distillery_cidery 1.
+Tiers: A 99, B 74, C 25.
+Fields filled (of 198): phone 192, contact email 97, events page 142, inquiry URL 136, capacity from the venue's site 63, neighborhood 167.
+Spaces: 295.
+Images: 449 venue-site URLs (96 `og_image`, 353 `events_page`).
+Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
