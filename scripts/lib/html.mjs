@@ -15,6 +15,7 @@ import {
   safeUrl,
   telHref,
 } from "./format.mjs";
+import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
 import { brandTitle, citySlug, clampDescription } from "./seo.mjs";
 import { capacityLabel, chipLinks, crumbs, icon, iconSprite, kindOf, priceLabel, stickyCta } from "./ui.mjs";
 
@@ -95,10 +96,10 @@ export function shellFooter() {
   return `<footer class="site-foot">
 <div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p></div>
+<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p><p>Listing help: <a class="foot-mail" href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a></p></div>
 <div class="foot-cols">${col("Occasions", FOOT_OCCASIONS)}${col("Cities", FOOT_CITIES)}${col("Browse", FOOT_BROWSE)}</div>
 </div>
-<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="#main">Back to top ↑</a></div>
+<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a><a href="#main">Back to top ↑</a></div>
 </div>
 </footer>`;
 }

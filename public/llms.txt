@@ -988,6 +988,7 @@ Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https:
 - Venue pages include a way to claim the listing or ask for it to be removed.
 - Listings do not receive organizer briefs until the venue is verified.
 - Free for venues and organizers during launch.
+- Contact and listing support: hello@partyvenuefinder.com
 
 ## Search
 

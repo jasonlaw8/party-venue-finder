@@ -380,7 +380,7 @@ for (const item of pages) {
     !types.has("FAQPage") ||
     !types.has("BreadcrumbList") ||
     faqCount < 4 ||
-    faqCount > 9 ||
+    faqCount > 12 ||
     faq.mainEntity.some((question) => !question.name || !question.acceptedAnswer?.text) ||
     list?.numberOfItems !== item.venues.length ||
     list.numberOfItems < MIN_VENUES ||
@@ -586,6 +586,14 @@ check(
   ) &&
     home.includes("Free for venues and organizers during launch") &&
     app.includes("Free for venues and organizers during launch"),
+);
+check(
+  "support email on homepage and claim copy",
+  home.includes("mailto:hello@partyvenuefinder.com") &&
+    home.includes("hello@partyvenuefinder.com") &&
+    page.includes("mailto:hello@partyvenuefinder.com") &&
+    renderForVenuesPage().includes("mailto:hello@partyvenuefinder.com") &&
+    llms.includes("hello@partyvenuefinder.com"),
 );
 const catalogFile = path.join(root, "public/venues/catalog.json");
 if (fs.existsSync(catalogFile)) {

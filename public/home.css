@@ -335,6 +335,10 @@
   color: #d8e3dc;
   margin-top: 10px;
 }
+.venue-band a {
+  color: #fff;
+  text-decoration: underline;
+}
 .band-actions {
   display: flex;
   flex-wrap: wrap;
