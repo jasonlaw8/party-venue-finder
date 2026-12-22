@@ -24,7 +24,13 @@ import {
   telHref,
 } from "./format.mjs";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
-import { brandTitle, citySlug, clampDescription } from "./seo.mjs";
+import {
+  brandTitle,
+  citySlug,
+  clampDescription,
+  listingSummaryIsVenueSafe,
+  venueOverview,
+} from "./seo.mjs";
 import {
   capacityLabel,
   chipLinks,
@@ -311,7 +317,13 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     })
     .join("");
   const sourceHtml = sources
-    .filter((source) => source.url && !isCompetitorUrl(source.url))
+    .filter(
+      (source) =>
+        source.url &&
+        !isCompetitorUrl(source.url) &&
+        source.source_type !== "nominatim" &&
+        !/nominatim\.openstreetmap\.org/i.test(source.url),
+    )
     .map((source) => {
       const label = SOURCE_LABELS[source.source_type] || source.source_type;
       const link = externalLink(source.url, source.url);
@@ -336,6 +348,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
         safeUrl(listing.gallery_url) ? ` <a href="${esc(safeUrl(listing.gallery_url))}">See photos on the venue’s site</a>` : ""
       }</span></div></div>`;
   const price = priceLabel(listing);
+  const overview = venueOverview(listing, spaces);
+  const storedSummary = listingSummaryIsVenueSafe(listing.summary) ? listing.summary : "";
 
   const main = `<article class="venue-detail" data-listing="${esc(listing.id)}">
 <div class="wrap">${crumbs(crumbItems)}</div>
@@ -346,14 +360,14 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     price ? `<span>${icon("dollar")}${esc(price)}</span>` : ""
   }</p>
 ${renderPostPartyCta()}
+<p class="note">Availability is not confirmed.</p>
 </header>
 ${photos ? `<section class="photos" aria-labelledby="photos-h"><h2 id="photos-h" class="wrap sr-only">Photos from the venue’s site</h2>${gallery}</section>` : gallery}
 <div class="wrap layout">
 <div class="main-col">
-${listing.summary ? `<p class="summary">${esc(listing.summary)}</p>` : ""}
-<p class="note">Reference listing for a party of 8–40. Availability is not confirmed. Compare quotes from local venues — free.</p>
+<p class="summary">${esc(overview)}</p>
+${storedSummary && storedSummary !== overview ? `<p class="note">${esc(storedSummary)}</p>` : ""}
 ${facts.length ? `<section><h2>At a glance</h2><dl class="facts">${facts.join("")}</dl></section>` : ""}
-${links.length ? `<section><h2>Contact and links</h2><ul class="link-list">${links.join("")}</ul></section>` : ""}
 ${capacity ? `<section class="card-sec"><h2>Capacity</h2>${capacity}</section>` : ""}
 ${
   prices
@@ -366,6 +380,7 @@ ${
     ? `<section><h2>Spaces</h2><ul class="spaces">${spaceHtml}</ul></section>`
     : ""
 }
+${links.length ? `<section><h2>Contact and links</h2><ul class="link-list">${links.join("")}</ul></section>` : ""}
 ${
   (context.guides || []).length
     ? `<section><h2>Related guides in ${esc(listing.city)}</h2>${chipLinks((context.guides || []).map((guide) => ({ href: guide.href, label: guide.label })))}</section>`
@@ -386,7 +401,7 @@ ${
 ${sourceHtml ? `<details class="sources-box"><summary>Sources</summary><ul class="sources">${sourceHtml}</ul></details>` : ""}
 ${
   needsOsm(listing)
-    ? `<p class="note">Some address, neighborhood, hours, or map coordinates come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors and Nominatim, under the Open Database License.</p>`
+    ? `<p class="note">Address, neighborhood, hours, or map coordinates may come from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the Open Database License.</p>`
     : ""
 }
 <p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
@@ -404,16 +419,15 @@ ${renderPartyForm({
 
   const photo = images.find((image) => safeUrl(image.image_url).startsWith("https://"));
   return renderDocument({
-    title: context.title || brandTitle(`${listing.name} in ${listing.city} for 8–40 guests`),
+    title: context.title || brandTitle(`${listing.name} in ${listing.neighborhood || listing.city}`),
     description:
       context.description ||
-      clampDescription(
-        `${listing.name} in ${listing.city} for parties of 8–40. Compare quotes from local venues — free.`,
-      ),
+      clampDescription(overview),
     canonical,
     jsonLdText: jsonLd(listing, images, {
       cityHref: cityHub ? `${SITE}${cityHub.href}` : "",
       cityName: listing.city,
+      description: context.description || overview,
     }),
     robots: context.indexable === false ? "noindex,follow" : "index,follow",
     image: photo ? safeUrl(photo.image_url) : "/og-default.png",
