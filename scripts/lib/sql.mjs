@@ -317,7 +317,7 @@ node scripts/check-directory.mjs
 
 ## 1. Migrations
 
-On a database that already has the directory tables, run migrations that are not applied yet, including \`supabase/migrations/20261206180000_listing_search.sql\`, \`supabase/migrations/20261206223000_launch_leads.sql\`, \`supabase/migrations/20261220120000_wave2_metros.sql\`, and \`supabase/migrations/20261221180000_wave2c_metros.sql\`. The launch migration adds party posts and pending claims. The Wave 2 metros migrations expand the listing metro check. They are in the repo and are not applied by the page build.
+On a database that already has the directory tables, run migrations that are not applied yet, including \`supabase/migrations/20261206180000_listing_search.sql\`, \`supabase/migrations/20261206223000_launch_leads.sql\`, \`supabase/migrations/20261220120000_wave2_metros.sql\`, \`supabase/migrations/20261221180000_wave2c_metros.sql\`, and \`supabase/migrations/20261221210000_wave2d_metros.sql\`. The launch migration adds party posts and pending claims. The Wave 2 metros migrations expand the listing metro check. They are in the repo and are not applied by the page build.
 
 A brand-new database still needs \`supabase/migrations/20261206153000_public_listings.sql\` first. Do not run that file again on production; the tables already exist.
 
@@ -330,6 +330,7 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_li
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206223000_launch_leads.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261220120000_wave2_metros.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221180000_wave2c_metros.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261221210000_wave2d_metros.sql
 while IFS= read -r file; do
   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$file"
 done < supabase/seed/order.txt

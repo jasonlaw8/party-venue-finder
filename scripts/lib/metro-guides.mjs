@@ -1,4 +1,4 @@
-// Unique planning copy for the 21 metro hub pages.
+// Unique planning copy for the 26 metro hub pages.
 // Facts stay tied to directory cities, neighborhoods, and published listing types.
 
 const METRO_GUIDES = {
@@ -545,6 +545,136 @@ const METRO_GUIDES = {
       {
         q: "How early should I book a New Orleans party venue?",
         a: "Give Mardi Gras, Jazz Fest, and December dates six to ten weeks. An ordinary weekend can be closer to four to eight weeks.",
+      },
+    ],
+  },
+  minneapolis: {
+    title: "Minneapolis–St. Paul Party Venues for 8–40",
+    description:
+      "265 Twin Cities venues for private parties of 8–40. Compare North Loop, Uptown, and Saint Paul rooms, then post once. Free.",
+    h1: "Minneapolis–St. Paul party venues for 8–40 guests",
+    featured: ["msp-0008", "msp-0010", "msp-0018", "msp-0022", "msp-0024", "msp-0012"],
+    planning: [
+      "Minneapolis–St. Paul parties of 8–40 usually stay on one side of the river so guests are not crossing the metro for a two-hour meal. Minneapolis listings cluster in the North Loop, Uptown, Loring Park, Marcy-Holmes, and Downtown. Saint Paul groups often start on West Seventh or in downtown Saint Paul. Bloomington, Eden Prairie, and Osseo work when the group already lives or works in those suburbs.",
+      "Event spaces, restaurants, golf venues, and hotel rooms make up much of the local list, with breweries and bars for casual birthdays. A dinner of 8–16 often fits a private room. A group of 20–40 should confirm seated capacity, whether the room can close for speeches, and how winter coats and parking will work.",
+      "December dates, graduation weekends, and summer patio season book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the city, neighborhood, and guest count so verified venues can send a proposal.",
+    ],
+    faqs: [
+      {
+        q: "Should a Twin Cities party stay in Minneapolis or Saint Paul?",
+        a: "Stay in the city where most guests already are. Minneapolis fits a North Loop, Uptown, or downtown dinner. Saint Paul fits West Seventh and downtown Saint Paul groups.",
+      },
+      {
+        q: "What venue types are most common in Minneapolis–St. Paul?",
+        a: "Event spaces and restaurants are the largest share of the local list, with golf venues, hotel rooms, bowling alleys, and breweries as backups for casual groups.",
+      },
+      {
+        q: "How early should I book a Minneapolis–St. Paul party venue?",
+        a: "Give weekend celebrations and December dates four to eight weeks. A weeknight private room can be closer to two to four weeks.",
+      },
+    ],
+  },
+  charlotte: {
+    title: "Charlotte Party Venues for Groups of 8–40",
+    description:
+      "242 Charlotte-area venues for private parties of 8–40. Compare Uptown, South End, and Ballantyne rooms, then post once. Free.",
+    h1: "Charlotte party venues for 8–40 guests",
+    featured: ["clt-0003", "clt-0004", "clt-0008", "clt-0013", "clt-0024", "clt-0007"],
+    planning: [
+      "Charlotte parties of 8–40 usually start Uptown, in South End, Plaza Midwood, Ballantyne, or Optimist Park. Concord, Huntersville, Mooresville, and Matthews cover the north and east suburbs. Fort Mill and Rock Hill are the right backups when guests already live across the South Carolina line.",
+      "Event spaces are the largest share of the local list, with restaurants, hotel rooms, golf venues, and breweries for smaller dinners. An 8–20 person group can often use a private room. A 24–40 person party should confirm seated capacity, parking, and whether the room is exclusive.",
+      "Spring weekends, graduation season, and December dates book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can reply.",
+    ],
+    faqs: [
+      {
+        q: "Which Charlotte neighborhoods work for a party of 8–40?",
+        a: "Uptown, South End, Plaza Midwood, and Ballantyne are common starting points. Use Concord, Huntersville, or Fort Mill when most guests already live there.",
+      },
+      {
+        q: "Is private dining or an event space better in Charlotte?",
+        a: "Private dining fits smaller dinners. Event spaces and hotel rooms are more common once the group needs exclusive use, a program, or a later end time.",
+      },
+      {
+        q: "How far ahead should I book a Charlotte party venue?",
+        a: "Give spring weekends and December dates four to eight weeks. A weeknight room can be closer to two to four weeks.",
+      },
+    ],
+  },
+  tampa: {
+    title: "Tampa Bay Party Venues for 8–40 Guests",
+    description:
+      "271 Tampa Bay venues for private parties of 8–40. Compare Downtown Tampa, Ybor City, and St. Pete rooms, then post once. Free.",
+    h1: "Tampa Bay party venues for 8–40 guests",
+    featured: ["tpa-0006", "tpa-0007", "tpa-0020", "tpa-0034", "tpa-0001", "tpa-0011"],
+    planning: [
+      "Tampa Bay parties of 8–40 work best when the city matches where guests already are. Tampa listings cluster Downtown, in Ybor City, Westshore, South Tampa, and Hyde Park. Saint Petersburg and Clearwater cover the beaches and downtown St. Pete. Brandon, Dunedin, and Clearwater Beach are useful backups when the group is already on that side of the bay.",
+      "Event spaces and hotel rooms make up much of the local list, with restaurants for smaller private dinners. A group of 8–16 often fits a restaurant room. A group of 20–40 should confirm seated capacity, whether the published number is seated or standing, and how weekend parking will work.",
+      "Winter season, spring weekends, and December dates book early. Start four to eight weeks ahead, and earlier if guests are flying into TPA. Post the party once on PartyVenueFinder.com with the city and guest count.",
+    ],
+    faqs: [
+      {
+        q: "Should a Tampa Bay party stay in Tampa, St. Pete, or Clearwater?",
+        a: "Stay on the side of the bay where most guests already are. Tampa fits Downtown, Ybor, and Westshore. Saint Petersburg and Clearwater fit beach and downtown St. Pete groups.",
+      },
+      {
+        q: "What venue types are most common around Tampa?",
+        a: "Event spaces and hotel rooms are the largest share of the local list, with restaurants, golf venues, and a smaller set of bars and wineries.",
+      },
+      {
+        q: "How early should I book a Tampa Bay party venue?",
+        a: "Give winter-season weekends and December dates four to eight weeks. A weeknight private room can be closer to two to four weeks.",
+      },
+    ],
+  },
+  orlando: {
+    title: "Orlando Party Venues for Groups of 8–40",
+    description:
+      "238 Orlando venues for private parties of 8–40. Compare International Drive, Downtown, and Winter Park rooms, then post once. Free.",
+    h1: "Orlando party venues for 8–40 guests",
+    featured: ["mco-0007", "mco-0034", "mco-0047", "mco-0046", "mco-0026", "mco-0049"],
+    planning: [
+      "Orlando parties of 8–40 usually start on International Drive, in Downtown Orlando, Winter Park, Audubon Park, or College Park. Kissimmee and Lake Buena Vista work when guests are already near the theme-park corridor. Altamonte Springs, Sanford, and Winter Garden are the right backups for north and west suburban groups.",
+      "Event spaces, hotel rooms, and restaurants are the usual mix, with golf and activity venues for casual birthdays and team outings. An 8–20 person dinner can still use a private room. A 24–40 person party should confirm seated capacity, whether the room is exclusive, and how resort or parking fees will work if guests are staying nearby.",
+      "Holiday weeks, spring break, and convention dates book first. Start four to eight weeks ahead, and earlier if the date overlaps a major event. Post once on PartyVenueFinder.com with the neighborhood and guest count.",
+    ],
+    faqs: [
+      {
+        q: "Where should I look first for an Orlando party of 8–40?",
+        a: "Start on International Drive or in Downtown Orlando and Winter Park. Use Kissimmee or Lake Buena Vista when guests are already staying near the parks.",
+      },
+      {
+        q: "Do Orlando groups usually book a hotel room or a restaurant?",
+        a: "Hotel rooms and event spaces cover many groups of 20–40, especially when guests are flying in. Restaurant private dining is the usual fit for smaller local dinners.",
+      },
+      {
+        q: "How far ahead should I book an Orlando party venue?",
+        a: "Start four to eight weeks ahead, and earlier around holidays, spring break, and convention weeks. Share a backup date in the brief.",
+      },
+    ],
+  },
+  san_antonio: {
+    title: "San Antonio Party Venues for 8–40 Guests",
+    description:
+      "204 San Antonio venues for private parties of 8–40. Compare Downtown, the Pearl, and North Central rooms, then post once. Free.",
+    h1: "San Antonio party venues for 8–40 guests",
+    featured: ["sat-0001", "sat-0017", "sat-0032", "sat-0009", "sat-0040", "sat-0008"],
+    planning: [
+      "San Antonio parties of 8–40 usually start Downtown, on the River Walk, in the Pearl District, Tobin Hill, King William, Alamo Heights, or North Central. Stone Oak and Northeast San Antonio work when the group already lives north of downtown. New Braunfels, Canyon Lake, and Spring Branch are the right backups when guests are already in the Hill Country.",
+      "Event spaces and hotel rooms make up much of the local list, with restaurants and bars for smaller dinners. A group of 8–16 often fits a private room. A group of 20–40 should confirm seated capacity, whether speeches need a quieter room, and how weekend parking near the River Walk will work.",
+      "Fiesta season, spring weekends, and December dates book early. Start four to eight weeks ahead, and earlier for April dates. Post the party once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+    ],
+    faqs: [
+      {
+        q: "Which San Antonio areas work for a private party of 8–40?",
+        a: "Downtown, the River Walk, the Pearl, Alamo Heights, and North Central are common starting points. Use New Braunfels when most guests are already in the Hill Country.",
+      },
+      {
+        q: "Is private dining enough for a San Antonio group of 20–40?",
+        a: "Sometimes. Confirm seated capacity first. If the restaurant room is too small, compare event spaces and hotel rooms in the same part of the metro.",
+      },
+      {
+        q: "How early should I book a San Antonio party venue?",
+        a: "Give Fiesta, spring weekends, and December dates four to eight weeks. A weeknight room can be closer to two to four weeks.",
       },
     ],
   },

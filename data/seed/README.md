@@ -4,7 +4,7 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21). **9,729 venues and 17,295 space rows** across twenty-one metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21; Wave 2D Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio appended 2026-12-22). **10,949 venues and 19,262 space rows** across twenty-six metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
@@ -29,6 +29,11 @@ Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 20
 | `houston` | `iah-` | 275 | 418 | 165 (60.0%) |
 | `las_vegas` | `las-` | 275 | 428 | 252 (91.6%) |
 | `new_orleans` | `msy-` | 198 | 295 | 167 (84.3%) |
+| `minneapolis` | `msp-` | 265 | 459 | 200 (75.5%) |
+| `charlotte` | `clt-` | 242 | 417 | 163 (67.4%) |
+| `tampa` | `tpa-` | 271 | 408 | 177 (65.3%) |
+| `orlando` | `mco-` | 238 | 374 | 161 (67.6%) |
+| `san_antonio` | `sat-` | 204 | 309 | 111 (54.4%) |
 
 Every venue has `status = unclaimed`: none has been verified or opted in, so none may be shown as a participating venue until the operator claims and verifies it (HANDOFF.md section 1). Unclaimed rows are recruiting pipeline and profile seed data.
 
@@ -43,7 +48,7 @@ Every venue has `status = unclaimed`: none has been verified or opted in, so non
 | `images.csv` | image URLs published on the venue's own website (never downloaded) | n/a |
 | `ratings.csv` | star rating / review count only where actually seen on a page or search result | n/a |
 
-West Coast metros, the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth), the Wave 2B metros (Denver, Nashville, Boston, Atlanta, and Phoenix), and the Wave 2C metros (Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans) are in these CSVs.
+West Coast metros, the Wave 2A metros (New York City, Chicago, Austin, Miami, and Dallas–Fort Worth), the Wave 2B metros (Denver, Nashville, Boston, Atlanta, and Phoenix), the Wave 2C metros (Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans), and the Wave 2D metros (Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio) are in these CSVs.
 
 ## Rules the data follows
 - Nothing is estimated or invented. A blank means unknown. Booleans are `true` or blank.
@@ -263,3 +268,48 @@ Fields filled (of 198): phone 192, contact email 97, events page 142, inquiry UR
 Spaces: 295.
 Images: 449 venue-site URLs (96 `og_image`, 353 `events_page`).
 Notes: Wave 2C seed appended 2026-12-21. date_checked is 2026-12-21.
+
+### Minneapolis–St. Paul (`metro=minneapolis`)
+Cities: Minneapolis 133, Saint Paul 90, Osseo 6, Bloomington 5, Eden Prairie 5, Hopkins 3, Excelsior 2, Burnsville 2, Minnetonka 2, Rosemount 2, South Saint Paul 2, Lake Elmo 2.
+Categories: event_space 104, restaurant 47, activity_golf 30, hotel_event_space 26, activity_bowling_arcade 25, bar_pub 11, brewery_taproom 11, winery_wine_bar 7, activity_escape_room 2, activity_axe_throwing 1, distillery_cidery 1.
+Tiers: A 170, B 79, C 16.
+Fields filled (of 265): phone 258, contact email 126, events page 208, inquiry URL 205, capacity from the venue's site 93, neighborhood 200.
+Spaces: 459.
+Images: 629 venue-site URLs (141 `og_image`, 488 `events_page`).
+Notes: Wave 2D seed appended 2026-12-22. date_checked is 2026-12-21.
+
+### Charlotte (`metro=charlotte`)
+Cities: Charlotte 134, Concord 14, Fort Mill 13, Mooresville 10, Huntersville 9, Cornelius 6, Matthews 5, Waxhaw 4, Pineville 4, Rock Hill 4, Kannapolis 3, Albemarle 3.
+Categories: event_space 118, restaurant 30, activity_golf 25, hotel_event_space 25, activity_bowling_arcade 14, bar_pub 10, brewery_taproom 10, winery_wine_bar 7, activity_axe_throwing 2, activity_escape_room 1.
+Tiers: A 138, B 67, C 37.
+Fields filled (of 242): phone 240, contact email 80, events page 159, inquiry URL 157, capacity from the venue's site 70, neighborhood 163.
+Spaces: 417.
+Images: 483 venue-site URLs (108 `og_image`, 375 `events_page`).
+Notes: Wave 2D seed appended 2026-12-22. date_checked is 2026-12-21.
+
+### Tampa (`metro=tampa`)
+Cities: Tampa 110, Saint Petersburg 62, Clearwater 22, Brandon 11, Clearwater Beach 10, Dunedin 7, Oldsmar 5, Riverview 4, Palm Harbor 4, Plant City 3, Largo 3, New Port Richey 3.
+Categories: event_space 112, hotel_event_space 51, restaurant 49, activity_golf 29, bar_pub 10, winery_wine_bar 8, activity_bowling_arcade 7, brewery_taproom 4, activity_axe_throwing 1.
+Tiers: A 150, B 85, C 36.
+Fields filled (of 271): phone 270, contact email 112, events page 192, inquiry URL 186, capacity from the venue's site 78, neighborhood 177.
+Spaces: 408.
+Images: 615 venue-site URLs (147 `og_image`, 468 `events_page`).
+Notes: Wave 2D seed appended 2026-12-22. date_checked is 2026-12-21.
+
+### Orlando (`metro=orlando`)
+Cities: Orlando 172, Winter Park 26, Altamonte Springs 6, Kissimmee 5, Casselberry 5, Sanford 3, Oviedo 3, Apopka 3, Winter Springs 2, Winter Garden 2, Maitland 2, Longwood 2.
+Categories: event_space 78, hotel_event_space 44, restaurant 44, activity_golf 26, activity_bowling_arcade 17, bar_pub 14, winery_wine_bar 6, activity_escape_room 4, activity_axe_throwing 3, brewery_taproom 2.
+Tiers: A 139, B 58, C 41.
+Fields filled (of 238): phone 237, contact email 89, events page 159, inquiry URL 153, capacity from the venue's site 78, neighborhood 161.
+Spaces: 374.
+Images: 539 venue-site URLs (123 `og_image`, 416 `events_page`). Two static map-tile URLs that embedded a Mapbox access token were dropped.
+Notes: Wave 2D seed appended 2026-12-22. date_checked is 2026-12-21.
+
+### San Antonio (`metro=san_antonio`)
+Cities: San Antonio 156, New Braunfels 16, Canyon Lake 5, Spring Branch 5, Seguin 4, Helotes 3, San Marcos 3, Universal City 2, Schertz 2, Boerne 1, Bulverde 1, Marion 1.
+Categories: event_space 97, restaurant 28, hotel_event_space 25, activity_golf 19, activity_bowling_arcade 12, bar_pub 10, brewery_taproom 6, winery_wine_bar 4, distillery_cidery 2, activity_axe_throwing 1.
+Tiers: A 103, B 67, C 34.
+Fields filled (of 204): phone 202, contact email 73, events page 140, inquiry URL 137, capacity from the venue's site 52, neighborhood 111.
+Spaces: 309.
+Images: 448 venue-site URLs (110 `og_image`, 338 `events_page`).
+Notes: Wave 2D seed appended 2026-12-22. date_checked is 2026-12-21.

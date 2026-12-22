@@ -20,6 +20,11 @@ const METROS = {
   houston: "Houston",
   las_vegas: "Las Vegas",
   new_orleans: "New Orleans",
+  minneapolis: "Minneapolis–St. Paul",
+  charlotte: "Charlotte",
+  tampa: "Tampa",
+  orlando: "Orlando",
+  san_antonio: "San Antonio",
 };
 const CATEGORIES = {
   restaurant: "Restaurant",

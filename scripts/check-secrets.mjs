@@ -10,6 +10,7 @@ const SELF = "scripts/check-secrets.mjs";
 
 const PATTERNS = [
   ["Google API key", /AIza[0-9A-Za-z_-]{35}/g],
+  ["Mapbox access token", /\b(?:pk|sk)\.eyJ[A-Za-z0-9._-]{20,}/g],
   ["Google OAuth client secret", /GOCSPX-[0-9A-Za-z_-]{20,}/g],
   ["AWS access key id", /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g],
   ["GitHub token", /\b(?:ghp|gho|ghu|ghs|ghr)_[0-9A-Za-z]{30,}\b/g],

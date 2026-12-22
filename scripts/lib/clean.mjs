@@ -347,6 +347,15 @@ export function isGoogleMapsImage(value) {
   return /^https?:\/\/maps\.googleapis\.com\//i.test(String(value || ""));
 }
 
+// Static map tiles are not venue photos, and the URLs often embed a third-party access token.
+export function isMapTileImage(value) {
+  return /^https?:\/\/(?:maps\.octane\.site|api\.mapbox\.com)\//i.test(String(value || ""));
+}
+
+export function hasMapboxToken(value) {
+  return /\b(?:pk|sk)\.eyJ[A-Za-z0-9._-]+/.test(String(value || ""));
+}
+
 // Presigned S3 URLs embed an access key id and expire. They are not stable venue photos.
 export function hasAwsCredential(value) {
   return /(?:AKIA|ASIA)[0-9A-Z]{16}/.test(String(value || "")) || /X-Amz-Credential=/i.test(String(value || ""));
@@ -358,6 +367,7 @@ export function cleanImageRow(row, venue) {
   if (!imageUrl || imageUrl.includes("@") || !/^https?:\/\//i.test(imageUrl)) return null;
   if (isLogoImage(imageUrl)) return null;
   if (hasGoogleApiKey(imageUrl) || hasGoogleApiKey(source) || isGoogleMapsImage(imageUrl)) return null;
+  if (isMapTileImage(imageUrl) || hasMapboxToken(imageUrl) || hasMapboxToken(source)) return null;
   if (hasAwsCredential(imageUrl) || hasAwsCredential(source)) return null;
   if (isCompetitorUrl(imageUrl) || isCompetitorUrl(source)) return null;
   source = stripEventectiveTracking(source);
