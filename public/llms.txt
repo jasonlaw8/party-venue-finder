@@ -16,6 +16,11 @@
 - [Occasions](https://partyvenuefinder.com/occasions)
 - [Cities](https://partyvenuefinder.com/cities)
 - [Pricing](https://partyvenuefinder.com/pricing)
+- [Planning guides](https://partyvenuefinder.com/guides)
+- [Private dining cost for 20 guests](https://partyvenuefinder.com/guides/private-dining-cost-for-20-guests)
+- [Private room vs restaurant buyout](https://partyvenuefinder.com/guides/private-room-vs-restaurant-buyout)
+- [Questions to ask before booking a party venue](https://partyvenuefinder.com/guides/questions-to-ask-before-booking-a-party-venue)
+- [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)
 - [Portland](https://partyvenuefinder.com/metros/portland) — 703 venues
 - [Bay Area](https://partyvenuefinder.com/metros/bay-area) — 1,422 venues
 - [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,138 venues
@@ -1442,7 +1447,7 @@ These pages exist only when at least six venues match.
 Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https://partyvenuefinder.com/venues/pdx-0001`.
 
 - Photos are the venue's own images. The credit link goes to the page the image came from.
-- Pricing is the venue's published text, with the date it was checked. It is not a quote or a current offer.
+- Pricing is shown only when the venue published a typed figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.
 - Venue pages include a way to claim the listing or ask for it to be removed.
 - Listings do not receive organizer briefs until the venue is verified.
 - Free for venues and organizers during launch.

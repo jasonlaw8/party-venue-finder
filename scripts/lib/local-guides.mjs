@@ -1,4 +1,5 @@
 import { citySlug } from "./landings.mjs";
+import { typedPriceBit } from "./prices.mjs";
 
 // Unique planning copy for markets already earning Search Console impressions.
 // Facts stay tied to directory neighborhoods and published listing types.
@@ -253,8 +254,6 @@ export function templateGuideTitle(page) {
 export function templateGuideDescription(page, facts) {
   const count = page.venues.length;
   const noun = page.occasion?.noun || page.spec?.noun || "venues";
-  const priceBit = facts?.priceSummary?.range
-    ? ` Typical published prices center near $${Math.round(facts.priceSummary.median).toLocaleString("en-US")}.`
-    : "";
+  const priceBit = typedPriceBit(page.venues);
   return `${count} ${noun} in ${page.city.name} for private parties of 8–40.${priceBit} Post once for venue proposals — free.`;
 }

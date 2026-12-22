@@ -12,6 +12,9 @@ import {
   renderLlms,
   renderOccasionsHub,
   renderPricingPage,
+  renderEditorialGuide,
+  renderGuidesIndex,
+  EDITORIAL_GUIDES,
 } from "./lib/growth-html.mjs";
 import { assertPublicFilesClean } from "./lib/public-guard.mjs";
 import {
@@ -89,6 +92,7 @@ const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
 fs.rmSync(metroRoot, { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "cities"), { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "occasions"), { recursive: true, force: true });
+fs.rmSync(path.join(publicDir, "guides"), { recursive: true, force: true });
 for (const spec of [...OCCASIONS, ...CAPACITY_BANDS, ...CATEGORY_HUBS]) {
   fs.rmSync(path.join(publicDir, spec.slug), { recursive: true, force: true });
 }
@@ -169,6 +173,13 @@ for (const hub of [...capacityHubs, ...categoryHubs]) {
 }
 fs.mkdirSync(path.join(publicDir, "pricing"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "pricing/index.html"), renderPricingPage(seed.listings));
+fs.mkdirSync(path.join(publicDir, "guides"), { recursive: true });
+fs.writeFileSync(path.join(publicDir, "guides/index.html"), renderGuidesIndex(seed.listings));
+for (const guide of EDITORIAL_GUIDES) {
+  const dir = path.join(publicDir, "guides", guide.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), renderEditorialGuide(guide.slug, seed.listings));
+}
 fs.mkdirSync(path.join(publicDir, "for-venues"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "for-venues/index.html"), renderForVenuesPage());
 fs.writeFileSync(

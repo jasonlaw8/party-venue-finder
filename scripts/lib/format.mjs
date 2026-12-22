@@ -197,6 +197,13 @@ export function jsonLd(listing, images, extras = {}) {
     };
   }
   if (listing.phone) data.telephone = listing.phone;
+  if (extras.priceLines?.length) {
+    data.additionalProperty = extras.priceLines.map((line) => ({
+      "@type": "PropertyValue",
+      name: "Published price",
+      value: line,
+    }));
+  }
   if (httpsImages.length) data.image = httpsImages;
   const website = safeUrl(listing.website_url);
   if (website) data.sameAs = [website];

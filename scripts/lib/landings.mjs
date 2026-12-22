@@ -1,5 +1,5 @@
 import { categoryLabel, fmt, metroLabel } from "./format.mjs";
-import { priceSentence, summarizePrices } from "./prices.mjs";
+import { summarizeAllTypes, typedPriceBit, typedPriceSentence } from "./prices.mjs";
 
 export const MIN_VENUES = 6;
 
@@ -358,7 +358,9 @@ export function venueFacts(venues, place) {
   );
   const types = topCounts(venues.map((venue) => venue.category).filter(Boolean), 4)
     .map(([id, count]) => `${categoryLabel(id)} (${fmt(count)})`);
-  const summary = summarizePrices(venues);
+  const summaries = summarizeAllTypes(venues);
+  const priced = summaries.reduce((sum, row) => sum + (row.n || 0), 0);
+  const priceSummary = summaries.find((row) => row.range) || { range: false, n: 0 };
   let capacity = `None of these ${place} listings include a guest count published by the venue.`;
   if (published.length === 1) {
     capacity = `1 venue publishes a capacity of ${fmt(published[0])} guests.`;
@@ -413,10 +415,9 @@ export function venueFacts(venues, place) {
       "Ask each venue for a seated count for 8–40 guests. Many listings here have not published a capacity on their own site.",
     );
   }
-  if (summary.range) {
-    planning.push(
-      `Published dollar amounts on this page cluster around a median of $${Math.round(summary.median).toLocaleString("en-US")}. Those figures mix per-person prices, room fees, and minimums, so treat them as a planning range and ask venues to quote the same guest count.`,
-    );
+  const typedBit = typedPriceBit(venues).trim();
+  if (typedBit) {
+    planning.push(`${typedBit} Ask venues to quote the same guest count, date, and what the figure includes.`);
   }
   if (neighborhoodRows.length) {
     planning.push(
@@ -437,9 +438,10 @@ export function venueFacts(venues, place) {
     types: types.length ? `Listing types: ${types.join(", ")}.` : "",
     groupSize,
     events,
-    price: priceSentence(summary),
-    priceSummary: summary,
-    priced: summary.venues,
+    price: typedPriceSentence(venues),
+    priceSummary,
+    priceSummaries: summaries,
+    priced,
     planning,
     fitSmall,
     fitLarge,
@@ -517,9 +519,7 @@ export function pageCopy(page) {
       a: facts.price,
     });
   }
-  const priceBit = facts.priceSummary?.range
-    ? ` Typical published prices center near $${Math.round(facts.priceSummary.median).toLocaleString("en-US")}.`
-    : "";
+  const priceBit = typedPriceBit(page.venues);
   const description = `${fmt(page.venues.length)} ${noun} in ${city} for parties of 8–40.${priceBit} Compare quotes from local venues — free.`;
   return { ...facts, faqs, description };
 }

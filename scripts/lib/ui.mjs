@@ -1,6 +1,6 @@
 // Shared markup for the public pages: icons, venue cards, hero blocks, stat tiles and chips.
 import { categoryLabel, esc, fmt } from "./format.mjs";
-import { dollarAmounts, money } from "./prices.mjs";
+import { priceLabel } from "./prices.mjs";
 
 // One stroke-icon set, emitted once per page as an SVG sprite and referenced with <use>.
 const ICON_PATHS = {
@@ -77,13 +77,7 @@ export function capacityLabel(venue) {
   return "Capacity not published";
 }
 
-export function priceLabel(venue) {
-  const amounts = dollarAmounts(venue.published_pricing_text).sort((a, b) => a - b);
-  if (!amounts.length) return "";
-  const lo = amounts[0];
-  const hi = amounts[amounts.length - 1];
-  return lo === hi ? `Published amount ${money(lo)}` : `Published amounts ${money(lo)}–${money(hi)}`;
-}
+export { priceLabel };
 
 export function venueCard(venue) {
   const kind = kindOf(venue.category);

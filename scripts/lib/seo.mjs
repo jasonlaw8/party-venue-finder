@@ -1,7 +1,7 @@
 import { isLogoImage, publicSpaces } from "./clean.mjs";
 import { categoryLabel, esc, fmt, METROS, metroSlug, SITE } from "./format.mjs";
 import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
-import { dollarAmounts, summarizePrices } from "./prices.mjs";
+import { hasTypedPrice, venuePriceLines } from "./prices.mjs";
 
 export const TITLE_SUFFIX = " | PartyVenueFinder.com";
 
@@ -9,9 +9,10 @@ export const TITLE_SUFFIX = " | PartyVenueFinder.com";
 // these dates changes. Do not derive these from the build clock or git history.
 export const TEMPLATE_LASTMOD = {
   venue: "2026-12-22",
-  guide: "2026-12-21",
-  metro: "2026-12-21",
-  static: "2026-12-21",
+  guide: "2026-12-22",
+  metro: "2026-12-22",
+  static: "2026-12-22",
+  editorial: "2026-12-22",
 };
 
 const THIN_FACT_LIMIT = 2;
@@ -33,7 +34,7 @@ export function listingSummaryIsVenueSafe(summary) {
 }
 
 const TEMPLATED_SUMMARY_SENTENCE =
-  /^(?:venue'?s website publishes event capacity up to [\d,]+ guests|published pricing or minimum info available|hosts private events for up to [\d,]+ guests|event capacity listed around [\d,]+ guests|a published listing shows(?: max)? capacity [\d,]+|dedicated private events and group booking options|(?:event space|hotel\/event space|restaurant|bar(?: and lounge)?|brewery\/taproom|winery|cafe|bowling\/arcade venue|escape room venue) in [A-Za-z .'-]+, [A-Z]{2})$/i;
+  /^(?:venue'?s website publishes event capacity up to [\d,]+ guests|published pricing or minimum info available|published rental or minimum details available|hosts private events for up to [\d,]+ guests|event capacity listed around [\d,]+ guests|a published listing shows(?: max)? capacity [\d,]+|dedicated private events and group booking options|(?:event space|hotel\/event space|restaurant|bar(?: and lounge)?|brewery\/taproom|winery|cafe|bowling\/arcade venue|escape room venue) in [A-Za-z .'-]+, [A-Z]{2})$/i;
 
 export function distinctListingSummary(summary) {
   if (!listingSummaryIsVenueSafe(summary)) return "";
@@ -104,12 +105,9 @@ export function venueOverview(listing, spaces = []) {
   }
   const cap = publishedCapacity(listing);
   if (cap != null) sentences.push(`The venue publishes capacity up to ${fmt(cap)} guests.`);
-  const prices = (listing.published_pricing_text || "")
-    .split("||")
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const prices = venuePriceLines(listing);
   if (prices.length) {
-    sentences.push(`Published pricing includes ${prices.slice(0, 2).join("; ")}.`);
+    sentences.push(`Published prices include ${prices.slice(0, 2).join("; ")}.`);
   }
   if (listing.occasion_tags.length) {
     const labels = listing.occasion_tags.slice(0, 6).map(occasionPhrase);
@@ -164,7 +162,7 @@ function venueTitleLead(listing, spaces = []) {
   const parts = [`${listing.name} in ${place}`];
   if (cap != null) parts.push(`up to ${fmt(cap)} guests`);
   else if (rooms.length) parts.push(`${fmt(rooms.length)} named ${rooms.length === 1 ? "room" : "rooms"}`);
-  else if ((listing.published_pricing_text || "").trim()) parts.push("published pricing");
+  else if (hasTypedPrice(listing)) parts.push("published pricing");
   return parts.join(", ");
 }
 
@@ -207,7 +205,7 @@ export function isThinListing(listing, counts = {}) {
     listing.max_capacity_any != null ||
       listing.max_seated_capacity != null ||
       listing.max_standing_capacity != null,
-    Boolean((listing.published_pricing_text || "").trim()),
+    hasTypedPrice(listing),
     listing.occasion_tags.length > 0,
     (counts.spaces || 0) > 0,
     (counts.images || 0) > 0,
@@ -446,30 +444,6 @@ export function selectCategoryHubs(listings) {
   return hubPages(listings, CATEGORY_HUBS, (listing, hub) => hub.categories.includes(listing.category));
 }
 
-export function bayAreaPrices(listings, occasions) {
-  const rows = listings.filter((listing) => listing.metro === "bay_area");
-  const byCity = new Map();
-  const byOccasion = new Map();
-  for (const listing of rows) {
-    if (!dollarAmounts(listing.published_pricing_text).length) continue;
-    if (!byCity.has(listing.city)) byCity.set(listing.city, []);
-    byCity.get(listing.city).push(listing);
-    for (const occasion of occasions) {
-      if (!listing.occasion_tags.some((tag) => occasion.tags.includes(tag))) continue;
-      if (!byOccasion.has(occasion.id)) byOccasion.set(occasion.id, { occasion, venues: [] });
-      byOccasion.get(occasion.id).venues.push(listing);
-    }
-  }
-  const cities = [...byCity.entries()]
-    .map(([city, venues]) => ({ city, ...summarizePrices(venues) }))
-    .filter((row) => row.range)
-    .sort((a, b) => a.city.localeCompare(b.city));
-  const occasionRows = [...byOccasion.values()]
-    .map((row) => ({ occasion: row.occasion, ...summarizePrices(row.venues) }))
-    .filter((row) => row.range)
-    .sort((a, b) => a.occasion.label.localeCompare(b.occasion.label));
-  return { cities, occasionRows, venueCount: rows.length };
-}
 
 export function latestChecked(listings, templateDate = "") {
   const dates = listings.map((listing) => listing.date_checked).filter(Boolean).sort();
@@ -602,7 +576,12 @@ export function collectSitemapEntries({
     ["/venues", staticLastmod],
     ["/occasions", staticLastmod],
     ["/cities", staticLastmod],
-    ["/pricing", latestChecked(listings.filter((listing) => listing.metro === "bay_area"), TEMPLATE_LASTMOD.static)],
+    ["/pricing", latestChecked(listings, TEMPLATE_LASTMOD.static)],
+    ["/guides", TEMPLATE_LASTMOD.editorial],
+    ["/guides/private-dining-cost-for-20-guests", TEMPLATE_LASTMOD.editorial],
+    ["/guides/private-room-vs-restaurant-buyout", TEMPLATE_LASTMOD.editorial],
+    ["/guides/questions-to-ask-before-booking-a-party-venue", TEMPLATE_LASTMOD.editorial],
+    ["/guides/food-and-beverage-minimums-explained", TEMPLATE_LASTMOD.editorial],
     ...METROS.map(([id, , slug]) => [
       `/metros/${slug}`,
       latestChecked(listingsByMetro.get(id) || [], TEMPLATE_LASTMOD.metro),
