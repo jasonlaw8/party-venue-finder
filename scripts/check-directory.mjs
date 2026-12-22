@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { analyticsHostAllowed, posthogConfig, renderAnalyticsJs } from "./lib/analytics.mjs";
-import { isLogoImage, stripCompetitorBooking } from "./lib/clean.mjs";
+import { isFilteredRoomName, isLogoImage, publicSpaces, stripCompetitorBooking } from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
@@ -51,7 +51,7 @@ check("10949 venues", seed.listings.length === 10949);
 check("18961 spaces", seed.spaces.length === 18961);
 check(
   "logo images removed",
-  seed.images.length === 23369 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -480,7 +480,7 @@ check(
 );
 const venueContext = prepareVenueContext(
   seed.listings,
-  new Map([...spaces].map(([id, rows]) => [id, rows.length])),
+  new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length])),
   new Map([...images].map(([id, rows]) => [id, rows.length])),
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
   new Set(hubs.map((hub) => hub.slug)),
@@ -894,6 +894,80 @@ check(
   almanac?.max_capacity_any === 500 &&
     (spaces.get("sfo-0010") || []).some((row) => row.max_capacity === 500) &&
     almanac.summary.includes("500"),
+);
+const policyImages = [
+  ["aus-0072", "https://media.bowlrz.com/cdn-cgi/image/width=1440,quality=72,fit=scale-down,format=auto,onerror=redirect/centers/019dd005-44b2-7064-9a5a-865b28e6fbad/google_places/019dd005-4507-72b1-9f30-66778c1e00dd.jpg"],
+  ["aus-0072", "https://media.bowlrz.com/cdn-cgi/image/width=768,quality=72,fit=scale-down,format=auto,onerror=redirect/centers/019dd005-44b2-7064-9a5a-865b28e6fbad/google_places/019dd005-4527-736c-9dab-b486622470cb.jpg"],
+  ["bna-0011", "https://www.category10.com/lasvegas/wp-content/uploads/sites/26/2026/11/C10LV_privateevents_825x450.jpg"],
+  ["bna-0011", "https://firebasestorage.googleapis.com/v0/b/siteproentertainment.firebasestorage.app/o/images%2Fspacethumb%2FXzN6bwdUzbalu9w9hfmf_thumb.jpg?alt=media&token=39891185-f02e-4c0d-9faf-52cf3337a401"],
+  ["bna-0011", "https://www.category10.com/lasvegas/wp-content/plugins/instagram-feed/img/placeholder.png"],
+  ["sea-0155", "https://fonts.gstatic.com/s/e/notoemoji/17.0/1f355/72.png"],
+  ["sea-0155", "https://fonts.gstatic.com/s/e/notoemoji/17.0/1f3b3/72.png"],
+  ["sea-0177", "https://ssl.gstatic.com/atari/images/sociallinks/email_white_28dp.png"],
+  ["sea-0177", "https://ssl.gstatic.com/atari/images/sociallinks/instagram_white_28dp.png"],
+  ["sea-0343", "https://static.wixstatic.com/media/22db839dd0a94a1c9dd91dafe2617dc1.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Google%20Places.png"],
+  ["sea-0410", "https://static.wixstatic.com/media/22db839dd0a94a1c9dd91dafe2617dc1.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Google%20Places.png"],
+  ["sea-1027", "https://static.wixstatic.com/media/390db90c2cec42d58bd3203fc21fe12e.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Google%20Places.png"],
+  ["sfo-0133", "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/951281887/?value=0&guid=ON&script=0"],
+  ["sfo-0500", "https://static.wixstatic.com/media/390db90c2cec42d58bd3203fc21fe12e.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Google%20Places.png"],
+  ["sfo-0795", "https://sites.google.com/sitesv-images-rt/APXyLQccPjOcXBjv4dyGQcm0NrKHwENKG5PnISTVOLOUDfk-INFWTKcEGzWejhbNucx4zwODzFPRShuMq0HWLUeMrROmZ37sgpoSyhXi_K72qLb0ZpPTslWRs0bL2FmF1lygedS2wS9GqojHIq9kADNH-NtcqGbG339OD4Bli7IH1yQ3K2C1T2v0Jd0v8181KXE=w16383"],
+  ["sfo-0795", "https://sites.google.com/sitesv-images-rt/APXyLQd0gXR5gFuw3DJ8oLZgWJuDI5lNLoitDOOBe_rxgfIroTS2iD3hIaKRIt-JTvYaURMEghE5HVFIRNB1MGijijsPMOdCDU_PyWy9Dja2tzffRZZHy5SXKLG7NN0f5NLszZcGbh94XtdG59n9w7_VRdyLqb2CGGoNmXO6ResAHIDC9iT0LpXi324H4wctMfuSQDjS0iz42TBCqFvVqLko6Bvz2ipdY8O6b7esN0Xz3oo=w1280"],
+];
+const imageKeys = new Set(seed.images.map((row) => `${row.listing_id}\0${row.image_url}`));
+check(
+  "policy images removed from seed",
+  policyImages.length === 16 && policyImages.every(([id, url]) => !imageKeys.has(`${id}\0${url}`)),
+);
+const lax0258 = seed.listings.find((row) => row.id === "lax-0258");
+const san0409 = seed.listings.find((row) => row.id === "san-0409");
+const sea1042 = seed.listings.find((row) => row.id === "sea-1042");
+const lax0258Page = renderVenuePage(
+  lax0258,
+  spaces.get("lax-0258") || [],
+  images.get("lax-0258") || [],
+  sources.get("lax-0258") || [],
+  venueContext.contextFor(lax0258),
+);
+const san0409Page = renderVenuePage(
+  san0409,
+  spaces.get("san-0409") || [],
+  images.get("san-0409") || [],
+  sources.get("san-0409") || [],
+  venueContext.contextFor(san0409),
+);
+const sea1042Page = renderVenuePage(
+  sea1042,
+  spaces.get("sea-1042") || [],
+  images.get("sea-1042") || [],
+  sources.get("sea-1042") || [],
+  venueContext.contextFor(sea1042),
+);
+check(
+  "navigation labels are not treated as rooms",
+  (spaces.get("lax-0258") || []).some((row) => row.name === "Virtual Tour") &&
+    (spaces.get("san-0409") || []).some((row) => row.name === "Additional Event Spaces") &&
+    !lax0258Page.includes("Virtual Tour") &&
+    lax0258Page.includes("up to 240 guests") &&
+    !san0409Page.includes("Additional Event Spaces") &&
+    san0409Page.includes("Fleetwood Mac") &&
+    isFilteredRoomName("Virtual Tour") &&
+    isFilteredRoomName("Additional Event Spaces") &&
+    !isFilteredRoomName("Gallery Room") &&
+    !isFilteredRoomName("Total Buyout") &&
+    !isFilteredRoomName("Meeting Room 1") &&
+    !isFilteredRoomName("Private Event Space") &&
+    publicSpaces(spaces.get("lax-0258") || []).every((row) => row.name !== "Virtual Tour"),
+);
+check(
+  "venue titles include the city",
+  sea1042Page.includes(
+    "<title>Fort Nisqually Living History Museum in Tacoma, up to 63 guests | PartyVenueFinder.com</title>",
+  ) &&
+    !sea1042Page.includes("in Fort Nisqually, up to 63 guests") &&
+    seed.listings.every((listing) => {
+      const title = venueContext.titles.get(listing.id) || "";
+      return title.includes(listing.city) && !/\b[a-z]{3}-\d{4}\b/.test(title);
+    }),
 );
 
 function walkPublic(dir, acc) {

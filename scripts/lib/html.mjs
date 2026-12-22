@@ -1,4 +1,4 @@
-import { isCompetitorUrl } from "./clean.mjs";
+import { isCompetitorUrl, publicSpaces } from "./clean.mjs";
 import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import { defaultPartyOption, venueFacts } from "./landings.mjs";
 import {
@@ -28,7 +28,7 @@ import {
   brandTitle,
   citySlug,
   clampDescription,
-  listingSummaryIsVenueSafe,
+  distinctListingSummary,
   venueOverview,
 } from "./seo.mjs";
 import {
@@ -227,6 +227,7 @@ function spaceNote(space) {
 }
 
 export function renderVenuePage(listing, spaces, images, sources, context = {}) {
+  spaces = publicSpaces(spaces);
   images = [...images].sort(
     (a, b) =>
       (a.kind === "og_image" ? 0 : 1) - (b.kind === "og_image" ? 0 : 1) ||
@@ -349,7 +350,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
       }</span></div></div>`;
   const price = priceLabel(listing);
   const overview = venueOverview(listing, spaces);
-  const storedSummary = listingSummaryIsVenueSafe(listing.summary) ? listing.summary : "";
+  const storedSummary = distinctListingSummary(listing.summary);
 
   const main = `<article class="venue-detail" data-listing="${esc(listing.id)}">
 <div class="wrap">${crumbs(crumbItems)}</div>
@@ -419,7 +420,7 @@ ${renderPartyForm({
 
   const photo = images.find((image) => safeUrl(image.image_url).startsWith("https://"));
   return renderDocument({
-    title: context.title || brandTitle(`${listing.name} in ${listing.neighborhood || listing.city}`),
+    title: context.title || brandTitle(`${listing.name} in ${listing.city}`),
     description:
       context.description ||
       clampDescription(overview),

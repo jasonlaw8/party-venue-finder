@@ -2,17 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('pdx-0339', 'https://static1.squarespace.com/static/60b7f6774f0ef07e201ff66a/t/69b983aa6fd3454c6a125cdd/1773765546806/wNl9mO6w.png?format=1500w', 'https://www.oregoncontemporary.org/', 'og_image', date '2026-12-05'),
-  ('pdx-0341', 'https://www.ohs.org/events/images/csthumbnail_large/IMG_6395.jpg', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
-  ('pdx-0341', 'https://www.ohs.org/events/images/csthumbnail_large/Santa_1.jpg', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
-  ('pdx-0341', 'https://www.ohs.org/events/images/Peddlers-of-Hate-book-cover.png', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
-  ('pdx-0341', 'https://www.ohs.org/images/hp-header-img-64_2.jpg', 'https://www.ohs.org/', 'og_image', date '2026-12-05'),
-  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2022/11/Toddler_dad_wooden_playpen_reading_closeup_diverse_2022-39705-1024x737.jpg', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
-  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2022/11/ZGFOM_02_Ground-Floor-View-02_HIGH_Filter2_1118-4-1024x576.jpg', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
-  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2026/03/2026-Event-Planning-Guide-Snapshot.png', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
-  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/105-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05'),
-  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/134-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05'),
-  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/202-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05'),
   ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/11/img_5285-2-225x300.jpeg', 'https://pittockmansion.org/', 'og_image', date '2026-12-05'),
   ('pdx-0346', 'https://assets.polarishall.com/site-images/_safe/Main-Hall.jpg', 'https://polarishall.com/rentals', 'events_page', date '2026-12-05'),
   ('pdx-0346', 'https://assets.polarishall.com/site-images/_safe/private-event-1.jpeg', 'https://polarishall.com/rentals', 'events_page', date '2026-12-05'),
@@ -2205,7 +2194,17 @@ insert into pvf.listing_images (
   ('phx-0238', 'https://br-winter-boat-ajcnusyq.storage.c-3.us-east-2.aws.neon.tech/tibly-site-media/sites/6f0e229c-3b4d-4111-82c9-686d3afee875/dfc9bfc995cf8f104d9cc697589eb702.jpg', 'https://volantiscottsdale.com/', 'og_image', date '2026-12-20'),
   ('phx-0239', 'https://assets.cdn.greatwolf.com/1000x500/fffd056475/arizona-hero.webp', 'https://www.greatwolf.com/arizona', 'og_image', date '2026-12-20'),
   ('phx-0239', 'https://assets.cdn.greatwolf.com/cdn-cgi/image/width=3840,format=auto,quality=78/1040x1040/31c360be4e/dance_party_sci_2026.jpg', 'https://www.greatwolf.com/arizona/events', 'events_page', date '2026-12-20'),
-  ('phx-0239', 'https://assets.cdn.greatwolf.com/cdn-cgi/image/width=3840,format=auto,quality=78/3000x2001/1e8356f15b/yoga_tails.jpg', 'https://www.greatwolf.com/arizona/events', 'events_page', date '2026-12-20')
+  ('phx-0239', 'https://assets.cdn.greatwolf.com/cdn-cgi/image/width=3840,format=auto,quality=78/3000x2001/1e8356f15b/yoga_tails.jpg', 'https://www.greatwolf.com/arizona/events', 'events_page', date '2026-12-20'),
+  ('phx-0239', 'https://assets.cdn.greatwolf.com/cdn-cgi/image/width=3840,format=auto,quality=78/3000x2001/3b862e93e8/characters_event.jpg', 'https://www.greatwolf.com/arizona/events', 'events_page', date '2026-12-20'),
+  ('phx-0240', 'https://arcisgolf.com/hs-fs/hubfs/Approved%20Web%20Photography/441-McDowell%20Mountain%20Golf%20Club/rosaKitchen.webp?width=949&height=882&name=rosaKitchen.webp', 'https://arcisgolf.com/clubs/mcdowell-mountain-golf-club/private-events', 'events_page', date '2026-12-20'),
+  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/app-store-button.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
+  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/phone1.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
+  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/phone3.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
+  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/main/home/b9-golf-local-home-hero.jpg', 'https://thebackninegolf.com/local/glendaleaz/', 'og_image', date '2026-12-20'),
+  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2020/10/ChatGPT-Image-Dec-29-2025-02_30_57-PM.png', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
+  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2021/04/6-300x225.jpg', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
+  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2022/02/IMG951020-300x225.jpg', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
+  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2022/03/ONE-462-scaled.jpg', 'https://spevevents.com/', 'og_image', date '2026-12-20')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

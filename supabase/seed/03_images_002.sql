@@ -2,11 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('bos-0170', 'https://www.marriott.com/content/dam/marriott-renditions/GYDMB/gydmb-ashurbayov-boardroom-9589-sq.jpg.transform/mcom-hp-transform-522x522/image.jpg', 'https://www.marriott.com/loyalty/earn/rewarding-events.mi', 'events_page', date '2026-12-20'),
-  ('bos-0170', 'https://www.marriott.com/content/dam/marriott-renditions/MEXXR/mexxr-smoak-garden-8504-sq.jpg.transform/mcom-hp-transform-522x522/image.jpg', 'https://www.marriott.com/loyalty/earn/rewarding-events.mi', 'events_page', date '2026-12-20'),
-  ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/1721240783985-7JMDPNLZ82HUU0WAKDWV/Caitlin_Jon-484.jpeg', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
-  ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/37b85acc-5979-42ba-ad8b-2ebbb6d59b8a/Cummings-30-Mil.jpg', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
-  ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/d4857f95-07bd-4f66-8ffb-0eb5774562a5/CRMII+Header+text+2.png', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
   ('bos-0171', 'https://static1.squarespace.com/static/559f7e16e4b009271a8fa1b5/t/61e84257793dec0bef3e12e2/1642611287979/Screen+Shot+2018-10-02+at+11.40.35+AM.png?format=1500w', 'https://www.charlesrivermuseum.org/', 'og_image', date '2026-12-20'),
   ('bos-0172', 'https://mountauburn.org/app/themes/cm_core/public/assets/flourish.png', 'https://mountauburn.org/events/', 'events_page', date '2026-12-20'),
   ('bos-0172', 'https://mountauburn.org/app/uploads/2024/05/Wordmark.png', 'https://mountauburn.org/events/', 'events_page', date '2026-12-20'),
@@ -2179,7 +2174,13 @@ insert into pvf.listing_images (
   ('dca-0245', 'https://static1.squarespace.com/static/58f037a1e6f2e13ee370bc9d/t/6b099e241457830d176720d0/1795792420581/Del+Mar+Entrance.jpg?format=1500w', 'https://www.delmardc.com/', 'og_image', date '2026-12-21'),
   ('dca-0246', 'https://theartemisdc.com/wp-content/uploads/2021/08/live-at-the-artemis-fridays-300x300.jpg', 'https://theartemisdc.com/events/', 'events_page', date '2026-12-21'),
   ('dca-0246', 'https://theartemisdc.com/wp-content/uploads/2022/08/ARTEMIS-SPOTLIGHT-square-300x300.jpg', 'https://theartemisdc.com/events/', 'events_page', date '2026-12-21'),
-  ('dca-0246', 'https://theartemisdc.com/wp-content/uploads/2024/12/RandB-Text-Removed-300x300.png', 'https://theartemisdc.com/events/', 'events_page', date '2026-12-21')
+  ('dca-0246', 'https://theartemisdc.com/wp-content/uploads/2024/12/RandB-Text-Removed-300x300.png', 'https://theartemisdc.com/events/', 'events_page', date '2026-12-21'),
+  ('dca-0247', 'https://images.getbento.com/accounts/4a403041414e2d401888cf8725bfdf28/media/images/21378cordelia-fishbar-wordmark-gold.png?w=786&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5', 'https://www.1789restaurant.com/private-rooms/', 'events_page', date '2026-12-21'),
+  ('dca-0248', 'https://cafe.hardrock.com/washington-dc/files/5513/HRC_Washington_DC_Exterior_Night_3688.jpeg', 'https://cafe.hardrock.com/washington-dc/', 'og_image', date '2026-12-21'),
+  ('dca-0249', 'https://www.hotellombardy.com/images/hotel-lombardy-washington-dc.jpg', 'https://www.hotellombardy.com/', 'og_image', date '2026-12-21'),
+  ('dca-0249', 'https://www.hotellombardy.com/resourcefiles/mainimages/meetings-events-area-of-hotel-lombardy-washington-top.jpg?version=12212026000132', 'https://www.hotellombardy.com/meetings-events', 'events_page', date '2026-12-21'),
+  ('dca-0250', 'https://m.ahstatic.com/is/image/accorhotels/aja_p_5267-01:4by3?$1024_768$', 'https://all.accor.com/hotel/3293/index.en.shtml#origin=sofitel', 'og_image', date '2026-12-21'),
+  ('dca-0250', 'https://m.ahstatic.com/is/image/accorhotels/Widgetibis:16by9?fmt=jpg&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.3&wid=335&hei=188&qlt=80', 'https://all.accor.com/a/en/loyalty-program/activities-and-events.html', 'events_page', date '2026-12-21')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

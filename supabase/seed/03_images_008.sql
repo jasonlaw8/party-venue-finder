@@ -2,16 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('phx-0239', 'https://assets.cdn.greatwolf.com/cdn-cgi/image/width=3840,format=auto,quality=78/3000x2001/3b862e93e8/characters_event.jpg', 'https://www.greatwolf.com/arizona/events', 'events_page', date '2026-12-20'),
-  ('phx-0240', 'https://arcisgolf.com/hs-fs/hubfs/Approved%20Web%20Photography/441-McDowell%20Mountain%20Golf%20Club/rosaKitchen.webp?width=949&height=882&name=rosaKitchen.webp', 'https://arcisgolf.com/clubs/mcdowell-mountain-golf-club/private-events', 'events_page', date '2026-12-20'),
-  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/app-store-button.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
-  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/phone1.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
-  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/landing/phone3.png', 'https://thebackninegolf.com/local/glendaleaz/forms/host-event/', 'events_page', date '2026-12-20'),
-  ('phx-0241', 'https://thebackninegolf.com/assets/img/views/main/home/b9-golf-local-home-hero.jpg', 'https://thebackninegolf.com/local/glendaleaz/', 'og_image', date '2026-12-20'),
-  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2020/10/ChatGPT-Image-Dec-29-2025-02_30_57-PM.png', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
-  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2021/04/6-300x225.jpg', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
-  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2022/02/IMG951020-300x225.jpg', 'https://spevevents.com/private-event-venues-in-scottsdale/', 'events_page', date '2026-12-20'),
-  ('phx-0242', 'https://spevevents.com/wp-content/uploads/2022/03/ONE-462-scaled.jpg', 'https://spevevents.com/', 'og_image', date '2026-12-20'),
   ('phx-0243', 'https://www.ccdcranch.com/images/dynamic/getImage.gif?ID=100160', 'https://www.ccdcranch.com/', 'events_page', date '2026-12-20'),
   ('phx-0243', 'https://www.ccdcranch.com/images/dynamic/getImage.gif?ID=100161', 'https://www.ccdcranch.com/', 'events_page', date '2026-12-20'),
   ('phx-0244', 'https://www.troonnorthgolf.com/wp-content/uploads/sites/8934/2023/06/home-main.jpg', 'https://www.troonnorthgolf.com/', 'og_image', date '2026-12-20'),
@@ -2190,7 +2180,17 @@ insert into pvf.listing_images (
   ('sea-0107', 'https://imaginecm.org/wp-content/uploads/2026/11/blue-wave-graphic-1.png', 'https://imaginecm.org/', 'og_image', date '2026-12-05'),
   ('sea-0109', 'https://i0.wp.com/olysdancesport.com/wp-content/uploads/2024/01/cbf94abe-c80e-423f-a38e-664af2014581.png?fit=3464%2C3464&ssl=1', 'https://olysdancesport.com/studio-rental/', 'events_page', date '2026-12-05'),
   ('sea-0109', 'https://i0.wp.com/olysdancesport.com/wp-content/uploads/2024/01/img_9235.jpg?resize=4032%2C3024&ssl=1', 'https://olysdancesport.com/studio-rental/', 'events_page', date '2026-12-05'),
-  ('sea-0109', 'https://i0.wp.com/olysdancesport.com/wp-content/uploads/2024/02/img_2559-edited.jpg?resize=435%2C581&ssl=1', 'https://olysdancesport.com/studio-rental/', 'events_page', date '2026-12-05')
+  ('sea-0109', 'https://i0.wp.com/olysdancesport.com/wp-content/uploads/2024/02/img_2559-edited.jpg?resize=435%2C581&ssl=1', 'https://olysdancesport.com/studio-rental/', 'events_page', date '2026-12-05'),
+  ('sea-0115', 'https://www.indigoeverett.com/images/layout/EverettWaterfrontPlace_WHITE.png', 'https://www.indigoeverett.com/event-spaces.php', 'events_page', date '2026-12-05'),
+  ('sea-0115', 'https://www.indigoeverett.com/images/layout/menu-button.png', 'https://www.indigoeverett.com/event-spaces.php', 'events_page', date '2026-12-05'),
+  ('sea-0115', 'https://www.indigoeverett.com/images/masthead/mast-Edgewater-Table-Window-View-Catering.jpg', 'https://www.indigoeverett.com/event-spaces.php', 'events_page', date '2026-12-05'),
+  ('sea-0116', 'https://anthonys.com/wp-content/uploads/2026/03/anthonys.png', 'https://anthonys.com/restaurant/anthonys-at-point-defiance/', 'events_page', date '2026-12-05'),
+  ('sea-0116', 'https://anthonys.com/wp-content/uploads/2026/04/anthonys_white.png', 'https://anthonys.com/restaurant/anthonys-at-point-defiance/', 'events_page', date '2026-12-05'),
+  ('sea-0116', 'https://anthonys.com/wp-content/uploads/2026/04/ef1ff1f0ea99200f446d45903982de043d01935a.png', 'https://anthonys.com/restaurant/anthonys-at-point-defiance/', 'events_page', date '2026-12-05'),
+  ('sea-0117', 'https://images.squarespace-cdn.com/content/v1/666ccc6537ba6f43166e41a7/01f66b8f-c6ab-42d3-aa0e-58d0271677ea/brown-texture.jpg', 'https://www.pawsomepark.dog/private-events', 'events_page', date '2026-12-05'),
+  ('sea-0117', 'https://images.squarespace-cdn.com/content/v1/666ccc6537ba6f43166e41a7/338ef043-39d2-453d-9b50-d39db612ffaa/platter-pita.jpg', 'https://www.pawsomepark.dog/private-events', 'events_page', date '2026-12-05'),
+  ('sea-0117', 'https://images.squarespace-cdn.com/content/v1/666ccc6537ba6f43166e41a7/747db9c6-0499-431a-a0fa-78d14dfa1811/p2_park_r6_822.jpg', 'https://www.pawsomepark.dog/private-events', 'events_page', date '2026-12-05'),
+  ('sea-0118', 'https://static.spotapps.co/website_images/ab_websites/62923_website_v1/food_back.jpg', 'https://elparaisomexicangrill.com/', 'og_image', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

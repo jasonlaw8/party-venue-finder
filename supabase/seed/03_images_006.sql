@@ -2,15 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('msp-0207', 'https://sonesta.bynder.com/asset/b919c56c-33c4-46d9-8069-d74a4acb6dd9/thumbnail/webimage-Sonesta-International-Hotels-OG-Image', 'https://www.sonesta.com/locations/us/minnesota/eden-prairie', 'og_image', date '2026-12-21'),
-  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:640/output=quality:input/wLdGdo9TACQrkyYOq6dw', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
-  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:725/output=quality:input/AvZ1ggpPRyijnExvaDGl', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
-  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:725/output=quality:input/IjNJOgByQhyBlJKJ1i3c', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
-  ('msp-0209', 'https://asimn.org/wp-content/uploads/2021/05/ASI-turnblad-mansion.jpeg', 'https://asimn.org/', 'og_image', date '2026-12-21'),
-  ('msp-0209', 'https://asimn.org/wp-content/uploads/2024/04/virtual-makers-morning-2-1-scaled.jpg', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
-  ('msp-0209', 'https://asimn.org/wp-content/uploads/2026/04/95dc580680cdd8578951011c081121c4-SWii3K.avif', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
-  ('msp-0209', 'https://asimn.org/wp-content/uploads/2026/09/f225dbbee9617513f06a007182b7d9c9-SLgL2A.avif', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
-  ('msp-0210', 'https://machineshopmpls.com/wp-content/uploads/2021/03/MachineShop-front.jpg', 'https://machineshopmpls.com/', 'og_image', date '2026-12-21'),
   ('msp-0210', 'https://machineshopmpls.com/wp-content/uploads/2021/05/Buker.Uttley-MATT-LIEN_.jpg', 'https://machineshopmpls.com/gallery/our-events/', 'events_page', date '2026-12-21'),
   ('msp-0210', 'https://machineshopmpls.com/wp-content/uploads/2021/05/Butler.Putrah-NICOLE-CASTONGUAY-PHOTOGRAPHY.jpg', 'https://machineshopmpls.com/gallery/our-events/', 'events_page', date '2026-12-21'),
   ('msp-0210', 'https://machineshopmpls.com/wp-content/uploads/2021/05/Erdahl.Buckman-CADENCE-ELI.jpg', 'https://machineshopmpls.com/gallery/our-events/', 'events_page', date '2026-12-21'),
@@ -2264,7 +2255,18 @@ insert into pvf.listing_images (
   ('pdx-0337', 'https://www.olympiaprovisions.com/cdn/shop/files/112223_OP_Charc_0140_600x.jpg?v=1700886840', 'https://www.olympiaprovisions.com/collections/boards', 'events_page', date '2026-12-05'),
   ('pdx-0337', 'https://www.olympiaprovisions.com/cdn/shop/files/112223_OP_Charc_0142_540x.jpg?v=1700886839', 'https://www.olympiaprovisions.com/collections/boards', 'events_page', date '2026-12-05'),
   ('pdx-0337', 'https://www.olympiaprovisions.com/cdn/shop/files/OP_Italian_Salami_0570_f42d48a7-6665-4466-ab4a-128fe20206c1.jpg?v=1662506569', 'https://www.olympiaprovisions.com/', 'og_image', date '2026-12-05'),
-  ('pdx-0338', 'https://images.squarespace-cdn.com/content/v1/6744daf74f670f445a5a08c0/f9ccdb21-d370-426f-b568-f57cdf02f8c0/opal28-381_websize.jpg', 'https://www.opal28events.com/private-events', 'events_page', date '2026-12-05')
+  ('pdx-0338', 'https://images.squarespace-cdn.com/content/v1/6744daf74f670f445a5a08c0/f9ccdb21-d370-426f-b568-f57cdf02f8c0/opal28-381_websize.jpg', 'https://www.opal28events.com/private-events', 'events_page', date '2026-12-05'),
+  ('pdx-0339', 'https://static1.squarespace.com/static/60b7f6774f0ef07e201ff66a/t/69b983aa6fd3454c6a125cdd/1773765546806/wNl9mO6w.png?format=1500w', 'https://www.oregoncontemporary.org/', 'og_image', date '2026-12-05'),
+  ('pdx-0341', 'https://www.ohs.org/events/images/csthumbnail_large/IMG_6395.jpg', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
+  ('pdx-0341', 'https://www.ohs.org/events/images/csthumbnail_large/Santa_1.jpg', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
+  ('pdx-0341', 'https://www.ohs.org/events/images/Peddlers-of-Hate-book-cover.png', 'https://www.ohs.org/events/', 'events_page', date '2026-12-05'),
+  ('pdx-0341', 'https://www.ohs.org/images/hp-header-img-64_2.jpg', 'https://www.ohs.org/', 'og_image', date '2026-12-05'),
+  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2022/11/Toddler_dad_wooden_playpen_reading_closeup_diverse_2022-39705-1024x737.jpg', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
+  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2022/11/ZGFOM_02_Ground-Floor-View-02_HIGH_Filter2_1118-4-1024x576.jpg', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
+  ('pdx-0342', 'https://omsi.edu/wp-content/uploads/2026/03/2026-Event-Planning-Guide-Snapshot.png', 'https://omsi.edu/plan-an-event/', 'events_page', date '2026-12-05'),
+  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/105-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05'),
+  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/134-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05'),
+  ('pdx-0344', 'https://pittockmansion.org/wp-content/uploads/2026/09/202-1024x683.jpg', 'https://pittockmansion.org/facility-rental/', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

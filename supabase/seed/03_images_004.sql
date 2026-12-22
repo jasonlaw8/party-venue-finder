@@ -2,13 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('las-0058', 'https://images.squarespace-cdn.com/content/v1/5e7d0369033e750216a50f1e/e8132949-acba-49c0-803e-4a58f2affaf8/shibasan-brightlightda-48.jpg', 'https://www.discopussydtlv.com/private-events', 'events_page', date '2026-12-21'),
-  ('las-0058', 'https://static1.squarespace.com/static/5e7d0369033e750216a50f1e/t/6619a29c5739a512dc4ec035/1712956060826/0b7d8233-7cb9-41cf-b0f7-6283f3298f4f.gif?format=1500w', 'https://www.discopussydtlv.com/', 'og_image', date '2026-12-21'),
-  ('las-0059', 'https://www.fiveguysvegas.com/_next/image?url=%2Fimages%2Fshowcase%2FDSC06025.jpg&w=3840&q=75&dpl=dpl_CkLpSxtXMCTDETyyiH2gscKYtizw', 'https://www.fiveguysvegas.com/events', 'events_page', date '2026-12-21'),
-  ('las-0059', 'https://www.fiveguysvegas.com/_next/image?url=%2Fimages%2Fshowcase%2FDSC8486.jpg&w=3840&q=75&dpl=dpl_CkLpSxtXMCTDETyyiH2gscKYtizw', 'https://www.fiveguysvegas.com/events', 'events_page', date '2026-12-21'),
-  ('las-0059', 'https://www.fiveguysvegas.com/images/showcase/DSC05919-HDR-2-retouched.jpg', 'https://www.fiveguysvegas.com/', 'og_image', date '2026-12-21'),
-  ('las-0060', 'https://www.sbe.com/wp-content/uploads/2022/11/DSC_0727-2-1.jpg', 'https://www.sbe.com/events-catering/private-events/', 'events_page', date '2026-12-21'),
-  ('las-0060', 'https://www.sbe.com/wp-content/uploads/2022/11/DSC_4840.jpg', 'https://www.sbe.com/events-catering/private-events/', 'events_page', date '2026-12-21'),
   ('las-0060', 'https://www.sbe.com/wp-content/uploads/2022/11/private1-1024x1024.jpg', 'https://www.sbe.com/events-catering/private-events/', 'events_page', date '2026-12-21'),
   ('las-0061', 'https://cdn.prod.website-files.com/64c76d490ed85c936fa4de27/64c76d490ed85c936fa4de2d_Flamingo-open.jpg', 'https://www.lotusofsiamlv.com/', 'events_page', date '2026-12-21'),
   ('las-0061', 'https://cdn.prod.website-files.com/64c76d490ed85c936fa4de27/64c76d490ed85c936fa4de2e_Famingo-close.jpg', 'https://www.lotusofsiamlv.com/', 'events_page', date '2026-12-21'),
@@ -2188,7 +2181,15 @@ insert into pvf.listing_images (
   ('lax-1086', 'https://losangelesyachtcharter.com/wp-content/uploads/2026/10/los-angeles-yacht-charter-lady-m-aerial-front-view-at-sea-1-740x416.webp', 'https://losangelesyachtcharter.com/charters/bachelorette-boat-party/', 'events_page', date '2026-12-06'),
   ('lax-1089', 'https://jamaicabayinn-cdn.zambezimarketing.io/assets/files/1/loho-white.png?29ob4v', 'https://www.jamaicabayinn.com/meetings-weddings-in-los-angeles/', 'events_page', date '2026-12-06'),
   ('lax-1089', 'https://jamaicabayinn-cdn.zambezimarketing.io/assets/files/15011/jamaicabayinnopenhouse_0146.1920x1280.jpg?2ny81h', 'https://www.jamaicabayinn.com/meetings-weddings-in-los-angeles/', 'events_page', date '2026-12-06'),
-  ('lax-1089', 'https://jamaicabayinn-cdn.zambezimarketing.io/assets/files/19305/jamaica-bay-inn-event-catering-beachfront.500x500.jpeg?29rxj3', 'https://www.jamaicabayinn.com/meetings-weddings-in-los-angeles/', 'events_page', date '2026-12-06')
+  ('lax-1089', 'https://jamaicabayinn-cdn.zambezimarketing.io/assets/files/19305/jamaica-bay-inn-event-catering-beachfront.500x500.jpeg?29rxj3', 'https://www.jamaicabayinn.com/meetings-weddings-in-los-angeles/', 'events_page', date '2026-12-06'),
+  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/20701/mdrhotel_09.1920x1099.jpg?2nx6ce', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
+  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/20775/marinadelrey_23.1500x1600.jpg?2fy35m', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
+  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/21249/marinadelreyhotel_38.1500x1600.jpg?2fwe4o', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
+  ('lax-1092', 'https://www.burgerlounge.com/assets/img/base/facebook-profile.png', 'https://www.burgerlounge.com/locations/marina-del-rey', 'og_image', date '2026-12-06'),
+  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/backgrounds/fundraiser-header-desktop.jpg', 'https://www.burgerlounge.com/fundraisers/', 'events_page', date '2026-12-06'),
+  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/backgrounds/fundraiser-header-mobile.jpg', 'https://www.burgerlounge.com/fundraisers/', 'events_page', date '2026-12-06'),
+  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/headers/catering-menu-mobile.webp', 'https://www.burgerlounge.com/menus/catering-menu', 'events_page', date '2026-12-06'),
+  ('lax-1093', 'https://static.spotapps.co/spots/51/776b1f5b8240a8a333965cd4f25487/full', 'https://www.cabocantina.com/party/', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;
