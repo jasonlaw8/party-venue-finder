@@ -138,7 +138,12 @@ for (const [id] of METROS) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
     path.join(dir, "index.html"),
-    renderMetroPage(id, rows, metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs])),
+    renderMetroPage(id, rows, metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs]), {
+      pages,
+      capacityHubs,
+      categoryHubs,
+      thin: venueContext.thin,
+    }),
   );
 }
 for (const page of pages) {
@@ -170,6 +175,7 @@ fs.writeFileSync(
     pages.filter((page) => page.indexable !== false),
     capacityHubs.filter((hub) => hub.indexable !== false),
     categoryHubs.filter((hub) => hub.indexable !== false),
+    seed.listings,
   ),
 );
 fs.writeFileSync(path.join(publicDir, "analytics.js"), renderAnalyticsJs(posthogConfig()));
