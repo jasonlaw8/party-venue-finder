@@ -80,9 +80,6 @@ function catalogCapacity(row) {
   if (published.length) {
     return `Up to ${Math.max(...published).toLocaleString("en-US")} guests, as published by the venue.`;
   }
-  if (row.listing_max_capacity != null) {
-    return `A listing shows ${Number(row.listing_max_capacity).toLocaleString("en-US")} guests. Not verified by Party Venue Finder.`;
-  }
   return "";
 }
 
@@ -91,8 +88,6 @@ function apiCapacity(row) {
   const n = Number(row.capacity).toLocaleString("en-US");
   if (row.capacity_source === "published")
     return `Up to ${n} guests, as published by the venue.`;
-  if (row.capacity_source === "listing")
-    return `A listing shows ${n} guests. Not verified by Party Venue Finder.`;
   if (row.capacity_source === "operator") return `Up to ${n} guests.`;
   return "";
 }
@@ -133,7 +128,6 @@ function shortCapacity(text) {
   if (!text) return "Capacity not published";
   const match = text.match(/^Up to ([\d,]+) guests/);
   if (match) return `Up to ${match[1]} guests published`;
-  if (/^A listing shows/.test(text)) return "Guest count not verified";
   return text;
 }
 

@@ -135,12 +135,18 @@ export function stripCompetitorBooking(text) {
   return out.replace(/[ \t]{2,}/g, " ").replace(/\s+\./g, ".").trim();
 }
 
+const COMPETITOR_PRICE_LABEL =
+  /\b(?:eventective|peerspace|giggster|tagvenue|splacer|partyslate)\s+listing(?:\s*:|\s+shows\b)/i;
+
+export function isCompetitorLabelledSegment(text) {
+  return COMPETITOR_PRICE_LABEL.test(String(text || ""));
+}
+
 export function rewriteProvenance(text) {
   if (!text) return "";
   let out = String(text)
-    .replace(/Eventective listing:\s*/gi, "")
-    .replace(/Eventective listing shows/gi, "A published listing shows")
-    .replace(/\bEventective\b/gi, "");
+    .replace(/\bEventective\b/gi, "")
+    .replace(/\bA published listing shows\b/gi, "");
   out = stripCompetitorBooking(out);
   out = out.replace(/[ \t]{2,}/g, " ").replace(/\s+\./g, ".").trim();
   out = out.replace(/(^|\|\|?)\s*:\s*/g, (_, sep) => (sep ? `${sep} ` : ""));
@@ -178,13 +184,18 @@ const PRICE_OFFTOPIC =
   /\b(?:paraglid|free flight|tandem|comedy|drag queen|hiking|trails?|cookie|subscribe|sign up|follow us|add to cart|hero gallery)\b/i;
 
 export function cleanPricingText(text) {
-  const cleaned = rewriteProvenance(text);
+  const rawParts = String(text || "")
+    .split("||")
+    .map((part) => part.trim())
+    .filter((part) => part && !isCompetitorLabelledSegment(part));
+  const cleaned = rewriteProvenance(rawParts.join(" || "));
   if (!cleaned) return "";
   const kept = [];
   const seen = new Set();
   for (const part of cleaned.split("||")) {
     const line = part.trim();
     if (!line) continue;
+    if (isCompetitorLabelledSegment(line)) continue;
     if (PRICE_OFFTOPIC.test(line)) continue;
     if (!PRICE_SIGNAL.test(line)) continue;
     const key = line.toLowerCase();
@@ -204,7 +215,10 @@ export function cleanVenueRow(row) {
   for (const field of ["inquiry_url", "events_page_url", "gallery_url"]) {
     next[field] = cleanFacing(row[field], website);
   }
-  next.one_line_summary = rewriteProvenance(row.one_line_summary);
+  next.one_line_summary = rewriteProvenance(row.one_line_summary)
+    .replace(/\s*A published listing shows(?: max)? capacity [\d,]+\.?/gi, "")
+    .replace(/\s*Event capacity listed around [\d,]+ guests\.?/gi, "")
+    .trim();
   next.published_pricing_text = cleanPricingText(row.published_pricing_text);
   if (!next.published_pricing_text && next.one_line_summary) {
     next.one_line_summary = next.one_line_summary
@@ -409,7 +423,9 @@ export function isFilteredRoomName(name) {
 }
 
 export function publicSpaces(spaces = []) {
-  return spaces.filter((space) => !isFilteredRoomName(space.name));
+  return spaces.filter(
+    (space) => space.source_type !== "eventective_listing" && !isFilteredRoomName(space.name),
+  );
 }
 
 export function cleanSpaceRow(row) {

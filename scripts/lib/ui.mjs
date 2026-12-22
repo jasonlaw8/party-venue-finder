@@ -73,7 +73,6 @@ export function publishedMax(venue) {
 export function capacityLabel(venue) {
   const max = publishedMax(venue);
   if (max != null) return `Up to ${fmt(max)} guests published`;
-  if (venue.listing_max_capacity != null) return "Guest count not verified";
   return "Capacity not published";
 }
 

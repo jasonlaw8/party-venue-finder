@@ -773,17 +773,17 @@ export function renderPricingPage(listings) {
     .filter((row) => row.national.range)
     .map(
       (row) =>
-        `${PRICE_TYPE_LABEL[row.type].toLowerCase()} median ${money(row.national.median)} (n=${fmt(row.national.n)})`,
+        `${PRICE_TYPE_LABEL[row.type].toLowerCase()} median starting price ${money(row.national.median)} (n=${fmt(row.national.n)})`,
     );
   const summary = nationalBits.length
-    ? `Among venues that publish a typed price, ${nationalBits.join("; ")}. Each venue contributes its lowest classified amount of that type.`
-    : "Too few venues publish a typed price to report a national median.";
-  const methodology = `These tables use only dollar amounts that sit next to an explicit unit or label on the venue’s own site: per person, per hour, a food and beverage minimum, or a flat room rental. Unlabelled amounts, deposits, gift cards, contests, memberships, tickets, menu items, and add-on fees are left out. Each venue contributes one value per type: the lowest classified amount of that type. A row appears only when at least ${MIN_VENUES_FOR_RANGE} venues contribute, and every row shows n. The 25th percentile, median, and 75th percentile describe those published figures. They are not quotes and not a market average. The source text was collected in December 2026 from venue websites. Party Venue Finder has not verified that a figure is still offered.`;
+    ? `Among venue brands or independent venues that publish a typed price, ${nationalBits.join("; ")}. Each location contributes its lowest classified amount of that type, and locations that share a website count once.`
+    : "Too few venue brands publish a typed price to report a national starting-price median.";
+  const methodology = `These tables use only dollar amounts that sit next to an explicit unit or label on the venue’s own site: per person, per hour, a food and beverage minimum, or a flat room rental. Unlabelled amounts, deposits, gift cards, contests, memberships, tickets, menu items, and add-on fees are left out. Each location contributes its lowest classified amount of that type, so the figures are starting prices. Locations that share a website domain count once per type and row, using the median of those locations’ starting prices. n is the number of venue brands or independent venues. A row appears only when at least ${MIN_VENUES_FOR_RANGE} brands contribute, and every row shows n. The 25th percentile, median, and 75th percentile describe those starting prices. They are not quotes and not a market average. The source text was collected in December 2026 from venue websites. Party Venue Finder has not verified that a figure is still offered.`;
   const faqs = [
     { q: "What do these published prices measure?", a: methodology },
     {
-      q: "Does a median mean a venue will quote that price?",
-      a: "No. These are published figures from venue websites. They are not a quote, a fee schedule, or a confirmed rate for a date.",
+      q: "Does a median starting price mean a venue will quote that price?",
+      a: "No. These are the lowest published figures from venue websites. They are not a quote, a fee schedule, or a confirmed rate for a date.",
     },
     {
       q: "Is there a charge to post a party or claim a venue?",
@@ -791,7 +791,7 @@ export function renderPricingPage(listings) {
     },
     {
       q: "Which venues are included?",
-      a: `${fmt(listings.length)} listings are in the directory. Only venues with a classified amount of that type contribute to a row, and a row needs at least ${MIN_VENUES_FOR_RANGE} venues.`,
+      a: `${fmt(listings.length)} listings are in the directory. Only venue brands or independent venues with a classified amount of that type contribute to a row, and a row needs at least ${MIN_VENUES_FOR_RANGE} of them.`,
     },
   ];
   const typeSections = report
@@ -800,7 +800,7 @@ export function renderPricingPage(listings) {
         ? typedPriceTable([{ label: "United States", ...row.national }], "Area")
         : `<p>Fewer than ${MIN_VENUES_FOR_RANGE} venues publish a classified ${esc(PRICE_TYPE_LABEL[row.type].toLowerCase())} (n=${fmt(row.national.n)}).</p>`;
       return `<section class="card-sec"><h2>${esc(PRICE_TYPE_LABEL[row.type])}</h2>
-<p>${fmt(row.national.n)} venues publish a classified ${esc(PRICE_TYPE_LABEL[row.type].toLowerCase())} price.</p>
+<p>${fmt(row.national.n)} venue brands or independent venues publish a classified ${esc(PRICE_TYPE_LABEL[row.type].toLowerCase())} starting price.</p>
 ${nationalRow}
 <h3>By metro</h3>
 ${typedPriceTable(row.byMetro, "Metro")}
@@ -818,13 +818,13 @@ ${typedPriceTable(row.byCategory, "Category")}
     dateModified: "2026-12-22",
     variableMeasured: report
       .filter((row) => row.national.range)
-      .map((row) => `${PRICE_TYPE_LABEL[row.type]} median`),
+      .map((row) => `${PRICE_TYPE_LABEL[row.type]} median starting price`),
     spatialCoverage: { "@type": "Place", name: "United States" },
   };
   return renderDocument({
     title: brandTitle("What party venues publish as prices"),
     description: clampDescription(
-      "National medians for published per-person, hourly, food-and-beverage minimum, and room-rental prices, with venue counts. Not quotes.",
+      "National median starting prices for published per-person, hourly, food-and-beverage minimum, and room-rental figures, with brand counts. Not quotes.",
     ),
     canonical,
     jsonLdText: graphLd([
@@ -922,7 +922,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
   const lines = [
     "# Party Venue Finder",
     "",
-    `> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
+    `> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
     "",
     "## How posting works",
     "",
@@ -993,7 +993,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
   lines.push("");
   lines.push("- Photos are the venue's own images. The credit link goes to the page the image came from.");
   lines.push(
-    "- Pricing is shown only when the venue published a typed figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.",
+    "- Pricing is shown only when the venue published a typed starting figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.",
   );
   lines.push("- Venue pages include a way to claim the listing or ask for it to be removed.");
   lines.push("- Listings do not receive organizer briefs until the venue is verified.");

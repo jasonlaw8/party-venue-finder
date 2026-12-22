@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,949 venues are listed. Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
+> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,949 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
 
 ## How posting works
 
@@ -1447,7 +1447,7 @@ These pages exist only when at least six venues match.
 Each venue is at `https://partyvenuefinder.com/venues/{id}`, for example `https://partyvenuefinder.com/venues/pdx-0001`.
 
 - Photos are the venue's own images. The credit link goes to the page the image came from.
-- Pricing is shown only when the venue published a typed figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.
+- Pricing is shown only when the venue published a typed starting figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.
 - Venue pages include a way to claim the listing or ask for it to be removed.
 - Listings do not receive organizer briefs until the venue is verified.
 - Free for venues and organizers during launch.

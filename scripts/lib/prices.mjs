@@ -38,7 +38,14 @@ const RANGE_RE = new RegExp(
 const SINGLE_RE = new RegExp(AMOUNT, "gi");
 
 const EXCLUDE_RE =
-  /\b(?:deposit|security deposit|gift\s*(?:card|certificate)|contest|giveaway|prize|membership|join today|per month|\/\s*mo\b|monthly|tickets?|admission|corkage|cake(?:\s*cutting)?|cleaning fee|clean-?up|service fee|service charge|gratuity|tip(?:s|ping)?|delivery minimum|drop-off catering|catering starts|food truck|per bottle|\/\s*bottle|per night|\/\s*night|\/\s*day\b|per day|per sq\.?\s*ft|\/\s*sq\.?\s*ft|square f(?:oo|ee)t|minimum age|guest minimum|people minimum|person minimum|minimum charge|valet|parking|credit|discount|cover charge|at the door|half hour|½ hour|budget per person|bartender|event chef|musician|winemaker appearance|desserts? per person|no[- ]show|cancellation|staff person|staff member|security personnel|memberships?|member rate|non-member|delivery orders|catering deliveries|for delivery|minimum food order|per league|budget per person|per chef|for chef|additional staff|staffed catering|staffing|additional meetings|\d+ staff|wedding coordinator|event planner)\b/i;
+  /\b(?:deposit|security deposit|gift\s*(?:card|certificate)|contest|giveaway|prize|membership|join today|per month|\/\s*mo\b|monthly|tickets?|admission|corkage|cake(?:\s*cutting)?|cleaning fee|clean-?up|service fee|service charge|gratuity|tip(?:s|ping)?|delivery minimum|drop-off catering|catering starts|food truck|per bottle|\/\s*bottle|per night|\/\s*night|\/\s*day\b|per day|per sq\.?\s*ft|\/\s*sq\.?\s*ft|square f(?:oo|ee)t|minimum age|guest minimum|people minimum|person minimum|minimum charge|valet|parking|credit|discount|cover charge|at the door|half hour|½ hour|budget per person|bartender|event chef|musician|winemaker appearance|desserts? per person|no[- ]show|cancellation|staff person|staff member|security personnel|memberships?|member rate|non-member|delivery orders|catering deliveries|for delivery|minimum food order|per league|budget per person|per chef|for chef|additional staff|staffed catering|staffing|additional meetings|\d+ staff|wedding coordinator|event planner|musicians?|technician|house manager|extra visits?|pre-event visits?|yacht|charter|captain|open bar|additional guests?|ready-to-serve|holiday bundles?|takeaway|coworking|hot desk|rehearsal|practice rate|filming|photo shoots?|photoshoot|unlimited bowling|open bowling|per lane|additional lanes?|regular tours?|tour pricing|couples spend|per performance|truck operation)\b/i;
+
+const PARTY_CONTEXT_RE =
+  /\b(?:groups?|part(?:y|ies)|private|package|catering|event)\b/i;
+const MENU_PROMO_RE =
+  /\b(?:three-course|3-course|brunch|rodizio|prix[- ]fixe|tasting menu|nightly|weekend brunch|christmas eve|dinner|lunch|menu|class)\b/i;
+const SEGMENT_EXCLUDE_RE =
+  /\b(?:extra visits?|visits before your event|technician|house manager|musicians?|yacht|charter|open bar|additional guests?|ready-to-serve|holiday bundles?|rehearsals?|filming|photo shoots?|coworking|unlimited bowling|open bowling|per lane|additional lanes?|regular tours?|tour pricing|couples spend|average wedding|per performance|truck operation|\d+-hour class|extra guests|additional \$\s*\d+|additional hours?|additional time|tee time|brand bar|charters?|event coordinator|event photography|omakase|nerf battles|party bus|servers? are|rage rooms?|workshops?)\b/i;
 
 const TIME_OR_GUEST_MINIMUM_RE =
   /\b(?:\d+|one|two|three|four|five|six)[\s-]*(?:hour|hr)s?\s+minimum\b|\bminimum age\b|\b(?:guest|people|person)s?\s+minimum\b|\bminimum of \d+\s*(?:guests?|people|persons?)\b/i;
@@ -112,7 +119,7 @@ const RIGHT_UNIT = {
   per_person: /^\s*(?:\+|plus)?\s*(?:tax\s*)?(?:\/\s*(?:person|guest|pp|head)|per\s*(?:person|guest|head|pax)|a person|each guest)\b/i,
   per_hour: /^\s*(?:\/\s*h(?:ou)?r|per\s*hour|an hour|hourly)\b/i,
   food_beverage_minimum:
-    /^\s*[*~]?\s*(?:minimum(?:\s+\w+){0,4}\s+(?:food|beverage)|(?:food|beverage|f\s*&\s*b).{0,24}minimum|minimum spend|spend(?:ing)? minimum)/i,
+    /^\s*[*~]?\s*(?:minimum(?:\s+\w+){0,4}\s+(?:food|beverage)|(?:food|beverage|f\s*&\s*b).{0,24}minimum)/i,
   room_rental_flat: /^\s*(?:room fee|room rental|rental fee|venue rental|space rental|facility rental)\b/i,
 };
 
@@ -120,18 +127,26 @@ const LEFT_LABEL = {
   per_person: /(?:per\s*(?:person|guest)|\/\s*(?:person|guest)|pricing per person)\s*[:=\-]?\s*$/i,
   per_hour: /(?:hourly(?:\s+rate)?|per hour|\/\s*h(?:ou)?r|priced by the hour)\s*[:=\-]?\s*$/i,
   food_beverage_minimum:
-    /(?:(?:food\s*(?:and|&)\s*beverage|f\s*&\s*b|beverage|food)\s+minimum(?:\s+spend)?|minimum(?:\s+\w+){0,3}\s+(?:food|beverage|spend)|minimum spend|spend(?:ing)? minimum)(?:\s*[-:]\s*[\w\s]{0,40})?\s*[:=\-]?\s*(?:starts at|from|of|is)?\s*$/i,
+    /(?:(?:food\s*(?:and|&)\s*beverage|f\s*&\s*b|beverage|food)\s+minimum(?:\s+spend)?|minimum(?:\s+\w+){0,3}\s+(?:food|beverage))(?:\s*[-:]\s*[\w\s]{0,40})?\s*[:=\-]?\s*(?:starts at|from|of|is)?\s*$/i,
   room_rental_flat:
     /(?:room fee|room rental(?:\s+fee)?|rental fee|venue rental|space rental|facility rental|buyout|base rental fee)\s*[:=\-]?\s*(?:starting at|starts at|from|is|of)?\s*$/i,
 };
 
-function matchedTypes(left, raw, right) {
+function matchedTypes(left, raw, right, hasLaterAmount = false) {
   const hits = [];
   const rightText = right.slice(0, 36);
   const leftText = left.slice(-80);
   for (const type of PRICE_TYPES) {
     const rightHit = RIGHT_UNIT[type].test(rightText);
     const leftHit = LEFT_LABEL[type].test(leftText);
+    if (
+      hasLaterAmount &&
+      rightHit &&
+      !leftHit &&
+      (type === "food_beverage_minimum" || type === "room_rental_flat")
+    ) {
+      continue;
+    }
     if (!rightHit && !leftHit) continue;
     if (
       type === "food_beverage_minimum" &&
@@ -193,7 +208,11 @@ export function extractTypedPrices(text) {
       const right = sideText(segment, span.start, span.end, spans, "right");
       const left = sideText(segment, span.start, span.end, spans, "left");
       const immediate = `${left.slice(-40)} ${span.raw} ${right.slice(0, 44)}`;
-      if (excluded(immediate) || /\bbudget per person\b/i.test(segment)) {
+      if (
+        excluded(immediate) ||
+        SEGMENT_EXCLUDE_RE.test(segment) ||
+        /\bbudget per person\b/i.test(segment)
+      ) {
         classified.push({
           type: "unclassified",
           low: span.low,
@@ -204,12 +223,24 @@ export function extractTypedPrices(text) {
         });
         continue;
       }
-      const types = matchedTypes(left, span.raw, right);
+      const types = matchedTypes(
+        left,
+        span.raw,
+        right,
+        spans.some((other) => other.start > span.end),
+      );
       const mixedUnit = /\bper\s*(?:person|guest).{0,12}per\s*hour\b|\/\s*(?:person|guest)\s*(?:\/\s*h(?:ou)?r|per\s*hour)\b|\bper\s*hour.{0,12}per\s*(?:person|guest)\b/i.test(
         `${span.raw} ${right.slice(0, 28)}`,
       );
+      const promoOnly =
+        MENU_PROMO_RE.test(segment) && !PARTY_CONTEXT_RE.test(segment);
       const type =
-        !mixedUnit && types.length === 1 && inBounds(types[0], span.low, span.high) ? types[0] : "unclassified";
+        !mixedUnit &&
+        types.length === 1 &&
+        inBounds(types[0], span.low, span.high) &&
+        !(promoOnly && types[0] === "per_person")
+          ? types[0]
+          : "unclassified";
       classified.push({
         type,
         low: span.low,
@@ -218,6 +249,35 @@ export function extractTypedPrices(text) {
         context,
         segment,
       });
+    }
+    const fbLabel =
+      /\b(?:food\s*(?:and|&)\s*beverage|f\s*&\s*b|beverage|food)\s+minimum\b|\bminimum food cost\b/i.test(segment);
+    if (fbLabel && !excluded(segment)) {
+      for (const row of classified) {
+        if (row.segment !== segment || row.type !== "unclassified") continue;
+        if (/\b(?:room rental|room fee|rental fee|per person|per guest|\/\s*guest)\b/i.test(`${row.context} ${row.raw}`)) continue;
+        if (/\bper\s*(?:person|guest)\b/i.test(row.segment) && !/\b(?:food|beverage|f\s*&\s*b)\s+minimum\b[^$]{0,20}\$/i.test(row.segment)) {
+          const near = row.segment.slice(Math.max(0, row.segment.indexOf(row.raw) - 8), row.segment.indexOf(row.raw) + row.raw.length + 24);
+          if (/\bper\s*(?:person|guest)\b/i.test(near)) continue;
+        }
+        if (inBounds("food_beverage_minimum", row.low, row.high)) row.type = "food_beverage_minimum";
+      }
+    }
+  }
+  for (const type of PRICE_TYPES) {
+    const typed = classified.filter((row) => row.type === type);
+    if (!typed.length) continue;
+    const missedLower = typed.some((typedRow) =>
+      classified.some(
+        (row) =>
+          row.type === "unclassified" &&
+          row.segment === typedRow.segment &&
+          row.low < typedRow.low,
+      ),
+    );
+    if (!missedLower) continue;
+    for (const row of classified) {
+      if (row.type === type) row.type = "unclassified";
     }
   }
   return classified;
@@ -242,6 +302,22 @@ export function venueTypeValue(venue, type) {
   return Math.min(...rows.map((row) => row.low));
 }
 
+export function priceBrandKey(venue) {
+  try {
+    const host = new URL(venue.website_url).hostname.toLowerCase().replace(/^www\./, "");
+    if (host) return host;
+  } catch {
+    /* A listing without a usable website counts as its own brand. */
+  }
+  return venue.id || venue.venue_id || "";
+}
+
+function medianValue(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
 function quantile(sorted, p) {
   const pos = (sorted.length - 1) * p;
   const lo = Math.floor(pos);
@@ -250,11 +326,15 @@ function quantile(sorted, p) {
 }
 
 export function summarizeTyped(venues, type) {
-  const values = [];
+  const byBrand = new Map();
   for (const venue of venues) {
     const value = venueTypeValue(venue, type);
-    if (value != null) values.push(value);
+    if (value == null) continue;
+    const key = priceBrandKey(venue);
+    if (!byBrand.has(key)) byBrand.set(key, []);
+    byBrand.get(key).push(value);
   }
+  const values = [...byBrand.values()].map((rows) => medianValue(rows));
   const n = values.length;
   if (n < MIN_VENUES_FOR_RANGE) return { type, n, range: false };
   const sorted = [...values].sort((a, b) => a - b);
@@ -325,7 +405,7 @@ export function typedPriceSentence(venues, place = "these") {
     if (!summary.range) continue;
     const label = PRICE_TYPE_LABEL[summary.type].toLowerCase();
     parts.push(
-      `${summary.n.toLocaleString("en-US")} ${place} venues publish a ${label}: the middle half runs from ${money(summary.q1)} to ${money(summary.q3)}, with a median of ${money(summary.median)}`,
+      `${summary.n.toLocaleString("en-US")} ${place} venue brands or independent venues publish a ${label} starting price: the middle half runs from ${money(summary.q1)} to ${money(summary.q3)}, with a median starting price of ${money(summary.median)}`,
     );
   }
   if (!parts.length) return "";
@@ -379,11 +459,11 @@ export function typedPriceBit(venues) {
   for (const type of preferred) {
     const summary = summarizeTyped(venues, type);
     if (!summary.range) continue;
-    if (type === "per_person") return ` Typical published per-person prices center near ${money(summary.median)} (n=${summary.n}).`;
-    if (type === "per_hour") return ` Typical published hourly rates center near ${money(summary.median)} (n=${summary.n}).`;
+    if (type === "per_person") return ` The median per-person starting price is ${money(summary.median)} (n=${summary.n} venue brands or independent venues).`;
+    if (type === "per_hour") return ` The median hourly starting price is ${money(summary.median)} (n=${summary.n} venue brands or independent venues).`;
     if (type === "food_beverage_minimum")
-      return ` Typical published food and beverage minimums center near ${money(summary.median)} (n=${summary.n}).`;
-    return ` Typical published room rentals center near ${money(summary.median)} (n=${summary.n}).`;
+      return ` The median food and beverage minimum starting price is ${money(summary.median)} (n=${summary.n} venue brands or independent venues).`;
+    return ` The median room-rental starting price is ${money(summary.median)} (n=${summary.n} venue brands or independent venues).`;
   }
   return "";
 }

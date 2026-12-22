@@ -50,8 +50,6 @@ const SOURCE_LABELS = {
   venue_site: "Venue website",
   openstreetmap: "OpenStreetMap",
   nominatim: "Nominatim",
-  eventective_listing: "Eventective listing",
-  partyslate_listing: "PartySlate listing",
   web_search: "Web search",
 };
 
@@ -138,7 +136,7 @@ export function shellFooter() {
 <div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p><p>Listing help: <a class="foot-mail" href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a></p></div>
 <div class="foot-cols">${col("Occasions", FOOT_OCCASIONS)}${col("Cities", FOOT_CITIES)}${col("Browse", FOOT_BROWSE)}</div>
 </div>
-<div class="foot-bottom"><span>Listings show what venues publish on their own sites. Availability and prices are not confirmed.</span><a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a><a href="#main">Back to top ↑</a></div>
+<div class="foot-bottom"><span>Capacities and prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Availability and prices are not confirmed.</span><a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a><a href="#main">Back to top ↑</a></div>
 </div>
 </footer>`;
 }
@@ -322,6 +320,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
         source.url &&
         !isCompetitorUrl(source.url) &&
         source.source_type !== "nominatim" &&
+        source.source_type !== "eventective_listing" &&
+        source.source_type !== "partyslate_listing" &&
         !/nominatim\.openstreetmap\.org/i.test(source.url),
     )
     .map((source) => {
@@ -459,7 +459,6 @@ export function catalogRecord(listing, images) {
     max_capacity_any: listing.max_capacity_any,
     max_seated_capacity: listing.max_seated_capacity,
     max_standing_capacity: listing.max_standing_capacity,
-    listing_max_capacity: listing.listing_max_capacity,
     capacity_line: cardCapacity(listing),
     occasion_tags: listing.occasion_tags,
     image: image ? safeUrl(image.image_url) : "",
