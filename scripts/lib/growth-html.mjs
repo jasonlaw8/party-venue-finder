@@ -824,7 +824,7 @@ export function renderPricingPage(listings) {
     ]),
     extra: `<script src="/party.js" defer></script>`,
     active: "/pricing",
-    sticky: stickyCta("Want real quotes?", "Post once · verified venues send offers"),
+    sticky: stickyCta("Want real quotes?", "Free · verified venues reply"),
     main: `${hero({
       crumbItems: [{ href: "/", label: "Home" }, { label: "Pricing" }],
       h1: "Bay Area party venue pricing",
@@ -845,12 +845,63 @@ ${faqHtml(faqs)}
   });
 }
 
-export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
+export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings = []) {
   const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
+  const metroCounts = new Map();
+  for (const listing of listings) {
+    metroCounts.set(listing.metro, (metroCounts.get(listing.metro) || 0) + 1);
+  }
+  const metroLines = [
+    ["portland", "Portland", "portland"],
+    ["bay_area", "Bay Area", "bay-area"],
+    ["seattle", "Seattle", "seattle"],
+    ["los_angeles", "Los Angeles", "los-angeles"],
+    ["san_diego", "San Diego", "san-diego"],
+    ["sacramento", "Sacramento", "sacramento"],
+    ["new_york", "New York City", "new-york"],
+    ["chicago", "Chicago", "chicago"],
+    ["austin", "Austin", "austin"],
+    ["miami", "Miami", "miami"],
+    ["dallas_fort_worth", "Dallas–Fort Worth", "dallas-fort-worth"],
+    ["denver", "Denver", "denver"],
+    ["nashville", "Nashville", "nashville"],
+    ["boston", "Boston", "boston"],
+    ["atlanta", "Atlanta", "atlanta"],
+    ["phoenix", "Phoenix", "phoenix"],
+    ["washington_dc", "Washington, DC", "washington-dc"],
+    ["philadelphia", "Philadelphia", "philadelphia"],
+    ["houston", "Houston", "houston"],
+    ["las_vegas", "Las Vegas", "las-vegas"],
+    ["new_orleans", "New Orleans", "new-orleans"],
+  ].map(([id, label, slug]) => {
+    const count = metroCounts.get(id);
+    const suffix = count ? ` — ${fmt(count)} venues` : "";
+    return `- [${label}](https://partyvenuefinder.com/metros/${slug})${suffix}`;
+  });
+  const keyOccasions = [];
+  const seenMetroOccasion = new Set();
+  for (const page of pages) {
+    const key = `${page.city.metro}\0${page.occasion.id}`;
+    if (seenMetroOccasion.has(key)) continue;
+    const peers = pages.filter(
+      (item) => item.city.metro === page.city.metro && item.occasion.id === page.occasion.id,
+    );
+    const top = peers.slice().sort((a, b) => b.venues.length - a.venues.length)[0];
+    if (top.path !== page.path) continue;
+    seenMetroOccasion.add(key);
+    keyOccasions.push(top);
+  }
   const lines = [
     "# Party Venue Finder",
     "",
-    "> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. Many listings are reference pages gathered from the venue's own site. An event brief is sent only to verified venues that opted in. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch.",
+    `> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
+    "",
+    "## How posting works",
+    "",
+    "- Organizers post a party, group dinner, or company outing once. The brief includes city, date, guest count, and budget.",
+    "- Verified venues that match can reply with a proposal. Reference listings stay public; a brief goes only to verified venues.",
+    "- Organizers compare offers and choose a venue. Free for venues and organizers during launch.",
+    `- Listing help and contact: ${SUPPORT_EMAIL}`,
     "",
     "## Browse",
     "",
@@ -859,28 +910,20 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = []) {
     "- [Occasions](https://partyvenuefinder.com/occasions)",
     "- [Cities](https://partyvenuefinder.com/cities)",
     "- [Pricing](https://partyvenuefinder.com/pricing)",
-    "- [Portland](https://partyvenuefinder.com/metros/portland)",
-    "- [Bay Area](https://partyvenuefinder.com/metros/bay-area)",
-    "- [Seattle](https://partyvenuefinder.com/metros/seattle)",
-    "- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles)",
-    "- [San Diego](https://partyvenuefinder.com/metros/san-diego)",
-    "- [Sacramento](https://partyvenuefinder.com/metros/sacramento)",
-    "- [New York City](https://partyvenuefinder.com/metros/new-york)",
-    "- [Chicago](https://partyvenuefinder.com/metros/chicago)",
-    "- [Austin](https://partyvenuefinder.com/metros/austin)",
-    "- [Miami](https://partyvenuefinder.com/metros/miami)",
-    "- [Dallas–Fort Worth](https://partyvenuefinder.com/metros/dallas-fort-worth)",
-    "- [Denver](https://partyvenuefinder.com/metros/denver)",
-    "- [Nashville](https://partyvenuefinder.com/metros/nashville)",
-    "- [Boston](https://partyvenuefinder.com/metros/boston)",
-    "- [Atlanta](https://partyvenuefinder.com/metros/atlanta)",
-    "- [Phoenix](https://partyvenuefinder.com/metros/phoenix)",
-    "- [Washington, DC](https://partyvenuefinder.com/metros/washington-dc)",
-    "- [Philadelphia](https://partyvenuefinder.com/metros/philadelphia)",
-    "- [Houston](https://partyvenuefinder.com/metros/houston)",
-    "- [Las Vegas](https://partyvenuefinder.com/metros/las-vegas)",
-    "- [New Orleans](https://partyvenuefinder.com/metros/new-orleans)",
+    ...metroLines,
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
+    "",
+    "## Key occasion guides",
+    "",
+    "The largest published occasion guide in each metro, when at least six venues match.",
+    "",
+    ...keyOccasions
+      .slice()
+      .sort((a, b) => a.city.metro.localeCompare(b.city.metro) || a.occasion.id.localeCompare(b.occasion.id))
+      .map(
+        (page) =>
+          `- [${pageCopy(page).h1}](https://partyvenuefinder.com${page.path}) — ${fmt(page.venues.length)} venues`,
+      ),
     "",
     "## Occasion and city guides",
     "",

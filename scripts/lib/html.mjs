@@ -1,6 +1,14 @@
 import { isCompetitorUrl } from "./clean.mjs";
 import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
-import { defaultPartyOption } from "./landings.mjs";
+import { defaultPartyOption, venueFacts } from "./landings.mjs";
+import {
+  metroFaqs,
+  metroFeaturedVenues,
+  metroGuideDescription,
+  metroGuideH1,
+  metroGuideTitle,
+  metroPlanning,
+} from "./metro-guides.mjs";
 import {
   SITE,
   capacityParagraphs,
@@ -17,7 +25,19 @@ import {
 } from "./format.mjs";
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
 import { brandTitle, citySlug, clampDescription } from "./seo.mjs";
-import { capacityLabel, chipLinks, crumbs, icon, iconSprite, kindOf, priceLabel, stickyCta } from "./ui.mjs";
+import {
+  capacityLabel,
+  chipLinks,
+  crumbs,
+  icon,
+  iconSprite,
+  kindOf,
+  priceLabel,
+  publishedMax,
+  statTiles,
+  stickyCta,
+  venueCard,
+} from "./ui.mjs";
 
 const SOURCE_LABELS = {
   venue_site: "Venue website",
@@ -49,7 +69,7 @@ export function shellHeader({ active = "", ctaHref = "/#brief" } = {}) {
 <div class="nav-end">
 <a class="btn btn-sm nav-cta" href="${ctaHref}">Post your party</a>
 <details class="menu"><summary aria-label="Menu">${icon("menu", "i-open")}${icon("close", "i-close")}</summary>
-<div class="menu-panel"><nav aria-label="Mobile navigation">${links}</nav><a class="btn" href="${ctaHref}">Post your party (free)</a></div>
+<div class="menu-panel"><nav aria-label="Mobile navigation">${links}</nav><a class="btn" href="${ctaHref}">Post your party — free</a></div>
 </details>
 </div>
 </div>
@@ -397,7 +417,7 @@ ${renderPartyForm({
     active: "/venues",
     sticky: stickyCta(
       publishedMaxText(listing) ? `Planning for up to ${publishedMaxText(listing)}?` : "Planning a party here?",
-      "Post once · verified venues send offers",
+      "Free · verified venues reply",
     ),
     extra: `<script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
@@ -426,7 +446,44 @@ export function catalogRecord(listing, images) {
   };
 }
 
-export function renderMetroPage(metroId, listings, cityLinks = []) {
+function metroFaqHtml(faqs) {
+  return `<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>`;
+}
+
+function metroRelatedHtml(title, links) {
+  if (!links.length) return "";
+  return `<section><h2>${esc(title)}</h2>${chipLinks(links)}</section>`;
+}
+
+function metroOccasionLinks(metroId, pages = []) {
+  return pages
+    .filter((page) => page.city?.metro === metroId && page.indexable !== false)
+    .sort((a, b) => b.venues.length - a.venues.length || a.city.name.localeCompare(b.city.name))
+    .slice(0, 10)
+    .map((page) => ({
+      href: page.path,
+      label: `${page.occasion.label} in ${page.city.name}`,
+      count: page.venues.length,
+    }));
+}
+
+function metroCategoryLinks(metroId, hubs = []) {
+  return hubs
+    .filter((hub) => hub.city?.metro === metroId && hub.indexable !== false)
+    .sort((a, b) => b.venues.length - a.venues.length || a.path.localeCompare(b.path))
+    .slice(0, 10)
+    .map((hub) => ({
+      href: hub.path,
+      label: hub.spec?.label
+        ? `${hub.spec.label} in ${hub.city.name}`
+        : hub.h1 || "Guide",
+      count: hub.venues.length,
+    }));
+}
+
+export function renderMetroPage(metroId, listings, cityLinks = [], related = {}) {
   const label = metroLabel(metroId);
   const slug = metroSlug(metroId);
   const canonical = `${SITE}/metros/${slug}`;
@@ -442,7 +499,36 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
         `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc([listing.city, listing.neighborhood].filter(Boolean).join(" · "))}</span></li>`,
     )
     .join("");
-  const description = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label} for parties of 8–40. Compare quotes from local venues — free.`;
+  const facts = venueFacts(listings, label);
+  const fallbackDescription = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label} for parties of 8–40. Compare quotes from local venues — free.`;
+  const description = metroGuideDescription(metroId, fallbackDescription);
+  const h1 = metroGuideH1(metroId, `Event venues in ${label}`);
+  const planning = metroPlanning(metroId);
+  const featured = metroFeaturedVenues(metroId, listings, related.thin || new Set());
+  const occasionLinks = metroOccasionLinks(metroId, related.pages || []);
+  const categoryLinks = metroCategoryLinks(metroId, [
+    ...(related.categoryHubs || []),
+    ...(related.capacityHubs || []),
+  ]);
+  const faqs = [
+    {
+      q: `How many venues are listed in ${label}?`,
+      a: `${fmt(listings.length)} restaurants, bars, and event spaces in ${label} are in the Party Venue Finder directory.`,
+    },
+    {
+      q: `How does posting a party in ${label} work?`,
+      a: "Post the occasion, city, date, guest count, and budget once. Verified venues that fit can send a proposal. A brief goes only to verified venues. Free for venues and organizers during launch.",
+    },
+    ...metroFaqs(metroId),
+    {
+      q: `What guest counts do these ${label} venues publish?`,
+      a: facts.capacity,
+    },
+    {
+      q: `Does this page confirm that a date is open?`,
+      a: "No. Party Venue Finder has not verified availability. Capacities and prices on this page are only what the venues published on their own sites.",
+    },
+  ];
   const jsonLdText = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -465,33 +551,67 @@ export function renderMetroPage(metroId, listings, cityLinks = []) {
           url: `${SITE}/venues/${listing.id}`,
         })),
       },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
     ],
   }).replaceAll("<", "\\u003c");
+  const caps = listings.map(publishedMax).filter((n) => n != null);
   const main = `<section class="page-hero"><div class="wrap">
 ${crumbs([{ href: "/", label: "Home" }, { href: "/venues", label: "Venues" }, { label }])}
-<h1>Event venues in ${esc(label)}</h1>
+<h1>${esc(h1)}</h1>
 <p class="lede">${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
 ${renderPostPartyCta()}
 </div></section>
 <div class="wrap layout">
 <div class="main-col">
+<section aria-label="At a glance">${statTiles([
+    { value: fmt(listings.length), label: `venues listed in ${label}` },
+    caps.length ? { value: `${fmt(caps.length)}`, label: "publish a guest count" } : null,
+    facts.neighborhoodRows?.[0]
+      ? { value: facts.neighborhoodRows[0][0], label: "most-named neighborhood" }
+      : null,
+    { value: "8–40", label: "guest range this site is built around" },
+  ])}</section>
 <p>Cities include ${esc(top.join(", "))}. <a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a> · <a href="/cities">City guides</a> · <a href="/occasions">Occasion guides</a></p>
 ${
-  cityLinks.length
-    ? `<section><h2>Cities</h2>${chipLinks(cityLinks.map((city) => ({ href: `/cities/${city.slug}`, label: city.name })))}</section>`
+  planning.length
+    ? `<section class="about" aria-labelledby="plan-h"><h2 id="plan-h">Planning a party in ${esc(label)}</h2>${planning
+        .map((line) => `<p>${esc(line)}</p>`)
+        .join("")}</section>`
     : ""
 }
+${
+  featured.length
+    ? `<section aria-labelledby="feat-metro-h"><h2 id="feat-metro-h">Featured ${esc(label)} venues</h2><ul class="vlist">${featured
+        .map(venueCard)
+        .join("")}</ul></section>`
+    : ""
+}
+${
+  cityLinks.length
+    ? `<section><h2>City hubs</h2>${chipLinks(cityLinks.map((city) => ({ href: `/cities/${city.slug}`, label: city.name })))}</section>`
+    : ""
+}
+${metroRelatedHtml(`Occasion guides in ${label}`, occasionLinks)}
+${metroRelatedHtml(`Category and group-size guides`, categoryLinks)}
+${metroFaqHtml(faqs)}
 <section><h2>All ${esc(fmt(listings.length))} listings</h2><ul class="metro-list cols">${items}</ul></section>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(`${label} party venues for 8–40 guests`),
+    title: brandTitle(metroGuideTitle(metroId, `${label} party venues for 8–40 guests`)),
     description: clampDescription(description),
     canonical,
     jsonLdText,
     active: "/venues",
-    sticky: stickyCta(`Planning a party in ${label}?`),
+    sticky: stickyCta(`Planning a party in ${label}?`, "Free · verified venues reply"),
     extra: `<script src="/party.js" defer></script>`,
     main,
   });

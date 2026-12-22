@@ -7,6 +7,7 @@ import { isLogoImage, stripCompetitorBooking } from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
+  metroCityLinks,
   renderCityHub,
   renderFactHub,
   renderForVenuesPage,
@@ -257,7 +258,7 @@ const page = renderVenuePage(
 check(
   "claim link",
   page.includes("Own this venue? Claim &amp; reply to party requests") &&
-    page.includes("Post your party (free)") &&
+    page.includes("Post your party — free") &&
     page.includes('id="claim-form"') &&
     !page.includes("Booking tools") &&
     !/unclaimed/i.test(page) &&
@@ -320,7 +321,13 @@ check("home json-ld", home.includes('"@type": "Organization"') && home.includes(
 check("directory json-ld", directoryPage.includes("BreadcrumbList") && directoryPage.includes("ItemList") && !directoryPage.includes("aggregateRating"));
 check(
   "llms.txt",
-  llms.includes("rehearsal dinner") && llms.includes("do not receive organizer briefs"),
+  llms.includes("rehearsal dinner") &&
+    llms.includes("do not receive organizer briefs") &&
+    llms.includes("hello@partyvenuefinder.com") &&
+    llms.includes("9,729") &&
+    llms.includes("/metros/washington-dc") &&
+    llms.includes("/metros/new-orleans") &&
+    llms.includes("How posting works"),
 );
 const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
@@ -401,7 +408,7 @@ for (const item of pages) {
     !html.includes(`<h1>`) ||
     !html.includes("Free for venues and organizers during launch") ||
     !html.includes('id="party-post"') ||
-    !html.includes("Post your party (free)") ||
+    !html.includes("Post your party — free") ||
     !html.includes(`data-page="occasion_city"`) ||
     html.includes("aggregateRating")
   )
@@ -439,6 +446,7 @@ const expectedLlms = renderLlms(
   pages.filter((page) => page.indexable !== false),
   capacityHubs.filter((hub) => hub.indexable !== false),
   categoryHubs.filter((hub) => hub.indexable !== false),
+  seed.listings,
 );
 check(
   "llms matches guides",
@@ -708,11 +716,40 @@ for (const listing of seed.listings) {
   note(listing.id + " catalog", JSON.stringify(catalog));
   if ("claim_status" in catalog || "booking_software" in catalog) labelHits.push(listing.id + " catalog");
 }
+let metroLdFailures = 0;
 for (const [id, label] of METROS) {
-  const html = renderMetroPage(id, seed.listings.filter((row) => row.metro === id));
+  const html = renderMetroPage(
+    id,
+    seed.listings.filter((row) => row.metro === id),
+    metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs]),
+    { pages, capacityHubs, categoryHubs, thin: venueContext.thin },
+  );
   recordHead(html, `metro ${label}`);
   note(label, html);
+  const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let data;
+  try {
+    data = raw ? JSON.parse(raw[1]) : null;
+  } catch {
+    data = null;
+  }
+  const graph = data?.["@graph"] || [];
+  const types = new Set(graph.map((node) => node["@type"]));
+  const faq = graph.find((node) => node["@type"] === "FAQPage");
+  if (
+    !types.has("ItemList") ||
+    !types.has("FAQPage") ||
+    !types.has("BreadcrumbList") ||
+    (faq?.mainEntity?.length || 0) < 4 ||
+    !html.includes("Planning a party in") ||
+    !html.includes("Post your party — free") ||
+    !html.includes('id="sticky-cta"') ||
+    html.includes("aggregateRating")
+  )
+    metroLdFailures++;
 }
+check("metro json-ld and local copy", metroLdFailures === 0);
+if (metroLdFailures) console.error("metro json-ld failures", metroLdFailures);
 for (const item of pages) {
   const html = renderLandingPage(item, landingIndex, { pages, capacityHubs, categoryHubs });
   recordHead(html, item.path);
@@ -731,7 +768,7 @@ if (sampleHub) {
   note("oakland hub", html);
   check(
     "oakland hub links related guides",
-    html.includes("/birthday-party-venues/oakland") && html.includes("Post your party (free)"),
+    html.includes("/birthday-party-venues/oakland") && html.includes("Post your party — free"),
   );
 }
 recordHead(renderPricingPage(seed.listings), "pricing");
