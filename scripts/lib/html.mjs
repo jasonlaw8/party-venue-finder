@@ -31,6 +31,7 @@ import {
   distinctListingSummary,
   venueOverview,
 } from "./seo.mjs";
+import { venuePriceLines } from "./prices.mjs";
 import {
   capacityLabel,
   chipLinks,
@@ -59,6 +60,7 @@ const NAV = [
   ["/occasions", "Occasions"],
   ["/cities", "Cities"],
   ["/pricing", "Pricing"],
+  ["/guides", "Guides"],
   ["/for-venues", "For venues"],
 ];
 
@@ -123,6 +125,7 @@ const FOOT_BROWSE = [
   ["/occasions", "All occasions"],
   ["/cities", "All cities"],
   ["/pricing", "Published prices"],
+  ["/guides", "Planning guides"],
   ["/for-venues", "For venues"],
 ];
 
@@ -274,12 +277,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
     .join("");
-  const prices = (listing.published_pricing_text || "")
-    .split("||")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => `<li>${esc(line)}</li>`)
-    .join("");
+  const priceLines = venuePriceLines(listing);
+  const prices = priceLines.map((line) => `<li>${esc(line)}</li>`).join("");
   const tags = listing.occasion_tags
     .map((tag) => `<li>${esc(tag.replaceAll("_", " "))}</li>`)
     .join("");
@@ -372,7 +371,7 @@ ${facts.length ? `<section><h2>At a glance</h2><dl class="facts">${facts.join(""
 ${capacity ? `<section class="card-sec"><h2>Capacity</h2>${capacity}</section>` : ""}
 ${
   prices
-    ? `<section class="card-sec"><h2>Pricing</h2><ul class="price-list">${prices}</ul><p class="note">Pricing text as published by the venue, checked ${esc(listing.date_checked)}.</p></section>`
+    ? `<section class="card-sec"><h2>Pricing</h2><ul class="price-list">${prices}</ul><p class="note">Typed figures copied from pricing text published by the venue, checked ${esc(listing.date_checked)}. Not a quote.</p></section>`
     : ""
 }
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
@@ -429,6 +428,7 @@ ${renderPartyForm({
       cityHref: cityHub ? `${SITE}${cityHub.href}` : "",
       cityName: listing.city,
       description: context.description || overview,
+      priceLines: priceLines,
     }),
     robots: context.indexable === false ? "noindex,follow" : "index,follow",
     image: photo ? safeUrl(photo.image_url) : "/og-default.png",
@@ -463,6 +463,7 @@ export function catalogRecord(listing, images) {
     capacity_line: cardCapacity(listing),
     occasion_tags: listing.occasion_tags,
     image: image ? safeUrl(image.image_url) : "",
+    price_label: priceLabel(listing),
   };
 }
 

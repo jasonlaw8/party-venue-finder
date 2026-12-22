@@ -148,9 +148,12 @@ function card(row) {
   const capacity = row.capacity_line || (row.kind ? apiCapacity(row) : catalogCapacity(row));
   const group = kindOf(row.category || "");
   const type = row.category ? categoryLabel(row.category) : "Venue";
+  const price = row.price_label
+    ? `<span class="vc-price"><svg class="ico" aria-hidden="true"><use href="#i-dollar"></use></svg>${esc(row.price_label)}</span>`
+    : "";
   return `<li class="vc"><a href="${esc(href)}"><span class="vc-tile t-${group}"><svg class="ico" aria-hidden="true"><use href="#i-${group}"></use></svg><span class="vc-type">${esc(type)}</span></span><span class="vc-body"><strong class="vc-name">${esc(row.name)}</strong><span class="vc-place">${esc(
     [place, metro].filter(Boolean).join(" · "),
-  )}</span><span class="vc-cap"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>${esc(shortCapacity(capacity))}</span></span></a></li>`;
+  )}</span><span class="vc-cap"><svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>${esc(shortCapacity(capacity))}</span>${price}</span></a></li>`;
 }
 
 function render(rows, total, filters) {

@@ -14,6 +14,9 @@ import {
   renderLandingPage,
   renderLlms,
   renderPricingPage,
+  renderEditorialGuide,
+  renderGuidesIndex,
+  EDITORIAL_GUIDES,
 } from "./lib/growth-html.mjs";
 import { catalogRecord, renderMetroPage, renderVenuePage } from "./lib/html.mjs";
 import {
@@ -24,7 +27,13 @@ import {
   PARTY_OPTIONS,
   selectLandings,
 } from "./lib/landings.mjs";
-import { dollarAmounts, summarizePrices } from "./lib/prices.mjs";
+import {
+  classifiedPrices,
+  extractTypedPrices,
+  hasTypedPrice,
+  summarizeTyped,
+  venuePriceLines,
+} from "./lib/prices.mjs";
 import { mentionsUnclaimed, publicCopyViolation } from "./lib/public-guard.mjs";
 import {
   buildSitemaps,
@@ -255,7 +264,9 @@ check(
     home.includes('href="/baby-bridal-shower-venues/san-jose"') &&
     home.includes('href="/restaurant-private-rooms/los-altos"') &&
     home.includes('href="/birthday-party-venues/oakland"') &&
-    home.includes('href="/cities"'),
+    home.includes('href="/cities"') &&
+    home.includes('href="/occasions"') &&
+    home.includes('href="/guides"'),
 );
 check("old empty state is gone", !app.includes("No verified venues are listed yet"));
 check("briefs stay with verified venues", app.includes("Only verified venues are contacted"));
@@ -284,7 +295,10 @@ check(
     !page.includes("Claimed listing"),
 );
 check("removal option", page.includes("Request removal") && page.includes("report a problem"));
-check("pricing attribution", page.includes("as published by the venue, checked 2026-12-05"));
+check(
+  "pricing attribution",
+  !page.includes("<h2>Pricing</h2>") && !page.includes("Published amount") && !page.includes("Published amounts"),
+);
 check("photo credit", page.includes("Credit: view on the venue’s page"));
 check("canonical", page.includes('rel="canonical" href="https://partyvenuefinder.com/venues/pdx-0001"'));
 check("no aggregate rating", !page.includes("aggregateRating") && !page.includes("reviewCount"));
@@ -441,22 +455,41 @@ for (const item of pages) {
 check("landing json-ld", landingLdFailures === 0);
 if (landingLdFailures) console.error("landing json-ld failures", landingLdFailures);
 check(
-  "price filter drops implausible amounts",
-  dollarAmounts("Beer $8, rental $12,000, 2026 offer, Menu $10-$14 || $35 pp $35").join() === "35" &&
-    dollarAmounts("Package $10000-$10000 and $10,000").join() === "10000",
+  "typed prices keep explicit units and drop unlabeled amounts",
+  classifiedPrices("$35 to $42.99 per person").some((row) => row.type === "per_person" && row.low === 35 && row.high === 42.99) &&
+    classifiedPrices("Weekday Evening $500/hr").some((row) => row.type === "per_hour" && row.low === 500) &&
+    classifiedPrices("food & beverage minimum = $1,000").some((row) => row.type === "food_beverage_minimum" && row.low === 1000) &&
+    classifiedPrices("room fee = $400").some((row) => row.type === "room_rental_flat" && row.low === 400) &&
+    classifiedPrices("Win $500!").every((row) => row.type !== "per_person") &&
+    classifiedPrices("$ 76 Bone-In Filet Mignon").length === 0 &&
+    classifiedPrices("refundable $500.00 security deposit").length === 0 &&
+    classifiedPrices("Plated Dinner Reception Packages $109-$259").length === 0 &&
+    classifiedPrices("Join today for $25").length === 0 &&
+    classifiedPrices("$75 GIFT CERTIFICATE").length === 0 &&
+    extractTypedPrices("$800-$10000").every((row) => row.type === "unclassified"),
 );
-const priceDemo = summarizePrices([
-  { published_pricing_text: "$20 $30" },
-  { published_pricing_text: "$40, $40, $50" },
-  { published_pricing_text: "$5 $60000 $100" },
-]);
+const typedVenues = [
+  { published_pricing_text: "$40 per person" },
+  { published_pricing_text: "$50 per person" },
+  { published_pricing_text: "$60 per person" },
+  { published_pricing_text: "$70 per person" },
+  { published_pricing_text: "$80 per person" },
+];
+const typedSummary = summarizeTyped(typedVenues, "per_person");
 check(
-  "price summary uses the middle half",
-  priceDemo.range && priceDemo.venues === 3 && priceDemo.count === 5 && priceDemo.median === 40,
+  "typed summary needs five venues and uses one value per venue",
+  typedSummary.range && typedSummary.n === 5 && typedSummary.median === 60 && !summarizeTyped(typedVenues.slice(0, 4), "per_person").range,
 );
 check(
-  "price summary needs three venues",
-  !summarizePrices([{ published_pricing_text: "$20 $30 $40 $50" }]).range,
+  "example venues classify as expected",
+  venuePriceLines(seed.listings.find((row) => row.id === "iah-0084")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "las-0092")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "sea-0531")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "dca-0204")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "sea-0407")).some((line) => /Food and beverage minimum from \$600/.test(line)) &&
+    venuePriceLines(seed.listings.find((row) => row.id === "nyc-0111")).some((line) => /per hour/.test(line)) &&
+    venuePriceLines(seed.listings.find((row) => row.id === "mco-0143")).some((line) => /per person/.test(line)) &&
+    venuePriceLines(seed.listings.find((row) => row.id === "lax-1190")).length === 0,
 );
 const sampleHub = hubs.find((hub) => hub.slug === "oakland");
 check(
@@ -515,6 +548,9 @@ check(
   "sitemap guides",
   sitemapText.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
     sitemapText.includes("https://partyvenuefinder.com/pricing") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides") &&
+    sitemapText.includes("https://partyvenuefinder.com/occasions") &&
+    sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
     sitemaps.index.includes("<sitemapindex") &&
     !sitemapText.includes("https://partyvenuefinder.com/holiday-party-venues/walnut-creek"),
@@ -836,6 +872,8 @@ if (sampleHub) {
   );
 }
 recordHead(renderPricingPage(seed.listings), "pricing");
+recordHead(renderGuidesIndex(seed.listings), "guides");
+for (const guide of EDITORIAL_GUIDES) recordHead(renderEditorialGuide(guide.slug, seed.listings), guide.path);
 recordHead(renderForVenuesPage(), "for venues");
 recordHead(home, "home");
 recordHead(directoryPage, "directory");
@@ -849,6 +887,106 @@ check("no unclaimed label or booking tools row", labelHits.length === 0);
 if (labelHits.length) console.error(labelHits.slice(0, 8).join("\n"));
 check("unique titles, unique venue descriptions, and description length", descriptionProblems.length === 0);
 if (descriptionProblems.length) console.error([...new Set(descriptionProblems)].slice(0, 12).join("\n"));
+
+const unlabelledPriceHits = [];
+for (const listing of seed.listings) {
+  const html = renderVenuePage(
+    listing,
+    spaces.get(listing.id) || [],
+    images.get(listing.id) || [],
+    sources.get(listing.id) || [],
+    venueContext.contextFor(listing),
+  );
+  if (/Published amounts? \$/.test(html) || html.includes("middle half of published amounts"))
+    unlabelledPriceHits.push(listing.id);
+  if (!hasTypedPrice(listing) && html.includes("<h2>Pricing</h2>")) unlabelledPriceHits.push(`${listing.id} unclassified pricing`);
+  if (unlabelledPriceHits.length >= 8) break;
+}
+check("no unlabelled price text ships", unlabelledPriceHits.length === 0);
+if (unlabelledPriceHits.length) console.error(unlabelledPriceHits.join("\n"));
+
+const builtPages = [
+  "public/occasions/index.html",
+  "public/cities/index.html",
+  "public/pricing/index.html",
+  "public/guides/index.html",
+  ...EDITORIAL_GUIDES.map((guide) => `public${guide.path}/index.html`),
+];
+const missingBuilt = builtPages.filter((file) => !fs.existsSync(path.join(root, file)));
+check("new and hub pages return in the build", missingBuilt.length === 0);
+if (missingBuilt.length) console.error(missingBuilt.join("\n"));
+
+function pageMeta(file) {
+  const html = fs.readFileSync(path.join(root, file), "utf8");
+  return {
+    html,
+    canonical: html.match(/rel="canonical" href="([^"]+)"/)?.[1] || "",
+    robots: html.match(/name="robots" content="([^"]+)"/)?.[1] || "",
+    title: html.match(/<title>([^<]*)<\/title>/)?.[1] || "",
+  };
+}
+if (!missingBuilt.length) {
+  const occasions = pageMeta("public/occasions/index.html");
+  const cities = pageMeta("public/cities/index.html");
+  check(
+    "occasions and cities are indexable with correct canonicals",
+    occasions.canonical === "https://partyvenuefinder.com/occasions" &&
+      cities.canonical === "https://partyvenuefinder.com/cities" &&
+      occasions.robots === "index,follow" &&
+      cities.robots === "index,follow" &&
+      sitemapText.includes("https://partyvenuefinder.com/occasions") &&
+      sitemapText.includes("https://partyvenuefinder.com/cities") &&
+      sitemapText.includes("https://partyvenuefinder.com/guides"),
+  );
+  const pricingHtml = fs.readFileSync(path.join(root, "public/pricing/index.html"), "utf8");
+  check(
+    "pricing page is national and typed",
+    pricingHtml.includes("What party venues publish as prices") &&
+      pricingHtml.includes("Venues (n)") &&
+      !pricingHtml.includes("Bay Area party venue") &&
+      !pricingHtml.includes("middle half of the amounts"),
+  );
+  for (const file of builtPages) {
+    const raw = fs.readFileSync(path.join(root, file), "utf8").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let parsed = false;
+    try {
+      parsed = Boolean(raw && JSON.parse(raw[1]));
+    } catch {
+      parsed = false;
+    }
+    check(`json-ld parses for ${file}`, parsed);
+  }
+}
+
+function resolvePublicHref(href) {
+  if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/api/") || href.startsWith("/workspace")) return true;
+  const clean = href.split("#")[0].split("?")[0];
+  if (!clean || clean === "/") return fs.existsSync(path.join(root, "public/index.html"));
+  const direct = path.join(root, "public", clean);
+  if (fs.existsSync(direct)) return true;
+  if (fs.existsSync(path.join(direct, "index.html"))) return true;
+  if (fs.existsSync(`${direct}.html`)) return true;
+  return false;
+}
+const brokenLinks = [];
+if (fs.existsSync(path.join(root, "public/guides/index.html"))) {
+  const crawl = [
+    "public/index.html",
+    "public/occasions/index.html",
+    "public/cities/index.html",
+    "public/pricing/index.html",
+    "public/guides/index.html",
+    ...EDITORIAL_GUIDES.map((guide) => `public${guide.path}/index.html`),
+  ];
+  for (const file of crawl) {
+    const html = fs.readFileSync(path.join(root, file), "utf8");
+    for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
+      if (!resolvePublicHref(match[1]) && brokenLinks.length < 12) brokenLinks.push(`${file} -> ${match[1]}`);
+    }
+  }
+}
+check("internal links resolve", brokenLinks.length === 0);
+if (brokenLinks.length) console.error(brokenLinks.join("\n"));
 const gibson = seed.listings.find((row) => row.id === "sea-0142");
 const departureRooms = spaces.get("pdx-0505") || [];
 const cheneyRooms = spaces.get("sea-1037") || [];

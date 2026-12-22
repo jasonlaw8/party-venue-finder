@@ -13,13 +13,19 @@ import {
   templateGuideTitle,
 } from "./local-guides.mjs";
 import {
-  bayAreaPrices,
   brandTitle,
   clampDescription,
   nearbyFactHubs,
   relatedHubLinks,
 } from "./seo.mjs";
-import { MAX_PLAUSIBLE, MIN_PLAUSIBLE, money } from "./prices.mjs";
+import {
+  MIN_VENUES_FOR_RANGE,
+  PRICE_TYPE_LABEL,
+  money,
+  nationalPriceReport,
+  typedPriceBit,
+} from "./prices.mjs";
+import { renderEditorialGuide, renderGuidesIndex, EDITORIAL_GUIDES } from "./editorial.mjs";
 import { renderDocument } from "./html.mjs";
 import { renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import {
@@ -86,7 +92,7 @@ function guideTiles(venues, facts, countLabel) {
     facts.priceSummary?.range
       ? {
           value: `${money(facts.priceSummary.q1)}–${money(facts.priceSummary.q3)}`,
-          label: "middle half of published amounts, not quotes",
+          label: `${PRICE_TYPE_LABEL[facts.priceSummary.type].toLowerCase()} middle half (n=${facts.priceSummary.n})`,
         }
       : null,
     top ? { value: top[0], label: `most-named neighborhood (${fmt(top[1])} venues)` } : null,
@@ -176,7 +182,7 @@ function mergeFaqs(base, extra) {
 }
 
 function trustRow() {
-  return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Amounts mix per-person prices, room fees and minimums.</span></li><li>${icon("shield")}<span><strong>Verified venues only.</strong> A brief goes only to verified venues.</span></li></ul>`;
+  return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and typed prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Only amounts with a clear unit or label are shown, such as per person, per hour, or a food and beverage minimum.</span></li><li>${icon("shield")}<span><strong>Verified venues only.</strong> A brief goes only to verified venues.</span></li></ul>`;
 }
 
 function hero({ crumbItems, h1, lede, image, extra = "" }) {
@@ -292,7 +298,7 @@ ${relatedHtml(
   })),
 )}
 ${relatedHtml(`Nearby city guides`, nearbyCityLinks(page))}
-<p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a></p>
+<p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a> · <a href="/guides">Planning guides</a></p>
 ${aboutHtml(copy.intro, copy.planning)}
 ${faqHtml(faqs)}
 </div>
@@ -350,7 +356,7 @@ ${groups
     return `<section id="${esc(group.occasion.id)}" class="occ-block"><div class="occ-head"><img src="${esc(OCCASION_IMAGES[group.occasion.id] || "/venue-room.webp")}" alt="" width="700" height="440" loading="lazy"><div><h2>${esc(group.occasion.label)}</h2><p>${fmt(group.rows.length)} city guide${group.rows.length === 1 ? "" : "s"}</p></div></div>${metros}</section>`;
   })
   .join("")}
-<p class="hub-links"><a href="/cities">Browse by city</a></p>
+<p class="hub-links"><a href="/cities">Browse by city</a> · <a href="/guides">Planning guides</a> · <a href="/pricing">Published prices</a></p>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;
@@ -414,7 +420,7 @@ ${[...byMetro.entries()]
         .join("")}</ul></section>`,
   )
   .join("")}
-<p class="hub-links"><a href="/occasions">Browse by occasion</a></p>
+<p class="hub-links"><a href="/occasions">Browse by occasion</a> · <a href="/guides">Planning guides</a></p>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;
@@ -485,9 +491,7 @@ export function renderCityHub(hub, listings, related = {}) {
     categoryHubs: related.categoryHubs || [],
     currentPath: `/cities/${hub.slug}`,
   }).filter((link) => link.href !== `/cities/${hub.slug}`);
-  const priceBit = facts.priceSummary?.range
-    ? ` Typical published prices center near ${money(facts.priceSummary.median)}.`
-    : "";
+  const priceBit = typedPriceBit(inCity);
   const featured = rankVenues(
     inCity.slice().sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1)),
   ).slice(0, 8);
@@ -577,15 +581,15 @@ ${faqHtml(faqs)}
   });
 }
 
-function priceTable(rows, labelKey) {
-  if (!rows.length) return "<p>No city or occasion in this cut has three or more venues with a published dollar amount.</p>";
+function typedPriceTable(rows, label) {
+  if (!rows.length) return `<p>No ${esc(label.toLowerCase())} row has at least ${MIN_VENUES_FOR_RANGE} venues with this price type.</p>`;
   const body = rows
     .map(
       (row) =>
-        `<tr><th scope="row">${esc(row[labelKey])}</th><td>${fmt(row.venues)}</td><td>${money(row.q1)}</td><td>${money(row.median)}</td><td>${money(row.q3)}</td></tr>`,
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${money(row.q1)}</td><td>${money(row.median)}</td><td>${money(row.q3)}</td></tr>`,
     )
     .join("");
-  return `<div class="table-scroll"><table><thead><tr><th scope="col">${labelKey === "city" ? "City" : "Occasion"}</th><th scope="col">Venues</th><th scope="col">Typical low</th><th scope="col">Median</th><th scope="col">Typical high</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<p class="note table-hint">On a narrow screen, scroll the table sideways to see the median and 75th percentile.</p><div class="table-scroll"><table><thead><tr><th scope="col">${esc(label)}</th><th scope="col">Venues (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 export function renderFactHub(page, related = {}) {
@@ -764,16 +768,22 @@ export function renderForVenuesPage() {
 
 export function renderPricingPage(listings) {
   const canonical = `${SITE}/pricing`;
-  const stats = bayAreaPrices(listings, OCCASIONS.filter((occasion) => occasion.tags?.length));
-  const methodology = `Each amount is a dollar figure copied from pricing text a venue published on its own site. Amounts under ${money(MIN_PLAUSIBLE)} or over ${money(MAX_PLAUSIBLE)} are dropped as implausible for a group of 8 to 40 guests, and each venue counts a repeated amount once. A row appears only when at least three venues have an amount. Typical low and typical high are the 25th and 75th percentiles, so the middle half of the amounts falls between them, and the median is the middle value. Amounts mix per-person prices, room fees, and spending minimums. Party Venue Finder has not verified the figures or whether they are still offered.`;
+  const report = nationalPriceReport(listings, { metroLabel, categoryLabel });
+  const nationalBits = report
+    .filter((row) => row.national.range)
+    .map(
+      (row) =>
+        `${PRICE_TYPE_LABEL[row.type].toLowerCase()} median ${money(row.national.median)} (n=${fmt(row.national.n)})`,
+    );
+  const summary = nationalBits.length
+    ? `Among venues that publish a typed price, ${nationalBits.join("; ")}. Each venue contributes its lowest classified amount of that type.`
+    : "Too few venues publish a typed price to report a national median.";
+  const methodology = `These tables use only dollar amounts that sit next to an explicit unit or label on the venue’s own site: per person, per hour, a food and beverage minimum, or a flat room rental. Unlabelled amounts, deposits, gift cards, contests, memberships, tickets, menu items, and add-on fees are left out. Each venue contributes one value per type: the lowest classified amount of that type. A row appears only when at least ${MIN_VENUES_FOR_RANGE} venues contribute, and every row shows n. The 25th percentile, median, and 75th percentile describe those published figures. They are not quotes and not a market average. The source text was collected in December 2026 from venue websites. Party Venue Finder has not verified that a figure is still offered.`;
   const faqs = [
-    {
-      q: "Where do these Bay Area prices come from?",
-      a: methodology,
-    },
+    { q: "What do these published prices measure?", a: methodology },
     {
       q: "Does a median mean a venue will quote that price?",
-      a: "No. These are published figures grouped together. They are not a quote, a fee, or a confirmed rate for a date.",
+      a: "No. These are published figures from venue websites. They are not a quote, a fee schedule, or a confirmed rate for a date.",
     },
     {
       q: "Is there a charge to post a party or claim a venue?",
@@ -781,27 +791,40 @@ export function renderPricingPage(listings) {
     },
     {
       q: "Which venues are included?",
-      a: `${fmt(stats.venueCount)} Bay Area listings are in the directory. Only listings with at least one plausible dollar amount contribute to a row, and a row needs at least three venues.`,
+      a: `${fmt(listings.length)} listings are in the directory. Only venues with a classified amount of that type contribute to a row, and a row needs at least ${MIN_VENUES_FOR_RANGE} venues.`,
     },
   ];
+  const typeSections = report
+    .map((row) => {
+      const nationalRow = row.national.range
+        ? typedPriceTable([{ label: "United States", ...row.national }], "Area")
+        : `<p>Fewer than ${MIN_VENUES_FOR_RANGE} venues publish a classified ${esc(PRICE_TYPE_LABEL[row.type].toLowerCase())} (n=${fmt(row.national.n)}).</p>`;
+      return `<section class="card-sec"><h2>${esc(PRICE_TYPE_LABEL[row.type])}</h2>
+<p>${fmt(row.national.n)} venues publish a classified ${esc(PRICE_TYPE_LABEL[row.type].toLowerCase())} price.</p>
+${nationalRow}
+<h3>By metro</h3>
+${typedPriceTable(row.byMetro, "Metro")}
+<h3>By venue category</h3>
+${typedPriceTable(row.byCategory, "Category")}
+</section>`;
+    })
+    .join("");
   const dataset = {
     "@type": "Dataset",
-    name: "Bay Area party venue published prices",
+    name: "What party venues publish as prices",
     description: methodology,
     url: canonical,
     creator: { "@type": "Organization", name: "Party Venue Finder", url: `${SITE}/` },
-    variableMeasured: ["published dollar amount", "median", "25th percentile", "75th percentile"],
-    spatialCoverage: { "@type": "Place", name: "San Francisco Bay Area" },
+    dateModified: "2026-12-22",
+    variableMeasured: report
+      .filter((row) => row.national.range)
+      .map((row) => `${PRICE_TYPE_LABEL[row.type]} median`),
+    spatialCoverage: { "@type": "Place", name: "United States" },
   };
-  const cityRows = stats.cities.map((row) => ({ ...row }));
-  const occasionRows = stats.occasionRows.map((row) => ({
-    ...row,
-    occasion: row.occasion.label,
-  }));
   return renderDocument({
-    title: brandTitle("Bay Area party venue prices for 8–40 guests"),
+    title: brandTitle("What party venues publish as prices"),
     description: clampDescription(
-      "Published Bay Area party venue prices for groups of 8–40, grouped by city and occasion. Compare quotes from local venues — free.",
+      "National medians for published per-person, hourly, food-and-beverage minimum, and room-rental prices, with venue counts. Not quotes.",
     ),
     canonical,
     jsonLdText: graphLd([
@@ -827,23 +850,23 @@ export function renderPricingPage(listings) {
     sticky: stickyCta("Want real quotes?", "Free · verified venues reply"),
     main: `${hero({
       crumbItems: [{ href: "/", label: "Home" }, { label: "Pricing" }],
-      h1: "Bay Area party venue pricing",
-      lede: "Published dollar amounts from Bay Area venue sites, grouped by city and occasion. They are planning ranges, not quotes.",
+      h1: "What party venues publish as prices",
+      lede: summary,
     })}
 <div class="wrap layout">
 <div class="main-col">
-<section class="card-sec"><h2>By city</h2>
-${priceTable(cityRows, "city")}</section>
-<section class="card-sec"><h2>By occasion</h2>
-${priceTable(occasionRows, "occasion")}</section>
-<section class="about"><h2>How these numbers work</h2><p>${esc(methodology)}</p></section>
+<p class="note">Collected December 2026 from venue sites. Only venues that publish a typed price are counted. These figures are not quotes and not a market average.</p>
+${typeSections}
+<section class="about"><h2>How these numbers work</h2><p>${esc(methodology)}</p><p>Tax, service charge, and tip vary by venue. Ask what is included before you compare two published figures.</p></section>
 ${faqHtml(faqs)}
-<p class="hub-links">Free for venues and organizers during launch. <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
+<p class="hub-links">Free for venues and organizers during launch. <a href="/guides">Planning guides</a> · <a href="/guides/food-and-beverage-minimums-explained">Food and beverage minimums</a> · <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`,
   });
 }
+
+export { renderEditorialGuide, renderGuidesIndex, EDITORIAL_GUIDES };
 
 export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings = []) {
   const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
@@ -915,6 +938,11 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
     "- [Occasions](https://partyvenuefinder.com/occasions)",
     "- [Cities](https://partyvenuefinder.com/cities)",
     "- [Pricing](https://partyvenuefinder.com/pricing)",
+    "- [Planning guides](https://partyvenuefinder.com/guides)",
+    "- [Private dining cost for 20 guests](https://partyvenuefinder.com/guides/private-dining-cost-for-20-guests)",
+    "- [Private room vs restaurant buyout](https://partyvenuefinder.com/guides/private-room-vs-restaurant-buyout)",
+    "- [Questions to ask before booking a party venue](https://partyvenuefinder.com/guides/questions-to-ask-before-booking-a-party-venue)",
+    "- [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)",
     ...metroLines,
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",
@@ -965,7 +993,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
   lines.push("");
   lines.push("- Photos are the venue's own images. The credit link goes to the page the image came from.");
   lines.push(
-    "- Pricing is the venue's published text, with the date it was checked. It is not a quote or a current offer.",
+    "- Pricing is shown only when the venue published a typed figure, such as a per-person price, hourly rate, food and beverage minimum, or room rental. It is not a quote or a current offer.",
   );
   lines.push("- Venue pages include a way to claim the listing or ask for it to be removed.");
   lines.push("- Listings do not receive organizer briefs until the venue is verified.");
