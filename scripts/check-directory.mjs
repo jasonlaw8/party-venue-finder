@@ -47,11 +47,11 @@ function check(name, ok) {
 }
 
 const seed = loadSeed(path.join(root, "data/seed"));
-check("9729 venues", seed.listings.length === 9729);
-check("16994 spaces", seed.spaces.length === 16994);
+check("10949 venues", seed.listings.length === 10949);
+check("18961 spaces", seed.spaces.length === 18961);
 check(
   "logo images removed",
-  seed.images.length === 20809 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 23522 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -63,6 +63,14 @@ check(
   ),
 );
 check(
+  "no Mapbox tokens or map tile images in seed",
+  seed.images.every(
+    (row) =>
+      !/\b(?:pk|sk)\.eyJ/.test(`${row.image_url} ${row.source_page_url}`) &&
+      !/^https?:\/\/(?:maps\.octane\.site|api\.mapbox\.com)\//i.test(row.image_url),
+  ),
+);
+check(
   "no AWS credentials in seed images",
   seed.images.every(
     (row) =>
@@ -70,15 +78,15 @@ check(
       !/X-Amz-Credential=/i.test(`${row.image_url} ${row.source_page_url}`),
   ),
 );
-check("8441 organizations", seed.organizations.length === 8441);
-check("30305 sources", seed.sources.length === 30305);
+check("9578 organizations", seed.organizations.length === 9578);
+check("32376 sources", seed.sources.length === 32376);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
 );
 check(
   "http websites included",
-    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 132,
+    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 151,
 );
 check(
   "missing capacity included",
@@ -88,7 +96,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 1995,
+  ).length === 2037,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -210,6 +218,11 @@ check(
     home.includes("Houston") &&
     home.includes("Las Vegas") &&
     home.includes("New Orleans") &&
+    home.includes("Minneapolis–St. Paul") &&
+    home.includes("Charlotte") &&
+    home.includes("Tampa") &&
+    home.includes("Orlando") &&
+    home.includes("San Antonio") &&
     !home.includes("Portland, Oregon pilot"),
 );
 check(
@@ -231,6 +244,12 @@ check(
     home.includes('href="/cities/houston"') &&
     home.includes('href="/cities/las-vegas"') &&
     home.includes('href="/cities/new-orleans"') &&
+    home.includes('href="/cities/minneapolis"') &&
+    home.includes('href="/cities/saint-paul"') &&
+    home.includes('href="/cities/charlotte"') &&
+    home.includes('href="/cities/tampa"') &&
+    home.includes('href="/cities/orlando"') &&
+    home.includes('href="/cities/san-antonio"') &&
     home.includes('href="/cities/manhattan-beach"') &&
     home.includes('href="/event-spaces/manhattan-beach"') &&
     home.includes('href="/baby-bridal-shower-venues/san-jose"') &&
@@ -324,9 +343,14 @@ check(
   llms.includes("rehearsal dinner") &&
     llms.includes("do not receive organizer briefs") &&
     llms.includes("hello@partyvenuefinder.com") &&
-    llms.includes("9,729") &&
+    llms.includes("10,949") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
+    llms.includes("/metros/minneapolis") &&
+    llms.includes("/metros/charlotte") &&
+    llms.includes("/metros/tampa") &&
+    llms.includes("/metros/orlando") &&
+    llms.includes("/metros/san-antonio") &&
     llms.includes("How posting works"),
 );
 const pages = selectLandings(seed.listings);
@@ -906,6 +930,7 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/20261206224500_launch_leads_domain_match_grant.sql",
         "supabase/migrations/20261220120000_wave2_metros.sql",
         "supabase/migrations/20261221180000_wave2c_metros.sql",
+        "supabase/migrations/20261221210000_wave2d_metros.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);
@@ -918,7 +943,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `9729,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `10949,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -938,7 +963,7 @@ if (process.argv.includes("--sql")) {
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},132,9729,2`,
+        extras === `${nullWebsites},151,10949,2`,
       );
       run(
         [],
@@ -966,7 +991,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "9729");
+      check("unapproved operator is hidden", before === "10949");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -980,7 +1005,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|9730|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|10950|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)

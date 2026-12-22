@@ -421,7 +421,7 @@ ${[...byMetro.entries()]
   return renderDocument({
     title: brandTitle("Party venues by city in major US metros"),
     description: clampDescription(
-      "City guides for party venues in 21 major US metros, including Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. Compare quotes — free.",
+      "City guides for party venues in 26 major US metros, including Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. Compare quotes — free.",
     ),
     canonical,
     active: "/cities",
@@ -873,6 +873,11 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
     ["houston", "Houston", "houston"],
     ["las_vegas", "Las Vegas", "las-vegas"],
     ["new_orleans", "New Orleans", "new-orleans"],
+    ["minneapolis", "Minneapolis–St. Paul", "minneapolis"],
+    ["charlotte", "Charlotte", "charlotte"],
+    ["tampa", "Tampa", "tampa"],
+    ["orlando", "Orlando", "orlando"],
+    ["san_antonio", "San Antonio", "san-antonio"],
   ].map(([id, label, slug]) => {
     const count = metroCounts.get(id);
     const suffix = count ? ` — ${fmt(count)} venues` : "";
@@ -894,7 +899,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
   const lines = [
     "# Party Venue Finder",
     "",
-    `> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
+    `> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
     "",
     "## How posting works",
     "",

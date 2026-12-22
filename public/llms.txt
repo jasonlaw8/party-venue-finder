@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 21 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans. 9,729 venues are listed. Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
+> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,949 venues are listed. Many listings are reference pages gathered from the venue's own site. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, availability, or prices it did not copy from the venue. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
 
 ## How posting works
 
@@ -37,6 +37,11 @@
 - [Houston](https://partyvenuefinder.com/metros/houston) — 275 venues
 - [Las Vegas](https://partyvenuefinder.com/metros/las-vegas) — 275 venues
 - [New Orleans](https://partyvenuefinder.com/metros/new-orleans) — 198 venues
+- [Minneapolis–St. Paul](https://partyvenuefinder.com/metros/minneapolis) — 265 venues
+- [Charlotte](https://partyvenuefinder.com/metros/charlotte) — 242 venues
+- [Tampa](https://partyvenuefinder.com/metros/tampa) — 271 venues
+- [Orlando](https://partyvenuefinder.com/metros/orlando) — 238 venues
+- [San Antonio](https://partyvenuefinder.com/metros/san-antonio) — 204 venues
 - [Sitemap](https://partyvenuefinder.com/sitemap.xml)
 
 ## Key occasion guides
@@ -75,6 +80,14 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Rehearsal dinner venues in Boston](https://partyvenuefinder.com/rehearsal-dinner-venues/boston) — 17 venues
 - [Baby and bridal shower venues in Boston](https://partyvenuefinder.com/baby-bridal-shower-venues/boston) — 7 venues
 - [Team offsite venues in Boston](https://partyvenuefinder.com/team-offsite-venues/boston) — 41 venues
+- [Anniversary venues in Charlotte](https://partyvenuefinder.com/anniversary-party-venues/charlotte) — 26 venues
+- [Birthday party venues in Charlotte](https://partyvenuefinder.com/birthday-party-venues/charlotte) — 44 venues
+- [Graduation party venues in Charlotte](https://partyvenuefinder.com/graduation-party-venues/charlotte) — 13 venues
+- [Holiday party venues in Charlotte](https://partyvenuefinder.com/holiday-party-venues/charlotte) — 38 venues
+- [Private dining venues in Charlotte](https://partyvenuefinder.com/private-dining-venues/charlotte) — 32 venues
+- [Rehearsal dinner venues in Charlotte](https://partyvenuefinder.com/rehearsal-dinner-venues/charlotte) — 11 venues
+- [Baby and bridal shower venues in Charlotte](https://partyvenuefinder.com/baby-bridal-shower-venues/charlotte) — 12 venues
+- [Team offsite venues in Charlotte](https://partyvenuefinder.com/team-offsite-venues/charlotte) — 43 venues
 - [Anniversary venues in Chicago](https://partyvenuefinder.com/anniversary-party-venues/chicago) — 29 venues
 - [Birthday party venues in Chicago](https://partyvenuefinder.com/birthday-party-venues/chicago) — 100 venues
 - [Graduation party venues in Chicago](https://partyvenuefinder.com/graduation-party-venues/chicago) — 12 venues
@@ -130,6 +143,13 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Private dining venues in Miami](https://partyvenuefinder.com/private-dining-venues/miami) — 47 venues
 - [Baby and bridal shower venues in Miami](https://partyvenuefinder.com/baby-bridal-shower-venues/miami) — 12 venues
 - [Team offsite venues in Miami](https://partyvenuefinder.com/team-offsite-venues/miami) — 53 venues
+- [Anniversary venues in Minneapolis](https://partyvenuefinder.com/anniversary-party-venues/minneapolis) — 19 venues
+- [Birthday party venues in Minneapolis](https://partyvenuefinder.com/birthday-party-venues/minneapolis) — 45 venues
+- [Graduation party venues in Minneapolis](https://partyvenuefinder.com/graduation-party-venues/minneapolis) — 10 venues
+- [Holiday party venues in Minneapolis](https://partyvenuefinder.com/holiday-party-venues/minneapolis) — 29 venues
+- [Private dining venues in Minneapolis](https://partyvenuefinder.com/private-dining-venues/minneapolis) — 41 venues
+- [Rehearsal dinner venues in Minneapolis](https://partyvenuefinder.com/rehearsal-dinner-venues/minneapolis) — 8 venues
+- [Team offsite venues in Minneapolis](https://partyvenuefinder.com/team-offsite-venues/minneapolis) — 50 venues
 - [Anniversary venues in Nashville](https://partyvenuefinder.com/anniversary-party-venues/nashville) — 14 venues
 - [Birthday party venues in Nashville](https://partyvenuefinder.com/birthday-party-venues/nashville) — 48 venues
 - [Graduation party venues in Nashville](https://partyvenuefinder.com/graduation-party-venues/nashville) — 7 venues
@@ -152,6 +172,14 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Rehearsal dinner venues in New York](https://partyvenuefinder.com/rehearsal-dinner-venues/new-york) — 21 venues
 - [Baby and bridal shower venues in New York](https://partyvenuefinder.com/baby-bridal-shower-venues/new-york) — 6 venues
 - [Team offsite venues in New York](https://partyvenuefinder.com/team-offsite-venues/new-york) — 77 venues
+- [Anniversary venues in Orlando](https://partyvenuefinder.com/anniversary-party-venues/orlando) — 30 venues
+- [Birthday party venues in Orlando](https://partyvenuefinder.com/birthday-party-venues/orlando) — 72 venues
+- [Graduation party venues in Orlando](https://partyvenuefinder.com/graduation-party-venues/orlando) — 19 venues
+- [Holiday party venues in Orlando](https://partyvenuefinder.com/holiday-party-venues/orlando) — 32 venues
+- [Private dining venues in Orlando](https://partyvenuefinder.com/private-dining-venues/orlando) — 40 venues
+- [Rehearsal dinner venues in Orlando](https://partyvenuefinder.com/rehearsal-dinner-venues/orlando) — 12 venues
+- [Baby and bridal shower venues in Orlando](https://partyvenuefinder.com/baby-bridal-shower-venues/orlando) — 11 venues
+- [Team offsite venues in Orlando](https://partyvenuefinder.com/team-offsite-venues/orlando) — 61 venues
 - [Anniversary venues in Philadelphia](https://partyvenuefinder.com/anniversary-party-venues/philadelphia) — 29 venues
 - [Birthday party venues in Philadelphia](https://partyvenuefinder.com/birthday-party-venues/philadelphia) — 65 venues
 - [Graduation party venues in Philadelphia](https://partyvenuefinder.com/graduation-party-venues/philadelphia) — 14 venues
@@ -182,6 +210,14 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Rehearsal dinner venues in Sacramento](https://partyvenuefinder.com/rehearsal-dinner-venues/sacramento) — 14 venues
 - [Baby and bridal shower venues in Sacramento](https://partyvenuefinder.com/baby-bridal-shower-venues/sacramento) — 7 venues
 - [Team offsite venues in Sacramento](https://partyvenuefinder.com/team-offsite-venues/sacramento) — 60 venues
+- [Anniversary venues in San Antonio](https://partyvenuefinder.com/anniversary-party-venues/san-antonio) — 27 venues
+- [Birthday party venues in San Antonio](https://partyvenuefinder.com/birthday-party-venues/san-antonio) — 71 venues
+- [Graduation party venues in San Antonio](https://partyvenuefinder.com/graduation-party-venues/san-antonio) — 23 venues
+- [Holiday party venues in San Antonio](https://partyvenuefinder.com/holiday-party-venues/san-antonio) — 41 venues
+- [Private dining venues in San Antonio](https://partyvenuefinder.com/private-dining-venues/san-antonio) — 38 venues
+- [Rehearsal dinner venues in San Antonio](https://partyvenuefinder.com/rehearsal-dinner-venues/san-antonio) — 11 venues
+- [Baby and bridal shower venues in San Antonio](https://partyvenuefinder.com/baby-bridal-shower-venues/san-antonio) — 15 venues
+- [Team offsite venues in San Antonio](https://partyvenuefinder.com/team-offsite-venues/san-antonio) — 47 venues
 - [Anniversary venues in San Diego](https://partyvenuefinder.com/anniversary-party-venues/san-diego) — 78 venues
 - [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 410 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 53 venues
@@ -198,6 +234,14 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Rehearsal dinner venues in Seattle](https://partyvenuefinder.com/rehearsal-dinner-venues/seattle) — 78 venues
 - [Baby and bridal shower venues in Seattle](https://partyvenuefinder.com/baby-bridal-shower-venues/seattle) — 37 venues
 - [Team offsite venues in Seattle](https://partyvenuefinder.com/team-offsite-venues/seattle) — 277 venues
+- [Anniversary venues in Tampa](https://partyvenuefinder.com/anniversary-party-venues/tampa) — 22 venues
+- [Birthday party venues in Tampa](https://partyvenuefinder.com/birthday-party-venues/tampa) — 43 venues
+- [Graduation party venues in Tampa](https://partyvenuefinder.com/graduation-party-venues/tampa) — 16 venues
+- [Holiday party venues in Tampa](https://partyvenuefinder.com/holiday-party-venues/tampa) — 25 venues
+- [Private dining venues in Tampa](https://partyvenuefinder.com/private-dining-venues/tampa) — 27 venues
+- [Rehearsal dinner venues in Tampa](https://partyvenuefinder.com/rehearsal-dinner-venues/tampa) — 8 venues
+- [Baby and bridal shower venues in Tampa](https://partyvenuefinder.com/baby-bridal-shower-venues/tampa) — 10 venues
+- [Team offsite venues in Tampa](https://partyvenuefinder.com/team-offsite-venues/tampa) — 32 venues
 - [Anniversary venues in Washington](https://partyvenuefinder.com/anniversary-party-venues/washington) — 34 venues
 - [Birthday party venues in Washington](https://partyvenuefinder.com/birthday-party-venues/washington) — 65 venues
 - [Graduation party venues in Washington](https://partyvenuefinder.com/graduation-party-venues/washington) — 18 venues
@@ -1017,6 +1061,100 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Anniversary venues in New Orleans](https://partyvenuefinder.com/anniversary-party-venues/new-orleans) — 23 venues
 - [Private dining venues in New Orleans](https://partyvenuefinder.com/private-dining-venues/new-orleans) — 52 venues
 
+### Minneapolis
+
+- [Birthday party venues in Minneapolis](https://partyvenuefinder.com/birthday-party-venues/minneapolis) — 45 venues
+- [Team offsite venues in Minneapolis](https://partyvenuefinder.com/team-offsite-venues/minneapolis) — 50 venues
+- [Holiday party venues in Minneapolis](https://partyvenuefinder.com/holiday-party-venues/minneapolis) — 29 venues
+- [Rehearsal dinner venues in Minneapolis](https://partyvenuefinder.com/rehearsal-dinner-venues/minneapolis) — 8 venues
+- [Graduation party venues in Minneapolis](https://partyvenuefinder.com/graduation-party-venues/minneapolis) — 10 venues
+- [Anniversary venues in Minneapolis](https://partyvenuefinder.com/anniversary-party-venues/minneapolis) — 19 venues
+- [Private dining venues in Minneapolis](https://partyvenuefinder.com/private-dining-venues/minneapolis) — 41 venues
+
+### Saint Paul
+
+- [Birthday party venues in Saint Paul](https://partyvenuefinder.com/birthday-party-venues/saint-paul) — 27 venues
+- [Team offsite venues in Saint Paul](https://partyvenuefinder.com/team-offsite-venues/saint-paul) — 20 venues
+- [Holiday party venues in Saint Paul](https://partyvenuefinder.com/holiday-party-venues/saint-paul) — 24 venues
+- [Rehearsal dinner venues in Saint Paul](https://partyvenuefinder.com/rehearsal-dinner-venues/saint-paul) — 8 venues
+- [Anniversary venues in Saint Paul](https://partyvenuefinder.com/anniversary-party-venues/saint-paul) — 19 venues
+- [Private dining venues in Saint Paul](https://partyvenuefinder.com/private-dining-venues/saint-paul) — 15 venues
+
+### Charlotte
+
+- [Birthday party venues in Charlotte](https://partyvenuefinder.com/birthday-party-venues/charlotte) — 44 venues
+- [Team offsite venues in Charlotte](https://partyvenuefinder.com/team-offsite-venues/charlotte) — 43 venues
+- [Holiday party venues in Charlotte](https://partyvenuefinder.com/holiday-party-venues/charlotte) — 38 venues
+- [Rehearsal dinner venues in Charlotte](https://partyvenuefinder.com/rehearsal-dinner-venues/charlotte) — 11 venues
+- [Baby and bridal shower venues in Charlotte](https://partyvenuefinder.com/baby-bridal-shower-venues/charlotte) — 12 venues
+- [Graduation party venues in Charlotte](https://partyvenuefinder.com/graduation-party-venues/charlotte) — 13 venues
+- [Anniversary venues in Charlotte](https://partyvenuefinder.com/anniversary-party-venues/charlotte) — 26 venues
+- [Private dining venues in Charlotte](https://partyvenuefinder.com/private-dining-venues/charlotte) — 32 venues
+
+### Concord
+
+
+### Fort Mill
+
+
+### Tampa
+
+- [Birthday party venues in Tampa](https://partyvenuefinder.com/birthday-party-venues/tampa) — 43 venues
+- [Team offsite venues in Tampa](https://partyvenuefinder.com/team-offsite-venues/tampa) — 32 venues
+- [Holiday party venues in Tampa](https://partyvenuefinder.com/holiday-party-venues/tampa) — 25 venues
+- [Rehearsal dinner venues in Tampa](https://partyvenuefinder.com/rehearsal-dinner-venues/tampa) — 8 venues
+- [Baby and bridal shower venues in Tampa](https://partyvenuefinder.com/baby-bridal-shower-venues/tampa) — 10 venues
+- [Graduation party venues in Tampa](https://partyvenuefinder.com/graduation-party-venues/tampa) — 16 venues
+- [Anniversary venues in Tampa](https://partyvenuefinder.com/anniversary-party-venues/tampa) — 22 venues
+- [Private dining venues in Tampa](https://partyvenuefinder.com/private-dining-venues/tampa) — 27 venues
+
+### Saint Petersburg
+
+- [Birthday party venues in Saint Petersburg](https://partyvenuefinder.com/birthday-party-venues/saint-petersburg) — 17 venues
+- [Team offsite venues in Saint Petersburg](https://partyvenuefinder.com/team-offsite-venues/saint-petersburg) — 17 venues
+- [Holiday party venues in Saint Petersburg](https://partyvenuefinder.com/holiday-party-venues/saint-petersburg) — 10 venues
+- [Anniversary venues in Saint Petersburg](https://partyvenuefinder.com/anniversary-party-venues/saint-petersburg) — 8 venues
+- [Private dining venues in Saint Petersburg](https://partyvenuefinder.com/private-dining-venues/saint-petersburg) — 14 venues
+
+### Brandon
+
+
+### Clearwater
+
+- [Birthday party venues in Clearwater](https://partyvenuefinder.com/birthday-party-venues/clearwater) — 10 venues
+
+### Orlando
+
+- [Birthday party venues in Orlando](https://partyvenuefinder.com/birthday-party-venues/orlando) — 72 venues
+- [Team offsite venues in Orlando](https://partyvenuefinder.com/team-offsite-venues/orlando) — 61 venues
+- [Holiday party venues in Orlando](https://partyvenuefinder.com/holiday-party-venues/orlando) — 32 venues
+- [Rehearsal dinner venues in Orlando](https://partyvenuefinder.com/rehearsal-dinner-venues/orlando) — 12 venues
+- [Baby and bridal shower venues in Orlando](https://partyvenuefinder.com/baby-bridal-shower-venues/orlando) — 11 venues
+- [Graduation party venues in Orlando](https://partyvenuefinder.com/graduation-party-venues/orlando) — 19 venues
+- [Anniversary venues in Orlando](https://partyvenuefinder.com/anniversary-party-venues/orlando) — 30 venues
+- [Private dining venues in Orlando](https://partyvenuefinder.com/private-dining-venues/orlando) — 40 venues
+
+### Winter Park
+
+- [Birthday party venues in Winter Park](https://partyvenuefinder.com/birthday-party-venues/winter-park) — 8 venues
+- [Team offsite venues in Winter Park](https://partyvenuefinder.com/team-offsite-venues/winter-park) — 8 venues
+- [Holiday party venues in Winter Park](https://partyvenuefinder.com/holiday-party-venues/winter-park) — 6 venues
+- [Private dining venues in Winter Park](https://partyvenuefinder.com/private-dining-venues/winter-park) — 8 venues
+
+### San Antonio
+
+- [Birthday party venues in San Antonio](https://partyvenuefinder.com/birthday-party-venues/san-antonio) — 71 venues
+- [Team offsite venues in San Antonio](https://partyvenuefinder.com/team-offsite-venues/san-antonio) — 47 venues
+- [Holiday party venues in San Antonio](https://partyvenuefinder.com/holiday-party-venues/san-antonio) — 41 venues
+- [Rehearsal dinner venues in San Antonio](https://partyvenuefinder.com/rehearsal-dinner-venues/san-antonio) — 11 venues
+- [Baby and bridal shower venues in San Antonio](https://partyvenuefinder.com/baby-bridal-shower-venues/san-antonio) — 15 venues
+- [Graduation party venues in San Antonio](https://partyvenuefinder.com/graduation-party-venues/san-antonio) — 23 venues
+- [Anniversary venues in San Antonio](https://partyvenuefinder.com/anniversary-party-venues/san-antonio) — 27 venues
+- [Private dining venues in San Antonio](https://partyvenuefinder.com/private-dining-venues/san-antonio) — 38 venues
+
+### New Braunfels
+
+
 ## Capacity and category hubs
 
 These pages exist only when at least six venues match.
@@ -1083,6 +1221,12 @@ These pages exist only when at least six venues match.
 - [Bars in Chicago](https://partyvenuefinder.com/bars/chicago) — 25 venues
 - [Breweries and wineries in Chicago](https://partyvenuefinder.com/breweries-wineries/chicago) — 16 venues
 - [Event spaces in Chicago](https://partyvenuefinder.com/event-spaces/chicago) — 105 venues
+- [Event spaces in Concord](https://partyvenuefinder.com/event-spaces/concord) — 9 venues
+- [Restaurant private rooms in Charlotte](https://partyvenuefinder.com/restaurant-private-rooms/charlotte) — 18 venues
+- [Bars in Charlotte](https://partyvenuefinder.com/bars/charlotte) — 9 venues
+- [Breweries and wineries in Charlotte](https://partyvenuefinder.com/breweries-wineries/charlotte) — 12 venues
+- [Event spaces in Charlotte](https://partyvenuefinder.com/event-spaces/charlotte) — 76 venues
+- [Event spaces in Fort Mill](https://partyvenuefinder.com/event-spaces/fort-mill) — 8 venues
 - [Restaurant private rooms in Washington](https://partyvenuefinder.com/restaurant-private-rooms/washington) — 68 venues
 - [Bars in Washington](https://partyvenuefinder.com/bars/washington) — 18 venues
 - [Breweries and wineries in Washington](https://partyvenuefinder.com/breweries-wineries/washington) — 9 venues
@@ -1146,12 +1290,24 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in West Hollywood](https://partyvenuefinder.com/restaurant-private-rooms/west-hollywood) — 20 venues
 - [Bars in West Hollywood](https://partyvenuefinder.com/bars/west-hollywood) — 13 venues
 - [Event spaces in West Hollywood](https://partyvenuefinder.com/event-spaces/west-hollywood) — 26 venues
+- [Restaurant private rooms in Orlando](https://partyvenuefinder.com/restaurant-private-rooms/orlando) — 33 venues
+- [Bars in Orlando](https://partyvenuefinder.com/bars/orlando) — 12 venues
+- [Breweries and wineries in Orlando](https://partyvenuefinder.com/breweries-wineries/orlando) — 6 venues
+- [Event spaces in Orlando](https://partyvenuefinder.com/event-spaces/orlando) — 88 venues
+- [Restaurant private rooms in Winter Park](https://partyvenuefinder.com/restaurant-private-rooms/winter-park) — 7 venues
+- [Event spaces in Winter Park](https://partyvenuefinder.com/event-spaces/winter-park) — 12 venues
 - [Restaurant private rooms in Miami](https://partyvenuefinder.com/restaurant-private-rooms/miami) — 40 venues
 - [Bars in Miami](https://partyvenuefinder.com/bars/miami) — 14 venues
 - [Breweries and wineries in Miami](https://partyvenuefinder.com/breweries-wineries/miami) — 8 venues
 - [Event spaces in Miami](https://partyvenuefinder.com/event-spaces/miami) — 112 venues
 - [Restaurant private rooms in Miami Beach](https://partyvenuefinder.com/restaurant-private-rooms/miami-beach) — 6 venues
 - [Event spaces in Miami Beach](https://partyvenuefinder.com/event-spaces/miami-beach) — 9 venues
+- [Restaurant private rooms in Minneapolis](https://partyvenuefinder.com/restaurant-private-rooms/minneapolis) — 25 venues
+- [Bars in Minneapolis](https://partyvenuefinder.com/bars/minneapolis) — 7 venues
+- [Breweries and wineries in Minneapolis](https://partyvenuefinder.com/breweries-wineries/minneapolis) — 14 venues
+- [Event spaces in Minneapolis](https://partyvenuefinder.com/event-spaces/minneapolis) — 64 venues
+- [Restaurant private rooms in Saint Paul](https://partyvenuefinder.com/restaurant-private-rooms/saint-paul) — 14 venues
+- [Event spaces in Saint Paul](https://partyvenuefinder.com/event-spaces/saint-paul) — 52 venues
 - [Restaurant private rooms in New Orleans](https://partyvenuefinder.com/restaurant-private-rooms/new-orleans) — 47 venues
 - [Bars in New Orleans](https://partyvenuefinder.com/bars/new-orleans) — 8 venues
 - [Event spaces in New Orleans](https://partyvenuefinder.com/event-spaces/new-orleans) — 104 venues
@@ -1208,6 +1364,11 @@ These pages exist only when at least six venues match.
 - [Event spaces in San Diego](https://partyvenuefinder.com/event-spaces/san-diego) — 284 venues
 - [Event spaces in San Marcos](https://partyvenuefinder.com/event-spaces/san-marcos) — 9 venues
 - [Event spaces in Solana Beach](https://partyvenuefinder.com/event-spaces/solana-beach) — 6 venues
+- [Restaurant private rooms in San Antonio](https://partyvenuefinder.com/restaurant-private-rooms/san-antonio) — 22 venues
+- [Bars in San Antonio](https://partyvenuefinder.com/bars/san-antonio) — 9 venues
+- [Breweries and wineries in San Antonio](https://partyvenuefinder.com/breweries-wineries/san-antonio) — 10 venues
+- [Event spaces in San Antonio](https://partyvenuefinder.com/event-spaces/san-antonio) — 87 venues
+- [Event spaces in New Braunfels](https://partyvenuefinder.com/event-spaces/new-braunfels) — 12 venues
 - [Event spaces in Auburn](https://partyvenuefinder.com/event-spaces/auburn) — 7 venues
 - [Restaurant private rooms in Bellevue](https://partyvenuefinder.com/restaurant-private-rooms/bellevue) — 21 venues
 - [Event spaces in Bellevue](https://partyvenuefinder.com/event-spaces/bellevue) — 26 venues
@@ -1269,6 +1430,12 @@ These pages exist only when at least six venues match.
 - [Event spaces in Sunnyvale](https://partyvenuefinder.com/event-spaces/sunnyvale) — 15 venues
 - [Restaurant private rooms in Walnut Creek](https://partyvenuefinder.com/restaurant-private-rooms/walnut-creek) — 9 venues
 - [Event spaces in Walnut Creek](https://partyvenuefinder.com/event-spaces/walnut-creek) — 10 venues
+- [Event spaces in Clearwater](https://partyvenuefinder.com/event-spaces/clearwater) — 13 venues
+- [Restaurant private rooms in Tampa](https://partyvenuefinder.com/restaurant-private-rooms/tampa) — 26 venues
+- [Event spaces in Tampa](https://partyvenuefinder.com/event-spaces/tampa) — 61 venues
+- [Event spaces in Brandon](https://partyvenuefinder.com/event-spaces/brandon) — 8 venues
+- [Restaurant private rooms in Saint Petersburg](https://partyvenuefinder.com/restaurant-private-rooms/saint-petersburg) — 9 venues
+- [Event spaces in Saint Petersburg](https://partyvenuefinder.com/event-spaces/saint-petersburg) — 41 venues
 
 ## Listing pages
 
