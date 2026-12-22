@@ -30,7 +30,7 @@ import {
   buildSitemaps,
   classifyHubs,
   collectSitemapEntries,
-  CONTENT_LASTMOD,
+  TEMPLATE_LASTMOD,
   prepareVenueContext,
   selectCapacityHubs,
   selectCategoryHubs,
@@ -51,7 +51,7 @@ check("10949 venues", seed.listings.length === 10949);
 check("18961 spaces", seed.spaces.length === 18961);
 check(
   "logo images removed",
-  seed.images.length === 23522 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 23369 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -484,6 +484,7 @@ const venueContext = prepareVenueContext(
   new Map([...images].map(([id, rows]) => [id, rows.length])),
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
   new Set(hubs.map((hub) => hub.slug)),
+  spaces,
 );
 const { staticEntries, metroEntries } = collectSitemapEntries({
   listings: seed.listings,
@@ -494,19 +495,44 @@ const { staticEntries, metroEntries } = collectSitemapEntries({
   thin: venueContext.thin,
   noindexHubs,
 });
-const sitemaps = buildSitemaps({ listings: seed.listings, staticEntries, metroEntries });
+const sitemaps = buildSitemaps({ staticEntries, metroEntries });
 const sitemapText = sitemaps.index + sitemaps.files.map((file) => file.body).join("\n");
 const sitemapLocs = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const thinSample = [...venueContext.thin][0];
+const seoSource = fs.readFileSync(path.join(root, "scripts/lib/seo.mjs"), "utf8");
+const sitemapLastmods = [...sitemapText.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+const allowedLastmods = new Set([
+  ...Object.values(TEMPLATE_LASTMOD),
+  ...seed.listings.map((listing) => listing.date_checked).filter(Boolean),
+]);
+const venueLastmodOk = seed.listings.every((listing) => {
+  if (venueContext.thin.has(listing.id)) return true;
+  const expected = [listing.date_checked, TEMPLATE_LASTMOD.venue].filter(Boolean).sort().at(-1);
+  const entry = [...metroEntries.values()].flat().find((row) => row.loc.endsWith(`/venues/${listing.id}`));
+  return entry?.lastmod === expected;
+});
 check(
   "sitemap guides",
   sitemapText.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
     sitemapText.includes("https://partyvenuefinder.com/pricing") &&
     sitemapText.includes("<lastmod>") &&
-    sitemapText.includes(`<lastmod>${CONTENT_LASTMOD}</lastmod>`) &&
-    !sitemapText.includes("<lastmod>2026-12-05</lastmod>") &&
     sitemaps.index.includes("<sitemapindex") &&
     !sitemapText.includes("https://partyvenuefinder.com/holiday-party-venues/walnut-creek"),
+);
+check(
+  "honest sitemap lastmod",
+  !/CONTENT_LASTMOD|new Date\(/.test(seoSource) &&
+    sitemapLastmods.length > 0 &&
+    sitemapLastmods.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && allowedLastmods.has(date)) &&
+    venueLastmodOk &&
+    sitemaps.files.every((file) => {
+      const dates = [...file.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
+      const max = dates.slice().sort().at(-1);
+      return file.lastmod === max;
+    }) &&
+    [...sitemaps.index.matchAll(/<sitemap><loc>[^<]+<\/loc><lastmod>([^<]+)<\/lastmod>/g)].every(
+      (match, index) => match[1] === sitemaps.files[index].lastmod,
+    ),
 );
 check(
   "thin pages stay out of the sitemap",
@@ -712,6 +738,8 @@ function recordHead(html, id) {
   if (!title.endsWith(TITLE_SUFFIX)) descriptionProblems.push(`title suffix ${id}`);
   if (description.length < 120 || description.length > 155)
     descriptionProblems.push(`description ${id} ${description.length}`);
+  if (/\b[a-z]{3}-\d{4}\b/.test(`${title} ${description}`))
+    descriptionProblems.push(`internal id ${id}`);
   const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
   const indexable = !robots.includes("noindex");
   if (indexable && /href="\/workspace/.test(html))
@@ -727,6 +755,18 @@ for (const listing of seed.listings) {
     venueContext.contextFor(listing),
   );
   const robots = recordHead(html, listing.id);
+  const venueDescription = decode(
+    (html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) ||
+      html.match(/<meta[^>]*content="([^"]*)"[^>]*name="description"/))[1],
+  );
+  if (!venueContext.descriptions) venueContext.descriptions = new Map();
+  if ([...venueContext.descriptions.values()].includes(venueDescription) && venueContext.descriptions.get(listing.id) !== venueDescription)
+    descriptionProblems.push(`duplicate venue description ${listing.id}`);
+  venueContext.descriptions.set(listing.id, venueDescription);
+  if (html.includes("Reference listing for a party of 8–40"))
+    labelHits.push(`filler ${listing.id}`);
+  if (/A published listing shows \d/.test(html) || /nominatim\.openstreetmap\.org\/ui\/search/i.test(html))
+    labelHits.push(`unconfirmed listing copy ${listing.id}`);
   const thinPage = venueContext.thin.has(listing.id);
   if (thinPage && !robots.includes("noindex")) labelHits.push(`indexable thin ${listing.id}`);
   if (!thinPage && robots.includes("noindex")) labelHits.push(`noindex rich ${listing.id}`);
@@ -807,7 +847,7 @@ check("public copy has no competitors", publicHits.length === 0);
 if (publicHits.length) console.error(publicHits.join("\n"));
 check("no unclaimed label or booking tools row", labelHits.length === 0);
 if (labelHits.length) console.error(labelHits.slice(0, 8).join("\n"));
-check("unique titles and description length", descriptionProblems.length === 0);
+check("unique titles, unique venue descriptions, and description length", descriptionProblems.length === 0);
 if (descriptionProblems.length) console.error([...new Set(descriptionProblems)].slice(0, 12).join("\n"));
 const gibson = seed.listings.find((row) => row.id === "sea-0142");
 const departureRooms = spaces.get("pdx-0505") || [];

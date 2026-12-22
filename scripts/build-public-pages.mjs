@@ -108,6 +108,7 @@ const venueContext = prepareVenueContext(
   imageCounts,
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
   new Set(hubs.map((hub) => hub.slug)),
+  spaces,
 );
 const relatedHubs = {
   pages,
@@ -206,7 +207,7 @@ const { staticEntries, metroEntries } = collectSitemapEntries({
   thin: venueContext.thin,
   noindexHubs,
 });
-const sitemaps = buildSitemaps({ listings: seed.listings, staticEntries, metroEntries });
+const sitemaps = buildSitemaps({ staticEntries, metroEntries });
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemaps.index);
 for (const file of sitemaps.files) {
   fs.writeFileSync(path.join(publicDir, file.name), file.body);

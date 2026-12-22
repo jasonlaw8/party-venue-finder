@@ -132,11 +132,6 @@ export function capacityParagraphs(listing) {
   if (parts.length) {
     out.push(`${parts.join(". ")}. Checked ${listing.date_checked}.`);
   }
-  if (listing.listing_max_capacity != null) {
-    out.push(
-      `A published listing shows ${fmt(listing.listing_max_capacity)} guests. That figure is not confirmed by Party Venue Finder.`,
-    );
-  }
   return out;
 }
 
@@ -165,7 +160,12 @@ export function jsonLd(listing, images, extras = {}) {
     "@id": canonical,
     name: listing.name,
     url: canonical,
-    description: listing.summary || metaDescription(listing),
+    description:
+      extras.description ||
+      (listing.summary &&
+      !/published listing|listing shows|listed around|capacity listed/i.test(listing.summary)
+        ? listing.summary
+        : metaDescription(listing)),
   };
   const cap = [listing.max_capacity_any, listing.max_seated_capacity, listing.max_standing_capacity]
     .filter((n) => n != null)

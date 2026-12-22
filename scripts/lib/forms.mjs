@@ -40,7 +40,7 @@ ${listing}
 export function renderClaimSection() {
   return `<section id="claim" class="owner" aria-label="For the venue">
 <p class="own-venue"><a class="btn" href="#claim-form">Own this venue? Claim &amp; reply to party requests</a></p>
-<p class="note">Claiming is free during launch. After verification, the venue can reply to matching party requests. Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> for listing help.</p>
+<p class="note">Claiming is free during launch. Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> for listing help.</p>
 <details class="drawer" id="claim-drawer"><summary>Claim this venue</summary>
 <form id="claim-form" class="quiet-form">
 <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
@@ -51,8 +51,8 @@ export function renderClaimSection() {
 <p id="claim-status" role="status"></p>
 </form>
 </details>
-<p class="small">Something wrong? <a href="#listing-request" data-kind="remove">Request removal</a> or <a href="#listing-request" data-kind="report">report a problem</a>.</p>
-<details class="drawer" id="request-drawer"><summary>Removal or a problem</summary>
+<details class="drawer" id="request-drawer"><summary>Request removal or report a problem</summary>
+<p class="small"><a href="#listing-request" data-kind="remove">Request removal</a> or <a href="#listing-request" data-kind="report">report a problem</a>.</p>
 <form id="listing-request" class="quiet-form">
 <label>Request<select name="kind"><option value="remove">Remove this listing</option><option value="report">Report a problem</option></select></label>
 <label>Email or phone<input name="contact" required maxlength="200" autocomplete="email"></label>
