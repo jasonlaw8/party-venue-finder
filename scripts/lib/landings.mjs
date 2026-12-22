@@ -349,9 +349,7 @@ function topCounts(items, limit) {
 // Facts computed only from the listing rows passed in. Nothing here is invented.
 export function venueFacts(venues, place) {
   const published = venues.map(publishedCapacity).filter((n) => n != null);
-  const unverified = venues.filter(
-    (venue) => publishedCapacity(venue) == null && venue.listing_max_capacity != null,
-  ).length;
+  const unverified = 0;
   const topNeighborhoods = topCounts(
     venues.map((venue) => venue.neighborhood).filter(Boolean),
     3,

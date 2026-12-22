@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { analyticsHostAllowed, posthogConfig, renderAnalyticsJs } from "./lib/analytics.mjs";
-import { isFilteredRoomName, isLogoImage, publicSpaces, stripCompetitorBooking } from "./lib/clean.mjs";
+import { cleanPricingText, isFilteredRoomName, isLogoImage, publicSpaces, stripCompetitorBooking } from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
@@ -336,7 +336,7 @@ check("no invented price", !barePage.includes("<h2>Pricing</h2>"));
 const httpVenue = seed.listings.find((row) => row.website_url?.startsWith("http://"));
 const httpPage = renderVenuePage(httpVenue, [], [], []);
 check("http website kept", httpPage.includes(httpVenue.website_url));
-check("card capacity helper", cardCapacity(bigAls).includes("Not verified"));
+check("card capacity helper", !cardCapacity(bigAls).includes("listing") && !cardCapacity(bigAls).includes("Not verified"));
 check("json ld helper", !jsonLd(bigAls, []).includes("aggregateRating"));
 
 const robots = fs.readFileSync(path.join(root, "public/robots.txt"), "utf8");
@@ -455,6 +455,17 @@ for (const item of pages) {
 check("landing json-ld", landingLdFailures === 0);
 if (landingLdFailures) console.error("landing json-ld failures", landingLdFailures);
 check(
+  "competitor-labelled pricing segments are dropped",
+  cleanPricingText("Eventective listing: Room Rental $500 || Food and beverage minimum $1,000") ===
+    "Food and beverage minimum $1,000" &&
+    cleanPricingText("Eventective listing shows Room fee $400") === "" &&
+    seed.listings.every((row) => !/eventective listing/i.test(row.published_pricing_text || "")),
+);
+check(
+  "eventective spaces stay out of public room lists",
+  publicSpaces(seed.spaces).every((space) => space.source_type !== "eventective_listing"),
+);
+check(
   "typed prices keep explicit units and drop unlabeled amounts",
   classifiedPrices("$35 to $42.99 per person").some((row) => row.type === "per_person" && row.low === 35 && row.high === 42.99) &&
     classifiedPrices("Weekday Evening $500/hr").some((row) => row.type === "per_hour" && row.low === 500) &&
@@ -469,15 +480,16 @@ check(
     extractTypedPrices("$800-$10000").every((row) => row.type === "unclassified"),
 );
 const typedVenues = [
-  { published_pricing_text: "$40 per person" },
-  { published_pricing_text: "$50 per person" },
-  { published_pricing_text: "$60 per person" },
-  { published_pricing_text: "$70 per person" },
-  { published_pricing_text: "$80 per person" },
+  { id: "a", website_url: "https://a.example", published_pricing_text: "$40 per person" },
+  { id: "b", website_url: "https://b.example", published_pricing_text: "$50 per person" },
+  { id: "c", website_url: "https://c.example", published_pricing_text: "$60 per person" },
+  { id: "d", website_url: "https://d.example", published_pricing_text: "$70 per person" },
+  { id: "e", website_url: "https://e.example", published_pricing_text: "$80 per person" },
+  { id: "e2", website_url: "https://www.e.example", published_pricing_text: "$100 per person" },
 ];
 const typedSummary = summarizeTyped(typedVenues, "per_person");
 check(
-  "typed summary needs five venues and uses one value per venue",
+  "typed summary counts one starting price per website domain",
   typedSummary.range && typedSummary.n === 5 && typedSummary.median === 60 && !summarizeTyped(typedVenues.slice(0, 4), "per_person").range,
 );
 check(
@@ -1087,7 +1099,7 @@ check(
     !lax0258Page.includes("Virtual Tour") &&
     lax0258Page.includes("up to 240 guests") &&
     !san0409Page.includes("Additional Event Spaces") &&
-    san0409Page.includes("Fleetwood Mac") &&
+    !san0409Page.includes("Fleetwood Mac") &&
     isFilteredRoomName("Virtual Tour") &&
     isFilteredRoomName("Additional Event Spaces") &&
     !isFilteredRoomName("Gallery Room") &&

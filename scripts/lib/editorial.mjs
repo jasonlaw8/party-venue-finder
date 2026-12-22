@@ -154,7 +154,7 @@ ${crumbs([{ href: "/", label: "Home" }, { label: "Guides" }])}
 <h1>Party planning guides</h1>
 <p class="lede">These guides answer common booking questions with worked examples and typed prices copied from venue sites. ${
       stats.minimum.range
-        ? `The median published food and beverage minimum is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}).`
+        ? `The median food and beverage minimum starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)} venue brands or independent venues).`
         : ""
     }</p>
 </div></section>
@@ -192,11 +192,16 @@ function costGuide(guide, listings, stats) {
       a: "A food and beverage minimum is a spending floor, not a per-person menu. Ask whether the minimum is before or after tax and service.",
     },
   ];
-  const body = `<p>Private dining for 20 guests usually costs a per-person menu, a food and beverage minimum, or both. A published figure is a starting point from the venue’s site, not a quote for your date.</p>
-<p>Among venues that publish a classified per-person price, the median is ${
-    perPerson.range ? `${money(perPerson.median)} (n=${fmt(perPerson.n)})` : "not available"
-  }. Among venues that publish a classified food and beverage minimum, the median is ${
-    stats.minimum.range ? `${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)})` : "not available"
+  const startLow = perPerson.range ? perPerson.q1 * 20 : null;
+  const startMid = perPerson.range ? perPerson.median * 20 : null;
+  const small = perPerson.range && perPerson.n < 20 ? ` That n is small.` : "";
+  const body = `<p>${
+    perPerson.range
+      ? `Using the lowest published per-person starting prices, 20 guests comes to ${money(startLow)} at the 25th percentile and ${money(startMid)} at the median (n=${fmt(perPerson.n)} venue brands or independent venues).${small} That multiplication is not a quote. It leaves out drinks, tax, service charge, tip, room fees, and any food and beverage minimum.`
+      : "There are not enough published per-person starting prices to multiply by 20. Ask each venue for a quote for that guest count."
+  }</p>
+<p>Private dining for 20 guests usually costs a per-person menu, a food and beverage minimum, or both. Among brands that publish a classified food and beverage minimum starting price, the median is ${
+    stats.minimum.range ? `${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}${stats.minimum.n < 20 ? ", a small sample" : ""})` : "not reported because the sample is too small"
   }.</p>
 <section class="card-sec"><h2>Worked example, with stated assumptions</h2>
 <p>Example only. Assume a set menu of $55 per person, 20 guests, and a labelled 20% service charge. Those rates are assumptions for the arithmetic, not typical percentages.</p>
@@ -208,7 +213,7 @@ function costGuide(guide, listings, stats) {
 <p>If the same venue also published a $1,500 food and beverage minimum, the food line would still be ${money(food)}, and the host would need to ask whether the minimum is already met. Tax, service charge, and tip vary by venue and must be asked about.</p>
 </section>
 <section class="card-sec"><h2>Published examples</h2>
-<p>${venueLink(listings, "sfo-0926")}. ${venueLink(listings, "chi-0063")}. ${venueLink(listings, "lax-0818")}.</p>
+<p>${venueLink(listings, "sfo-0926")}. ${venueLink(listings, "chi-0063")}. ${venueLink(listings, "bna-0203")}.</p>
 </section>
 <section class="faq"><h2>Questions</h2>${faqs
     .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
@@ -247,11 +252,11 @@ function roomGuide(guide, listings, stats) {
 <p>${venueLink(listings, "nyc-0277")}. ${venueLink(listings, "sfo-0914")}. ${venueLink(listings, "nyc-0111")}.</p>
 <p>${
     stats.room.range
-      ? `The median published room rental is ${money(stats.room.median)} (n=${fmt(stats.room.n)}).`
+      ? `The median room-rental starting price is ${money(stats.room.median)} (n=${fmt(stats.room.n)} venue brands or independent venues${stats.room.n < 20 ? ", a small sample" : ""}).`
       : ""
   } ${
     stats.hourly.range
-      ? `The median published hourly rate is ${money(stats.hourly.median)} (n=${fmt(stats.hourly.n)}).`
+      ? `The median hourly starting price is ${money(stats.hourly.median)} (n=${fmt(stats.hourly.n)} venue brands or independent venues${stats.hourly.n < 20 ? ", a small sample" : ""}).`
       : ""
   }</p>
 </section>
@@ -300,7 +305,7 @@ function questionsGuide(guide, listings, stats) {
 <p>Example only. A host asks two venues to price dinner for 20. Venue A answers “$50 per person.” Venue B answers “$1,500 food and beverage minimum.” Those answers are not comparable until both venues say whether drinks, tax, service, and the room are included.</p>
 <p>${
     stats.perPerson.range
-      ? `In this directory, ${fmt(stats.perPerson.n)} venues publish a classified per-person price, with a median of ${money(stats.perPerson.median)}.`
+      ? `In this directory, ${fmt(stats.perPerson.n)} venue brands or independent venues publish a classified per-person starting price, with a median of ${money(stats.perPerson.median)}${stats.perPerson.n < 20 ? ". That n is small" : ""}.`
       : ""
   }</p>
 </section>
@@ -327,8 +332,8 @@ function minimumGuide(guide, listings, stats) {
   const body = `<p>A food and beverage minimum is the amount the venue asks the group to spend on food and drink. If the group spends less, the venue may charge the shortfall. It is not the same as a room fee or a per-person menu.</p>
 <p>${
     stats.minimum.range
-      ? `Among venues that publish a classified food and beverage minimum, the median is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}). The middle half runs from ${money(stats.minimum.q1)} to ${money(stats.minimum.q3)}.`
-      : "Too few venues publish a classified food and beverage minimum to report a median."
+      ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}${stats.minimum.n < 20 ? ", a small sample" : ""}). The middle half of those starting prices runs from ${money(stats.minimum.q1)} to ${money(stats.minimum.q3)}.`
+      : "Too few venue brands publish a classified food and beverage minimum to report a starting-price median."
   }</p>
 <section class="card-sec"><h2>How a minimum usually works</h2>
 <ol>

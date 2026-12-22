@@ -114,9 +114,6 @@ export function cardCapacity(listing) {
   if (published.length) {
     return `Up to ${fmt(Math.max(...published))} guests, as published by the venue.`;
   }
-  if (listing.listing_max_capacity != null) {
-    return `A listing shows ${fmt(listing.listing_max_capacity)} guests. Not verified by Party Venue Finder.`;
-  }
   return "";
 }
 
