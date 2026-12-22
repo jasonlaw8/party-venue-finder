@@ -1,4 +1,4 @@
-import { isLogoImage } from "./clean.mjs";
+import { isLogoImage, publicSpaces } from "./clean.mjs";
 import { categoryLabel, esc, fmt, METROS, metroSlug, SITE } from "./format.mjs";
 import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
 import { dollarAmounts, summarizePrices } from "./prices.mjs";
@@ -32,6 +32,19 @@ export function listingSummaryIsVenueSafe(summary) {
   return Boolean(summary) && !LISTING_CAPACITY_COPY.test(summary);
 }
 
+const TEMPLATED_SUMMARY_SENTENCE =
+  /^(?:venue'?s website publishes event capacity up to [\d,]+ guests|published pricing or minimum info available|hosts private events for up to [\d,]+ guests|event capacity listed around [\d,]+ guests|a published listing shows(?: max)? capacity [\d,]+|dedicated private events and group booking options|(?:event space|hotel\/event space|restaurant|bar(?: and lounge)?|brewery\/taproom|winery|cafe|bowling\/arcade venue|escape room venue) in [A-Za-z .'-]+, [A-Z]{2})$/i;
+
+export function distinctListingSummary(summary) {
+  if (!listingSummaryIsVenueSafe(summary)) return "";
+  const kept = String(summary)
+    .split(/(?<=\.)\s+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean)
+    .filter((sentence) => !TEMPLATED_SUMMARY_SENTENCE.test(sentence.replace(/\.$/, "")));
+  return kept.join(" ").trim();
+}
+
 export function spaceCapacity(space) {
   const nums = [space.max_capacity, space.seated_capacity, space.standing_capacity].filter(
     (n) => n != null && n !== "",
@@ -40,7 +53,7 @@ export function spaceCapacity(space) {
 }
 
 export function namedSpaces(spaces = []) {
-  return spaces.filter(
+  return publicSpaces(spaces).filter(
     (space) =>
       space.name_published &&
       space.name &&
@@ -53,7 +66,7 @@ export function supportedPartyFit(listing, spaces = []) {
   const caps = [];
   const venueCap = publishedCapacity(listing);
   if (venueCap != null) caps.push(venueCap);
-  for (const space of spaces) {
+  for (const space of publicSpaces(spaces)) {
     const cap = spaceCapacity(space);
     if (cap != null) caps.push(cap);
   }
@@ -82,11 +95,12 @@ export function venueOverview(listing, spaces = []) {
       const cap = spaceCapacity(space);
       return cap != null ? `${space.name} (up to ${fmt(cap)} guests)` : space.name;
     });
-    const extra =
-      rooms.length > 4
-        ? ` and ${fmt(rooms.length - 4)} more named ${rooms.length - 4 === 1 ? "room" : "rooms"}`
-        : "";
-    sentences.push(`Named rooms include ${joinList(shown)}${extra}.`);
+    const extraCount = rooms.length - shown.length;
+    const roomText =
+      extraCount > 0
+        ? `${shown.join(", ")}, and ${fmt(extraCount)} more named ${extraCount === 1 ? "room" : "rooms"}`
+        : joinList(shown);
+    sentences.push(`Named rooms include ${roomText}.`);
   }
   const cap = publishedCapacity(listing);
   if (cap != null) sentences.push(`The venue publishes capacity up to ${fmt(cap)} guests.`);
@@ -98,16 +112,53 @@ export function venueOverview(listing, spaces = []) {
     sentences.push(`Published pricing includes ${prices.slice(0, 2).join("; ")}.`);
   }
   if (listing.occasion_tags.length) {
-    const labels = listing.occasion_tags.slice(0, 6).map((tag) => tag.replaceAll("_", " "));
-    sentences.push(`The venue names ${joinList(labels)}.`);
+    const labels = listing.occasion_tags.slice(0, 6).map(occasionPhrase);
+    sentences.push(`The venue lists ${joinList(labels)} among its events.`);
   }
   const fit = supportedPartyFit(listing, spaces);
   if (fit) sentences.push(fit);
   return sentences.join(" ");
 }
 
+const OCCASION_PHRASES = {
+  birthday: "birthdays",
+  kids_party: "kids' parties",
+  corporate_event: "corporate events",
+  team_outing: "team outings",
+  holiday_party: "holiday parties",
+  rehearsal_dinner: "rehearsal dinners",
+  baby_shower: "baby showers",
+  bridal_shower: "bridal showers",
+  graduation: "graduations",
+  anniversary: "anniversaries",
+  happy_hour: "happy hours",
+  celebration_of_life: "celebrations of life",
+  wedding_reception: "wedding receptions",
+  bachelor_bachelorette: "bachelor and bachelorette parties",
+  retirement: "retirements",
+  fundraiser: "fundraisers",
+  reunion: "reunions",
+  engagement_party: "engagement parties",
+  meeting_workshop: "meetings and workshops",
+  tasting_event: "tasting events",
+};
+
+function occasionPhrase(tag) {
+  return OCCASION_PHRASES[tag] || String(tag || "").replaceAll("_", " ");
+}
+
+export function venuePlace(listing) {
+  const city = listing.city;
+  const hood = String(listing.neighborhood || "").trim();
+  if (!hood) return city;
+  const name = String(listing.name || "").toLowerCase();
+  if (name.includes(hood.toLowerCase())) return city;
+  if (hood.toLowerCase() === String(city || "").toLowerCase()) return city;
+  return `${hood}, ${city}`;
+}
+
 function venueTitleLead(listing, spaces = []) {
-  const place = listing.neighborhood || listing.city;
+  const place = venuePlace(listing);
   const cap = publishedCapacity(listing);
   const rooms = namedSpaces(spaces);
   const parts = [`${listing.name} in ${place}`];
@@ -206,7 +257,10 @@ function disambiguateTitles(listings, titles, spacesById) {
   const rewrite = (id, extra) => {
     const listing = byId.get(id);
     const lead = venueTitleLead(listing, spacesById.get(id) || []);
-    titles.set(id, brandTitle(extra ? `${listing.name}, ${extra}` : lead));
+    titles.set(
+      id,
+      brandTitle(extra ? `${listing.name} in ${listing.city}, ${extra}` : lead),
+    );
   };
   for (const ids of collideGroups(titles)) {
     for (const id of ids) {

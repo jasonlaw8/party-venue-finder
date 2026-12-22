@@ -283,6 +283,135 @@ export function isJunkRoomName(name) {
   return JUNK_ROOM_NAME.test(String(name || "").trim());
 }
 
+export function normalizeRoomName(name) {
+  return String(name || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+// Exact navigation, capacity-chart, rate, and inquiry labels scraped as room names.
+// Plausible rooms such as "Meeting Room 1", "Gallery Room", "Total Buyout",
+// "Private Event Space", "The Gallery", and "Meeting Spaces" stay off this list.
+const FILTERED_ROOM_NAMES = new Set(
+  [
+    "additional event spaces",
+    "virtual tour",
+    "gallery",
+    "view capacities",
+    "features",
+    "floor plan",
+    "request for proposal",
+    "total rooms",
+    "total meeting rooms",
+    "rate",
+    "amenities",
+    "our history",
+    "our event spaces",
+    "our spaces",
+    "capacity & format",
+    "contact info",
+    "book your stay",
+    "event space faqs",
+    "recommendations",
+    "special features",
+    "capacities",
+    "hourly rate",
+    "rates",
+    "weekday rate",
+    "weekend rate",
+    "weekend rates",
+    "room rental rates",
+    "get directions",
+    "directions",
+    "opening hours",
+    "dining hours",
+    "contact us today!",
+    "more information",
+    "additional information",
+    "additional services",
+    "other locations",
+    "flexible booking",
+    "how booking works",
+    "start tour",
+    "take a virtual tour",
+    "venue 360 tour",
+    "a tour",
+    "explore the spaces",
+    "see the spaces",
+    "check out our event spaces",
+    "explore our spaces",
+    "our spaces & versatility",
+    "rooms & capacity",
+    "spaces & capacities",
+    "guest capacity",
+    "venue capacity",
+    "seating capacity",
+    "capacity chart",
+    "capacity charts",
+    "room capacity",
+    "maximum room capacity",
+    "seating capacities",
+    "banquet rooms & capacities",
+    "location, size, & capacity",
+    "room information",
+    "room rental information",
+    "venue information",
+    "about the space",
+    "information about the space",
+    "party inquiry form",
+    "private dining inquiry form",
+    "submit your inquiry",
+    "start your inquiry",
+    "rental inquiry",
+    "custom inquiry",
+    "book an event",
+    "book / inquire event",
+    "book an event with us",
+    "request space",
+    "featured packages",
+    "set menus",
+    "party menus",
+    "corporate events faq",
+    "spaces",
+    "dynamic event spaces",
+    "versatile event spaces",
+    "our events spaces",
+    "our private event spaces",
+    "our flexible spaces",
+    "event spaces at a glance",
+    "features & amenities",
+    "venue features",
+    "additional features",
+    "key features",
+    "room features",
+    "amenities offered",
+    "grounds & amenities",
+    "space & amenities",
+    "take a virtual tour of our event spaces",
+    "watch a video showcasing our event spaces",
+    "photos floor plan",
+    "full gallery details",
+    "additional helpful info",
+    "group bookings",
+    "collaborate",
+    "featured on",
+    "as featured in",
+    "celebrate with us",
+    "about you",
+    "about your event",
+    "what is the maximum capacity?",
+  ].map(normalizeRoomName),
+);
+
+export function isFilteredRoomName(name) {
+  return FILTERED_ROOM_NAMES.has(normalizeRoomName(name));
+}
+
+export function publicSpaces(spaces = []) {
+  return spaces.filter((space) => !isFilteredRoomName(space.name));
+}
+
 export function cleanSpaceRow(row) {
   if (DROP_SPACE_IDS.has(row.space_id)) return null;
   const next = { ...row };

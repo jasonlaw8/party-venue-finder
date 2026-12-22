@@ -2,12 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('dca-0247', 'https://images.getbento.com/accounts/4a403041414e2d401888cf8725bfdf28/media/images/21378cordelia-fishbar-wordmark-gold.png?w=786&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5', 'https://www.1789restaurant.com/private-rooms/', 'events_page', date '2026-12-21'),
-  ('dca-0248', 'https://cafe.hardrock.com/washington-dc/files/5513/HRC_Washington_DC_Exterior_Night_3688.jpeg', 'https://cafe.hardrock.com/washington-dc/', 'og_image', date '2026-12-21'),
-  ('dca-0249', 'https://www.hotellombardy.com/images/hotel-lombardy-washington-dc.jpg', 'https://www.hotellombardy.com/', 'og_image', date '2026-12-21'),
-  ('dca-0249', 'https://www.hotellombardy.com/resourcefiles/mainimages/meetings-events-area-of-hotel-lombardy-washington-top.jpg?version=12212026000132', 'https://www.hotellombardy.com/meetings-events', 'events_page', date '2026-12-21'),
-  ('dca-0250', 'https://m.ahstatic.com/is/image/accorhotels/aja_p_5267-01:4by3?$1024_768$', 'https://all.accor.com/hotel/3293/index.en.shtml#origin=sofitel', 'og_image', date '2026-12-21'),
-  ('dca-0250', 'https://m.ahstatic.com/is/image/accorhotels/Widgetibis:16by9?fmt=jpg&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.3&wid=335&hei=188&qlt=80', 'https://all.accor.com/a/en/loyalty-program/activities-and-events.html', 'events_page', date '2026-12-21'),
   ('dca-0250', 'https://m.ahstatic.com/is/image/accorhotels/WidgetVoyager:16by9?fmt=jpg&op_usm=1.75,0.3,2,0&resMode=sharp2&iccEmbed=true&icc=sRGB&dpr=on,1.3&wid=335&hei=188&qlt=80', 'https://all.accor.com/a/en/loyalty-program/activities-and-events.html', 'events_page', date '2026-12-21'),
   ('dca-0251', 'https://images.squarespace-cdn.com/content/v1/584fb0d0893fc05a8351d035/1595294479461-H8GECREHB1AAL2FBSJY8/JRD07447.jpg', 'https://www.theobservatoryatamericassquare.com/', 'events_page', date '2026-12-21'),
   ('dca-0251', 'https://images.squarespace-cdn.com/content/v1/584fb0d0893fc05a8351d035/1595294595014-SBTMKQBV5WPGLL42Q8UU/ObservatoryAtAmericasSquare+-+10.jpg', 'https://www.theobservatoryatamericassquare.com/', 'events_page', date '2026-12-21'),
@@ -2210,7 +2204,14 @@ insert into pvf.listing_images (
   ('las-0057', 'https://www.player1vegas.com/wp-content/uploads/2021/11/137010035_3523926624393276_5751791470722391463_n.jpg', 'https://www.player1vegas.com/gallery/', 'events_page', date '2026-12-21'),
   ('las-0057', 'https://www.player1vegas.com/wp-content/uploads/2021/11/185118180_10222271872400606_5790911138369523012_n.jpg', 'https://www.player1vegas.com/gallery/', 'events_page', date '2026-12-21'),
   ('las-0057', 'https://www.player1vegas.com/wp-content/uploads/elementor/thumbs/EHxRTalWkAYRSuU-pi6oscixca38ws27wovldys24l3xyl3vpgpqcjsp3k.jpg', 'https://www.player1vegas.com/gallery/', 'events_page', date '2026-12-21'),
-  ('las-0058', 'https://images.squarespace-cdn.com/content/v1/5e7d0369033e750216a50f1e/ac1d3792-e94a-484b-828e-68b91ddc5dce/Discopussy---Deep-End---1920x1080.jpg', 'https://www.discopussydtlv.com/private-events', 'events_page', date '2026-12-21')
+  ('las-0058', 'https://images.squarespace-cdn.com/content/v1/5e7d0369033e750216a50f1e/ac1d3792-e94a-484b-828e-68b91ddc5dce/Discopussy---Deep-End---1920x1080.jpg', 'https://www.discopussydtlv.com/private-events', 'events_page', date '2026-12-21'),
+  ('las-0058', 'https://images.squarespace-cdn.com/content/v1/5e7d0369033e750216a50f1e/e8132949-acba-49c0-803e-4a58f2affaf8/shibasan-brightlightda-48.jpg', 'https://www.discopussydtlv.com/private-events', 'events_page', date '2026-12-21'),
+  ('las-0058', 'https://static1.squarespace.com/static/5e7d0369033e750216a50f1e/t/6619a29c5739a512dc4ec035/1712956060826/0b7d8233-7cb9-41cf-b0f7-6283f3298f4f.gif?format=1500w', 'https://www.discopussydtlv.com/', 'og_image', date '2026-12-21'),
+  ('las-0059', 'https://www.fiveguysvegas.com/_next/image?url=%2Fimages%2Fshowcase%2FDSC06025.jpg&w=3840&q=75&dpl=dpl_CkLpSxtXMCTDETyyiH2gscKYtizw', 'https://www.fiveguysvegas.com/events', 'events_page', date '2026-12-21'),
+  ('las-0059', 'https://www.fiveguysvegas.com/_next/image?url=%2Fimages%2Fshowcase%2FDSC8486.jpg&w=3840&q=75&dpl=dpl_CkLpSxtXMCTDETyyiH2gscKYtizw', 'https://www.fiveguysvegas.com/events', 'events_page', date '2026-12-21'),
+  ('las-0059', 'https://www.fiveguysvegas.com/images/showcase/DSC05919-HDR-2-retouched.jpg', 'https://www.fiveguysvegas.com/', 'og_image', date '2026-12-21'),
+  ('las-0060', 'https://www.sbe.com/wp-content/uploads/2022/11/DSC_0727-2-1.jpg', 'https://www.sbe.com/events-catering/private-events/', 'events_page', date '2026-12-21'),
+  ('las-0060', 'https://www.sbe.com/wp-content/uploads/2022/11/DSC_4840.jpg', 'https://www.sbe.com/events-catering/private-events/', 'events_page', date '2026-12-21')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

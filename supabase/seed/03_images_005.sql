@@ -2,14 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/20701/mdrhotel_09.1920x1099.jpg?2nx6ce', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
-  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/20775/marinadelrey_23.1500x1600.jpg?2fy35m', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
-  ('lax-1090', 'https://www.marinadelreyhotel.com/site/assets/files/21249/marinadelreyhotel_38.1500x1600.jpg?2fwe4o', 'https://www.marinadelreyhotel.com/business-meeting-venues/', 'events_page', date '2026-12-06'),
-  ('lax-1092', 'https://www.burgerlounge.com/assets/img/base/facebook-profile.png', 'https://www.burgerlounge.com/locations/marina-del-rey', 'og_image', date '2026-12-06'),
-  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/backgrounds/fundraiser-header-desktop.jpg', 'https://www.burgerlounge.com/fundraisers/', 'events_page', date '2026-12-06'),
-  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/backgrounds/fundraiser-header-mobile.jpg', 'https://www.burgerlounge.com/fundraisers/', 'events_page', date '2026-12-06'),
-  ('lax-1092', 'https://www.burgerlounge.com/perch/resources/headers/catering-menu-mobile.webp', 'https://www.burgerlounge.com/menus/catering-menu', 'events_page', date '2026-12-06'),
-  ('lax-1093', 'https://static.spotapps.co/spots/51/776b1f5b8240a8a333965cd4f25487/full', 'https://www.cabocantina.com/party/', 'events_page', date '2026-12-06'),
   ('lax-1093', 'https://static.spotapps.co/spots/66/73c970b27a46a19c11fa8de3995895/full', 'https://www.cabocantina.com/party/', 'events_page', date '2026-12-06'),
   ('lax-1093', 'https://static.spotapps.co/spots/d1/c9f951eec8429ba2a3724130cb1dd4/full', 'https://www.cabocantina.com/party/', 'events_page', date '2026-12-06'),
   ('lax-1094', 'https://killershrimp.com/_next/image?url=%2Fimages%2Fhero_overkill-room-marina-del-rey_private-event-venue.webp&w=3840&q=75&dpl=dpl_AExGjQrXSEPwac7gougPgNQrzuVS', 'https://killershrimp.com/overkill-room', 'events_page', date '2026-12-06'),
@@ -2249,7 +2241,16 @@ insert into pvf.listing_images (
   ('msp-0205', 'https://images.squarespace-cdn.com/content/v1/5942bf0146c3c45a02434d3e/1569425154031-0M1355511M3TX1DMFEZQ/Fall.jpeg', 'https://evolveworkplace.com/conferencerooms', 'events_page', date '2026-12-21'),
   ('msp-0205', 'https://images.squarespace-cdn.com/content/v1/5942bf0146c3c45a02434d3e/1783366451307-ARTONZUUJHVNIN0BLA2G/events-conference.jpeg', 'https://evolveworkplace.com/blog/5-tips-better-events', 'events_page', date '2026-12-21'),
   ('msp-0206', 'https://www.southviewcc.com/Images/Library/pmslide5.jpg', 'https://www.southviewcc.com/weddings-events', 'events_page', date '2026-12-21'),
-  ('msp-0206', 'https://www.southviewcc.com/Images/Library/weddings-banner4.jpg', 'https://www.southviewcc.com/weddings-events', 'events_page', date '2026-12-21')
+  ('msp-0206', 'https://www.southviewcc.com/Images/Library/weddings-banner4.jpg', 'https://www.southviewcc.com/weddings-events', 'events_page', date '2026-12-21'),
+  ('msp-0207', 'https://sonesta.bynder.com/asset/b919c56c-33c4-46d9-8069-d74a4acb6dd9/thumbnail/webimage-Sonesta-International-Hotels-OG-Image', 'https://www.sonesta.com/locations/us/minnesota/eden-prairie', 'og_image', date '2026-12-21'),
+  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:640/output=quality:input/wLdGdo9TACQrkyYOq6dw', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
+  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:725/output=quality:input/AvZ1ggpPRyijnExvaDGl', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
+  ('msp-0208', 'https://fs-websites.cdn.spoton.com/resize=w:725/output=quality:input/IjNJOgByQhyBlJKJ1i3c', 'https://www.lookoutbarandgrill.com/banquets-onsite/', 'events_page', date '2026-12-21'),
+  ('msp-0209', 'https://asimn.org/wp-content/uploads/2021/05/ASI-turnblad-mansion.jpeg', 'https://asimn.org/', 'og_image', date '2026-12-21'),
+  ('msp-0209', 'https://asimn.org/wp-content/uploads/2024/04/virtual-makers-morning-2-1-scaled.jpg', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
+  ('msp-0209', 'https://asimn.org/wp-content/uploads/2026/04/95dc580680cdd8578951011c081121c4-SWii3K.avif', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
+  ('msp-0209', 'https://asimn.org/wp-content/uploads/2026/09/f225dbbee9617513f06a007182b7d9c9-SLgL2A.avif', 'https://asimn.org/experience/events-calendar/', 'events_page', date '2026-12-21'),
+  ('msp-0210', 'https://machineshopmpls.com/wp-content/uploads/2021/03/MachineShop-front.jpg', 'https://machineshopmpls.com/', 'og_image', date '2026-12-21')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

@@ -34,6 +34,7 @@ import {
   selectCapacityHubs,
   selectCategoryHubs,
 } from "./lib/seo.mjs";
+import { publicSpaces } from "./lib/clean.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -100,7 +101,7 @@ for (const entry of fs.readdirSync(venueRoot, { withFileTypes: true })) {
 const spaces = groupBy(seed.spaces, "listing_id");
 const images = groupBy(seed.images, "listing_id");
 const sources = groupBy(seed.sources, "listing_id");
-const spaceCounts = new Map([...spaces].map(([id, rows]) => [id, rows.length]));
+const spaceCounts = new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length]));
 const imageCounts = new Map([...images].map(([id, rows]) => [id, rows.length]));
 const venueContext = prepareVenueContext(
   seed.listings,
