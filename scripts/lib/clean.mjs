@@ -577,6 +577,66 @@ export function isNonVenueCapacityEvidence(text, name = "") {
   return isMbpsCapacityEvidence(`${name || ""} ${text || ""}`) || isCateringCapacityEvidence(text, name);
 }
 
+const YEAR_CAPACITY_MIN = 1900;
+const YEAR_CAPACITY_MAX = 2035;
+const KEEP_YEAR_CAPACITY_IDS = new Set(["dfw-0180", "sp-dfw-00332"]);
+
+const MACHINE_MADE_CAPACITY =
+  /^(?:(?:seated|standing(?:\/reception)?)\s+up to\s+[\d,]+(?:\s*;\s*)?)+$/i;
+
+const REAL_CAPACITY_WORDING =
+  /\b(?:maximum capacity|max(?:imum)? occupancy|capacity|accommodat(?:e|es|ed|ing)|holds?|fits?|guests?|people|persons?|reception|banquet|attendees?)\b/i;
+
+const FALSE_CAPACITY_EVIDENCE =
+  /\b(?:per\s+(?:golf\s+)?bay|per\s+(?:bowling\s+)?lane|per\s+table|people per (?:golf )?bay|per[- ]room[- ]night|room[- ]nights?|bedroom occupancy|hotel occupancy|sleeps\s+\d+|\d+\s+or more|\d+\+|larger than \d+|minimum[- ]group|minimum group(?: size)?|reservation limit|membership size)\b/i;
+
+const TRUE_SMALL_ROOM =
+  /\b(?:private dining(?: room)?|accommodat(?:e|es|ed|ing)|up to \d+\s+guests)\b/i;
+
+export function isYearLikeCapacity(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n >= YEAR_CAPACITY_MIN && n <= YEAR_CAPACITY_MAX;
+}
+
+export function isMachineMadeCapacityEvidence(text) {
+  return MACHINE_MADE_CAPACITY.test(String(text || "").replace(/\s+/g, " ").trim());
+}
+
+function capacityNumberTokens(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return [];
+  return [...new Set([String(n), n.toLocaleString("en-US")])];
+}
+
+export function hasRealCapacityWording(text, value) {
+  const blob = String(text || "").replace(/\s+/g, " ").trim();
+  if (!blob) return false;
+  if (isMachineMadeCapacityEvidence(blob)) return false;
+  if (!REAL_CAPACITY_WORDING.test(blob)) return false;
+  if (value == null || value === "") return true;
+  return capacityNumberTokens(value).some((token) => blob.includes(token));
+}
+
+export function isFalseCapacityEvidence(text, name = "") {
+  const blob = `${name || ""} ${text || ""}`.replace(/\s+/g, " ").trim();
+  if (!blob) return false;
+  if (TRUE_SMALL_ROOM.test(blob) && /accommodat(?:e|es|ed|ing).{0,40}up to \d+\s+guests/i.test(blob))
+    return false;
+  return FALSE_CAPACITY_EVIDENCE.test(blob);
+}
+
+export function isUnprovenYearCapacity(value, evidence, id = "") {
+  if (!isYearLikeCapacity(value)) return false;
+  if (KEEP_YEAR_CAPACITY_IDS.has(id)) return false;
+  if (isMachineMadeCapacityEvidence(evidence)) return true;
+  return !hasRealCapacityWording(evidence, value);
+}
+
+export function shouldClearCapacityEvidence(text, name = "", values = [], id = "") {
+  if (isNonVenueCapacityEvidence(text, name) || isFalseCapacityEvidence(text, name)) return true;
+  return values.some((value) => isUnprovenYearCapacity(value, text, id));
+}
+
 export function publicSpaces(spaces = []) {
   return spaces.filter(
     (space) =>
@@ -595,6 +655,18 @@ export function cleanSpaceRow(row) {
   if (next.source_type === "venue_site" && !String(next.source_url || "").trim()) return null;
   if (COMPETITOR_ROOM.test(next.name || "")) return null;
   if (isNonVenueCapacityEvidence(next.capacity_evidence, next.name)) return null;
+  const spaceCaps = [next.max_capacity, next.seated_capacity, next.standing_capacity].filter(
+    (value) => String(value || "").trim(),
+  );
+  if (
+    shouldClearCapacityEvidence(next.capacity_evidence, next.name, spaceCaps, next.space_id) &&
+    next.space_id !== "sp-dfw-00332"
+  ) {
+    next.seated_capacity = "";
+    next.standing_capacity = "";
+    next.max_capacity = "";
+    next.capacity_evidence = "";
+  }
   if (isJunkRoomName(next.name)) {
     next.name = "(name not published)";
     next.name_published = "false";

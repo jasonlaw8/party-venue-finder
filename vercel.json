@@ -23,7 +23,13 @@
     { "source": "/private-rooms-20-40/redmond", "destination": "/cities/redmond", "permanent": true },
     { "source": "/private-rooms-20-40/sacramento", "destination": "/cities/sacramento", "permanent": true },
     { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true },
-    { "source": "/private-rooms-10-20/los-angeles", "destination": "/cities/los-angeles", "permanent": true }
+    { "source": "/private-rooms-10-20/los-angeles", "destination": "/cities/los-angeles", "permanent": true },
+    { "source": "/private-rooms-10-20/austin", "destination": "/cities/austin", "permanent": true },
+    { "source": "/private-rooms-10-20/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
+    { "source": "/private-rooms-10-20/oakland", "destination": "/cities/oakland", "permanent": true },
+    { "source": "/private-rooms-10-20/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
+    { "source": "/private-rooms-10-20/washington", "destination": "/cities/washington", "permanent": true },
+    { "source": "/private-rooms-20-40/las-vegas", "destination": "/cities/las-vegas", "permanent": true }
   ],
   "rewrites": [
     {

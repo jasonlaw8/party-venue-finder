@@ -8,6 +8,7 @@ import {
   cleanVenueRow,
   isNonVenueCapacityEvidence,
   isPriceOrParkingLine,
+  isUnprovenYearCapacity,
   publicSpaces,
 } from "./clean.mjs";
 import { parseCsv } from "./csv.mjs";
@@ -224,6 +225,28 @@ export function loadSeed(dir) {
     for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
       const value = listing[field];
       if (value != null && junkCaps.has(value) && !keptCaps.has(value)) {
+        listing[field] = null;
+        cleared = true;
+      }
+    }
+    if (
+      cleared &&
+      listing.max_capacity_any == null &&
+      listing.max_seated_capacity == null &&
+      listing.max_standing_capacity == null
+    )
+      listing.capacity_confidence = "low";
+  }
+  for (const listing of listings) {
+    if (listing.id === "dfw-0180") continue;
+    const rows = spacesByListing.get(listing.id) || [];
+    const evidence = rows.map((space) => space.capacity_evidence).filter(Boolean);
+    let cleared = false;
+    for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+      const value = listing[field];
+      if (value == null) continue;
+      const proof = evidence.join(" ") || listing.summary || "";
+      if (isUnprovenYearCapacity(value, proof, listing.id)) {
         listing[field] = null;
         cleared = true;
       }

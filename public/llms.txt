@@ -1146,36 +1146,30 @@ A guide is published only when at least six venues match. Private dining pages a
 These pages exist only when at least six venues match.
 
 - [Private rooms for 20–40 guests in Atlanta](https://partyvenuefinder.com/private-rooms-20-40/atlanta) — 6 venues
-- [Private rooms for 10–20 guests in Austin](https://partyvenuefinder.com/private-rooms-10-20/austin) — 6 venues
-- [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 8 venues
+- [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 7 venues
 - [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 9 venues
 - [Private rooms for 20–40 guests in Boston](https://partyvenuefinder.com/private-rooms-20-40/boston) — 6 venues
-- [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 9 venues
+- [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 7 venues
 - [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 10 venues
-- [Private rooms for 10–20 guests in Washington](https://partyvenuefinder.com/private-rooms-10-20/washington) — 7 venues
 - [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 11 venues
-- [Private rooms for 10–20 guests in Houston](https://partyvenuefinder.com/private-rooms-10-20/houston) — 8 venues
-- [Private rooms for 20–40 guests in Houston](https://partyvenuefinder.com/private-rooms-20-40/houston) — 7 venues
-- [Private rooms for 10–20 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-10-20/las-vegas) — 7 venues
-- [Private rooms for 20–40 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-20-40/las-vegas) — 8 venues
+- [Private rooms for 10–20 guests in Houston](https://partyvenuefinder.com/private-rooms-10-20/houston) — 6 venues
+- [Private rooms for 20–40 guests in Houston](https://partyvenuefinder.com/private-rooms-20-40/houston) — 6 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 16 venues
 - [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 11 venues
-- [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 11 venues
-- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 13 venues
-- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 12 venues
+- [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 8 venues
+- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 12 venues
+- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 9 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
-- [Private rooms for 10–20 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-10-20/philadelphia) — 7 venues
-- [Private rooms for 20–40 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-20-40/philadelphia) — 8 venues
+- [Private rooms for 20–40 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-20-40/philadelphia) — 6 venues
 - [Private rooms for 20–40 guests in Scottsdale](https://partyvenuefinder.com/private-rooms-20-40/scottsdale) — 6 venues
-- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 18 venues
-- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 15 venues
-- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 29 venues
-- [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 48 venues
+- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 9 venues
+- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 14 venues
+- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 19 venues
+- [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 47 venues
 - [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
-- [Private rooms for 10–20 guests in Oakland](https://partyvenuefinder.com/private-rooms-10-20/oakland) — 6 venues
-- [Private rooms for 20–40 guests in Oakland](https://partyvenuefinder.com/private-rooms-20-40/oakland) — 7 venues
-- [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 11 venues
-- [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 21 venues
+- [Private rooms for 20–40 guests in Oakland](https://partyvenuefinder.com/private-rooms-20-40/oakland) — 6 venues
+- [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 8 venues
+- [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 19 venues
 - [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues
 - [Restaurant private rooms in Atlanta](https://partyvenuefinder.com/restaurant-private-rooms/atlanta) — 43 venues
 - [Bars in Atlanta](https://partyvenuefinder.com/bars/atlanta) — 16 venues

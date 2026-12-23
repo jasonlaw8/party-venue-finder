@@ -139,7 +139,10 @@ export function pageTitle(listing) {
 }
 
 export function metaDescription(listing) {
-  const place = [listing.neighborhood, listing.city, listing.region_code]
+  const hood = String(listing.neighborhood || "").trim();
+  const city = String(listing.city || "").trim();
+  const distinctHood = hood && hood.toLowerCase() !== city.toLowerCase() ? hood : "";
+  const place = [distinctHood, listing.city, listing.region_code]
     .filter(Boolean)
     .join(", ");
   const text = `${listing.name} in ${place}. Reference listing. Details are as published by the venue, checked ${listing.date_checked}. Party Venue Finder has not verified availability or prices.`;
@@ -170,10 +173,12 @@ export function jsonLd(listing, images, extras = {}) {
     .filter((n) => n != null)
     .map(Number);
   if (cap.length) data.maximumAttendeeCapacity = Math.max(...cap);
-  if (listing.neighborhood) {
+  const hood = String(listing.neighborhood || "").trim();
+  const city = String(listing.city || "").trim();
+  if (hood && hood.toLowerCase() !== city.toLowerCase()) {
     data.containedInPlace = {
       "@type": "Place",
-      name: listing.neighborhood,
+      name: hood,
       containedInPlace: { "@type": "City", name: listing.city },
     };
   } else if (listing.city) {
