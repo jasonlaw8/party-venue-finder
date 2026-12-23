@@ -60,6 +60,10 @@ import {
   selectCategoryHubs,
   TITLE_SUFFIX,
   brandTitle,
+  endsWithAbbreviation,
+  fitCompleteDescription,
+  shortenListFromItems,
+  splitSentences,
 } from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
@@ -1543,6 +1547,40 @@ check(
     isFalseCapacityEvidence("groups larger than 25 people") &&
     isFalseCapacityEvidence("reservation limit 8") &&
     !isFalseCapacityEvidence("Our Private Dining Room accommodates up to 10 guests") &&
+    !isFalseCapacityEvidence(
+      ") for groups of up to 40 with both rooms combined. A full catering menu is available for groups of 15 or more upon request.",
+      "",
+      [40],
+    ) &&
+    !isFalseCapacityEvidence(
+      "buy outs for parties of 35 or more up to full lounge buy outs for parties over 50 and up to 250.",
+      "Full Buy Outs",
+      [250],
+    ) &&
+    !isFalseCapacityEvidence(
+      "set menus for parties of 20 or more and buyouts are available up to 200 guests",
+      "",
+      [200],
+    ) &&
+    isFalseCapacityEvidence(
+      "For parties larger than 6 guests, you can book a private party in The Greenhouse.",
+      "",
+      [6],
+    ) &&
+    isFalseCapacityEvidence("Party packages accommodate 6 bowlers per lane.", "", [6]) &&
+    isFalseCapacityEvidence(
+      "Outside food is welcome for groups of up to 8. Groups of 9 or more bringing outside food need to book a private space in advance.",
+      "",
+      [8],
+    ) &&
+    ["sp-pdx-00130", "sp-sea-00589", "sp-sfo-01322"].every((id) => {
+      const space = seed.spaces.find((row) => row.id === id);
+      return space && [space.max_capacity, space.seated_capacity, space.standing_capacity].some((n) => n != null);
+    }) &&
+    ["sp-lax-00805", "sp-sfo-02106", "sp-sea-00702"].every((id) => {
+      const space = seed.spaces.find((row) => row.id === id);
+      return !space || [space.max_capacity, space.seated_capacity, space.standing_capacity].every((n) => n == null);
+    }) &&
     seed.listings.find((row) => row.id === "chi-0058")?.max_capacity_any === 225 &&
     seed.listings.find((row) => row.id === "atl-0083")?.max_capacity_any == null,
 );
@@ -1618,9 +1656,44 @@ if (repeated.length) console.error(repeated.slice(0, 8).join("\n"));
 check("noindex venue pages stay linked from a crawlable page", orphans.length === 0);
 if (orphans.length) console.error(orphans.slice(0, 8).join("\n"));
 check(
-  "metro pages list indexable venues and keep New York, NY",
-  fs.readFileSync(path.join(root, "public/metros/los-angeles/index.html"), "utf8").includes("indexable listings") &&
+  "metro pages list venues with event details and keep New York, NY",
+  fs.readFileSync(path.join(root, "public/metros/los-angeles/index.html"), "utf8").includes("venues with event details in Los Angeles") &&
+    fs.readFileSync(path.join(root, "public/metros/los-angeles/index.html"), "utf8").includes("These venues have fewer published details. Browse them by city.") &&
     fs.readFileSync(path.join(root, "public/venues/nyc-0017/index.html"), "utf8").includes("New York, NY"),
+);
+const seoWording = [];
+for (const file of builtHtml) {
+  const html = fs.readFileSync(file, "utf8");
+  const visible = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+  if (/\b(?:indexable|noindex)\b/i.test(visible)) seoWording.push(path.relative(root, file));
+}
+check("visible public text never says indexable or noindex", seoWording.length === 0);
+if (seoWording.length) console.error(seoWording.slice(0, 8).join("\n"));
+check(
+  "list shortening keeps room names that contain and",
+  shortenListFromItems(
+    "Named rooms include ",
+    ["Food and Wine Room", "Patio", "Garden"],
+    "",
+    48,
+  ) === "Named rooms include Food and Wine Room." &&
+    !shortenListFromItems("Named rooms include ", ["Food and Wine Room", "Patio"], "", 80).includes("Named rooms include Food, Wine"),
+);
+check(
+  "sentence splitting keeps abbreviations and venue names intact",
+  splitSentences("Mr. Purple is a bar in St. Louis. Named rooms include the Main St. patio.").join(" | ") ===
+    "Mr. Purple is a bar in St. Louis. | Named rooms include the Main St. patio." &&
+    !endsWithAbbreviation("Mr. Purple is a bar in St. Louis.") &&
+    endsWithAbbreviation("Meet us on Main St.") &&
+    fitCompleteDescription("Mr. Purple is a bar in St. Louis. Named rooms include Food and Wine Room.").startsWith(
+      "Mr. Purple",
+    ) &&
+    !endsWithAbbreviation(
+      fitCompleteDescription("The venue is on Main St. in Portland. Availability is not confirmed."),
+    ),
 );
 
 if (failed.length) {

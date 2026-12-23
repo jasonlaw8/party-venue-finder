@@ -3,12 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-tpa-00356', 'tpa-0228', 'Stirling Full Venue', true, null, null, null, null, 'medium', 'venue_site', 'https://stirlingwinedunedin.com/private-events/', date '2026-12-21'),
-  ('sp-tpa-00357', 'tpa-0228', 'The Haver Room', true, null, null, null, null, 'medium', 'venue_site', 'https://stirlingwinedunedin.com/private-events/', date '2026-12-21'),
-  ('sp-tpa-00358', 'tpa-0228', 'The Upper Deck', true, null, null, null, null, 'medium', 'venue_site', 'https://stirlingwinedunedin.com/private-events/', date '2026-12-21'),
-  ('sp-tpa-00359', 'tpa-0230', 'The Kellogg Room', true, null, null, 65, 'Up to 65 guests', 'high', 'venue_site', 'https://www.tlr.restaurant/private-dining', date '2026-12-21'),
-  ('sp-tpa-00360', 'tpa-0230', 'Betty''s Quilt Room', true, null, null, 12, 'Up to 12 guests', 'high', 'venue_site', 'https://www.tlr.restaurant/private-dining', date '2026-12-21'),
-  ('sp-tpa-00361', 'tpa-0230', '(name not published)', false, null, null, 12, 'Up to 12 guests', 'high', 'venue_site', 'https://www.tlr.restaurant/private-dining', date '2026-12-21'),
   ('sp-tpa-00362', 'tpa-0230', 'The Biltmore Room', true, null, null, 16, 'Up to 16 guests', 'high', 'venue_site', 'https://www.tlr.restaurant/private-dining', date '2026-12-21'),
   ('sp-tpa-00363', 'tpa-0232', 'Dining Room', true, null, null, null, null, 'medium', 'venue_site', 'https://bobheilmans.com/special-events/', date '2026-12-21'),
   ('sp-tpa-00364', 'tpa-0235', 'Boutique Courtyard', true, null, null, null, null, 'medium', 'venue_site', 'https://earthscapesgardenroom.com/event-space/', date '2026-12-21'),

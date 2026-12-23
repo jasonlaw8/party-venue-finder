@@ -3,11 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-mco-00048', 'mco-0020', 'Darden Courtyard', true, null, null, null, null, 'medium', 'venue_site', 'https://orlandoshakes.org/upcoming/', date '2026-12-21'),
-  ('sp-mco-00049', 'mco-0020', 'Dr. Phillips Patron Room', true, null, null, null, null, 'medium', 'venue_site', 'https://orlandoshakes.org/upcoming/', date '2026-12-21'),
-  ('sp-mco-00050', 'mco-0020', 'Goldman Theater', true, null, null, null, null, 'medium', 'venue_site', 'https://orlandoshakes.org/upcoming/', date '2026-12-21'),
-  ('sp-mco-00051', 'mco-0020', 'Mandell Theater', true, null, null, null, null, 'medium', 'venue_site', 'https://orlandoshakes.org/upcoming/', date '2026-12-21'),
-  ('sp-mco-00052', 'mco-0021', 'Banquet Hall', true, null, null, null, null, 'medium', 'venue_site', 'https://www.hideoutorl.com/', date '2026-12-21'),
   ('sp-mco-00053', 'mco-0021', 'Hideout Suites', true, null, null, null, null, 'medium', 'venue_site', 'https://www.hideoutorl.com/', date '2026-12-21'),
   ('sp-mco-00054', 'mco-0023', 'Community Room', true, null, null, null, null, 'medium', 'venue_site', 'https://feedhopenow.org/get-involved/tours-and-events/', date '2026-12-21'),
   ('sp-mco-00055', 'mco-0023', 'Bank of America Board Room', true, null, null, null, null, 'medium', 'venue_site', 'https://feedhopenow.org/get-involved/tours-and-events/', date '2026-12-21'),
@@ -2182,7 +2177,7 @@ insert into pvf.listing_spaces (
   ('sp-pdx-00025', 'pdx-0051', 'The Cellar', true, null, null, 6, 'The Cellar: 6 people', 'high', 'venue_site', 'https://www.syndicatewines.com/private-events', date '2026-12-05'),
   ('sp-pdx-00026', 'pdx-0051', '(name not published)', false, null, null, 60, 'Many Groups have been 25-60 people. Some groups have added on our custom photo booth or trivia/bingo activities to fully enrich their event.', 'medium', 'venue_site', 'https://www.syndicatewines.com/private-events', date '2026-12-05'),
   ('sp-pdx-00027', 'pdx-0051', 'patio', true, null, null, 26, 'Capacity: 26', 'high', 'venue_site', 'https://www.syndicatewines.com/', date '2026-12-05'),
-  ('sp-pdx-00028', 'pdx-0052', '(name not published)', false, null, null, 75, 'With space for parties up to 75+, Árdíri’s seasoned event coordinator will work with you to make your meeting or event a success.', 'medium', 'venue_site', 'https://ardiriwine.com/private-events/', date '2026-12-05'),
+  ('sp-pdx-00028', 'pdx-0052', '(name not published)', false, null, null, null, null, 'medium', 'venue_site', 'https://ardiriwine.com/private-events/', date '2026-12-05'),
   ('sp-pdx-00029', 'pdx-0055', 'The Solarium', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00030', 'pdx-0055', 'The Pavilion', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00031', 'pdx-0055', 'The Veranda', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
@@ -2278,7 +2273,7 @@ insert into pvf.listing_spaces (
   ('sp-pdx-00126', 'pdx-0155', '(name not published)', false, null, null, 120, 'Colwood Golf Center is an ideal location to host your wedding or special event. The venue is situated in Northeast Portland and offers a unique event space that can accommodate up to 120 guests. The s', 'medium', 'venue_site', 'https://portlandparksgolf.com/colwood-wedding-special-events/', date '2026-12-05'),
   ('sp-pdx-00127', 'pdx-0160', '(name not published)', false, null, null, 40, 'Our cozy neighborhood lounge is designed for relaxed socializing, with a casually stylish interior and flexible seating options that can accommodate both intimate groups and groups up to approx. 30-40', 'medium', 'venue_site', 'https://1919pdx.com/rent-our-space/', date '2026-12-05'),
   ('sp-pdx-00129', 'pdx-0163', '(name not published)', false, null, 100, 100, 'With space for up to 100 guests standing or 70 seated, Atlantis Lounge offers a warm, atmospheric setting ideal for birthday parties, wedding celebrations and bridal parties, recitals, reunions, and m', 'medium', 'venue_site', 'https://mississippipizza.com/parties-events/', date '2026-12-05'),
-  ('sp-pdx-00130', 'pdx-0165', '(name not published)', false, null, null, null, null, 'medium', 'venue_site', 'https://www.mcmenamins.com/private-events', date '2026-12-05'),
+  ('sp-pdx-00130', 'pdx-0165', '(name not published)', false, null, null, 40, ') for groups of up to 40 with both rooms combined – each space boasts a pool table along with dining tables and seating. A full catering menu is available for groups of 15 or more upon request. After', 'medium', 'venue_site', 'https://www.mcmenamins.com/private-events', date '2026-12-05'),
   ('sp-pdx-00131', 'pdx-0169', '(name not published)', false, 10, null, 14, 'Maximum party size of 14 guests at dinner & 10 guests at brunch.', 'medium', 'venue_site', 'https://www.sesamecollective.com/groupdining', date '2026-12-05'),
   ('sp-pdx-00133', 'pdx-0173', '(name not published)', false, null, null, 40, 'We love a good party and if you''re looking for a place to hold yours, we’d love to have you! Our beautiful space and friendly staff can be yours for the night at a reasonable minimum purchase and no a', 'medium', 'venue_site', 'https://www.blankslatepdx.com/private-parties', date '2026-12-05'),
   ('sp-pdx-00134', 'pdx-0175', '(name not published)', false, null, null, 40, 'McMenamins on Broadway is a great spot for meetings, parties and gatherings of any kind! We can accommodate up to 40 people in the Gladstone Room, a private event space. Reserving the room requires a', 'medium', 'venue_site', 'https://www.mcmenamins.com/private-events', date '2026-12-05'),
@@ -2552,7 +2547,12 @@ insert into pvf.listing_spaces (
   ('sp-pdx-00422', 'pdx-0427', 'Fireside Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00423', 'pdx-0427', 'Gevurtz Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00424', 'pdx-0427', 'Wine Cellar', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00425', 'pdx-0428', 'Columbia River Ballroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05')
+  ('sp-pdx-00425', 'pdx-0428', 'Columbia River Ballroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-pdx-00426', 'pdx-0428', 'Crater Lake Boardroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-pdx-00427', 'pdx-0428', 'Umpqua River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-pdx-00428', 'pdx-0428', 'Willamette River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-pdx-00429', 'pdx-0428', 'Cascadia Private Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-pdx-00430', 'pdx-0428', 'Deschutes River Ballroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,
