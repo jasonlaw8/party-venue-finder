@@ -133,7 +133,9 @@ export function capacityParagraphs(listing) {
 }
 
 export function pageTitle(listing) {
-  return `${listing.name} in ${listing.city} | Party Venue Finder`;
+  const lead = `${listing.name} in ${listing.city}`;
+  const full = `${lead} | Party Venue Finder`;
+  return full.length > 60 ? lead : full;
 }
 
 export function metaDescription(listing) {

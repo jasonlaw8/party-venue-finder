@@ -105,7 +105,7 @@ function scrubPublic(row: any) {
 }
 function directoryRecordId(x: unknown) {
   const s = str(x, 36, "listing");
-  if (/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(s)) return s;
+  if (/^[a-z]{3}-\d{4}$/.test(s)) return s;
   if (/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(s)) return s;
   reject("Listing unavailable", 404);
 }
@@ -479,7 +479,7 @@ async function dispatch(req: Request, h: Headers) {
       .trim();
     await limit("listing-request:" + address, 20, 3600);
     const listing_id = directoryRecordId(listingRequest[1]);
-    if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+    if (!/^[a-z]{3}-\d{4}$/.test(listing_id))
       reject("Listing unavailable", 404);
     await limit("listing-request:" + listing_id + ":" + address, 5, 3600);
     const kind = str(d.kind, 12, "request");
@@ -502,7 +502,7 @@ async function dispatch(req: Request, h: Headers) {
       .trim();
     await limit("claim:" + address, 20, 3600);
     const listing_id = directoryRecordId(claimRequest[1]);
-    if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+    if (!/^[a-z]{3}-\d{4}$/.test(listing_id))
       reject("Listing unavailable", 404);
     await limit("claim:" + listing_id + ":" + address, 5, 3600);
     const role = str(d.role, 40, "role");
@@ -539,7 +539,7 @@ async function dispatch(req: Request, h: Headers) {
     let listing_id = "";
     if (d.listing_id) {
       listing_id = str(d.listing_id, 12, "listing");
-      if (!/^(pdx|sfo|sea|lax|san|sac)-\d{4}$/.test(listing_id))
+      if (!/^[a-z]{3}-\d{4}$/.test(listing_id))
         reject("Listing unavailable", 404);
     }
     return await sb("/rest/v1/rpc/pvf_party_post", "POST", {

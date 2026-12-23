@@ -160,6 +160,26 @@ const AGE_SIGNAL =
 const AGE_OFFTOPIC =
   /\b(?:hiking|trails?|paraglid|comedy|drag queen|toys for kids|holiday season|mariners|rainiers|gardens?|urban oasis)\b/i;
 
+const ACCESS_VOCAB =
+  /\b(?:accessib(?:le|ility)|wheelchair|ada|elevator|lift|ramp|disabilit(?:y|ies)|disabled|handicap(?:ped)?|mobility|step[- ]free|hearing|braille|asl|sign language|service animals?)\b/i;
+
+export function cleanAccessibilityNotes(text) {
+  if (!text) return "";
+  const kept = [];
+  const seen = new Set();
+  for (const part of String(text).split(/\s*\|\s*/)) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    if (/ADA\/ACA/i.test(trimmed)) continue;
+    if (!ACCESS_VOCAB.test(trimmed)) continue;
+    const key = trimmed.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    kept.push(trimmed);
+  }
+  return kept.join(" | ");
+}
+
 export function cleanAgeText(text) {
   if (!text) return "";
   const seen = new Set();
@@ -225,7 +245,7 @@ export function cleanVenueRow(row) {
       .replace(/\s*Published pricing or minimum info available\.?/i, "")
       .trim();
   }
-  next.accessibility_notes = rewriteProvenance(row.accessibility_notes);
+  next.accessibility_notes = cleanAccessibilityNotes(rewriteProvenance(row.accessibility_notes));
   next.age_text = cleanAgeText(row.age_text);
   if (next.age_policy) {
     next.age_policy = String(next.age_policy).replace(/\s*\(see age_text\)/i, "").trim();
@@ -234,21 +254,28 @@ export function cleanVenueRow(row) {
   }
   if (/^eventective$/i.test((next.organization_name || "").trim()))
     next.organization_name = "";
+  // sfo-0010 keeps 500: the venue-owned events URL publishes a holiday party for 500.
   if (next.venue_id === "sfo-0010") {
     next.max_capacity_any = "500";
     next.one_line_summary =
       "Brewery/taproom in Alameda, CA. Venue's website publishes event capacity up to 500 guests.";
   }
+  // lax-1187 figures came from a competitor listing saved as venue_site. Do not restore capacity.
   if (next.venue_id === "lax-1187") {
     next.one_line_summary =
-      "Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests.";
+      "Event space in a historic building in Pasadena, CA, on the second floor.";
     next.published_pricing_text = "";
     next.age_text = "";
     next.booking_software = "";
-    next.accessibility_notes = "Historic building. The space is on the second floor.";
+    next.accessibility_notes = "";
     next.inquiry_url = "";
     next.events_page_url = "";
     next.gallery_url = "";
+    next.max_capacity_any = "";
+    next.max_seated_capacity = "";
+    next.max_standing_capacity = "";
+    next.capacity_confidence = "";
+    next.occasion_tags = "";
   }
   const emailHost = ((row.contact_email || "").split("@")[1] || "").toLowerCase();
   if (COMPETITOR_HOSTS.some((host) => emailHost === host || emailHost.endsWith(`.${host}`)))
@@ -415,23 +442,125 @@ const FILTERED_ROOM_NAMES = new Set(
     "about you",
     "about your event",
     "what is the maximum capacity?",
+    "good to know",
+    "good to know.",
+    "group size",
+    "guests",
+    "square footage",
+    "know first",
+    "weddings",
+    "accommodations",
+    "group dining",
+    "venues in other cities",
+    "beverage & bar service",
+    "hourly rates",
+    "private suites for vips",
+    "shared cocktails",
+    "signature specs",
+    "please note",
+    "get in touch",
+    "hatchery faq",
+    "private event faq – dedham",
+    "loading component...",
+    "please select",
+    "please choose",
+    "price it.",
+    "price it in 30 seconds.",
+    "your next favorite meal awaits.",
+    "tell us about your night.",
+    "request your party date.",
+    "request your austin date.",
+    "why choose us?",
+    "why the gate?",
+    "what's included?",
+    "what's a growler?",
+    "what's the capacity?",
+    "what is the space like?",
+    "what is the hatchery?",
+    "what are your catering rules?",
+    "what is the maximum capacity for full buyout events?",
+    "what is the largest meeting space at hotel crescent court?",
+    "what is the difference between a prix fixe and a full buyout?",
+    "weddings? of course \"we do!\"",
+    "ready to plan your event?",
+    "planning an event?",
+    "planning your next event?",
+    "outgrown our space?",
+    "how many people does the event space hold?",
+    "how many guests does the event space hold?",
+    "how many guests can brazos hall accommodate?",
+    "how many guests are included?",
+    "do you have a private room?",
+    "do you also rent a conference room for smaller meetings?",
+    "celebrating with a bigger group?",
+    "can i book a private space without renting the whole property?",
+    "are dogs allowed on the patio?",
+    "texas residents rate",
+    "package pricing",
+    "stage a pricing",
+    "stage b pricing",
+    "studio pricing",
+    "daily rate",
+    "hourly",
+    "loyalty member rate",
+    "weekday rate large group",
+    "weekend rate large group",
+    "mon-thu hourly rate",
+    "fri-sun hourly rate",
+    "2024 wedding rates",
+    "event center rates",
+    "centro updated pricing",
+    "flexible pricing options",
+    "special pricing package",
+    "great hall pricing",
+    "parking lot",
+    "parking",
+    "huge parking lot",
+    "the parking lot",
+    "parking structure",
+    "ample parking",
+    "parking lots",
+    "parking lots and paved spaces",
+    "parking & additional instructions",
+    "parking lot ( 60+ spaces )",
+    "paved & dirt parking lots",
   ].map(normalizeRoomName),
 );
 
+const PRICE_OR_PARKING_LINE =
+  /^(?:.*\b)?(?:hourly(?:\s+rates?)?|daily rate|weekday rate|weekend rate|rental rates?|pricing|parking(?:\s+lots?)?|price it\.?)(?:\b.*)?$/i;
+
+export function isPriceOrParkingLine(name) {
+  const normalized = normalizeRoomName(name);
+  if (!normalized || normalized === "(name not published)") return false;
+  if (PRICE_OR_PARKING_LINE.test(normalized)) return true;
+  return /\b(?:parking|hourly rate|daily rate|weekday rate|weekend rate|rental rates?|pricing)\b/i.test(
+    normalized,
+  );
+}
+
 export function isFilteredRoomName(name) {
-  return FILTERED_ROOM_NAMES.has(normalizeRoomName(name));
+  const normalized = normalizeRoomName(name);
+  if (FILTERED_ROOM_NAMES.has(normalized)) return true;
+  if (normalized.endsWith("?")) return true;
+  return isPriceOrParkingLine(name);
 }
 
 export function publicSpaces(spaces = []) {
   return spaces.filter(
-    (space) => space.source_type !== "eventective_listing" && !isFilteredRoomName(space.name),
+    (space) =>
+      space.source_type !== "eventective_listing" &&
+      !(space.source_type === "venue_site" && !String(space.source_url || "").trim()) &&
+      !isFilteredRoomName(space.name),
   );
 }
 
 export function cleanSpaceRow(row) {
   if (DROP_SPACE_IDS.has(row.space_id)) return null;
   const next = { ...row };
+  if (next.source_type === "venue_site" && !String(next.source_url || "").trim()) return null;
   if (isCompetitorUrl(next.source_url)) next.source_url = "";
+  if (next.source_type === "venue_site" && !String(next.source_url || "").trim()) return null;
   if (COMPETITOR_ROOM.test(next.name || "")) return null;
   if (isJunkRoomName(next.name)) {
     next.name = "(name not published)";
@@ -441,20 +570,17 @@ export function cleanSpaceRow(row) {
     next.name = "(name not published)";
     next.name_published = "false";
   }
+  // Venue-owned Almanac page supports the 500-guest figure.
   if (next.space_id === "sp-sfo-00003") next.max_capacity = "500";
-  if (next.space_id === "sp-lax-02236") {
-    next.name = "Backyard";
-    next.name_published = "true";
-    next.max_capacity = "45";
-    next.capacity_evidence = "Up to 45 guests";
-  }
   if (next.capacity_evidence)
     next.capacity_evidence = rewriteProvenance(next.capacity_evidence);
   return next;
 }
 
 export function cleanSourceRow(row) {
-  return { ...row, url: stripEventectiveTracking((row.url || "").trim()) };
+  const url = stripEventectiveTracking((row.url || "").trim());
+  if (row.source_type === "venue_site" && isCompetitorUrl(url)) return null;
+  return { ...row, url };
 }
 
 export function isLogoImage(url) {
