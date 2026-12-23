@@ -7,6 +7,7 @@ import {
   isMbpsCapacityEvidence,
   isNonVenueCapacityEvidence,
 } from "./lib/clean.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const context = { globalThis: {}, module: { exports: {} } };
@@ -17,9 +18,33 @@ const match = context.PVFPartyMatch || context.module.exports;
 assert.equal(match.normalizeCityQuery("Denver, CO"), "Denver");
 assert.equal(match.normalizeCityQuery("  denver ,  co "), "denver");
 assert.equal(match.normalizeCityQuery("DENVER"), "DENVER");
+assert.equal(match.normalizeCityQuery("denver colorado"), "denver");
 assert.equal(match.normalizeCityQuery("Washington, DC"), "Washington");
 assert.equal(match.normalizeCityQuery("Los Angeles, California"), "Los Angeles");
 assert.equal(match.normalizeCityQuery("Portland"), "Portland");
+assert.equal(match.normalizeCityQuery("New York"), "New York");
+assert.equal(match.normalizeCityQuery("new york"), "new york");
+assert.equal(match.normalizeCityQuery("New York City"), "New York");
+assert.equal(match.normalizeCityQuery("NYC"), "New York");
+assert.equal(match.normalizeCityQuery("New York City, NY"), "New York");
+assert.equal(match.normalizeCityQuery("Washington, D.C."), "Washington");
+assert.equal(match.normalizeCityQuery("Washington D.C."), "Washington");
+assert.equal(match.normalizeCityQuery("Washington DC"), "Washington");
+assert.equal(match.normalizeCityQuery("DC"), "Washington");
+assert.equal(match.normalizeCityQuery("Portland, any neighborhood"), "Portland");
+assert.equal(match.normalizeCityQuery("St. Paul"), "St. Paul");
+assert.equal(match.normalizeCityQuery("Fort Washington"), "Fort Washington");
+assert.equal(match.normalizeCityQuery("CO"), "CO");
+assert.equal(match.normalizeCityQuery("Colorado"), "Colorado");
+
+const cities = new Set(
+  parseCsv(fs.readFileSync(path.join(root, "data/seed/venues.csv"), "utf8")).map((row) => row.city),
+);
+for (const city of cities) {
+  const normalized = match.normalizeCityQuery(city);
+  assert.notEqual(normalized, "", city);
+  assert.equal(normalized.toLowerCase(), city.toLowerCase(), city);
+}
 
 const ranked = match.rankCityListings(
   [

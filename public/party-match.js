@@ -19,29 +19,67 @@
     return String(value || "").replace(/\s+/g, " ").trim();
   }
 
+  const CITY_ALIASES = {
+    "new york city": "New York",
+    nyc: "New York",
+    "washington dc": "Washington",
+    "washington d.c.": "Washington",
+    "washington d.c": "Washington",
+    dc: "Washington",
+    "d.c.": "Washington",
+    "d.c": "Washington",
+  };
+
+  // These seed cities end with a state name, so a trailing-state strip would rename them.
+  const KEEP_CITY_NAMES = new Set(["new york", "washington", "fort washington"]);
+
+  function stateCode(value) {
+    const compact = collapse(value).replace(/\./g, "").toUpperCase();
+    if (compact.length === 2 && STATE_CODES.has(compact)) return compact;
+    return STATE_NAMES[collapse(value).toLowerCase()] || "";
+  }
+
+  function applyCityAlias(text) {
+    const key = collapse(text).toLowerCase();
+    return CITY_ALIASES[key] || text;
+  }
+
+  function stripNeighborhoodHint(text) {
+    return collapse(text.replace(/,\s*any neighborhood\s*$/i, ""));
+  }
+
+  function stripTrailingState(text) {
+    const current = collapse(text);
+    if (!current || KEEP_CITY_NAMES.has(current.toLowerCase())) return current;
+    const comma = current.lastIndexOf(",");
+    if (comma > 0) {
+      const head = collapse(current.slice(0, comma));
+      const tail = collapse(current.slice(comma + 1));
+      if (head && stateCode(tail)) return head;
+      return current;
+    }
+    const parts = current.split(" ");
+    if (parts.length < 2) return current;
+    const last = parts.at(-1);
+    const lastTwo = parts.slice(-2).join(" ");
+    if (STATE_NAMES[lastTwo.toLowerCase()]) {
+      const head = parts.slice(0, -2).join(" ");
+      return head || current;
+    }
+    if (stateCode(last)) {
+      const head = parts.slice(0, -1).join(" ");
+      return head || current;
+    }
+    return current;
+  }
+
   function normalizeCityQuery(input) {
     let text = collapse(input);
     if (!text) return "";
-    const comma = text.lastIndexOf(",");
-    if (comma > 0) {
-      const tail = collapse(text.slice(comma + 1));
-      const code = tail.toUpperCase();
-      const named = STATE_NAMES[tail.toLowerCase()];
-      if (STATE_CODES.has(code) || named) text = collapse(text.slice(0, comma));
-    } else {
-      const parts = text.split(" ");
-      if (parts.length > 1) {
-        const last = parts.at(-1);
-        const lastTwo = parts.slice(-2).join(" ").toLowerCase();
-        if (STATE_CODES.has(last.toUpperCase()) && last.length === 2) {
-          text = parts.slice(0, -1).join(" ");
-        } else if (STATE_NAMES[lastTwo]) {
-          text = parts.slice(0, -2).join(" ");
-        } else if (STATE_NAMES[last.toLowerCase()] && parts.length > 1) {
-          text = parts.slice(0, -1).join(" ");
-        }
-      }
-    }
+    text = stripNeighborhoodHint(text);
+    text = applyCityAlias(text);
+    text = stripTrailingState(text);
+    text = applyCityAlias(text);
     return collapse(text);
   }
 
