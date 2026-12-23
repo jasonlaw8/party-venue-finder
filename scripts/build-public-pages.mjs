@@ -34,7 +34,6 @@ import {
   classifyHubs,
   collectSitemapEntries,
   prepareVenueContext,
-  selectBelowThresholdHubs,
   selectCapacityHubs,
   selectCategoryHubs,
 } from "./lib/seo.mjs";
@@ -158,14 +157,6 @@ for (const page of pages) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), renderLandingPage(page, landingIndex, relatedHubs));
 }
-const publishedPaths = new Set(pages.map((page) => page.path));
-for (const page of selectLandings(seed.listings, 1)) {
-  if (publishedPaths.has(page.path) || page.venues.length >= 6) continue;
-  page.indexable = false;
-  const dir = path.join(publicDir, page.occasion.slug, page.city.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderLandingPage(page, landingIndex, relatedHubs));
-}
 for (const hub of hubs) {
   const dir = path.join(publicDir, "cities", hub.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -176,14 +167,6 @@ fs.writeFileSync(path.join(publicDir, "occasions/index.html"), renderOccasionsHu
 fs.mkdirSync(path.join(publicDir, "cities"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "cities/index.html"), renderCitiesHub(pages, [...capacityHubs, ...categoryHubs]));
 for (const hub of [...capacityHubs, ...categoryHubs]) {
-  const dir = path.join(publicDir, hub.spec.slug, hub.city.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderFactHub(hub, relatedHubs));
-}
-const publishedHubs = new Set([...capacityHubs, ...categoryHubs].map((hub) => hub.path));
-for (const hub of selectBelowThresholdHubs(seed.listings)) {
-  if (publishedHubs.has(hub.path)) continue;
-  hub.indexable = false;
   const dir = path.join(publicDir, hub.spec.slug, hub.city.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), renderFactHub(hub, relatedHubs));
