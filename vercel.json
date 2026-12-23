@@ -3,6 +3,27 @@
   "framework": null,
   "buildCommand": "node scripts/build-public-pages.mjs && node scripts/check-secrets.mjs",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/birthday-party-venues/chula-vista", "destination": "/cities/chula-vista", "permanent": true },
+    { "source": "/birthday-party-venues/citrus-heights", "destination": "/metros/sacramento", "permanent": true },
+    { "source": "/birthday-party-venues/coronado", "destination": "/cities/coronado", "permanent": true },
+    { "source": "/birthday-party-venues/davis", "destination": "/cities/davis", "permanent": true },
+    { "source": "/birthday-party-venues/del-mar", "destination": "/cities/del-mar", "permanent": true },
+    { "source": "/birthday-party-venues/encinitas", "destination": "/metros/san-diego", "permanent": true },
+    { "source": "/birthday-party-venues/folsom", "destination": "/cities/folsom", "permanent": true },
+    { "source": "/birthday-party-venues/hermosa-beach", "destination": "/metros/los-angeles", "permanent": true },
+    { "source": "/birthday-party-venues/kent", "destination": "/cities/kent", "permanent": true },
+    { "source": "/birthday-party-venues/lynnwood", "destination": "/cities/lynnwood", "permanent": true },
+    { "source": "/birthday-party-venues/rancho-cordova", "destination": "/cities/rancho-cordova", "permanent": true },
+    { "source": "/birthday-party-venues/rocklin", "destination": "/cities/rocklin", "permanent": true },
+    { "source": "/birthday-party-venues/tustin", "destination": "/cities/tustin", "permanent": true },
+    { "source": "/cities/citrus-heights", "destination": "/metros/sacramento", "permanent": true },
+    { "source": "/cities/encinitas", "destination": "/metros/san-diego", "permanent": true },
+    { "source": "/cities/hermosa-beach", "destination": "/metros/los-angeles", "permanent": true },
+    { "source": "/private-rooms-20-40/redmond", "destination": "/cities/redmond", "permanent": true },
+    { "source": "/private-rooms-20-40/sacramento", "destination": "/cities/sacramento", "permanent": true },
+    { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/v1/grok",

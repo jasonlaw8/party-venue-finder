@@ -1058,25 +1058,84 @@ check(
     (pathName) => !sitemapLocs.includes(`https://partyvenuefinder.com${pathName}`),
   ),
 );
-const droppedGuidePaths = [
-  "/birthday-party-venues/chula-vista",
-  "/birthday-party-venues/davis",
-  "/private-rooms-20-40/redmond",
-  "/private-rooms-20-40/sacramento",
-  "/team-offsite-venues/issaquah",
-];
 check(
-  "below-threshold guides stay reachable as noindex pages",
-  droppedGuidePaths.every((pathName) => {
-    const file = path.join(root, "public", pathName.slice(1), "index.html");
-    if (!fs.existsSync(file)) return false;
-    const html = fs.readFileSync(file, "utf8");
-    const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
-    const inSitemap = sitemapLocs.includes(`https://partyvenuefinder.com${pathName}`);
-    if (inSitemap) return robots === "index,follow";
-    return robots.includes("noindex");
-  }),
+  "generated landings and hubs meet the venue threshold",
+  pages.every((item) => item.venues.length >= MIN_VENUES) &&
+    capacityHubs.every((item) => item.venues.length >= MIN_VENUES) &&
+    categoryHubs.every((item) => item.venues.length >= MIN_VENUES),
 );
+const generatedGuidePaths = new Set([
+  ...pages.map((page) => page.path),
+  ...capacityHubs.map((hub) => hub.path),
+  ...categoryHubs.map((hub) => hub.path),
+]);
+const thinGenerated = [];
+for (const pathName of generatedGuidePaths) {
+  const file = path.join(root, "public", pathName.slice(1), "index.html");
+  if (!fs.existsSync(file)) thinGenerated.push(`missing ${pathName}`);
+}
+const guideSlugs = new Set([
+  ...pages.map((page) => page.occasion.slug),
+  ...capacityHubs.map((hub) => hub.spec.slug),
+  ...categoryHubs.map((hub) => hub.spec.slug),
+]);
+for (const slug of guideSlugs) {
+  const dir = path.join(root, "public", slug);
+  if (!fs.existsSync(dir)) continue;
+  for (const city of fs.readdirSync(dir)) {
+    const pathName = `/${slug}/${city}`;
+    if (!generatedGuidePaths.has(pathName) && fs.existsSync(path.join(dir, city, "index.html")))
+      thinGenerated.push(`below-threshold page ${pathName}`);
+  }
+}
+check("no generated landing or hub is below the venue threshold", thinGenerated.length === 0);
+if (thinGenerated.length) console.error(thinGenerated.slice(0, 12).join("\n"));
+
+const vercelConfig = JSON.parse(vercel);
+const redirects = vercelConfig.redirects || [];
+const redirectSources = new Set(redirects.map((row) => row.source));
+const redirectProblems = [];
+for (const row of redirects) {
+  const sourceFile = path.join(root, "public", row.source.slice(1), "index.html");
+  if (fs.existsSync(sourceFile) || generatedGuidePaths.has(row.source) || hubs.some((hub) => `/cities/${hub.slug}` === row.source))
+    redirectProblems.push(`delete the redirect for ${row.source}`);
+  if (redirectSources.has(row.destination))
+    redirectProblems.push(`redirect chain ${row.source} -> ${row.destination}`);
+  const targetFile = path.join(root, "public", row.destination.slice(1), "index.html");
+  if (!fs.existsSync(targetFile)) {
+    redirectProblems.push(`missing redirect target ${row.destination}`);
+    continue;
+  }
+  const robots =
+    fs.readFileSync(targetFile, "utf8").match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
+  if (robots !== "index,follow")
+    redirectProblems.push(`redirect target is not indexable ${row.destination}`);
+}
+check("dropped guide redirects stay unused and point at indexable pages", redirectProblems.length === 0);
+if (redirectProblems.length) console.error(redirectProblems.join("\n"));
+
+const redirectedLinks = [];
+function walkPublicLinks(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkPublicLinks(full);
+    else if (/\.(html|json|txt|xml)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      for (const source of redirectSources) {
+        if (
+          text.includes(`href="${source}"`) ||
+          text.includes(`href="${source}/"`) ||
+          text.includes(`https://partyvenuefinder.com${source}`)
+        )
+          redirectedLinks.push(`${path.relative(root, full)} -> ${source}`);
+      }
+    }
+  }
+}
+walkPublicLinks(path.join(root, "public"));
+check("internal links do not point at redirected guide URLs", redirectedLinks.length === 0);
+if (redirectedLinks.length) console.error(redirectedLinks.slice(0, 12).join("\n"));
 const almanac = seed.listings.find((row) => row.id === "sfo-0010");
 check(
   "sfo-0010 capacity comes from the venue site",
