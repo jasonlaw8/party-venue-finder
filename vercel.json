@@ -22,7 +22,8 @@
     { "source": "/cities/hermosa-beach", "destination": "/metros/los-angeles", "permanent": true },
     { "source": "/private-rooms-20-40/redmond", "destination": "/cities/redmond", "permanent": true },
     { "source": "/private-rooms-20-40/sacramento", "destination": "/cities/sacramento", "permanent": true },
-    { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true }
+    { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true },
+    { "source": "/private-rooms-10-20/los-angeles", "destination": "/cities/los-angeles", "permanent": true }
   ],
   "rewrites": [
     {

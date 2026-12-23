@@ -182,7 +182,7 @@ function mergeFaqs(base, extra) {
 }
 
 function trustRow() {
-  return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and typed prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Only amounts with a clear unit or label are shown, such as per person, per hour, or a food and beverage minimum.</span></li><li>${icon("shield")}<span><strong>Verified venues only.</strong> A brief goes only to verified venues.</span></li></ul>`;
+  return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and typed prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Only amounts with a clear unit or label are shown, such as per person, per hour, or a food and beverage minimum.</span></li><li>${icon("shield")}<span><strong>Venues are joining.</strong> Free to post. Contact venues directly too.</span></li></ul>`;
 }
 
 function hero({ crumbItems, h1, lede, image, extra = "" }) {
@@ -312,7 +312,7 @@ ${faqHtml(faqs)}
     body: ` data-page="occasion_city" data-occasion="${esc(page.occasion.formValue)}" data-city="${esc(page.city.name)}"`,
     active: "/occasions",
     sticky: stickyCta(`Planning a ${page.occasion.formValue.toLowerCase()} in ${page.city.name}?`),
-    extra: `<script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
   });
@@ -389,7 +389,7 @@ ${groups
     jsonLdText: ld,
     active: "/occasions",
     sticky: stickyCta("Planning a party?"),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });
 }
@@ -415,7 +415,7 @@ ${[...byMetro.entries()]
       `<section class="metro-group card-sec"><h2>${esc(metroLabel(metro))}</h2><ul class="chips">${cities
         .map(
           (city) =>
-            `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)} <span class="n">${fmt(city.pages.length)} guide${city.pages.length === 1 ? "" : "s"}</span></a></li>`,
+            `<li><a href="/cities/${esc(city.slug)}">${esc(city.name)}${city.pages.length ? ` <span class="n">${fmt(city.pages.length)} guide${city.pages.length === 1 ? "" : "s"}</span>` : ""}</a></li>`,
         )
         .join("")}</ul></section>`,
   )
@@ -441,7 +441,7 @@ ${[...byMetro.entries()]
         ],
       },
     ]),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });
 }
@@ -476,7 +476,7 @@ export function renderCityHub(hub, listings, related = {}) {
       ...extra,
       {
         q: `Are these ${hub.name} venues confirmed for a date?`,
-        a: "No. Listings are reference pages. A brief goes only to verified venues, and availability is not confirmed.",
+        a: "No. Listings are reference pages. Venues are joining, and availability is not confirmed. Contact venues directly too.",
       },
       {
         q: `What does it cost to post a party or claim a venue?`,
@@ -576,7 +576,7 @@ ${faqHtml(faqs)}
         })),
       },
     ]),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });
 }
@@ -608,7 +608,7 @@ export function renderFactHub(page, related = {}) {
       },
       {
         q: "Who can respond to a party posted from this page?",
-        a: "Verified venues that match the city, guest count, and occasion can respond. Free for venues and organizers during launch.",
+        a: "Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
       },
     ],
     localFaqs(page),
@@ -708,7 +708,7 @@ ${faqHtml(faqs)}
     body: ` data-page="occasion_city" data-occasion="${esc(page.spec.formValue)}" data-city="${esc(page.city.name)}"`,
     active: "/cities",
     sticky: stickyCta(`Planning a party in ${page.city.name}?`),
-    extra: `<script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
   });
@@ -753,7 +753,7 @@ export function renderForVenuesPage() {
 <ol class="steps">
 <li>${icon("search")}<strong>Find your listing</strong><span>Search the <a href="/venues">public directory</a> and open your venue page.</span></li>
 <li>${icon("shield")}<strong>Claim it</strong><span>Use “Own this venue?” on the page. A reviewer checks that you run it. Need help? Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</span></li>
-<li>${icon("send")}<strong>Get matching briefs</strong><span>Verified venues hear from organizers whose city, group size and occasion fit.</span></li>
+<li>${icon("send")}<strong>Get matching briefs</strong><span>After a venue is verified, it can hear from organizers whose city, group size and occasion fit.</span></li>
 <li>${icon("compare")}<strong>Send a proposal</strong><span>Quote your room, minimums and terms. The organizer compares and chooses.</span></li>
 </ol>
 </section>
@@ -845,9 +845,9 @@ ${typedPriceTable(row.byCategory, "Category")}
         })),
       },
     ]),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     active: "/pricing",
-    sticky: stickyCta("Want real quotes?", "Free · verified venues reply"),
+    sticky: stickyCta("Want real quotes?", "Free · venues are joining"),
     main: `${hero({
       crumbItems: [{ href: "/", label: "Home" }, { label: "Pricing" }],
       h1: "What party venues publish as prices",
@@ -922,12 +922,12 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
   const lines = [
     "# Party Venue Finder",
     "",
-    `> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
+    `> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. ${listings.length ? `${fmt(listings.length)} venues are listed. ` : ""}Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: ${SUPPORT_EMAIL}.`,
     "",
     "## How posting works",
     "",
     "- Organizers post a party, group dinner, or company outing once. The brief includes city, date, guest count, and budget.",
-    "- Verified venues that match can reply with a proposal. Reference listings stay public; a brief goes only to verified venues.",
+    "- Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Reference listings stay public.",
     "- Organizers compare offers and choose a venue. Free for venues and organizers during launch.",
     `- Listing help and contact: ${SUPPORT_EMAIL}`,
     "",

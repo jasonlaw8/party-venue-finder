@@ -88,7 +88,7 @@ function articleShell({ guide, description, body, faqs = [] }) {
     jsonLdText: json({ "@context": "https://schema.org", "@graph": graph }),
     active: "/guides",
     sticky: stickyCta("Planning a party?"),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main: `<article class="guide-article">
 <section class="page-hero"><div class="wrap">
 ${crumbs([{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: guide.title }])}
@@ -148,7 +148,7 @@ export function renderGuidesIndex(listings) {
     }),
     active: "/guides",
     sticky: stickyCta("Planning a party?"),
-    extra: `<script src="/party.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main: `<section class="page-hero"><div class="wrap">
 ${crumbs([{ href: "/", label: "Home" }, { label: "Guides" }])}
 <h1>Party planning guides</h1>

@@ -546,12 +546,44 @@ export function isFilteredRoomName(name) {
   return isPriceOrParkingLine(name);
 }
 
+const KEEP_VENUE_SERVE =
+  /\b(?:serve|serves|serving)\s+up\s+to\s+\d+|\breserved in combination\b|\bprivate events?\b/i;
+const CATERING_RANGE =
+  /(?:serves?|feeds?)\s+\d+\s*[-–—]\s*\d+\s*(?:people|guests|persons)?\b/i;
+const CATERING_FEEDS = /\bfeeds?\s+\d+(?:\s*[-–—to]+\s*\d+)?\b/i;
+const CATERING_TRAY =
+  /\b(?:small|large|half|full|party[- ]size)?\s*trays?\b|\bplatters?\b|\bparty[- ]size\b/i;
+const CATERING_PEOPLE =
+  /(?:serves?|feeds?)\s+\d+|\(\s*\d+(?:\s*[-–—]\s*\d+)?\s*(?:people|guests)\s*\)/i;
+
+export function isMbpsCapacityEvidence(text) {
+  return /mbps/i.test(String(text || ""));
+}
+
+export function isCateringCapacityEvidence(text, name = "") {
+  const blob = `${name || ""} ${text || ""}`.replace(/\s+/g, " ").trim();
+  if (!blob) return false;
+  if (KEEP_VENUE_SERVE.test(blob) && !CATERING_TRAY.test(blob) && !CATERING_FEEDS.test(blob))
+    return false;
+  if (CATERING_FEEDS.test(blob)) return true;
+  if (CATERING_RANGE.test(blob) && !KEEP_VENUE_SERVE.test(blob)) return true;
+  if (CATERING_TRAY.test(blob) && CATERING_PEOPLE.test(blob)) return true;
+  if (/\btrays?\s+sized\s+for\b/i.test(blob)) return true;
+  if (/serves?\s+\d+\s+(?:people|guests)\b/i.test(blob) && CATERING_TRAY.test(blob)) return true;
+  return false;
+}
+
+export function isNonVenueCapacityEvidence(text, name = "") {
+  return isMbpsCapacityEvidence(`${name || ""} ${text || ""}`) || isCateringCapacityEvidence(text, name);
+}
+
 export function publicSpaces(spaces = []) {
   return spaces.filter(
     (space) =>
       space.source_type !== "eventective_listing" &&
       !(space.source_type === "venue_site" && !String(space.source_url || "").trim()) &&
-      !isFilteredRoomName(space.name),
+      !isFilteredRoomName(space.name) &&
+      !isNonVenueCapacityEvidence(space.capacity_evidence, space.name),
   );
 }
 
@@ -562,6 +594,7 @@ export function cleanSpaceRow(row) {
   if (isCompetitorUrl(next.source_url)) next.source_url = "";
   if (next.source_type === "venue_site" && !String(next.source_url || "").trim()) return null;
   if (COMPETITOR_ROOM.test(next.name || "")) return null;
+  if (isNonVenueCapacityEvidence(next.capacity_evidence, next.name)) return null;
   if (isJunkRoomName(next.name)) {
     next.name = "(name not published)";
     next.name_published = "false";

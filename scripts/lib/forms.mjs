@@ -4,7 +4,7 @@ import { PARTY_OPTIONS } from "./landings.mjs";
 import { icon } from "./ui.mjs";
 
 export function renderPostPartyCta({ href = "#post-party" } = {}) {
-  return `<div class="cta-bar"><a class="btn" href="${esc(href)}">Post your party — free ${icon("arrow")}</a><span>Post once. Verified venues send proposals for groups of 8–40. Free for organizers during launch.</span></div>`;
+  return `<div class="cta-bar"><a class="btn" href="${esc(href)}">Post your party — free ${icon("arrow")}</a><span>Post once. Free to post. Venues are joining — contact venues directly too.</span></div>`;
 }
 
 export function renderPartyForm({ occasion = "", city = "", listingId = "" } = {}) {
@@ -21,7 +21,7 @@ export function renderPartyForm({ occasion = "", city = "", listingId = "" } = {
   return `<section id="post-party" class="party-box" aria-labelledby="post-party-title">
 <p class="badge">Free during launch</p>
 <h2 id="post-party-title">Post your party — free</h2>
-<p>Share the occasion, city, date, guest count, and budget once. Verified venues that fit can send a proposal. A brief goes only to verified venues. Free for venues and organizers during launch.</p>
+<p>Share the occasion, city, date, guest count, and budget once. Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.</p>
 <form id="party-post">
 ${listing}
 <label class="full">Occasion<select name="occasion" required>${placeholder}${options}</select></label>

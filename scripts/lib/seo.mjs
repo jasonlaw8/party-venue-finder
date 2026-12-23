@@ -8,11 +8,11 @@ export const TITLE_SUFFIX = " | PartyVenueFinder.com";
 // Committed template revision dates. lastmod moves only when source data or one of
 // these dates changes. Do not derive these from the build clock or git history.
 export const TEMPLATE_LASTMOD = {
-  venue: "2026-12-22",
-  guide: "2026-12-22",
-  metro: "2026-12-22",
-  static: "2026-12-22",
-  editorial: "2026-12-22",
+  venue: "2026-12-23",
+  guide: "2026-12-23",
+  metro: "2026-12-23",
+  static: "2026-12-23",
+  editorial: "2026-12-23",
 };
 
 const THIN_FACT_LIMIT = 2;

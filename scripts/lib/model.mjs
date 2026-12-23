@@ -6,6 +6,7 @@ import {
   cleanSourceRow,
   cleanSpaceRow,
   cleanVenueRow,
+  isNonVenueCapacityEvidence,
   isPriceOrParkingLine,
   publicSpaces,
 } from "./clean.mjs";
@@ -209,6 +210,31 @@ export function loadSeed(dir) {
       const value = listing[field];
       if (value != null && parkingCaps.has(value) && !keptCaps.has(value)) listing[field] = null;
     }
+  }
+  for (const listing of listings) {
+    const rows = spacesByListing.get(listing.id) || [];
+    const junkCaps = new Set(
+      rows
+        .filter((space) => isNonVenueCapacityEvidence(space.capacity_evidence, space.name))
+        .flatMap(capsOf),
+    );
+    if (!junkCaps.size) continue;
+    const keptCaps = new Set(publicSpaces(rows).flatMap(capsOf));
+    let cleared = false;
+    for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+      const value = listing[field];
+      if (value != null && junkCaps.has(value) && !keptCaps.has(value)) {
+        listing[field] = null;
+        cleared = true;
+      }
+    }
+    if (
+      cleared &&
+      listing.max_capacity_any == null &&
+      listing.max_seated_capacity == null &&
+      listing.max_standing_capacity == null
+    )
+      listing.capacity_confidence = "low";
   }
   for (const listing of listings) {
     if (!listing.summary || !/Spaces include /i.test(listing.summary)) continue;
