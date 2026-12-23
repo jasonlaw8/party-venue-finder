@@ -58,12 +58,12 @@ const spaceFile = path.join(dir, "spaces.csv");
 writeCsv(
   spaceFile,
   headerOf(spaceFile),
-  parseCsv(fs.readFileSync(spaceFile, "utf8")).map(cleanSpaceRow),
+  parseCsv(fs.readFileSync(spaceFile, "utf8")).map(cleanSpaceRow).filter(Boolean),
 );
 const sourceFile = path.join(dir, "sources.csv");
 writeCsv(
   sourceFile,
   headerOf(sourceFile),
-  parseCsv(fs.readFileSync(sourceFile, "utf8")).map(cleanSourceRow),
+  parseCsv(fs.readFileSync(sourceFile, "utf8")).map(cleanSourceRow).filter(Boolean),
 );
 console.log(`Rewrote ${venues.length} venues and ${images.length} images.`);

@@ -3,7 +3,16 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { analyticsHostAllowed, posthogConfig, renderAnalyticsJs } from "./lib/analytics.mjs";
-import { cleanPricingText, isFilteredRoomName, isLogoImage, publicSpaces, stripCompetitorBooking } from "./lib/clean.mjs";
+import {
+  cleanAccessibilityNotes,
+  cleanPricingText,
+  isCompetitorUrl,
+  isFilteredRoomName,
+  isLogoImage,
+  isPriceOrParkingLine,
+  publicSpaces,
+  stripCompetitorBooking,
+} from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
@@ -44,6 +53,7 @@ import {
   selectCapacityHubs,
   selectCategoryHubs,
   TITLE_SUFFIX,
+  brandTitle,
 } from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
@@ -57,7 +67,7 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("18961 spaces", seed.spaces.length === 18961);
+check("17998 spaces", seed.spaces.length === 17998);
 check(
   "logo images removed",
   seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
@@ -88,7 +98,7 @@ check(
   ),
 );
 check("9578 organizations", seed.organizations.length === 9578);
-check("32376 sources", seed.sources.length === 32376);
+check("31222 sources", seed.sources.length === 31222);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
@@ -105,7 +115,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2037,
+  ).length === 2041,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -600,14 +610,16 @@ const laxCatalog = catalogRecord(lax, images.get("lax-1187") || []);
 check(
   "lax-1187 summary",
   lax.summary ===
-    "Event space in a historic building in Pasadena, CA, on the second floor. A backyard area is published at up to 45 guests." &&
+    "Event space in a historic building in Pasadena, CA, on the second floor." &&
     laxCatalog.summary === lax.summary &&
     laxPage.includes(lax.summary) &&
     !laxPage.includes("HoneyBook") &&
     !laxPage.includes("Questions") &&
     !laxPage.includes("<h2>Pricing</h2>") &&
-    laxPage.includes("Backyard") &&
-    laxPage.includes("Historic building. The space is on the second floor."),
+    !laxPage.includes("Backyard") &&
+    !laxPage.includes("up to 45 guests") &&
+    lax.max_capacity_any == null &&
+    lax.max_seated_capacity == null,
 );
 const pdxSpaces = spaces.get("pdx-0214") || [];
 const pdxPage = renderVenuePage(
@@ -783,7 +795,15 @@ function recordHead(html, id) {
   );
   if (titles.has(title)) descriptionProblems.push(`duplicate title ${title}`);
   else titles.set(title, id);
-  if (!title.endsWith(TITLE_SUFFIX)) descriptionProblems.push(`title suffix ${id}`);
+  const bareTitle = title.endsWith(TITLE_SUFFIX) ? title.slice(0, -TITLE_SUFFIX.length) : title;
+  const branded = `${bareTitle}${TITLE_SUFFIX}`;
+  if (id === "home") {
+    if (!title.endsWith(TITLE_SUFFIX)) descriptionProblems.push(`title suffix ${id}`);
+  } else if (branded.length > 60) {
+    if (title.endsWith(TITLE_SUFFIX)) descriptionProblems.push(`title suffix kept ${id}`);
+  } else if (!title.endsWith(TITLE_SUFFIX)) {
+    descriptionProblems.push(`title suffix ${id}`);
+  }
   if (description.length < 120 || description.length > 155)
     descriptionProblems.push(`description ${id} ${description.length}`);
   if (/\b[a-z]{3}-\d{4}\b/.test(`${title} ${description}`))
@@ -1038,6 +1058,25 @@ check(
     (pathName) => !sitemapLocs.includes(`https://partyvenuefinder.com${pathName}`),
   ),
 );
+const droppedGuidePaths = [
+  "/birthday-party-venues/chula-vista",
+  "/birthday-party-venues/davis",
+  "/private-rooms-20-40/redmond",
+  "/private-rooms-20-40/sacramento",
+  "/team-offsite-venues/issaquah",
+];
+check(
+  "below-threshold guides stay reachable as noindex pages",
+  droppedGuidePaths.every((pathName) => {
+    const file = path.join(root, "public", pathName.slice(1), "index.html");
+    if (!fs.existsSync(file)) return false;
+    const html = fs.readFileSync(file, "utf8");
+    const robots = html.match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
+    const inSitemap = sitemapLocs.includes(`https://partyvenuefinder.com${pathName}`);
+    if (inSitemap) return robots === "index,follow";
+    return robots.includes("noindex");
+  }),
+);
 const almanac = seed.listings.find((row) => row.id === "sfo-0010");
 check(
   "sfo-0010 capacity comes from the venue site",
@@ -1094,14 +1133,14 @@ const sea1042Page = renderVenuePage(
 );
 check(
   "navigation labels are not treated as rooms",
-  (spaces.get("lax-0258") || []).some((row) => row.name === "Virtual Tour") &&
-    (spaces.get("san-0409") || []).some((row) => row.name === "Additional Event Spaces") &&
-    !lax0258Page.includes("Virtual Tour") &&
+  !lax0258Page.includes("Virtual Tour") &&
     lax0258Page.includes("up to 240 guests") &&
     !san0409Page.includes("Additional Event Spaces") &&
     !san0409Page.includes("Fleetwood Mac") &&
     isFilteredRoomName("Virtual Tour") &&
     isFilteredRoomName("Additional Event Spaces") &&
+    isFilteredRoomName("Good to know") &&
+    isFilteredRoomName("Guests") &&
     !isFilteredRoomName("Gallery Room") &&
     !isFilteredRoomName("Total Buyout") &&
     !isFilteredRoomName("Meeting Room 1") &&
@@ -1111,7 +1150,7 @@ check(
 check(
   "venue titles include the city",
   sea1042Page.includes(
-    "<title>Fort Nisqually Living History Museum in Tacoma, up to 63 guests | PartyVenueFinder.com</title>",
+    "<title>Fort Nisqually Living History Museum in Tacoma</title>",
   ) &&
     !sea1042Page.includes("in Fort Nisqually, up to 63 guests") &&
     seed.listings.every((listing) => {
@@ -1195,6 +1234,7 @@ if (process.argv.includes("--sql")) {
         "supabase/migrations/20261220120000_wave2_metros.sql",
         "supabase/migrations/20261221180000_wave2c_metros.sql",
         "supabase/migrations/20261221210000_wave2d_metros.sql",
+        "supabase/migrations/20261223120000_public_listing_all_metros.sql",
       ]) {
         console.log("sql", file);
         run(["-f", path.join(root, file)]);
@@ -1316,6 +1356,107 @@ if (process.argv.includes("--sql")) {
     }
   }
 }
+
+check(
+  "venue_site spaces without a source url are dropped",
+  seed.spaces.every((space) => space.source_type !== "venue_site" || Boolean(space.source_url)),
+);
+check(
+  "venue_site competitor sources are dropped",
+  seed.sources.every(
+    (source) => source.source_type !== "venue_site" || !isCompetitorUrl(source.url),
+  ),
+);
+check(
+  "accessibility notes drop ADA/ACA and non-access segments",
+  seed.listings.every((listing) => {
+    const notes = listing.accessibility_notes || "";
+    if (/ADA\/ACA/i.test(notes)) return false;
+    if (!notes) return true;
+    return notes.split(/\s*\|\s*/).every((part) => cleanAccessibilityNotes(part) === part.trim());
+  }) &&
+    cleanAccessibilityNotes("ADA/ACA accessible | OSM wheelchair tag: yes | Upstairs yoga studio") ===
+      "OSM wheelchair tag: yes",
+);
+check(
+  "filtered price and parking lines do not solely support listing capacity",
+  seed.listings.every((listing) => {
+    const cap = [listing.max_capacity_any, listing.max_seated_capacity, listing.max_standing_capacity]
+      .filter((n) => n != null)
+      .map(Number);
+    if (!cap.length) return true;
+    const rows = spaces.get(listing.id) || [];
+    const parkingCaps = new Set(
+      rows
+        .filter((space) => isPriceOrParkingLine(space.name))
+        .flatMap((space) => [space.max_capacity, space.seated_capacity, space.standing_capacity])
+        .filter((n) => n != null),
+    );
+    if (![...cap].some((n) => parkingCaps.has(n))) return true;
+    const kept = new Set(
+      publicSpaces(rows)
+        .filter((space) => !isPriceOrParkingLine(space.name))
+        .flatMap((space) => [space.max_capacity, space.seated_capacity, space.standing_capacity])
+        .filter((n) => n != null),
+    );
+    return cap.every((n) => !parkingCaps.has(n) || kept.has(n));
+  }),
+);
+check(
+  "summaries do not list filtered room headings",
+  seed.listings.every((listing) => {
+    const summary = listing.summary || "";
+    return !/\b(?:Good to know|Group size|Shared cocktails|Additional Event Spaces)\b/i.test(summary);
+  }) &&
+    !(seed.listings.find((row) => row.id === "bos-0039")?.summary || "").includes("Good to know"),
+);
+check(
+  "known non-party prices stay unclassified",
+  venuePriceLines(seed.listings.find((row) => row.id === "bos-0039")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "phx-0244")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "atl-0096")).length === 0,
+);
+check(
+  "brand title omits the suffix only past 60 characters",
+  brandTitle("Short venue title") === `Short venue title${TITLE_SUFFIX}` &&
+    brandTitle("A venue title that is already long enough to pass sixty") ===
+      "A venue title that is already long enough to pass sixty",
+);
+check(
+  "every metro id prefix is accepted by the marketplace regex",
+  [...new Set(seed.listings.map((row) => row.id.slice(0, 3)))].every((prefix) =>
+    new RegExp("^[a-z]{3}-\\d{4}$").test(`${prefix}-0001`),
+  ) &&
+    (marketplace.match(/\^\[a-z\]\{3\}-\\d\{4\}\$/g) || []).length === 4 &&
+    !marketplace.includes("pdx|sfo|sea|lax|san|sac") &&
+    fs
+      .readFileSync(path.join(root, "supabase/migrations/20261223120000_public_listing_all_metros.sql"), "utf8")
+      .includes("^[a-z]{3}-[0-9]{4}$"),
+);
+check(
+  "requested non-room headings are filtered",
+  [
+    "good to know",
+    "group size",
+    "guests",
+    "square footage",
+    "know first",
+    "weddings",
+    "accommodations",
+    "group dining",
+    "venues in other cities",
+    "beverage & bar service",
+    "hourly rates",
+    "private suites for vips",
+    "shared cocktails",
+    "signature specs",
+  ].every((name) => isFilteredRoomName(name)),
+);
+check(
+  "homepage and rendered documents keep the brand in og:site_name",
+  home.includes('property="og:site_name" content="PartyVenueFinder.com"') &&
+    renderForVenuesPage().includes('property="og:site_name" content="PartyVenueFinder.com"'),
+);
 
 if (failed.length) {
   console.error(failed.join("\n"));

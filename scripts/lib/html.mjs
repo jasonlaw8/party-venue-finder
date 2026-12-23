@@ -176,6 +176,7 @@ export function renderDocument({
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PartyVenueFinder.com">
 <meta property="og:image" content="${esc(imageUrl)}">
 ${size}
 <meta name="twitter:card" content="summary_large_image">

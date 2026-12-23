@@ -6,6 +6,8 @@ import {
   cleanSourceRow,
   cleanSpaceRow,
   cleanVenueRow,
+  isPriceOrParkingLine,
+  publicSpaces,
 } from "./clean.mjs";
 import { parseCsv } from "./csv.mjs";
 import { METROS } from "./format.mjs";
@@ -185,6 +187,48 @@ export function loadSeed(dir) {
   }
   spacesDeduped.push(...seenSpaces.values());
   spacesDeduped.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const spacesByListing = new Map();
+  for (const space of spacesDeduped) {
+    if (!spacesByListing.has(space.listing_id)) spacesByListing.set(space.listing_id, []);
+    spacesByListing.get(space.listing_id).push(space);
+  }
+  const capsOf = (space) =>
+    [space.max_capacity, space.seated_capacity, space.standing_capacity].filter((n) => n != null);
+  for (const listing of listings) {
+    const rows = spacesByListing.get(listing.id) || [];
+    const parkingCaps = new Set(
+      rows.filter((space) => isPriceOrParkingLine(space.name)).flatMap(capsOf),
+    );
+    if (!parkingCaps.size) continue;
+    const keptCaps = new Set(
+      publicSpaces(rows)
+        .filter((space) => !isPriceOrParkingLine(space.name))
+        .flatMap(capsOf),
+    );
+    for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+      const value = listing[field];
+      if (value != null && parkingCaps.has(value) && !keptCaps.has(value)) listing[field] = null;
+    }
+  }
+  for (const listing of listings) {
+    if (!listing.summary || !/Spaces include /i.test(listing.summary)) continue;
+    const rooms = publicSpaces(spacesByListing.get(listing.id) || []).filter(
+      (space) =>
+        space.name_published &&
+        space.name &&
+        space.name !== "(name not published)" &&
+        space.name !== "Room name not published",
+    );
+    if (!rooms.length) {
+      listing.summary = listing.summary.replace(/\s*Spaces include [^.]*\./i, "").trim();
+      continue;
+    }
+    const shown = rooms.slice(0, 3).map((space) => space.name);
+    const extra = rooms.length - shown.length;
+    const listed =
+      extra > 0 ? `${shown.join(", ")} and ${extra} more` : shown.join(", ");
+    listing.summary = listing.summary.replace(/Spaces include [^.]*\./i, `Spaces include ${listed}.`);
+  }
   const images = read("images.csv")
     .map((row) => cleanImageRow(row, venueById.get(row.venue_id)))
     .filter(Boolean)
