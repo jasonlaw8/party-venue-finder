@@ -1,11 +1,11 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,949 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once; verified venues that opted in can send a proposal. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
+> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,949 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
 
 ## How posting works
 
 - Organizers post a party, group dinner, or company outing once. The brief includes city, date, guest count, and budget.
-- Verified venues that match can reply with a proposal. Reference listings stay public; a brief goes only to verified venues.
+- Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Reference listings stay public.
 - Organizers compare offers and choose a venue. Free for venues and organizers during launch.
 - Listing help and contact: hello@partyvenuefinder.com
 
@@ -473,7 +473,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Team offsite venues in Long Beach](https://partyvenuefinder.com/team-offsite-venues/long-beach) — 32 venues
 - [Holiday party venues in Long Beach](https://partyvenuefinder.com/holiday-party-venues/long-beach) — 13 venues
 - [Baby and bridal shower venues in Long Beach](https://partyvenuefinder.com/baby-bridal-shower-venues/long-beach) — 8 venues
-- [Graduation party venues in Long Beach](https://partyvenuefinder.com/graduation-party-venues/long-beach) — 6 venues
 - [Anniversary venues in Long Beach](https://partyvenuefinder.com/anniversary-party-venues/long-beach) — 15 venues
 - [Private dining venues in Long Beach](https://partyvenuefinder.com/private-dining-venues/long-beach) — 20 venues
 
@@ -499,7 +498,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Orange
 
 - [Birthday party venues in Orange](https://partyvenuefinder.com/birthday-party-venues/orange) — 8 venues
-- [Private dining venues in Orange](https://partyvenuefinder.com/private-dining-venues/orange) — 8 venues
 
 ### Pasadena
 
@@ -1160,8 +1158,7 @@ These pages exist only when at least six venues match.
 - [Private rooms for 20–40 guests in Houston](https://partyvenuefinder.com/private-rooms-20-40/houston) — 7 venues
 - [Private rooms for 10–20 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-10-20/las-vegas) — 7 venues
 - [Private rooms for 20–40 guests in Las Vegas](https://partyvenuefinder.com/private-rooms-20-40/las-vegas) — 8 venues
-- [Private rooms for 10–20 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-10-20/los-angeles) — 9 venues
-- [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 20 venues
+- [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 16 venues
 - [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 11 venues
 - [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 11 venues
 - [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 13 venues
@@ -1170,15 +1167,15 @@ These pages exist only when at least six venues match.
 - [Private rooms for 10–20 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-10-20/philadelphia) — 7 venues
 - [Private rooms for 20–40 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-20-40/philadelphia) — 8 venues
 - [Private rooms for 20–40 guests in Scottsdale](https://partyvenuefinder.com/private-rooms-20-40/scottsdale) — 6 venues
-- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 19 venues
-- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 16 venues
-- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 36 venues
+- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 18 venues
+- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 15 venues
+- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 29 venues
 - [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 48 venues
 - [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
 - [Private rooms for 10–20 guests in Oakland](https://partyvenuefinder.com/private-rooms-10-20/oakland) — 6 venues
 - [Private rooms for 20–40 guests in Oakland](https://partyvenuefinder.com/private-rooms-20-40/oakland) — 7 venues
-- [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 12 venues
-- [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 22 venues
+- [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 11 venues
+- [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 21 venues
 - [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues
 - [Restaurant private rooms in Atlanta](https://partyvenuefinder.com/restaurant-private-rooms/atlanta) — 43 venues
 - [Bars in Atlanta](https://partyvenuefinder.com/bars/atlanta) — 16 venues
@@ -1264,7 +1261,6 @@ These pages exist only when at least six venues match.
 - [Event spaces in Marina del Rey](https://partyvenuefinder.com/event-spaces/marina-del-rey) — 24 venues
 - [Restaurant private rooms in Newport Beach](https://partyvenuefinder.com/restaurant-private-rooms/newport-beach) — 11 venues
 - [Event spaces in Newport Beach](https://partyvenuefinder.com/event-spaces/newport-beach) — 27 venues
-- [Restaurant private rooms in Orange](https://partyvenuefinder.com/restaurant-private-rooms/orange) — 7 venues
 - [Event spaces in Orange](https://partyvenuefinder.com/event-spaces/orange) — 14 venues
 - [Restaurant private rooms in Pasadena](https://partyvenuefinder.com/restaurant-private-rooms/pasadena) — 44 venues
 - [Event spaces in Pasadena](https://partyvenuefinder.com/event-spaces/pasadena) — 38 venues

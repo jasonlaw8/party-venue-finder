@@ -11,7 +11,7 @@ const METRO_GUIDES = {
     planning: [
       "Portland parties of 8–40 usually start in one of a few pockets guests already know: Downtown and the Pearl for a walkable dinner, Buckman and Kerns for neighborhood restaurants, or the west side in Beaverton, Hillsboro, and Lake Oswego when the group lives or works there. Pick one side of the river first so people are not crossing town for a two-hour meal.",
       "A group of 8–16 often fits a restaurant private room or a reserved table. A group of 20–40 should confirm seated capacity, whether speeches need a quieter room, and whether the published number is for the dining room or a buyout. Breweries and taprooms work well for casual birthdays; hotel rooms help when some guests are flying into PDX.",
-      "Weeknight team dinners can often come together in two to four weeks. Weekend celebrations, graduation weekends, and December dates are tighter, so start four to eight weeks ahead. Post the party once on PartyVenueFinder.com with the neighborhood, guest count, and date window; verified venues can reply with a direct proposal.",
+      "Weeknight team dinners can often come together in two to four weeks. Weekend celebrations, graduation weekends, and December dates are tighter, so start four to eight weeks ahead. Post the party once on PartyVenueFinder.com with the neighborhood, guest count, and date window; venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -63,7 +63,7 @@ const METRO_GUIDES = {
     planning: [
       "Seattle parties of 8–40 usually land in Belltown, downtown, Ballard, Fremont, or South Lake Union. Eastside groups often stay in Bellevue, Redmond, Kirkland, or Woodinville. Tacoma and Everett are the right backups when the guests already live south or north of the city.",
       "An 8–20 person group can usually use a restaurant private room, a brewery side room, or a small event space. A 24–40 person group should confirm seated capacity, parking, and whether the room is exclusive. Woodinville wineries and breweries are a common fit for casual celebrations.",
-      "Summer weekends and December dates fill first. Start four to eight weeks ahead for a Saturday dinner, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+      "Summer weekends and December dates fill first. Start four to eight weeks ahead for a Saturday dinner, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -115,7 +115,7 @@ const METRO_GUIDES = {
     planning: [
       "San Diego parties of 8–40 usually stay close to Downtown, the Gaslamp and waterfront, North Park, La Jolla, or Mission Valley. North County groups often look at Carlsbad, Oceanside, Escondido, or San Marcos instead of driving into the city.",
       "Groups of 8–16 can often use a restaurant room or a brewery side space. Groups of 20–40 should confirm seated capacity, parking, and whether the space can handle a short program. Hotel rooms help when guests are flying into SAN.",
-      "Summer weekends and December dates book first. Start four to eight weeks ahead for a Saturday celebration, and keep a weeknight as a backup. Post the party on PartyVenueFinder.com with the neighborhood and guest count so verified venues can reply.",
+      "Summer weekends and December dates book first. Start four to eight weeks ahead for a Saturday celebration, and keep a weeknight as a backup. Post the party on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -141,7 +141,7 @@ const METRO_GUIDES = {
     planning: [
       "Sacramento parties of 8–40 usually start Downtown, in Midtown and Lavender Heights, or in Old Sacramento. Suburban groups often stay in Roseville, Elk Grove, Folsom, or Davis. Pick the city that matches where guests already are before comparing rooms.",
       "The local mix leans toward event spaces and hotel rooms, with a smaller set of restaurants and wine bars. An 8–20 person dinner can still use a private room. A 24–40 person party should confirm seated capacity, parking, and whether the room can close for speeches.",
-      "Weekend celebrations and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the city and guest count so verified venues can send a direct proposal.",
+      "Weekend celebrations and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the city and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -167,7 +167,7 @@ const METRO_GUIDES = {
     planning: [
       "New York parties of 8–40 usually stay in one neighborhood so guests are not crossing boroughs. Midtown West, Chelsea, the East Village, Tribeca, and the Flatiron show up often. Long Island City, Jersey City, Hoboken, and Brooklyn are the right backups when the group already lives or works there.",
       "Private dining is the usual fit for 8–20. Groups of 24–40 more often need a dedicated event room, a restaurant buyout, or a hotel space. Ask whether the published capacity is seated, whether there is a room fee or food-and-beverage minimum, and how late the room can run.",
-      "Weekend dinners and December dates book early. Start four to eight weeks ahead, and earlier for holiday office parties. Post the party once on PartyVenueFinder.com with the neighborhood, guest count, and budget so verified venues can send a proposal.",
+      "Weekend dinners and December dates book early. Start four to eight weeks ahead, and earlier for holiday office parties. Post the party once on PartyVenueFinder.com with the neighborhood, guest count, and budget so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -193,7 +193,7 @@ const METRO_GUIDES = {
     planning: [
       "Chicago parties of 8–40 usually start in the West Loop, River North, the Loop, Streeterville, Lakeview, or Lincoln Park. Suburban groups often stay in Naperville, Schaumburg, Evanston, or Oak Park instead of coming downtown.",
       "A dinner of 8–16 often fits a restaurant private room. A group of 20–40 should confirm seated capacity, whether the room is exclusive, and how winter coats and parking will work. Breweries and hotel rooms are useful backups when restaurant rooms are full.",
-      "December holiday dates and summer weekends book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can reply with a proposal.",
+      "December holiday dates and summer weekends book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -245,7 +245,7 @@ const METRO_GUIDES = {
     planning: [
       "Miami parties of 8–40 usually stay in Brickell, Wynwood, Coral Gables, Coconut Grove, or Downtown. Miami Beach and South Beach work when guests are already on the beach or flying in. Doral is a practical backup for airport and business groups.",
       "Event spaces and hotel rooms are common, with restaurants and bars for smaller dinners. For 8–16 guests, a private dining room is often enough. For 20–40, confirm seated capacity, whether the room is indoors, and how parking or rideshare drop-off works.",
-      "Winter season, Art Week, and December dates book early. Start four to eight weeks ahead, and earlier for holiday weekends. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+      "Winter season, Art Week, and December dates book early. Start four to eight weeks ahead, and earlier for holiday weekends. Post once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -271,7 +271,7 @@ const METRO_GUIDES = {
     planning: [
       "Dallas–Fort Worth parties of 8–40 usually start in Downtown Dallas, Uptown, the Design District, Deep Ellum, or Lower Greenville. North-suburb groups often stay in Frisco, Plano, or Legacy West. Fort Worth, Arlington, and Grapevine are the right backups when guests already live west of Dallas.",
       "Event spaces and hotel rooms make up much of the local list. A dinner of 8–16 can still use a restaurant private room. A group of 20–40 should confirm seated capacity, parking, and whether the room can close for a short program.",
-      "December dates and spring weekends book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the city and guest count so verified venues can reply.",
+      "December dates and spring weekends book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the city and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -297,7 +297,7 @@ const METRO_GUIDES = {
     planning: [
       "Denver parties of 8–40 usually start in LoDo, RiNo, Capitol Hill, LoHi, or Cherry Creek. Boulder is the right backup when the group is already north of the city. Aurora and the west suburbs work when guests want a shorter drive.",
       "Event spaces, restaurants, hotel rooms, and breweries all show up in the local list. An 8–20 person dinner often fits a private room. A 24–40 person party should confirm seated capacity, whether the room is exclusive, and how winter weather affects arrival.",
-      "Ski-season weekends and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+      "Ski-season weekends and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -401,7 +401,7 @@ const METRO_GUIDES = {
     planning: [
       "Phoenix parties of 8–40 usually start Downtown, on Roosevelt Row, or in Arcadia and the Biltmore area. Scottsdale groups often stay in Old Town, Kierland, or North Scottsdale. Tempe works when guests are already near campus or the lake.",
       "Event spaces, hotel rooms, and golf or activity venues make up much of the local list. An 8–20 person dinner can still use a restaurant room. A 24–40 person party should confirm seated capacity, indoor backup for heat, and parking.",
-      "Winter season and spring weekends fill first, when more visitors are in town. Start four to eight weeks ahead, and earlier for holiday dates. Post once on PartyVenueFinder.com with the city and guest count so verified venues can reply.",
+      "Winter season and spring weekends fill first, when more visitors are in town. Start four to eight weeks ahead, and earlier for holiday dates. Post once on PartyVenueFinder.com with the city and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -453,7 +453,7 @@ const METRO_GUIDES = {
     planning: [
       "Philadelphia parties of 8–40 usually stay in Center City, Old City, Northern Liberties, Rittenhouse Square, or University City. Main Line and King of Prussia rooms are the right backups when the group already lives west of the city.",
       "A dinner of 8–16 often fits a restaurant private room. A group of 20–40 should confirm seated capacity, whether the room is exclusive, and how parking works on a weekend night. Breweries and hotel rooms are useful backups when restaurant rooms are full.",
-      "Graduation weekends and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+      "Graduation weekends and December dates fill first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -557,7 +557,7 @@ const METRO_GUIDES = {
     planning: [
       "Minneapolis–St. Paul parties of 8–40 usually stay on one side of the river so guests are not crossing the metro for a two-hour meal. Minneapolis listings cluster in the North Loop, Uptown, Loring Park, Marcy-Holmes, and Downtown. Saint Paul groups often start on West Seventh or in downtown Saint Paul. Bloomington, Eden Prairie, and Osseo work when the group already lives or works in those suburbs.",
       "Event spaces, restaurants, golf venues, and hotel rooms make up much of the local list, with breweries and bars for casual birthdays. A dinner of 8–16 often fits a private room. A group of 20–40 should confirm seated capacity, whether the room can close for speeches, and how winter coats and parking will work.",
-      "December dates, graduation weekends, and summer patio season book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the city, neighborhood, and guest count so verified venues can send a proposal.",
+      "December dates, graduation weekends, and summer patio season book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post the party once on PartyVenueFinder.com with the city, neighborhood, and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -583,7 +583,7 @@ const METRO_GUIDES = {
     planning: [
       "Charlotte parties of 8–40 usually start Uptown, in South End, Plaza Midwood, Ballantyne, or Optimist Park. Concord, Huntersville, Mooresville, and Matthews cover the north and east suburbs. Fort Mill and Rock Hill are the right backups when guests already live across the South Carolina line.",
       "Event spaces are the largest share of the local list, with restaurants, hotel rooms, golf venues, and breweries for smaller dinners. An 8–20 person group can often use a private room. A 24–40 person party should confirm seated capacity, parking, and whether the room is exclusive.",
-      "Spring weekends, graduation season, and December dates book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can reply.",
+      "Spring weekends, graduation season, and December dates book first. Start four to eight weeks ahead, and keep a weeknight as a backup. Post once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -661,7 +661,7 @@ const METRO_GUIDES = {
     planning: [
       "San Antonio parties of 8–40 usually start Downtown, on the River Walk, in the Pearl District, Tobin Hill, King William, Alamo Heights, or North Central. Stone Oak and Northeast San Antonio work when the group already lives north of downtown. New Braunfels, Canyon Lake, and Spring Branch are the right backups when guests are already in the Hill Country.",
       "Event spaces and hotel rooms make up much of the local list, with restaurants and bars for smaller dinners. A group of 8–16 often fits a private room. A group of 20–40 should confirm seated capacity, whether speeches need a quieter room, and how weekend parking near the River Walk will work.",
-      "Fiesta season, spring weekends, and December dates book early. Start four to eight weeks ahead, and earlier for April dates. Post the party once on PartyVenueFinder.com with the neighborhood and guest count so verified venues can send a proposal.",
+      "Fiesta season, spring weekends, and December dates book early. Start four to eight weeks ahead, and earlier for April dates. Post the party once on PartyVenueFinder.com with the neighborhood and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {

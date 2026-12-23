@@ -17,7 +17,7 @@ const CITY_GUIDES = {
     planning: [
       "Menlo Park parties of 8–40 usually land in one of three pockets: downtown around Santa Cruz Avenue, Sharon Heights near Sand Hill Road, or the Willows and Felton Gables closer to El Camino. Downtown rooms fit a seated dinner; Sharon Heights and hotel spaces are easier when the group needs a presentation setup or a slightly larger reception.",
       "For 8–16 guests, a restaurant private room or a small event space is usually enough. For 20–40, ask whether the published capacity is seated or standing, and whether speeches need a mic. A full buyout is rarely required at this size unless the host wants the whole room closed to the public.",
-      "Weeknight team dinners can often be booked two to four weeks out. Weekend celebrations and graduation or holiday dates are tighter, so start four to eight weeks ahead. Post the party once on PartyVenueFinder.com with the guest count, date window, and whether you need a private room; verified venues can reply with a proposal instead of a long email thread.",
+      "Weeknight team dinners can often be booked two to four weeks out. Weekend celebrations and graduation or holiday dates are tighter, so start four to eight weeks ahead. Post the party once on PartyVenueFinder.com with the guest count, date window, and whether you need a private room; venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -42,7 +42,7 @@ const CITY_GUIDES = {
     planning: [
       "Irvine listings cluster in two places guests already know: Irvine Spectrum and the Irvine Business Complex near the airport hotels. Spectrum is the easier pick for a birthday, graduation dinner, or casual team outing. Business Complex hotels and conference rooms work better for a company dinner, offsite, or a group flying into SNA.",
       "An 8–20 person group can usually use a restaurant private room or a hotel boardroom. A 24–40 person group should confirm seated capacity, parking, and whether the room is exclusive. Many Irvine venues publish a much larger maximum, which still helps if they can split off a smaller room.",
-      "Book Spectrum weekends and December hotel dates earlier, often four to eight weeks ahead. Weeknight rooms can be closer to two to four weeks. Post one brief on PartyVenueFinder.com with neighborhood preference, headcount, and budget so verified Irvine venues can send a direct proposal.",
+      "Book Spectrum weekends and December hotel dates earlier, often four to eight weeks ahead. Weeknight rooms can be closer to two to four weeks. Post one brief on PartyVenueFinder.com with neighborhood preference, headcount, and budget. Venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -66,7 +66,7 @@ const CITY_GUIDES = {
     planning: [
       "Burlingame splits into downtown rooms along Burlingame Avenue, hotel and meeting space toward the bay and SFO, and club or restaurant rooms toward the hills. Downtown is the natural fit for a dinner of 8–24. Bayfront and airport hotels help when guests are flying in or the group wants a waterfront setting.",
       "For 8–16 guests, ask restaurants about a private table or side room. For 20–40, confirm whether the published number is seated, whether the room can close for speeches, and how parking works on a weekend night. A buyout is useful only when the host needs the whole restaurant or a hotel room held as exclusive.",
-      "Downtown weekend dinners and December hotel dates fill first, so start four to eight weeks out. A weeknight room can be closer to two to four weeks. Post the party on PartyVenueFinder.com with the guest count and whether you want downtown, waterfront, or airport access; verified venues can reply with a proposal.",
+      "Downtown weekend dinners and December hotel dates fill first, so start four to eight weeks out. A weeknight room can be closer to two to four weeks. Post the party on PartyVenueFinder.com with the guest count and whether you want downtown, waterfront, or airport access; venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -91,7 +91,7 @@ const CITY_GUIDES = {
     planning: [
       "Los Angeles graduation parties of 8–40 work best when the neighborhood matches where guests already are. Downtown, Hollywood, Koreatown, Los Feliz, Westchester, and the Valley show up often in this directory. Pick one area, then compare rooms instead of asking everyone to cross the city.",
       "A family dinner of 8–16 usually fits a restaurant private room. A 20–40 person party may need a larger event room, a patio, or a buyout with a set menu. Ask whether the published capacity is seated, whether speeches are allowed, and whether the venue can hold a cake or a slideshow.",
-      "May and June weekends book early. Start four to eight weeks ahead for a Saturday dinner, and earlier if the date is tied to a campus ceremony. Post the party once on PartyVenueFinder.com with the school, date window, and guest count so verified venues can send proposals you can compare side by side.",
+      "May and June weekends book early. Start four to eight weeks ahead for a Saturday dinner, and earlier if the date is tied to a campus ceremony. Post the party once on PartyVenueFinder.com with the school, date window, and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -116,7 +116,7 @@ const CITY_GUIDES = {
     planning: [
       "San Marcos holiday parties of 8–40 usually stay close to North City, the Creek District, La Mirada, or Twin Oaks. The local list is short, so compare those rooms first, then look at San Diego, Carlsbad, Escondido, or Oceanside if you need a backup.",
       "Groups of 8–16 can often use a restaurant room or a smaller event hall. Groups of 20–40 should confirm seated capacity, parking, and whether the space can handle a gift exchange or a short program. A buyout is useful when the host wants the room closed for the evening.",
-      "November and December weekends book first. Start six to ten weeks ahead for a Saturday holiday party, and keep a weeknight as a backup. Post the party on PartyVenueFinder.com with the date window and guest count so verified venues can send a direct proposal.",
+      "November and December weekends book first. Start six to ten weeks ahead for a Saturday holiday party, and keep a weeknight as a backup. Post the party on PartyVenueFinder.com with the date window and guest count so venues are joining, so contact venues directly too.",
     ],
     faqs: [
       {
@@ -168,7 +168,7 @@ const PAGE_GUIDES = {
   "/graduation-party-venues/los-angeles": {
     title: "Los Angeles Graduation Party Venues, 8–40 Guests",
     description:
-      "Find Los Angeles graduation party venues for 8–40 guests. Compare neighborhoods and rooms, then post once so venues can send proposals. Free to use.",
+      "Find Los Angeles graduation party venues for 8–40 guests. Compare neighborhoods and rooms, then post once for free. Venues are joining.",
     h1: "Los Angeles graduation party venues",
     featured: ["lax-0534", "lax-0945", "lax-0922", "lax-0398", "lax-0400"],
     extraLinks: [

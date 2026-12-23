@@ -149,6 +149,6 @@ export function firstSentence(text = "") {
 }
 
 // Mobile-only bar that keeps the party form one tap away; party.js hides it once the form is on screen.
-export function stickyCta(title, sub = "Free · verified venues reply") {
+export function stickyCta(title, sub = "Free · venues are joining") {
   return `<div class="sticky-cta" id="sticky-cta"><div><strong>${esc(title)}</strong><span>${esc(sub)}</span></div><a class="btn" href="#post-party">Post your party — free</a></div>`;
 }

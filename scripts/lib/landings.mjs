@@ -419,7 +419,7 @@ export function venueFacts(venues, place) {
   }
   if (neighborhoodRows.length) {
     planning.push(
-      `Start with the neighborhoods that appear most often, then post one party so matching venues can reply with a room, a time, and a price.`,
+      `Start with the neighborhoods that appear most often, then post one party for free. Venues are joining, so contact venues directly too.`,
     );
   } else {
     planning.push(
@@ -456,7 +456,7 @@ export function pageFacts(page) {
     capacity,
     neighborhood,
     price,
-    "Post your party once and compare quotes from local venues — free. These are reference listings. Availability is not confirmed. A party brief goes only to verified venues.",
+    "Post your party once and compare quotes from local venues — free. These are reference listings. Availability is not confirmed. Venues are joining; contact venues directly too.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -501,7 +501,7 @@ export function pageCopy(page) {
     },
     {
       q: `Who is contacted if I post a party in ${city}?`,
-      a: "Verified venues that match the city, guest count, and occasion can respond. A brief goes only to verified venues. Free for venues and organizers during launch.",
+      a: "Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
     },
   ];
   if (facts.types) faqs.push({ q: `What kinds of ${city} venues are on this page?`, a: facts.types });

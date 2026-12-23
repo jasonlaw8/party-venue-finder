@@ -133,7 +133,7 @@ export function shellFooter() {
   return `<footer class="site-foot">
 <div class="wrap">
 <div class="foot-top">
-<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Restaurants and venues send you offers.</p><p>Free for venues and organizers during launch.</p><p>Listing help: <a class="foot-mail" href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a></p></div>
+<div class="foot-brand"><a class="brand" href="/"><img src="/icon.svg" alt="" width="32" height="32">Party Venue Finder</a><p>Post your party, group dinner or company outing once. Free to post. Venues are joining — contact venues directly too.</p><p>Free for venues and organizers during launch.</p><p>Listing help: <a class="foot-mail" href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a></p></div>
 <div class="foot-cols">${col("Occasions", FOOT_OCCASIONS)}${col("Cities", FOOT_CITIES)}${col("Browse", FOOT_BROWSE)}</div>
 </div>
 <div class="foot-bottom"><span>Capacities and prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Availability and prices are not confirmed.</span><a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a><a href="#main">Back to top ↑</a></div>
@@ -438,9 +438,9 @@ ${renderPartyForm({
     active: "/venues",
     sticky: stickyCta(
       publishedMaxText(listing) ? `Planning for up to ${publishedMaxText(listing)}?` : "Planning a party here?",
-      "Free · verified venues reply",
+      "Free · venues are joining",
     ),
-    extra: `<script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
   });
 }
@@ -538,7 +538,7 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
     },
     {
       q: `How does posting a party in ${label} work?`,
-      a: "Post the occasion, city, date, guest count, and budget once. Verified venues that fit can send a proposal. A brief goes only to verified venues. Free for venues and organizers during launch.",
+      a: "Post the occasion, city, date, guest count, and budget once. Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
     },
     ...metroFaqs(metroId),
     {
@@ -586,7 +586,7 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
   const main = `<section class="page-hero"><div class="wrap">
 ${crumbs([{ href: "/", label: "Home" }, { href: "/venues", label: "Venues" }, { label }])}
 <h1>${esc(h1)}</h1>
-<p class="lede">${esc(description)} Verified venues can still reply to a brief. Availability and prices are not confirmed on this page.</p>
+<p class="lede">${esc(description)} Venues are joining. Contact venues directly too. Availability and prices are not confirmed on this page.</p>
 ${renderPostPartyCta()}
 </div></section>
 <div class="wrap layout">
@@ -632,8 +632,8 @@ ${metroFaqHtml(faqs)}
     canonical,
     jsonLdText,
     active: "/venues",
-    sticky: stickyCta(`Planning a party in ${label}?`, "Free · verified venues reply"),
-    extra: `<script src="/party.js" defer></script>`,
+    sticky: stickyCta(`Planning a party in ${label}?`, "Free · venues are joining"),
+    extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });
 }

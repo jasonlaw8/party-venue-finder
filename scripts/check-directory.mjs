@@ -9,6 +9,8 @@ import {
   isCompetitorUrl,
   isFilteredRoomName,
   isLogoImage,
+  isCateringCapacityEvidence,
+  isNonVenueCapacityEvidence,
   isPriceOrParkingLine,
   publicSpaces,
   stripCompetitorBooking,
@@ -67,7 +69,7 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("17998 spaces", seed.spaces.length === 17998);
+check("17182 spaces", seed.spaces.length === 17182);
 check(
   "logo images removed",
   seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
@@ -115,7 +117,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2041,
+  ).length === 2071,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -692,9 +694,12 @@ const partyJs = fs.readFileSync(path.join(root, "public/party.js"), "utf8");
 const venueJs = fs.readFileSync(path.join(root, "public/venues/venue.js"), "utf8");
 check(
   "custom events",
-  partyJs.includes("post_party_started") &&
+    partyJs.includes("post_party_started") &&
     partyJs.includes("post_party_submitted") &&
+    partyJs.includes("party_match_clicked") &&
+    partyJs.includes("party_brief_copied") &&
     partyJs.includes("guest_count") &&
+    !partyJs.includes("innerHTML") &&
     venueJs.includes("claim_started") &&
     venueJs.includes("claim_submitted") &&
     venueJs.includes("venue_id"),
@@ -1516,6 +1521,33 @@ check(
   home.includes('property="og:site_name" content="PartyVenueFinder.com"') &&
     renderForVenuesPage().includes('property="og:site_name" content="PartyVenueFinder.com"'),
 );
+
+const citiesHub = fs.readFileSync(path.join(root, "public/cities/index.html"), "utf8");
+check("cities hub does not print a zero guide count", !citiesHub.includes(">0 guides<") && !citiesHub.includes(">0 guide<"));
+check(
+  "catering and wifi figures are not treated as venue capacity",
+  isCateringCapacityEvidence("serves 10-12 people") &&
+    isCateringCapacityEvidence("small tray (10 people)", "Samosa") &&
+    isCateringCapacityEvidence("feeds 6-8") &&
+    isNonVenueCapacityEvidence("Wi-Fi up to 750Mbps") &&
+    !isNonVenueCapacityEvidence(
+      "reserved independently or in combination with the Whey Bar to serve up to 85 guests",
+    ) &&
+    !isNonVenueCapacityEvidence(
+      "Serve up to 50 people for any Private Event at the Mediterranean Bistro",
+    ),
+);
+check(
+  "public copy no longer promises verified venues are already replying",
+  !home.includes("Only verified venues reply") &&
+    !partyJs.includes("Verified venues that match can respond") &&
+    partyJs.includes("Your request was saved"),
+);
+const tests = spawnSync(process.execPath, [path.join(root, "scripts/test-party-form.mjs")], {
+  encoding: "utf8",
+});
+check("party form tests", tests.status === 0);
+if (tests.status !== 0) console.error(tests.stdout + tests.stderr);
 
 if (failed.length) {
   console.error(failed.join("\n"));
