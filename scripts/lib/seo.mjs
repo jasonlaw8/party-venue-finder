@@ -437,7 +437,7 @@ export const CATEGORY_HUBS = [
   },
 ];
 
-function hubPages(listings, specs, match, min = MIN_VENUES) {
+function hubPages(listings, specs, match) {
   const groups = new Map();
   for (const listing of listings) {
     const slug = citySlug(listing.city);
@@ -454,7 +454,7 @@ function hubPages(listings, specs, match, min = MIN_VENUES) {
       const venues = city.listings
         .filter((listing) => match(listing, spec))
         .sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1));
-      if (venues.length < min) continue;
+      if (venues.length < MIN_VENUES) continue;
       pages.push({
         spec,
         city: { name: city.name, slug: city.slug, metro: city.metro },
@@ -467,22 +467,15 @@ function hubPages(listings, specs, match, min = MIN_VENUES) {
   return pages;
 }
 
-export function selectCapacityHubs(listings, min = MIN_VENUES) {
+export function selectCapacityHubs(listings) {
   return hubPages(listings, CAPACITY_BANDS, (listing, band) => {
     const cap = publishedCapacity(listing);
     return cap != null && cap >= band.min && cap <= band.max;
-  }, min);
+  });
 }
 
-export function selectCategoryHubs(listings, min = MIN_VENUES) {
-  return hubPages(listings, CATEGORY_HUBS, (listing, hub) => hub.categories.includes(listing.category), min);
-}
-
-export function selectBelowThresholdHubs(listings) {
-  return [
-    ...selectCapacityHubs(listings, 1),
-    ...selectCategoryHubs(listings, 1),
-  ].filter((hub) => hub.venues.length < MIN_VENUES);
+export function selectCategoryHubs(listings) {
+  return hubPages(listings, CATEGORY_HUBS, (listing, hub) => hub.categories.includes(listing.category));
 }
 
 
