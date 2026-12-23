@@ -670,10 +670,10 @@ ${
 ${metroRelatedHtml(`Occasion guides in ${label}`, occasionLinks)}
 ${metroRelatedHtml(`Category and group-size guides`, categoryLinks)}
 ${metroFaqHtml(faqs)}
-<section><h2>${esc(fmt(listed.length))} indexable listings</h2><ul class="metro-list cols">${items}</ul></section>
+<section><h2>${esc(fmt(listed.length))} ${listed.length === 1 ? "venue" : "venues"} with event details in ${esc(label)}</h2><ul class="metro-list cols">${items}</ul></section>
 ${
   summaryItems
-    ? `<section><h2>More listings by city</h2><p>These city pages list the remaining directory venues that are not shown above.</p><ul class="metro-list">${summaryItems}</ul></section>`
+    ? `<section><h2>More listings by city</h2><p>These venues have fewer published details. Browse them by city.</p><ul class="metro-list">${summaryItems}</ul></section>`
     : ""
 }
 </div>

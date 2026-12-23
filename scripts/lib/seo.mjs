@@ -235,13 +235,26 @@ function ensureSentence(text) {
   return /[.!?]$/.test(value) ? value : `${value}.`;
 }
 
-function splitSentences(text) {
-  return String(text || "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .split(/(?<=[.!?])\s+/)
-    .map((sentence) => ensureSentence(sentence))
-    .filter(Boolean);
+const SENTENCE_ABBREVIATION =
+  /(?:^|[\s(])(?:St|Mr|Mrs|Ms|Dr|Jr|Sr|Ave|Blvd|Rd|Mt|Ft|Prof|Gen|Sgt|vs|etc|Inc|Ltd|Co)\.$/i;
+
+export function endsWithAbbreviation(text) {
+  return SENTENCE_ABBREVIATION.test(String(text || "").trim());
+}
+
+export function splitSentences(text) {
+  const raw = String(text || "").replace(/\s+/g, " ").trim();
+  if (!raw) return [];
+  const parts = [];
+  let buffer = "";
+  for (const piece of raw.split(/(?<=[.!?])\s+/)) {
+    buffer = buffer ? `${buffer} ${piece}` : piece;
+    if (endsWithAbbreviation(buffer)) continue;
+    parts.push(ensureSentence(buffer));
+    buffer = "";
+  }
+  if (buffer) parts.push(ensureSentence(buffer));
+  return parts.filter(Boolean);
 }
 
 function joinShortList(items) {
@@ -250,26 +263,24 @@ function joinShortList(items) {
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 }
 
-function shortenListSentence(sentence, limit) {
-  const value = ensureSentence(sentence);
-  if (value.length <= limit) return value;
-  const match = value.match(
-    /^(.*?\b(?:lists|include|including|include)\s+)(.+?)((?:\s+among its events)?\.)$/i,
-  );
-  if (!match) return "";
-  const items = match[2]
-    .replace(/\s+and\s+/g, ", ")
-    .split(/\s*,\s*/)
-    .map((item) => item.trim())
-    .filter(Boolean);
-  for (let count = Math.min(items.length - 1, 3); count >= 1; count -= 1) {
-    const shortened = `${match[1]}${joinShortList(items.slice(0, count))}.`;
-    if (shortened.length <= limit) return shortened;
+export function shortenListFromItems(lead, items, tail, limit) {
+  const labels = (items || []).map((item) => String(item || "").trim()).filter(Boolean);
+  for (let count = Math.min(labels.length, 3); count >= 1; count -= 1) {
+    const shortened = ensureSentence(`${lead}${joinShortList(labels.slice(0, count))}${tail}`);
+    if (shortened.length <= limit && !endsWithAbbreviation(shortened)) return shortened;
   }
   return "";
 }
 
-export function fitCompleteDescription(text, pads = []) {
+function listHintForSentence(sentence, lists = []) {
+  const value = ensureSentence(sentence);
+  return (
+    lists.find((list) => ensureSentence(list.sentence || `${list.lead}${joinList(list.items)}${list.tail}`) === value) ||
+    null
+  );
+}
+
+export function fitCompleteDescription(text, pads = [], lists = []) {
   const sentences = splitSentences(text);
   let value = "";
   for (const sentence of sentences) {
@@ -279,16 +290,20 @@ export function fitCompleteDescription(text, pads = []) {
       continue;
     }
     const room = DESCRIPTION_LIMIT - (value ? value.length + 1 : 0);
-    const shortened = shortenListSentence(sentence, room);
+    const hint = listHintForSentence(sentence, lists);
+    const shortened = hint ? shortenListFromItems(hint.lead, hint.items, hint.tail, room) : "";
     if (shortened) {
       value = value ? `${value} ${shortened}` : shortened;
     }
     break;
   }
   if (!value && sentences[0]) {
-    value = shortenListSentence(sentences[0], DESCRIPTION_LIMIT) || sentences[0];
-    if (value.length > DESCRIPTION_LIMIT) {
-      const fitted = splitSentences(value).filter((sentence) => sentence.length <= DESCRIPTION_LIMIT);
+    const hint = listHintForSentence(sentences[0], lists);
+    value = (hint ? shortenListFromItems(hint.lead, hint.items, hint.tail, DESCRIPTION_LIMIT) : "") || sentences[0];
+    if (value.length > DESCRIPTION_LIMIT || endsWithAbbreviation(value)) {
+      const fitted = splitSentences(value).filter(
+        (sentence) => sentence.length <= DESCRIPTION_LIMIT && !endsWithAbbreviation(sentence),
+      );
       value = fitted[0] || "";
     }
   }
@@ -303,15 +318,52 @@ export function fitCompleteDescription(text, pads = []) {
     const kept = [];
     for (const sentence of splitSentences(value)) {
       const next = kept.length ? `${kept.join(" ")} ${sentence}` : sentence;
-      if (next.length > DESCRIPTION_LIMIT) break;
+      if (next.length > DESCRIPTION_LIMIT || endsWithAbbreviation(sentence)) break;
       kept.push(sentence);
     }
     value = kept.join(" ");
   }
-  return ensureSentence(value);
+  value = ensureSentence(value);
+  if (endsWithAbbreviation(value)) {
+    const kept = splitSentences(value).filter((sentence) => !endsWithAbbreviation(sentence));
+    value = kept.join(" ");
+  }
+  return value;
 }
 
-function clampVenueDescription(text, listing) {
+export function venueDescriptionLists(listing, spaces = []) {
+  const lists = [];
+  const rooms = namedSpaces(spaces);
+  if (rooms.length) {
+    const items = rooms.slice(0, 4).map((space) => {
+      const cap = spaceCapacity(space);
+      return cap != null ? `${space.name} (up to ${fmt(cap)} guests)` : space.name;
+    });
+    const extraCount = rooms.length - items.length;
+    const roomText =
+      extraCount > 0
+        ? `${items.join(", ")}, and ${fmt(extraCount)} more named ${extraCount === 1 ? "room" : "rooms"}`
+        : joinList(items);
+    lists.push({
+      lead: "Named rooms include ",
+      items,
+      tail: "",
+      sentence: `Named rooms include ${roomText}.`,
+    });
+  }
+  if (listing.occasion_tags.length) {
+    const items = listing.occasion_tags.slice(0, 6).map(occasionPhrase);
+    lists.push({
+      lead: "The venue lists ",
+      items,
+      tail: " among its events",
+      sentence: `The venue lists ${joinList(items)} among its events.`,
+    });
+  }
+  return lists;
+}
+
+function clampVenueDescription(text, listing, spaces = []) {
   const address = formattedAddress(listing);
   const pads = [
     address ? `${address}.` : "",
@@ -319,7 +371,7 @@ function clampVenueDescription(text, listing) {
     `${categoryLabel(listing.category) || "Venue"} listing in ${listing.city}.`,
     "Availability is not confirmed.",
   ].filter(Boolean);
-  return fitCompleteDescription(text, pads);
+  return fitCompleteDescription(text, pads, venueDescriptionLists(listing, spaces));
 }
 
 export function isThinListing(listing, counts = {}) {
@@ -410,7 +462,7 @@ function disambiguateDescriptions(listings, drafts, spacesById) {
     const text = extra
       ? `${listing.name} at ${extra} is ${overview.slice(`${listing.name} is `.length)}`
       : overview;
-    drafts.set(id, clampVenueDescription(text, listing));
+    drafts.set(id, clampVenueDescription(text, listing, spacesById.get(id) || []));
   };
   for (const ids of collideGroups(drafts)) {
     for (const id of ids) {
@@ -441,7 +493,11 @@ export function assignVenueDescriptions(listings, spacesById = new Map()) {
   for (const listing of listings) {
     drafts.set(
       listing.id,
-      clampVenueDescription(venueOverview(listing, spacesById.get(listing.id) || []), listing),
+      clampVenueDescription(
+        venueOverview(listing, spacesById.get(listing.id) || []),
+        listing,
+        spacesById.get(listing.id) || [],
+      ),
     );
   }
   return disambiguateDescriptions(listings, drafts, spacesById);

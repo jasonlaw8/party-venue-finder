@@ -3,11 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-pdx-00426', 'pdx-0428', 'Crater Lake Boardroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00427', 'pdx-0428', 'Umpqua River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00428', 'pdx-0428', 'Willamette River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00429', 'pdx-0428', 'Cascadia Private Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-pdx-00430', 'pdx-0428', 'Deschutes River Ballroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00431', 'pdx-0428', 'Metolius River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00432', 'pdx-0428', 'Crooked River Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-pdx-00433', 'pdx-0428', 'Atrium', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
@@ -1814,7 +1809,7 @@ insert into pvf.listing_spaces (
   ('sp-san-00209', 'san-0110', 'The Venue', true, null, null, 300, 'Functioning as a blank canvas for couples to personalize and enhance, this outdoor space can host seated parties of up to 300 guests. Scroll through the below photos to explore.', 'high', 'venue_site', 'https://www.ranchoguejitoweddings.com/weddings', date '2026-12-06'),
   ('sp-san-00210', 'san-0111', 'Sameday Studio', true, null, null, 20, 'Sameday Studio - <20 People', 'high', 'venue_site', 'https://www.sameday.tv/studio', date '2026-12-06'),
   ('sp-san-00211', 'san-0113', 'Panorama Point', true, 30, null, 50, 'Capacity: 50 max, 30 seated', 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
-  ('sp-san-00212', 'san-0113', 'Diamond Ridge', true, 300, null, 500, 'Capacity: 500+ max, 300 seated', 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
+  ('sp-san-00212', 'san-0113', 'Diamond Ridge', true, null, null, null, null, 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
   ('sp-san-00213', 'san-0113', 'Crystal Ridge', true, 165, null, 200, 'Capacity: 200 max, 165 seated', 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
   ('sp-san-00214', 'san-0113', 'Sunset Heights', true, 165, null, 200, 'Capacity: 200 max, 165 seated', 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
   ('sp-san-00215', 'san-0113', 'Delta Ridge', true, 16, null, 20, 'Capacity: 20 max, 16 seated', 'high', 'venue_site', 'https://thecentreescondido.com/corporate-events/', date '2026-12-06'),
@@ -2344,7 +2339,10 @@ insert into pvf.listing_spaces (
   ('sp-san-00892', 'san-0459', 'Board Meetings', true, null, null, 30, 'Host your next small meeting in our restored aviation meeting rooms, located just below the Flight Deck. Available Monday thru Friday from 8:00 a.m. to 5:00 p.m. for up to 30 guests.', 'high', 'venue_site', 'https://www.midway.org/plan-an-event/daytime-events-meetings', date '2026-12-06'),
   ('sp-san-00893', 'san-0461', '(name not published)', false, null, null, 400, 'Our automotive-inspired venues offer a distinctive setting for private events, corporate gatherings, and social celebrations. Accommodating 12 to 400 guests, our versatile spaces feature full bars, sp', 'medium', 'venue_site', 'https://veloce-vault.com/vault-events/miramar/', date '2026-12-06'),
   ('sp-san-00894', 'san-0462', '(name not published)', false, null, null, 400, 'Our automotive-inspired venues offer a distinctive setting for private events, corporate gatherings, and social celebrations. Accommodating 12 to 400 guests, our versatile spaces feature full bars, sp', 'medium', 'venue_site', 'https://veloce-vault.com/vault-events/', date '2026-12-06'),
-  ('sp-san-00899', 'san-0465', '(name not published)', false, null, 750, 750, 'Vesper Venue now offers over 7,000 square feet of bright, airy, and versatile event space—perfectly suited for weddings, trade shows, and conferences of up to 750 guests.', 'medium', 'venue_site', 'https://vespervenue.com/contact-us/', date '2026-12-06')
+  ('sp-san-00899', 'san-0465', '(name not published)', false, null, 750, 750, 'Vesper Venue now offers over 7,000 square feet of bright, airy, and versatile event space—perfectly suited for weddings, trade shows, and conferences of up to 750 guests.', 'medium', 'venue_site', 'https://vespervenue.com/contact-us/', date '2026-12-06'),
+  ('sp-san-00901', 'san-0465', 'Vesper Venue', true, null, null, 750, 'Vesper Venue now offers over 7,000 square feet of bright, airy, and versatile event space—perfectly suited for weddings, trade shows, and conferences of up to 750 guests.', 'high', 'venue_site', 'https://vespervenue.com/', date '2026-12-06'),
+  ('sp-san-00902', 'san-0468', '(name not published)', false, null, null, 30, 'Bring your gathering to the beach. Our flexible space at The Wayfarer San Diego accommodates up to 30 guests with a laid-back coastal setting, flexible furniture arrangements and an adjoining patio wi', 'medium', 'venue_site', 'https://www.wayfarersd.com/venues-san-diego/', date '2026-12-06'),
+  ('sp-san-00903', 'san-0469', 'Ceremony', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

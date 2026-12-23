@@ -587,8 +587,10 @@ const MACHINE_MADE_CAPACITY =
 const REAL_CAPACITY_WORDING =
   /\b(?:maximum capacity|max(?:imum)? occupancy|capacity|accommodat(?:e|es|ed|ing)|holds?|fits?|guests?|people|persons?|reception|banquet|attendees?)\b/i;
 
-const FALSE_CAPACITY_EVIDENCE =
-  /\b(?:per\s+(?:golf\s+)?bay|per\s+(?:bowling\s+)?lane|per\s+table|people per (?:golf )?bay|per[- ]room[- ]night|room[- ]nights?|bedroom occupancy|hotel occupancy|sleeps\s+\d+|\d+\s+or more|\d+\+|larger than \d+|minimum[- ]group|minimum group(?: size)?|reservation limit|membership size)\b/i;
+const FALSE_CAPACITY_UNIT =
+  /\b(?:per\s+(?:golf\s+)?bay|per\s+(?:bowling\s+)?lane|per\s+table|people per (?:golf )?bay|bowlers? per lane|per[- ]room[- ]night|room[- ]nights?|bedroom occupancy|hotel occupancy|sleeps\s+\d+|minimum[- ]group|minimum group(?: size)?|reservation limit|membership size)\b/i;
+
+const OUTSIDE_FOOD_RULE = /\boutside food\b/i;
 
 const TRUE_SMALL_ROOM =
   /\b(?:private dining(?: room)?|accommodat(?:e|es|ed|ing)|up to \d+\s+guests)\b/i;
@@ -617,12 +619,47 @@ export function hasRealCapacityWording(text, value) {
   return capacityNumberTokens(value).some((token) => blob.includes(token));
 }
 
-export function isFalseCapacityEvidence(text, name = "") {
+function capacityValues(values = []) {
+  return values
+    .map((value) => Number(String(value).replace(/,/g, "")))
+    .filter((value) => Number.isFinite(value));
+}
+
+function thresholdMatchesCapacity(blob, values) {
+  const caps = new Set(capacityValues(values));
+  if (!caps.size) return false;
+  const patterns = [
+    /(\d[\d,]*)\s+or more/gi,
+    /(\d[\d,]*)\+/g,
+    /larger than\s+(\d[\d,]*)/gi,
+  ];
+  for (const pattern of patterns) {
+    for (const match of blob.matchAll(pattern)) {
+      const n = Number(match[1].replace(/,/g, ""));
+      if (caps.has(n)) return true;
+    }
+  }
+  return false;
+}
+
+export function isFalseCapacityEvidence(text, name = "", values = []) {
   const blob = `${name || ""} ${text || ""}`.replace(/\s+/g, " ").trim();
   if (!blob) return false;
   if (TRUE_SMALL_ROOM.test(blob) && /accommodat(?:e|es|ed|ing).{0,40}up to \d+\s+guests/i.test(blob))
     return false;
-  return FALSE_CAPACITY_EVIDENCE.test(blob);
+  if (FALSE_CAPACITY_UNIT.test(blob)) return true;
+  if (OUTSIDE_FOOD_RULE.test(blob)) {
+    const caps = capacityValues(values);
+    if (!caps.length) return true;
+    const foodLimit = [...blob.matchAll(/groups? of up to\s+(\d[\d,]*)/gi)].map((match) =>
+      Number(match[1].replace(/,/g, "")),
+    );
+    if (caps.some((cap) => foodLimit.includes(cap)) && !/\baccommodate up to\b/i.test(blob)) return true;
+  }
+  if (!capacityValues(values).length) {
+    return /\b(?:\d[\d,]*\s+or more|\d[\d,]*\+|larger than \d[\d,]*)\b/i.test(blob);
+  }
+  return thresholdMatchesCapacity(blob, values);
 }
 
 export function isUnprovenYearCapacity(value, evidence, id = "") {
@@ -633,7 +670,7 @@ export function isUnprovenYearCapacity(value, evidence, id = "") {
 }
 
 export function shouldClearCapacityEvidence(text, name = "", values = [], id = "") {
-  if (isNonVenueCapacityEvidence(text, name) || isFalseCapacityEvidence(text, name)) return true;
+  if (isNonVenueCapacityEvidence(text, name) || isFalseCapacityEvidence(text, name, values)) return true;
   return values.some((value) => isUnprovenYearCapacity(value, text, id));
 }
 
