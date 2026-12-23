@@ -29,6 +29,9 @@ import {
   citySlug,
   clampDescription,
   distinctListingSummary,
+  distinctNeighborhood,
+  formattedAddress,
+  locationLine,
   venueOverview,
 } from "./seo.mjs";
 import { venuePriceLines } from "./prices.mjs";
@@ -245,15 +248,9 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const addLink = (html, ico) => {
     if (html) links.push(`<li>${icon(ico)}${html}</li>`);
   };
-  const address = [
-    listing.address_line1,
-    [listing.city, listing.region_code].filter(Boolean).join(", "),
-    listing.postal_code,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const address = formattedAddress(listing);
   add("Address", esc(address));
-  if (listing.neighborhood) add("Neighborhood", esc(listing.neighborhood));
+  if (distinctNeighborhood(listing)) add("Neighborhood", esc(listing.neighborhood));
   add("Metro", `<a href="/metros/${metroSlug(listing.metro)}">${esc(metroLabel(listing.metro))}</a>`);
   add("Category", esc(categoryLabel(listing.category)));
   if (listing.hours_text) add("Hours", esc(listing.hours_text));
@@ -332,7 +329,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     })
     .join("");
   const kind = kindOf(listing.category);
-  const place = [listing.neighborhood, listing.city].filter(Boolean).join(", ");
+  const place = locationLine(listing);
   const crumbItems = [
     { href: "/", label: "Home" },
     { href: "/venues", label: "Venues" },
@@ -393,7 +390,7 @@ ${
         .map(
           (item) =>
             `<li><a href="/venues/${esc(item.id)}"><strong>${esc(item.name)}</strong> <span>${esc(
-              [item.neighborhood, item.city].filter(Boolean).join(", "),
+              locationLine(item),
             )}</span></a></li>`,
         )
         .join("")}</ul></section>`
@@ -504,21 +501,72 @@ function metroCategoryLinks(metroId, hubs = []) {
     }));
 }
 
+function metroCityHubSlugs(metroId, related = {}) {
+  const slugs = new Set();
+  for (const page of related.pages || []) {
+    if (page.city?.metro === metroId && page.city.slug) slugs.add(page.city.slug);
+  }
+  for (const hub of [...(related.capacityHubs || []), ...(related.categoryHubs || [])]) {
+    if (hub.city?.metro === metroId && hub.city.slug) slugs.add(hub.city.slug);
+  }
+  return slugs;
+}
+
+function metroHubVenueIds(related = {}) {
+  const ids = new Set();
+  for (const page of [...(related.pages || []), ...(related.capacityHubs || []), ...(related.categoryHubs || [])]) {
+    if (page.indexable === false) continue;
+    for (const venue of page.venues || []) ids.add(venue.id);
+  }
+  return ids;
+}
+
+function metroListingPlace(listing) {
+  const hood = String(listing.neighborhood || "").trim();
+  const city = String(listing.city || "").trim();
+  if (hood && hood.toLowerCase() !== city.toLowerCase()) return `${city} · ${hood}`;
+  return city;
+}
+
 export function renderMetroPage(metroId, listings, cityLinks = [], related = {}) {
   const label = metroLabel(metroId);
   const slug = metroSlug(metroId);
   const canonical = `${SITE}/metros/${slug}`;
+  const thin = related.thin || new Set();
+  const cityHubSlugs = metroCityHubSlugs(metroId, related);
+  const hubVenueIds = metroHubVenueIds(related);
+  const listed = [];
+  const summarized = new Map();
+  for (const listing of listings) {
+    const indexable = !thin.has(listing.id);
+    const cityHasHub = cityHubSlugs.has(citySlug(listing.city));
+    const onHub = hubVenueIds.has(listing.id);
+    if (indexable || (!cityHasHub && !onHub)) {
+      listed.push(listing);
+      continue;
+    }
+    if (!summarized.has(listing.city)) summarized.set(listing.city, []);
+    summarized.get(listing.city).push(listing);
+  }
   const cities = new Map();
   for (const listing of listings) cities.set(listing.city, (cities.get(listing.city) || 0) + 1);
   const top = [...cities.entries()]
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, 12)
     .map(([city]) => city);
-  const items = listings
+  const items = listed
     .map(
       (listing) =>
-        `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc([listing.city, listing.neighborhood].filter(Boolean).join(" · "))}</span></li>`,
+        `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc(metroListingPlace(listing))}</span></li>`,
     )
+    .join("");
+  const summaryItems = [...summarized.entries()]
+    .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([city, rows]) => {
+      const href = `/cities/${citySlug(city)}`;
+      const noun = rows.length === 1 ? "listing" : "listings";
+      return `<li><a href="${esc(href)}">${esc(city)}</a> <span>${fmt(rows.length)} more ${noun}</span></li>`;
+    })
     .join("");
   const facts = venueFacts(listings, label);
   const fallbackDescription = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label} for parties of 8–40. Compare quotes from local venues — free.`;
@@ -564,8 +612,8 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
       {
         "@type": "ItemList",
         name: `Event venues in ${label}`,
-        numberOfItems: listings.length,
-        itemListElement: listings.slice(0, 100).map((listing, index) => ({
+        numberOfItems: listed.length,
+        itemListElement: listed.slice(0, 100).map((listing, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: listing.name,
@@ -622,7 +670,12 @@ ${
 ${metroRelatedHtml(`Occasion guides in ${label}`, occasionLinks)}
 ${metroRelatedHtml(`Category and group-size guides`, categoryLinks)}
 ${metroFaqHtml(faqs)}
-<section><h2>All ${esc(fmt(listings.length))} listings</h2><ul class="metro-list cols">${items}</ul></section>
+<section><h2>${esc(fmt(listed.length))} indexable listings</h2><ul class="metro-list cols">${items}</ul></section>
+${
+  summaryItems
+    ? `<section><h2>More listings by city</h2><p>These city pages list the remaining directory venues that are not shown above.</p><ul class="metro-list">${summaryItems}</ul></section>`
+    : ""
+}
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;

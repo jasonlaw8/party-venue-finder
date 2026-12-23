@@ -84,11 +84,49 @@ function joinList(items) {
   return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
 }
 
+export function distinctNeighborhood(listing) {
+  const hood = String(listing?.neighborhood || "").trim();
+  const city = String(listing?.city || "").trim();
+  if (!hood) return "";
+  if (hood.toLowerCase() === city.toLowerCase()) return "";
+  return hood;
+}
+
+export function locationLine(listing, separator = ", ") {
+  return [distinctNeighborhood(listing), listing.city].filter(Boolean).join(separator);
+}
+
+export function streetWithoutRepeatedCity(listing) {
+  const street = String(listing?.address_line1 || "").trim();
+  const city = String(listing?.city || "").trim();
+  if (!street || !city) return street;
+  if (street.toLowerCase() === city.toLowerCase()) return "";
+  const escaped = city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const comma = new RegExp(`(?:,\\s*)${escaped}$`, "i");
+  if (comma.test(street)) return street.replace(comma, "").trim();
+  const spaced = new RegExp(`\\s+${escaped}$`, "i");
+  if (spaced.test(street) && /\d/.test(street)) return street.replace(spaced, "").trim();
+  return street;
+}
+
+export function formattedAddress(listing) {
+  const street = streetWithoutRepeatedCity(listing);
+  const city = String(listing?.city || "").trim();
+  const streetEndsWithCity =
+    Boolean(street && city) &&
+    new RegExp(`(?:^|[\\s,])${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i").test(street);
+  return [
+    street,
+    streetEndsWithCity ? listing.region_code : [listing.city, listing.region_code].filter(Boolean).join(", "),
+    listing.postal_code,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
 export function venueOverview(listing, spaces = []) {
   const kind = categoryNoun(listing);
-  const place = listing.neighborhood
-    ? `${listing.neighborhood}, ${listing.city}`
-    : listing.city;
+  const place = locationLine(listing);
   const sentences = [`${listing.name} is ${indefinite(kind)} in ${place}.`];
   const rooms = namedSpaces(spaces);
   if (rooms.length) {
@@ -151,7 +189,7 @@ export function venuePlace(listing) {
   if (!hood) return city;
   const name = String(listing.name || "").toLowerCase();
   if (name.includes(hood.toLowerCase())) return city;
-  if (hood.toLowerCase() === String(city || "").toLowerCase()) return city;
+  if (!distinctNeighborhood(listing)) return city;
   return `${hood}, ${city}`;
 }
 
@@ -188,32 +226,100 @@ function categoryNoun(listing) {
   return label;
 }
 
+const DESCRIPTION_LIMIT = 155;
+const DESCRIPTION_MIN = 120;
+
+function ensureSentence(text) {
+  const value = String(text || "").replace(/\s+/g, " ").trim();
+  if (!value) return "";
+  return /[.!?]$/.test(value) ? value : `${value}.`;
+}
+
+function splitSentences(text) {
+  return String(text || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => ensureSentence(sentence))
+    .filter(Boolean);
+}
+
+function joinShortList(items) {
+  if (items.length <= 1) return items[0] || "";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+function shortenListSentence(sentence, limit) {
+  const value = ensureSentence(sentence);
+  if (value.length <= limit) return value;
+  const match = value.match(
+    /^(.*?\b(?:lists|include|including|include)\s+)(.+?)((?:\s+among its events)?\.)$/i,
+  );
+  if (!match) return "";
+  const items = match[2]
+    .replace(/\s+and\s+/g, ", ")
+    .split(/\s*,\s*/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  for (let count = Math.min(items.length - 1, 3); count >= 1; count -= 1) {
+    const shortened = `${match[1]}${joinShortList(items.slice(0, count))}.`;
+    if (shortened.length <= limit) return shortened;
+  }
+  return "";
+}
+
+export function fitCompleteDescription(text, pads = []) {
+  const sentences = splitSentences(text);
+  let value = "";
+  for (const sentence of sentences) {
+    const next = value ? `${value} ${sentence}` : sentence;
+    if (next.length <= DESCRIPTION_LIMIT) {
+      value = next;
+      continue;
+    }
+    const room = DESCRIPTION_LIMIT - (value ? value.length + 1 : 0);
+    const shortened = shortenListSentence(sentence, room);
+    if (shortened) {
+      value = value ? `${value} ${shortened}` : shortened;
+    }
+    break;
+  }
+  if (!value && sentences[0]) {
+    value = shortenListSentence(sentences[0], DESCRIPTION_LIMIT) || sentences[0];
+    if (value.length > DESCRIPTION_LIMIT) {
+      const fitted = splitSentences(value).filter((sentence) => sentence.length <= DESCRIPTION_LIMIT);
+      value = fitted[0] || "";
+    }
+  }
+  for (const pad of pads) {
+    if (value.length >= DESCRIPTION_MIN) break;
+    const piece = ensureSentence(pad);
+    if (!piece || value.includes(piece.replace(/\.$/, ""))) continue;
+    const next = `${value} ${piece}`.replace(/\s+/g, " ").trim();
+    if (next.length <= DESCRIPTION_LIMIT) value = next;
+  }
+  if (value.length > DESCRIPTION_LIMIT) {
+    const kept = [];
+    for (const sentence of splitSentences(value)) {
+      const next = kept.length ? `${kept.join(" ")} ${sentence}` : sentence;
+      if (next.length > DESCRIPTION_LIMIT) break;
+      kept.push(sentence);
+    }
+    value = kept.join(" ");
+  }
+  return ensureSentence(value);
+}
+
 function clampVenueDescription(text, listing) {
-  let value = String(text || "").replace(/\s+/g, " ").trim();
-  const address = [listing.address_line1, listing.city, listing.region_code, listing.postal_code]
-    .filter(Boolean)
-    .join(", ");
+  const address = formattedAddress(listing);
   const pads = [
     address ? `${address}.` : "",
     listing.date_checked ? `Details checked ${listing.date_checked}.` : "",
     `${categoryLabel(listing.category) || "Venue"} listing in ${listing.city}.`,
+    "Availability is not confirmed.",
   ].filter(Boolean);
-  for (const pad of pads) {
-    if (value.length >= 120) break;
-    if (value.includes(pad.replace(/\.$/, ""))) continue;
-    value = `${value} ${pad}`.replace(/\s+/g, " ").trim();
-  }
-  if (value.length < 120) {
-    value = `${value} Availability is not confirmed.`.replace(/\s+/g, " ").trim();
-  }
-  if (value.length > 155) {
-    const cut = value.slice(0, 155);
-    const sentence = cut.replace(/[^.!?]*$/, "").trim();
-    const word = cut.replace(/\s+\S*$/, "").trim();
-    if (sentence.length >= 120) value = sentence;
-    else value = word.length >= 120 ? word : cut.trim();
-  }
-  return value;
+  return fitCompleteDescription(text, pads);
 }
 
 export function isThinListing(listing, counts = {}) {
@@ -239,25 +345,11 @@ export function brandTitle(lead) {
 }
 
 export function clampDescription(text) {
-  let value = String(text || "").replace(/\s+/g, " ").trim();
-  const pads = [
-    " Compare quotes from local venues — free.",
-    " Built for parties of 8–40 guests.",
-    " Free for organizers during launch.",
-  ];
-  for (const pad of pads) {
-    if (value.length >= 120) break;
-    if (value.includes(pad.trim())) continue;
-    value = `${value}${pad}`.replace(/\s+/g, " ").trim();
-  }
-  if (value.length > 155) {
-    const cut = value.slice(0, 155);
-    const sentence = cut.replace(/[^.!?]*$/, "").trim();
-    const word = cut.replace(/\s+\S*$/, "").trim();
-    if (sentence.length >= 120) value = sentence;
-    else value = word.length >= 120 ? word : cut.trim();
-  }
-  return value;
+  return fitCompleteDescription(text, [
+    "Compare quotes from local venues — free.",
+    "Built for parties of 8–40 guests.",
+    "Free for organizers during launch.",
+  ]);
 }
 
 function collideGroups(drafts) {

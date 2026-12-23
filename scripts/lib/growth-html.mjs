@@ -529,6 +529,22 @@ ${
     ? `<section aria-labelledby="feat-h"><h2 id="feat-h">Venues in ${esc(hub.name)}</h2>${venueGrid(featured)}<p class="hub-links"><a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">See all ${esc(hub.name)} listings</a></p></section>`
     : ""
 }
+${
+  inCity.length
+    ? `<section><h2>All ${esc(fmt(inCity.length))} ${esc(hub.name)} listings</h2><ul class="metro-list cols">${inCity
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
+        .map((listing) => {
+          const hood = String(listing.neighborhood || "").trim();
+          const place =
+            hood && hood.toLowerCase() !== String(listing.city || "").toLowerCase()
+              ? `${listing.city} · ${hood}`
+              : listing.city;
+          return `<li><a href="/venues/${esc(listing.id)}">${esc(listing.name)}</a> <span>${esc(place)}</span></li>`;
+        })
+        .join("")}</ul></section>`
+    : ""
+}
 ${trustRow()}
 ${guideExtras(facts, hub.name)}
 ${planningHtml(hub.name, cityGuide(hub)?.planning || [])}

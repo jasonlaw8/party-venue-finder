@@ -82,7 +82,11 @@ export function venueCard(venue) {
   const kind = kindOf(venue.category);
   const max = publishedMax(venue);
   const price = priceLabel(venue);
-  const place = [venue.neighborhood, venue.city].filter(Boolean).join(" · ");
+  const hood = String(venue.neighborhood || "").trim();
+  const city = String(venue.city || "").trim();
+  const place = [hood && hood.toLowerCase() !== city.toLowerCase() ? hood : "", venue.city]
+    .filter(Boolean)
+    .join(" · ");
   const type = venue.category ? categoryLabel(venue.category) : "Venue";
   return `<li class="vc" data-kind="${kind}" data-cap="${max ?? ""}" data-price="${price ? 1 : 0}"><a href="/venues/${esc(venue.id)}">
 <span class="vc-tile t-${kind}">${icon(kind)}<span class="vc-type">${esc(type)}</span></span>

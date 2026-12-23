@@ -10,7 +10,11 @@ import {
   isFilteredRoomName,
   isLogoImage,
   isCateringCapacityEvidence,
+  isFalseCapacityEvidence,
+  isMachineMadeCapacityEvidence,
   isNonVenueCapacityEvidence,
+  isUnprovenYearCapacity,
+  hasRealCapacityWording,
   isPriceOrParkingLine,
   publicSpaces,
   stripCompetitorBooking,
@@ -69,7 +73,7 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("17182 spaces", seed.spaces.length === 17182);
+check("17013 spaces", seed.spaces.length === 17013);
 check(
   "logo images removed",
   seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
@@ -117,7 +121,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2071,
+  ).length === 2141,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -1525,6 +1529,24 @@ check(
 const citiesHub = fs.readFileSync(path.join(root, "public/cities/index.html"), "utf8");
 check("cities hub does not print a zero guide count", !citiesHub.includes(">0 guides<") && !citiesHub.includes(">0 guide<"));
 check(
+  "year-like and limit numbers are not treated as venue capacity",
+  isUnprovenYearCapacity(2026, "Seated up to 2026") &&
+    isUnprovenYearCapacity(1986, "since 1986") &&
+    isMachineMadeCapacityEvidence("Seated up to 2026") &&
+    !hasRealCapacityWording("Seated up to 2026", 2026) &&
+    hasRealCapacityWording("Maximum capacity - 2000 reception", 2000) &&
+    !isUnprovenYearCapacity(2000, "Standing/reception up to 2000", "dfw-0180") &&
+    seed.listings.find((row) => row.id === "dfw-0180")?.max_capacity_any === 2000 &&
+    isFalseCapacityEvidence("up to 6 people per golf bay") &&
+    isFalseCapacityEvidence("4 guests per bowling lane") &&
+    isFalseCapacityEvidence("parties of 6 or more") &&
+    isFalseCapacityEvidence("groups larger than 25 people") &&
+    isFalseCapacityEvidence("reservation limit 8") &&
+    !isFalseCapacityEvidence("Our Private Dining Room accommodates up to 10 guests") &&
+    seed.listings.find((row) => row.id === "chi-0058")?.max_capacity_any === 225 &&
+    seed.listings.find((row) => row.id === "atl-0083")?.max_capacity_any == null,
+);
+check(
   "catering and wifi figures are not treated as venue capacity",
   isCateringCapacityEvidence("serves 10-12 people") &&
     isCateringCapacityEvidence("small tray (10 people)", "Samosa") &&
@@ -1548,6 +1570,58 @@ const tests = spawnSync(process.execPath, [path.join(root, "scripts/test-party-f
 });
 check("party form tests", tests.status === 0);
 if (tests.status !== 0) console.error(tests.stdout + tests.stderr);
+
+function walkHtml(dir, files = []) {
+  if (!fs.existsSync(dir)) return files;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHtml(full, files);
+    else if (entry.name === "index.html") files.push(full);
+  }
+  return files;
+}
+const builtHtml = walkHtml(path.join(root, "public"));
+const cutoff = [];
+const repeated = [];
+const linkedVenues = new Set();
+const noindexVenues = [];
+for (const file of builtHtml) {
+  const html = fs.readFileSync(file, "utf8");
+  const robots = html.match(/name="robots" content="([^"]*)"/)?.[1] || "";
+  const description = decode(
+    html.match(/name="description" content="([^"]*)"/)?.[1] || "",
+  );
+  if (!robots.includes("noindex") && description && !/[.!?]$/.test(description))
+    cutoff.push(path.relative(root, file));
+  const venueMatch = file.match(/public\/venues\/([^/]+)\/index\.html$/);
+  if (venueMatch) {
+    const listing = seed.listings.find((row) => row.id === venueMatch[1]);
+    const hood = String(listing?.neighborhood || "").trim();
+    const city = String(listing?.city || "").trim();
+    if (hood && city && hood.toLowerCase() === city.toLowerCase()) {
+      if (html.includes(`in ${city}, ${city}`) || html.includes(`>${city}, ${city}<`))
+        repeated.push(listing.id);
+    }
+    const address = html.match(/<dt>Address<\/dt><dd>([^<]*)<\/dd>/)?.[1] || "";
+    if (city && address.includes(`${city}, ${city}`)) repeated.push(`${listing.id} address`);
+    if (robots.includes("noindex")) noindexVenues.push(venueMatch[1]);
+  }
+  if (!robots.includes("noindex")) {
+    for (const match of html.matchAll(/href="\/venues\/([^"]+)"/g)) linkedVenues.add(match[1]);
+  }
+}
+const orphans = noindexVenues.filter((id) => !linkedVenues.has(id));
+check("built descriptions end on a complete sentence", cutoff.length === 0);
+if (cutoff.length) console.error(cutoff.slice(0, 8).join("\n"));
+check("repeated city strings stay off venue pages", repeated.length === 0);
+if (repeated.length) console.error(repeated.slice(0, 8).join("\n"));
+check("noindex venue pages stay linked from a crawlable page", orphans.length === 0);
+if (orphans.length) console.error(orphans.slice(0, 8).join("\n"));
+check(
+  "metro pages list indexable venues and keep New York, NY",
+  fs.readFileSync(path.join(root, "public/metros/los-angeles/index.html"), "utf8").includes("indexable listings") &&
+    fs.readFileSync(path.join(root, "public/venues/nyc-0017/index.html"), "utf8").includes("New York, NY"),
+);
 
 if (failed.length) {
   console.error(failed.join("\n"));
