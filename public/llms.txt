@@ -21,6 +21,7 @@
 - [Private room vs restaurant buyout](https://partyvenuefinder.com/guides/private-room-vs-restaurant-buyout)
 - [Questions to ask before booking a party venue](https://partyvenuefinder.com/guides/questions-to-ask-before-booking-a-party-venue)
 - [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)
+- [Seated vs standing capacity](https://partyvenuefinder.com/guides/seated-vs-standing-capacity)
 - [Portland](https://partyvenuefinder.com/metros/portland) — 703 venues
 - [Bay Area](https://partyvenuefinder.com/metros/bay-area) — 1,422 venues
 - [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,138 venues
@@ -535,7 +536,6 @@ A guide is published only when at least six venues match. Private dining pages a
 
 - [Birthday party venues in Torrance](https://partyvenuefinder.com/birthday-party-venues/torrance) — 12 venues
 - [Team offsite venues in Torrance](https://partyvenuefinder.com/team-offsite-venues/torrance) — 10 venues
-- [Private dining venues in Torrance](https://partyvenuefinder.com/private-dining-venues/torrance) — 6 venues
 
 ### Tustin
 
@@ -780,7 +780,6 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### Brooklyn
 
-- [Birthday party venues in Brooklyn](https://partyvenuefinder.com/birthday-party-venues/brooklyn) — 6 venues
 
 ### Hoboken
 
@@ -824,9 +823,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Anniversary venues in Austin](https://partyvenuefinder.com/anniversary-party-venues/austin) — 28 venues
 - [Private dining venues in Austin](https://partyvenuefinder.com/private-dining-venues/austin) — 47 venues
 
-### Dripping Springs
-
-
 ### Georgetown
 
 
@@ -860,7 +856,6 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Fort Worth
 
 - [Birthday party venues in Fort Worth](https://partyvenuefinder.com/birthday-party-venues/fort-worth) — 6 venues
-- [Private dining venues in Fort Worth](https://partyvenuefinder.com/private-dining-venues/fort-worth) — 6 venues
 
 ### Frisco
 
@@ -884,10 +879,6 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Graduation party venues in Denver](https://partyvenuefinder.com/graduation-party-venues/denver) — 23 venues
 - [Anniversary venues in Denver](https://partyvenuefinder.com/anniversary-party-venues/denver) — 30 venues
 - [Private dining venues in Denver](https://partyvenuefinder.com/private-dining-venues/denver) — 55 venues
-
-### Aurora
-
-- [Team offsite venues in Aurora](https://partyvenuefinder.com/team-offsite-venues/aurora) — 8 venues
 
 ### Boulder
 
@@ -1145,25 +1136,20 @@ A guide is published only when at least six venues match. Private dining pages a
 
 These pages exist only when at least six venues match.
 
-- [Private rooms for 20–40 guests in Atlanta](https://partyvenuefinder.com/private-rooms-20-40/atlanta) — 6 venues
+- [Private rooms for 10–20 guests in Austin](https://partyvenuefinder.com/private-rooms-10-20/austin) — 6 venues
 - [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 7 venues
-- [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 9 venues
-- [Private rooms for 20–40 guests in Boston](https://partyvenuefinder.com/private-rooms-20-40/boston) — 6 venues
-- [Private rooms for 10–20 guests in Chicago](https://partyvenuefinder.com/private-rooms-10-20/chicago) — 7 venues
-- [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 10 venues
-- [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 11 venues
-- [Private rooms for 10–20 guests in Houston](https://partyvenuefinder.com/private-rooms-10-20/houston) — 6 venues
-- [Private rooms for 20–40 guests in Houston](https://partyvenuefinder.com/private-rooms-20-40/houston) — 6 venues
+- [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 8 venues
+- [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 7 venues
+- [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 10 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 16 venues
-- [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 11 venues
-- [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 8 venues
-- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 12 venues
-- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 9 venues
+- [Private rooms for 20–40 guests in Minneapolis](https://partyvenuefinder.com/private-rooms-20-40/minneapolis) — 6 venues
+- [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 10 venues
+- [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 7 venues
+- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 10 venues
+- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 8 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
-- [Private rooms for 20–40 guests in Philadelphia](https://partyvenuefinder.com/private-rooms-20-40/philadelphia) — 6 venues
-- [Private rooms for 20–40 guests in Scottsdale](https://partyvenuefinder.com/private-rooms-20-40/scottsdale) — 6 venues
 - [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 9 venues
-- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 14 venues
+- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 13 venues
 - [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 19 venues
 - [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 47 venues
 - [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
@@ -1181,7 +1167,6 @@ These pages exist only when at least six venues match.
 - [Breweries and wineries in Austin](https://partyvenuefinder.com/breweries-wineries/austin) — 7 venues
 - [Event spaces in Austin](https://partyvenuefinder.com/event-spaces/austin) — 113 venues
 - [Event spaces in Georgetown](https://partyvenuefinder.com/event-spaces/georgetown) — 9 venues
-- [Event spaces in Dripping Springs](https://partyvenuefinder.com/event-spaces/dripping-springs) — 8 venues
 - [Restaurant private rooms in Nashville](https://partyvenuefinder.com/restaurant-private-rooms/nashville) — 32 venues
 - [Bars in Nashville](https://partyvenuefinder.com/bars/nashville) — 11 venues
 - [Breweries and wineries in Nashville](https://partyvenuefinder.com/breweries-wineries/nashville) — 14 venues
@@ -1227,7 +1212,6 @@ These pages exist only when at least six venues match.
 - [Breweries and wineries in Houston](https://partyvenuefinder.com/breweries-wineries/houston) — 7 venues
 - [Event spaces in Houston](https://partyvenuefinder.com/event-spaces/houston) — 135 venues
 - [Event spaces in Katy](https://partyvenuefinder.com/event-spaces/katy) — 13 venues
-- [Event spaces in Sugar Land](https://partyvenuefinder.com/event-spaces/sugar-land) — 6 venues
 - [Restaurant private rooms in Las Vegas](https://partyvenuefinder.com/restaurant-private-rooms/las-vegas) — 76 venues
 - [Bars in Las Vegas](https://partyvenuefinder.com/bars/las-vegas) — 23 venues
 - [Breweries and wineries in Las Vegas](https://partyvenuefinder.com/breweries-wineries/las-vegas) — 10 venues

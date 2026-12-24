@@ -7,6 +7,7 @@ import {
   cleanSpaceRow,
   cleanVenueRow,
   isNonVenueCapacityEvidence,
+  shouldClearListingAreaCodeCapacity,
 } from "./lib/clean.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 
@@ -35,7 +36,7 @@ const rawSpaces = parseCsv(fs.readFileSync(path.join(dir, "spaces.csv"), "utf8")
 const junkCapsByVenue = new Map();
 const keptCapsByVenue = new Map();
 for (const row of rawSpaces) {
-  const cleaned = cleanSpaceRow(row);
+  const cleaned = cleanSpaceRow(row, venueById.get(row.venue_id));
   const caps = [row.max_capacity, row.seated_capacity, row.standing_capacity]
     .map((value) => String(value || "").trim())
     .filter(Boolean);
@@ -98,11 +99,33 @@ const images = parseCsv(fs.readFileSync(imageFile, "utf8"))
 writeCsv(imageFile, imageColumns, images);
 
 const spaceFile = path.join(dir, "spaces.csv");
-writeCsv(
-  spaceFile,
-  headerOf(spaceFile),
-  rawSpaces.map(cleanSpaceRow).filter(Boolean),
-);
+const cleanedSpaces = rawSpaces
+  .map((row) => cleanSpaceRow(row, venueById.get(row.venue_id)))
+  .filter(Boolean);
+const spacesByVenue = new Map();
+for (const space of cleanedSpaces) {
+  if (!spacesByVenue.has(space.venue_id)) spacesByVenue.set(space.venue_id, []);
+  spacesByVenue.get(space.venue_id).push(space);
+}
+for (const venue of venues) {
+  const rows = spacesByVenue.get(venue.venue_id) || [];
+  let cleared = false;
+  for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+    if (shouldClearListingAreaCodeCapacity(venue[field], rows, venue.one_line_summary, venue.phone)) {
+      venue[field] = "";
+      cleared = true;
+    }
+  }
+  if (
+    cleared &&
+    !venue.max_capacity_any &&
+    !venue.max_seated_capacity &&
+    !venue.max_standing_capacity
+  )
+    venue.capacity_confidence = "low";
+}
+writeCsv(venueFile, venueColumns, venues);
+writeCsv(spaceFile, headerOf(spaceFile), cleanedSpaces);
 const sourceFile = path.join(dir, "sources.csv");
 writeCsv(
   sourceFile,

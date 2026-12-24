@@ -18,6 +18,13 @@ import {
   isPriceOrParkingLine,
   publicSpaces,
   stripCompetitorBooking,
+  phoneAreaCode,
+  isMachineMadeAreaCodeEvidence,
+  shouldClearAreaCodeCapacity,
+  shouldClearListingAreaCodeCapacity,
+  venueWordingSupportsCapacity,
+  CAPACITY_ORDER_VENUE_ALLOWLIST,
+  CAPACITY_ORDER_SPACE_ALLOWLIST,
 } from "./lib/clean.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
@@ -42,6 +49,7 @@ import {
   PARTY_OPTIONS,
   selectLandings,
 } from "./lib/landings.mjs";
+import { seatedStandingStats } from "./lib/editorial.mjs";
 import {
   classifiedPrices,
   extractTypedPrices,
@@ -77,7 +85,7 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("17013 spaces", seed.spaces.length === 17013);
+check("16877 spaces", seed.spaces.length === 16877);
 check(
   "logo images removed",
   seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
@@ -125,7 +133,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2141,
+  ).length === 2159,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -385,6 +393,7 @@ check(
     llms.includes("/metros/tampa") &&
     llms.includes("/metros/orlando") &&
     llms.includes("/metros/san-antonio") &&
+    llms.includes("/guides/seated-vs-standing-capacity") &&
     llms.includes("How posting works"),
 );
 const pages = selectLandings(seed.listings);
@@ -581,6 +590,7 @@ check(
   sitemapText.includes("https://partyvenuefinder.com/birthday-party-venues/oakland") &&
     sitemapText.includes("https://partyvenuefinder.com/pricing") &&
     sitemapText.includes("https://partyvenuefinder.com/guides") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/seated-vs-standing-capacity") &&
     sitemapText.includes("https://partyvenuefinder.com/occasions") &&
     sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
@@ -918,7 +928,11 @@ if (sampleHub) {
 }
 recordHead(renderPricingPage(seed.listings), "pricing");
 recordHead(renderGuidesIndex(seed.listings), "guides");
-for (const guide of EDITORIAL_GUIDES) recordHead(renderEditorialGuide(guide.slug, seed.listings), guide.path);
+for (const guide of EDITORIAL_GUIDES)
+  recordHead(
+    renderEditorialGuide(guide.slug, seed.listings, { spaces: seed.spaces, thin: venueContext.thin }),
+    guide.path,
+  );
 recordHead(renderForVenuesPage(), "for venues");
 recordHead(home, "home");
 recordHead(directoryPage, "directory");
@@ -1695,6 +1709,161 @@ check(
       fitCompleteDescription("The venue is on Main St. in Portland. Availability is not confirmed."),
     ),
 );
+
+const dfw0213 = seed.listings.find((row) => row.id === "dfw-0213");
+const msp0156 = seed.listings.find((row) => row.id === "msp-0156");
+const dfw0213Page = renderVenuePage(
+  dfw0213,
+  spaces.get("dfw-0213") || [],
+  images.get("dfw-0213") || [],
+  sources.get("dfw-0213") || [],
+  venueContext.contextFor(dfw0213),
+);
+const msp0156Page = renderVenuePage(
+  msp0156,
+  spaces.get("msp-0156") || [],
+  images.get("msp-0156") || [],
+  sources.get("msp-0156") || [],
+  venueContext.contextFor(msp0156),
+);
+check(
+  "dfw-0213 no longer uses the 817 area code as capacity",
+  dfw0213?.max_capacity_any == null &&
+    dfw0213?.max_seated_capacity == null &&
+    dfw0213?.max_standing_capacity == null &&
+    !/Up to 817|Seated 817|capacity up to 817|up to 817 guests/i.test(dfw0213Page) &&
+    !dfw0213Page.includes("Up to 250 guests"),
+);
+check(
+  "msp-0156 capacity is 28, not the 612 area code",
+  msp0156?.max_capacity_any === 28 &&
+    msp0156?.max_seated_capacity === 28 &&
+    /(?:Up to 28|Seated 28|up to 28 guests)/i.test(msp0156Page) &&
+    !/(?:Up to 612|Seated 612|capacity up to 612|up to 612 guests)/i.test(msp0156Page),
+);
+check(
+  "blank listing capacity is not refilled from listing_max_capacity",
+  seed.listings
+    .filter((row) => row.max_capacity_any == null && row.max_seated_capacity == null && row.max_standing_capacity == null)
+    .every((row) => cardCapacity(row) === ""),
+);
+check(
+  "phone area code capacity is cleared only for machine-made evidence",
+  phoneAreaCode("(817) 502-8850") === "817" &&
+    phoneAreaCode("6129273299") === "612" &&
+    isMachineMadeAreaCodeEvidence("Seated up to 817") &&
+    isMachineMadeAreaCodeEvidence("Standing/reception up to 612") &&
+    isMachineMadeAreaCodeEvidence("Up to 817 guests") &&
+    isMachineMadeAreaCodeEvidence("Seated up to 125; Standing/reception up to 250") &&
+    shouldClearAreaCodeCapacity(817, "Seated up to 817", "(817) 502-8850") &&
+    shouldClearAreaCodeCapacity(817, "Up to 817 guests", "(817) 502-8850") &&
+    !shouldClearAreaCodeCapacity(817, "The ballroom holds 817 guests", "(817) 502-8850") &&
+    venueWordingSupportsCapacity("The ballroom holds 817 guests", 817) &&
+    !shouldClearAreaCodeCapacity(100, "Seated up to 100", "(817) 502-8850") &&
+    shouldClearListingAreaCodeCapacity(
+      817,
+      [{ capacity_evidence: "Seated up to 817" }],
+      "Restaurant in Fort Worth, TX.",
+      "(817) 502-8850",
+    ) &&
+    !shouldClearListingAreaCodeCapacity(
+      817,
+      [{ capacity_evidence: "The ballroom holds 817 guests" }],
+      "",
+      "(817) 502-8850",
+    ),
+);
+const areaCodeHits = [];
+for (const listing of seed.listings) {
+  const rows = spaces.get(listing.id) || [];
+  for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+    if (shouldClearListingAreaCodeCapacity(listing[field], rows, listing.summary, listing.phone))
+      areaCodeHits.push(`${listing.id} ${field}`);
+  }
+  for (const space of publicSpaces(rows)) {
+    for (const field of ["seated_capacity", "standing_capacity", "max_capacity"]) {
+      if (shouldClearAreaCodeCapacity(space[field], space.capacity_evidence, listing.phone))
+        areaCodeHits.push(`${space.id} ${field}`);
+    }
+  }
+}
+check("no remaining machine-made area-code capacities", areaCodeHits.length === 0);
+if (areaCodeHits.length) console.error(areaCodeHits.slice(0, 12).join("\n"));
+
+const venueOrderBreaks = [];
+const spaceOrderBreaks = [];
+for (const listing of seed.listings) {
+  const any = listing.max_capacity_any;
+  if (any == null) continue;
+  if (
+    (listing.max_seated_capacity != null && listing.max_seated_capacity > any) ||
+    (listing.max_standing_capacity != null && listing.max_standing_capacity > any)
+  )
+    venueOrderBreaks.push(listing.id);
+}
+for (const space of publicSpaces(seed.spaces)) {
+  if (space.max_capacity == null) continue;
+  if (
+    (space.seated_capacity != null && space.seated_capacity > space.max_capacity) ||
+    (space.standing_capacity != null && space.standing_capacity > space.max_capacity)
+  )
+    spaceOrderBreaks.push(space.id);
+}
+check(
+  "seated or standing above max is limited to the documented allowlist",
+  venueOrderBreaks.every((id) => CAPACITY_ORDER_VENUE_ALLOWLIST.has(id)) &&
+    spaceOrderBreaks.every((id) => CAPACITY_ORDER_SPACE_ALLOWLIST.has(id)) &&
+    [...CAPACITY_ORDER_VENUE_ALLOWLIST].every((id) => venueOrderBreaks.includes(id)) &&
+    [...CAPACITY_ORDER_SPACE_ALLOWLIST].every((id) => spaceOrderBreaks.includes(id)),
+);
+if (
+  venueOrderBreaks.some((id) => !CAPACITY_ORDER_VENUE_ALLOWLIST.has(id)) ||
+  spaceOrderBreaks.some((id) => !CAPACITY_ORDER_SPACE_ALLOWLIST.has(id))
+)
+  console.error(
+    "capacity order breaks",
+    venueOrderBreaks.filter((id) => !CAPACITY_ORDER_VENUE_ALLOWLIST.has(id)),
+    spaceOrderBreaks.filter((id) => !CAPACITY_ORDER_SPACE_ALLOWLIST.has(id)),
+  );
+
+const capacityGuide = renderEditorialGuide("seated-vs-standing-capacity", seed.listings, {
+  spaces: seed.spaces,
+  thin: venueContext.thin,
+});
+const capacityStats = seatedStandingStats(seed.listings, seed.spaces, { thin: venueContext.thin });
+const capacityLd = JSON.parse(capacityGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const capacityGraph = capacityLd["@graph"] || [];
+const capacityFaq = capacityGraph.find((node) => node["@type"] === "FAQPage");
+const articleHtml = capacityGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+const visibleGuide = articleHtml
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+const guideWords = visibleGuide.split(" ").filter(Boolean).length;
+check(
+  "seated vs standing guide uses computed first-party figures",
+  capacityStats.rooms >= 600 &&
+    capacityStats.venues >= 300 &&
+    capacityGuide.includes(`median standing-to-seated ratio is ${String(Math.round(capacityStats.median * 100) / 100)}`) &&
+    capacityGuide.includes(`n=${capacityStats.rooms.toLocaleString("en-US")} rooms`) &&
+    capacityGuide.includes("venue-published seated and standing capacities") &&
+    !capacityGuide.includes("venue-published prices") &&
+    capacityGuide.includes('"dateModified":"2026-12-23"') &&
+    capacityGraph.some((node) => node["@type"] === "Article") &&
+    capacityGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (capacityFaq?.mainEntity?.length || 0) >= 4 &&
+    (capacityFaq?.mainEntity?.length || 0) <= 5 &&
+    capacityGuide.includes("<h1>How many guests fit seated vs standing?</h1>") &&
+    capacityStats.examples.length >= 6 &&
+    capacityStats.examples.length <= 8 &&
+    capacityStats.examples.every((row) => capacityGuide.includes(`/venues/${row.listing.id}`)) &&
+    guideWords >= 700 &&
+    guideWords <= 1000 &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(visibleGuide),
+);
+if (guideWords < 700 || guideWords > 1000) console.error("guide word count", guideWords);
 
 if (failed.length) {
   console.error(failed.join("\n"));
