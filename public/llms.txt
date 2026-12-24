@@ -229,7 +229,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 271 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 54 venues
 - [Holiday party venues in San Diego](https://partyvenuefinder.com/holiday-party-venues/san-diego) — 109 venues
-- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 195 venues
+- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 194 venues
 - [Rehearsal dinner venues in San Diego](https://partyvenuefinder.com/rehearsal-dinner-venues/san-diego) — 78 venues
 - [Baby and bridal shower venues in San Diego](https://partyvenuefinder.com/baby-bridal-shower-venues/san-diego) — 48 venues
 - [Team offsite venues in San Diego](https://partyvenuefinder.com/team-offsite-venues/san-diego) — 244 venues
@@ -556,7 +556,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in San Diego](https://partyvenuefinder.com/baby-bridal-shower-venues/san-diego) — 48 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 54 venues
 - [Anniversary venues in San Diego](https://partyvenuefinder.com/anniversary-party-venues/san-diego) — 80 venues
-- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 195 venues
+- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 194 venues
 
 ### Carlsbad
 
@@ -1142,13 +1142,13 @@ These pages exist only when at least six venues match.
 - [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 8 venues
 - [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 17 venues
 - [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 7 venues
-- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 10 venues
+- [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 9 venues
 - [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 7 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
 - [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 8 venues
 - [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 14 venues
-- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 18 venues
-- [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 47 venues
+- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 19 venues
+- [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 48 venues
 - [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
 - [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 8 venues
 - [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 19 venues

@@ -29,7 +29,13 @@ import {
 } from "./lib/clean.mjs";
 import { PRODUCTION_SYNC_LISTING_FIELDS, PRODUCTION_SYNC_LISTING_IDS } from "./lib/production-sync.mjs";
 import { applyStoredLastmods, loadLastmodState, LASTMOD_REVISION } from "./lib/lastmod.mjs";
-import { wrongCityWarnings } from "./lib/wrong-city.mjs";
+import {
+  buildCityIndex,
+  exampleBlockedSpaceIds,
+  roomNameMatchesSiblingListing,
+  roomNameNamesDifferentPlace,
+  wrongCityWarnings,
+} from "./lib/wrong-city.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
@@ -90,10 +96,10 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("16687 spaces", seed.spaces.length === 16687);
+check("16511 spaces", seed.spaces.length === 16511);
 check(
   "logo images removed",
-  seed.images.length === 23297 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 23231 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -121,7 +127,7 @@ check(
   ),
 );
 check("9578 organizations", seed.organizations.length === 9578);
-check("31222 sources", seed.sources.length === 31222);
+check("31183 sources", seed.sources.length === 31183);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
@@ -138,7 +144,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2176,
+  ).length === 2181,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -1877,6 +1883,7 @@ check(
     capacityStats.examples.length >= 6 &&
     capacityStats.examples.length <= 8 &&
     capacityStats.examples.every((row) => capacityGuide.includes(`/venues/${row.listing.id}`)) &&
+    capacityStats.examples.every((row) => !exampleBlockedSpaceIds(seed.listings, seed.spaces).has(row.space.id)) &&
     guideWords >= 700 &&
     guideWords <= 1000 &&
     !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(visibleGuide),
@@ -1939,6 +1946,102 @@ check(
     return chicago.length === 1 && club.length === 0 && suburb.length === 0;
   })(),
 );
+check(
+  "room-name warnings flag another city or sibling listing and keep local room names",
+  (() => {
+    const listings = [
+      {
+        id: "dfw-0049",
+        name: "Del Frisco's Grille - McKinney Ave - Uptown",
+        city: "Dallas",
+        metro: "dallas_fort_worth",
+        neighborhood: "Uptown",
+        region_code: "TX",
+        website_url: "https://www.delfriscosgrille.com/",
+      },
+      {
+        id: "dfw-0100",
+        name: "Del Frisco's Grille - Plano",
+        city: "Plano",
+        metro: "dallas_fort_worth",
+        neighborhood: "",
+        region_code: "TX",
+        website_url: "https://www.delfriscosgrille.com/plano",
+      },
+      {
+        id: "sea-0100",
+        name: "Harbor Hotel",
+        city: "Seattle",
+        metro: "seattle",
+        neighborhood: "",
+        region_code: "WA",
+        website_url: "https://harborhotel.example/",
+      },
+      {
+        id: "chi-0100",
+        name: "Loop Hotel",
+        city: "Chicago",
+        metro: "chicago",
+        neighborhood: "",
+        region_code: "IL",
+        website_url: "https://loophotel.example/",
+      },
+    ];
+    const index = buildCityIndex(listings);
+    const plano = roomNameNamesDifferentPlace("Plano, TX - Mezzanine", listings[0], index);
+    const localSeattle = roomNameNamesDifferentPlace("Seattle Room", listings[2], index);
+    const otherSeattle = roomNameNamesDifferentPlace("Seattle Room", listings[3], index);
+    const sibling = roomNameMatchesSiblingListing(
+      { name: "Del Frisco's Grille - Plano", name_published: true },
+      listings[0],
+      new Map([
+        [
+          "delfriscosgrille.com",
+          [
+            { id: "dfw-0049", name: "del frisco s grille mckinney ave uptown" },
+            { id: "dfw-0100", name: "del frisco s grille plano" },
+          ],
+        ],
+      ]),
+    );
+    const warnings = wrongCityWarnings({
+      listings,
+      spaces: [
+        {
+          id: "sp-dfw-00081",
+          listing_id: "dfw-0049",
+          name: "Plano, TX - Private Dining Room",
+          name_published: true,
+          source_url: "https://www.delfriscosgrille.com/private-events/",
+        },
+        {
+          id: "sp-sea-00001",
+          listing_id: "sea-0100",
+          name: "Seattle Room",
+          name_published: true,
+          source_url: "https://harborhotel.example/rooms",
+        },
+        {
+          id: "sp-dfw-00999",
+          listing_id: "dfw-0049",
+          name: "Del Frisco's Grille - Plano",
+          name_published: true,
+          source_url: "https://www.delfriscosgrille.com/private-events/",
+        },
+      ],
+      images: [],
+    });
+    return (
+      plano === "plano" &&
+      localSeattle === "" &&
+      otherSeattle === "seattle" &&
+      sibling === "del frisco s grille plano" &&
+      warnings.some((row) => row.kind === "room_name" && row.space_id === "sp-dfw-00081") &&
+      warnings.some((row) => row.kind === "sibling_name" && row.space_id === "sp-dfw-00999") &&
+      warnings.every((row) => row.space_id !== "sp-sea-00001")
+    );
+  })(),
+);
 const cityWarnings = wrongCityWarnings({
   listings: seed.listings,
   spaces: seed.spaces,
@@ -1947,7 +2050,7 @@ const cityWarnings = wrongCityWarnings({
 console.log(`wrong-city warnings: ${cityWarnings.length}`);
 for (const warning of cityWarnings) {
   console.log(
-    `warning ${warning.kind} ${warning.listing_id} ${warning.city} named ${warning.named_city} ${warning.url}`,
+    `warning ${warning.kind} ${warning.listing_id} ${warning.space_id || ""} ${warning.city} named ${warning.named_city} ${warning.url}`,
   );
 }
 
@@ -2024,6 +2127,7 @@ check(
     (twentyFaq?.mainEntity?.length || 0) >= 4 &&
     twentyGuide.includes("<h1>How do you book a private room for about 20 guests?</h1>") &&
     twentyStats.examples.every((row) => twentyGuide.includes(`/venues/${row.listing.id}`)) &&
+    twentyStats.examples.every((row) => !exampleBlockedSpaceIds(seed.listings, seed.spaces).has(row.space.id)) &&
     twentyStats.metros.every((row) => row.rooms >= 10) &&
     twentyWords >= 650 &&
     twentyWords <= 1100 &&

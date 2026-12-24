@@ -100,13 +100,13 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **10,949 venues, 16,687 spaces, 23,297 images**.
+Expected after this reseed: **10,949 venues, 16,511 spaces, 23,231 images**.
 
 Also expected:
 
 ```sql
 select count(*) from pvf.listing_organizations; -- 9578
-select count(*) from pvf.listing_sources; -- 31222
+select count(*) from pvf.listing_sources; -- 31183
 select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 10949
 select count(*) from pvf.listings where website_url is null; -- 36
 select count(*) from pvf.listings where website_url like 'http://%'; -- 151
@@ -115,7 +115,7 @@ select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null
    and max_capacity_any is null
-   and listing_max_capacity is null; -- 2176
+   and listing_max_capacity is null; -- 2181
 select count(*) from pvf.listings l
   join pvf.venues v on v.external_id = l.id; -- 0
 ```

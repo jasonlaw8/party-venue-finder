@@ -14199,7 +14199,6 @@ src-lax-01401,lax-0336,openstreetmap,https://www.openstreetmap.org/way/140930814
 src-lax-01402,lax-0336,eventective_listing,https://www.eventective.com/long-beach-ca/long-beach-convention-entertainment-center-35246.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-01403,lax-0336,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Beverly+O%27Neill+Theater+Long+Beach,"neighborhood,city_fallback",2026-12-06
 src-lax-01404,lax-0337,venue_site,https://www.cafesevilla.com/private-events-long-beach/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-01405,lax-0337,venue_site,https://www.cafesevilla.com/costa-mesa-private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-01406,lax-0337,eventective_listing,https://www.eventective.com/long-beach-ca/cafe-sevilla-long-beach-358224.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-01407,lax-0337,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Cafe+Sevilla+-+Long+Beach+Long+Beach,"neighborhood,city_fallback",2026-12-06
 src-lax-01408,lax-0338,venue_site,http://www.cccla.org/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -15728,7 +15727,6 @@ src-lax-03106,lax-0748,venue_site,https://seventhplacela.com,"website,phone,emai
 src-lax-03108,lax-0748,eventective_listing,https://www.eventective.com/los-angeles-ca/seventh-place-683186.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-03109,lax-0748,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Seventh+Place+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-03110,lax-0749,venue_site,https://www.shotofart.com/city/los-angeles,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-03111,lax-0749,venue_site,https://www.shotofart.com/events-new-york,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-03112,lax-0749,eventective_listing,https://www.eventective.com/los-angeles-ca/shot-of-art-la-755335.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-03113,lax-0749,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Shot+Of+Art+LA+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-03114,lax-0750,venue_site,https://www.shrineauditorium.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -16246,7 +16244,6 @@ src-lax-03698,lax-0889,nominatim,https://nominatim.openstreetmap.org/ui/search.h
 src-lax-03699,lax-0890,venue_site,https://www.hotelangeleno.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-03700,lax-0890,eventective_listing,https://www.eventective.com/los-angeles-ca/hotel-angeleno-979.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-03701,lax-0890,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Hotel+Angeleno+Los+Angeles,"neighborhood,city_fallback",2026-12-06
-src-lax-03702,lax-0891,venue_site,https://www.ihg.com/hotelindigo/hotels/us/en/nashville/bnaus/hoteldetail,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-03704,lax-0891,eventective_listing,https://www.eventective.com/los-angeles-ca/hotel-indigo-downtown-nashville-626937.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-03705,lax-0891,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Hotel+Indigo+Downtown+Nashville+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-03706,lax-0892,venue_site,https://www.ihg.com/hotelindigo/hotels/us/en/los-angeles/laxfs/hoteldetail,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -16681,7 +16678,6 @@ src-lax-04152,lax-1001,venue_site,https://www.pineandcrane.com/silverlake,"websi
 src-lax-04153,lax-1001,openstreetmap,https://www.openstreetmap.org/node/4092055895,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-04154,lax-1001,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Pine+%26+Crane+Silverlake+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-04155,lax-1002,venue_site,https://www.pinktaco.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-04156,lax-1002,venue_site,https://www.pinktaco.com/events/boston-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-04157,lax-1002,openstreetmap,https://www.openstreetmap.org/way/429313738,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-04158,lax-1002,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Pink+Taco+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-04159,lax-1003,venue_site,https://www.pitfirepizza.com/location/north-hollywood/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -17170,7 +17166,6 @@ src-lax-04680,lax-1127,partyslate_listing,https://www.partyslate.com/venues/mast
 src-lax-04681,lax-1127,web_search,web search result (see events_page_url),discovery,2026-12-06
 src-lax-04682,lax-1127,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Mastro%27s+Ocean+Club+Newport+Beach,"neighborhood,city_fallback",2026-12-06
 src-lax-04683,lax-1128,venue_site,https://noburestaurants.com,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-04684,lax-1128,venue_site,https://noburestaurants.com/las-vegas/nobu-las-vegas-japanese-restaurant-bar-and-lounge,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-04685,lax-1128,openstreetmap,https://www.openstreetmap.org/way/1051591238,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-04686,lax-1128,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Nobu+Newport+Beach,"neighborhood,city_fallback",2026-12-06
 src-lax-04687,lax-1129,venue_site,https://sanchostacos.com,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -18047,7 +18042,6 @@ src-lax-05645,lax-1359,venue_site,https://brunossantamonica.com/-party?source=po
 src-lax-05646,lax-1359,openstreetmap,https://www.openstreetmap.org/node/6622855913,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-05647,lax-1359,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Bruno%27s+Italian+Restaurant+Santa+Monica,"neighborhood,city_fallback",2026-12-06
 src-lax-05648,lax-1360,venue_site,https://www.elephantela.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-05649,lax-1360,venue_site,https://www.elephanterestaurants.com/private-events-scottsdale/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-05650,lax-1360,openstreetmap,https://www.openstreetmap.org/node/6600053327,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-05651,lax-1360,eventective_listing,https://www.eventective.com/santa-monica-ca/elephante-751296.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-05652,lax-1360,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Elephante+Santa+Monica,"neighborhood,city_fallback",2026-12-06
@@ -18451,7 +18445,6 @@ src-lax-06080,lax-1462,openstreetmap,https://www.openstreetmap.org/way/525691581
 src-lax-06081,lax-1462,partyslate_listing,https://www.partyslate.com/venues/roku,"discovery,address",2026-12-06
 src-lax-06082,lax-1462,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Roku+West+Hollywood,"neighborhood,city_fallback",2026-12-06
 src-lax-06083,lax-1463,venue_site,https://www.saltiegirl.com/location/saltie-girl-los-angeles/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-06084,lax-1463,venue_site,https://www.saltiegirl.com/boston-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-06085,lax-1463,openstreetmap,https://www.openstreetmap.org/node/5133454770,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-06086,lax-1463,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Saltie+Girl+West+Hollywood,"neighborhood,city_fallback",2026-12-06
 src-lax-06087,lax-1464,venue_site,https://www.surrestaurant.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -19351,7 +19344,6 @@ src-san-00949,san-0229,openstreetmap,https://www.openstreetmap.org/node/59705759
 src-san-00950,san-0229,eventective_listing,https://www.eventective.com/san-diego-ca/alesmith-brewing-company-682269.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-00951,san-0229,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=AleSmith+Brewing+Company+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-00952,san-0230,venue_site,https://www.ballastpoint.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-00953,san-0230,venue_site,https://ballastpoint.com/landing_pages/anaheim-private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-00954,san-0230,openstreetmap,https://www.openstreetmap.org/node/1914937399,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-00955,san-0230,web_search,web search result (see events_page_url),discovery,2026-12-06
 src-san-00956,san-0230,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Ballast+Point+Brewing+%26+Home+Brew+Mart+San+Diego,"neighborhood,city_fallback",2026-12-06
@@ -20720,7 +20712,6 @@ src-san-02457,san-0586,venue_site,https://www.jackandgiulios.com/private-events/
 src-san-02458,san-0586,openstreetmap,https://www.openstreetmap.org/node/2810283284,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02459,san-0586,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Jack+and+Giulio%27s+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02460,san-0587,venue_site,https://www.javiersfinestfoods.com/la-jolla,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-02461,san-0587,venue_site,https://www.javiersfinestfoods.com/newport-beach/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-02462,san-0587,openstreetmap,https://www.openstreetmap.org/node/14016801199,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02463,san-0587,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Javier%27s+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02464,san-0588,venue_site,https://joeyrestaurants.com/location/joey-la-jolla,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -21031,7 +21022,6 @@ src-san-02769,san-0664,openstreetmap,https://www.openstreetmap.org/node/12883514
 src-san-02770,san-0664,eventective_listing,https://www.eventective.com/san-diego-ca/rancho-bernardo-inn-1243.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-02771,san-0664,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Veranda+Restaurant+%26+Bar+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02772,san-0665,venue_site,https://www.watergrill.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-02773,san-0665,venue_site,https://www.watergrill.com/las-vegas-private-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-02774,san-0665,openstreetmap,https://www.openstreetmap.org/node/6946480693,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02775,san-0665,eventective_listing,https://www.eventective.com/san-diego-ca/water-grill-san-diego-727920.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-02776,san-0665,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Water+Grill+San+Diego,"neighborhood,city_fallback",2026-12-06
@@ -22132,7 +22122,6 @@ src-sac-01073,sac-0260,venue_site,https://governorsinnhotel.com/,"website,phone,
 src-sac-01074,sac-0260,venue_site,https://governorsinnhotel.com/meeting-and-group-spaces/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-sac-01075,sac-0260,eventective_listing,https://www.eventective.com/sacramento-ca/governors-inn-hotel-761255.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-sac-01076,sac-0260,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Governors+Inn+Hotel+Sacramento,"neighborhood,city_fallback",2026-12-06
-src-sac-01077,sac-0261,venue_site,https://www.hilton.com/en/hotels/mgmdnhx-hampton-suites-montgomery-downtown/,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-sac-01079,sac-0261,eventective_listing,https://www.eventective.com/sacramento-ca/hampton-inn-suites-sacramento-cal-expo-773480.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-sac-01080,sac-0261,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Hampton+Inn+%26+Suites+Sacramento+Cal-Expo+Sacramento,"neighborhood,city_fallback",2026-12-06
 src-sac-01081,sac-0262,venue_site,https://www.hilton.com/en/hotels/sacangi-hilton-garden-inn-sacramento-airport-natomas/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -22593,7 +22582,6 @@ src-nyc-00281,nyc-0177,venue_site,https://www.missionceviche.com/,"website,phone
 src-nyc-00282,nyc-0178,venue_site,https://majestyspleasure.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00283,nyc-0178,venue_site,https://majestyspleasure.com/groups-and-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-nyc-00284,nyc-0179,venue_site,https://www.shotofart.com/city/new-york,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-nyc-00285,nyc-0179,venue_site,https://www.shotofart.com/events-irvine,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-nyc-00286,nyc-0180,venue_site,https://www.thebarroomnyc.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00287,nyc-0181,venue_site,https://www.gsttribeca.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00288,nyc-0181,venue_site,https://www.gsttribeca.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
@@ -23062,7 +23050,6 @@ src-chi-00148,chi-0090,venue_site,https://niarestaurant.com/,"website,phone,emai
 src-chi-00149,chi-0091,venue_site,https://www.heritage-chicago.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-chi-00150,chi-0091,venue_site,https://www.heritage-chicago.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00151,chi-0092,venue_site,https://thehawksmoor.com/us/locations/chicago/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-chi-00152,chi-0092,venue_site,https://thehawksmoor.com/us/locations/boston/private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00153,chi-0093,venue_site,https://thexpot.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-chi-00154,chi-0093,venue_site,https://thexpot.com/private-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00155,chi-0094,venue_site,https://www.publicanqualitymeats.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -23090,7 +23077,6 @@ src-chi-00176,chi-0105,venue_site,https://rockslakeview.com/catering/,"events_pa
 src-chi-00177,chi-0106,venue_site,https://www.sheffieldschicago.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-chi-00178,chi-0106,venue_site,https://www.sheffieldschicago.com/private-parties-1,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00179,chi-0107,venue_site,https://www.shotofart.com/city/chicago,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-chi-00180,chi-0107,venue_site,https://www.shotofart.com/events-irvine,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00181,chi-0108,venue_site,https://turquoisedining.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-chi-00182,chi-0108,venue_site,https://turquoisedining.com/chicago-roscoe-village-turquoise-cafe-and-restaurant-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-chi-00183,chi-0109,venue_site,https://corcoransoldtown.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -23956,10 +23942,8 @@ src-mia-00131,mia-0081,venue_site,https://www.medialunaranch.com/en,"website,pho
 src-mia-00132,mia-0082,venue_site,https://eventcentermiami.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00133,mia-0082,venue_site,https://eventcentermiami.com/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00134,mia-0083,venue_site,https://bullagastrobar.com/private-dining/doral/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-mia-00135,mia-0083,venue_site,https://bullagastrobar.com/private-dining/plano/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00136,mia-0084,venue_site,https://osomiami.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00137,mia-0085,venue_site,https://bullagastrobar.com/private-dining/coral-gables/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-mia-00138,mia-0085,venue_site,https://bullagastrobar.com/private-dining/doral/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00139,mia-0086,venue_site,https://www.galehotelmiami.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00140,mia-0086,venue_site,https://www.galehotelmiami.com/dining#private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00141,mia-0087,venue_site,https://www.artspace305.co/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24000,7 +23984,6 @@ src-mia-00175,mia-0108,venue_site,https://www.mscheezious.com/,"website,phone,em
 src-mia-00176,mia-0109,venue_site,https://www.astramiami.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00177,mia-0109,venue_site,https://www.astramiami.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00178,mia-0110,venue_site,https://piscoynazca.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-mia-00179,mia-0110,venue_site,https://piscoynazca.com/doral/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00180,mia-0111,venue_site,https://www.tipsyflamingomiami.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00181,mia-0112,venue_site,https://batchgastropub.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00182,mia-0113,venue_site,https://www.zumarestaurant.com/en/miami,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24277,7 +24260,6 @@ src-dfw-00076,dfw-0047,venue_site,https://meyboombar.com/,"website,phone,email,o
 src-dfw-00077,dfw-0047,venue_site,https://meyboombar.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00078,dfw-0048,venue_site,https://www.bobs-steakandchop.com/bobs-steak-and-chop-house-location/dallas-lamar,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00079,dfw-0049,venue_site,https://www.delfriscosgrille.com/location/del-friscos-grille-plano-tx/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-dfw-00080,dfw-0049,venue_site,https://www.delfriscosgrille.com/private-events-plano-tx/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00081,dfw-0050,venue_site,https://halloffameeventcenter.simplybook.me/v2/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00082,dfw-0051,venue_site,https://zerolatencyvr.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00083,dfw-0052,venue_site,https://topgolf.com/us/dallas/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24314,7 +24296,6 @@ src-dfw-00113,dfw-0069,venue_site,https://www.luxxgrouphospitality.com/mrluxx,"w
 src-dfw-00114,dfw-0070,venue_site,https://www.blusheventgarden.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00115,dfw-0071,venue_site,https://www.bellalunaevents.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00116,dfw-0072,venue_site,https://pappadeaux.com/locations/oak-lawn/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-dfw-00117,dfw-0072,venue_site,https://pappadeaux.com/locations/downtown-houston/private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00118,dfw-0073,venue_site,https://www.hendysonhenderson.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00119,dfw-0074,venue_site,https://www.thirstylionevents.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00120,dfw-0074,venue_site,https://www.thirstylionevents.com/contact-us,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
@@ -24544,7 +24525,6 @@ src-dfw-00343,dfw-0213,venue_site,https://reata.net/inquiry-form/,"events_page,s
 src-dfw-00344,dfw-0214,venue_site,https://www.themodern.org/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00345,dfw-0214,venue_site,https://www.themodern.org/calendar,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00346,dfw-0215,venue_site,https://pappadeaux.com/locations/fort-worth/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-dfw-00347,dfw-0215,venue_site,https://pappadeaux.com/locations/downtown-houston/private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00348,dfw-0216,venue_site,https://www.sharkclub.com/location/plano/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00349,dfw-0216,venue_site,https://www.sharkclub.com/group-event-booking/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00350,dfw-0217,venue_site,https://www.sandmanhotels.com/signature-plano-frisco/events/meetings-banquets,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24558,7 +24538,6 @@ src-dfw-00357,dfw-0222,venue_site,https://www.artcentretheatre.com/,"website,pho
 src-dfw-00358,dfw-0223,venue_site,https://www.heritagefarmstead.org/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00359,dfw-0223,venue_site,https://www.heritagefarmstead.org/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00360,dfw-0224,venue_site,https://bullagastrobar.com/private-dining/plano/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-dfw-00361,dfw-0224,venue_site,https://bullagastrobar.com/private-dining/doral/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00362,dfw-0225,venue_site,https://www.mainevent.com/locations,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00363,dfw-0225,venue_site,https://www.mainevent.com/food,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00364,dfw-0226,venue_site,http://www.holygrailpub.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24618,7 +24597,6 @@ src-dfw-00417,dfw-0257,venue_site,https://theescapegame.com/dallas/parties-and-e
 src-dfw-00418,dfw-0258,venue_site,https://marinerpointpark.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00419,dfw-0258,venue_site,https://marinerpointpark.com/event-space-rental,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00420,dfw-0259,venue_site,https://pappadeaux.com/locations/grapevine/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-dfw-00421,dfw-0259,venue_site,https://pappadeaux.com/locations/downtown-houston/private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-dfw-00422,dfw-0260,venue_site,https://digworldnation.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00423,dfw-0261,venue_site,https://piafkitchen.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-dfw-00424,dfw-0261,venue_site,https://piafkitchen.com/events/sylvester-jones-295/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
@@ -25011,7 +24989,6 @@ src-den-00340,den-0196,venue_site,https://thewerkscolorado.com/events,"events_pa
 src-den-00341,den-0197,venue_site,https://www.denvercomedyunderground.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-den-00342,den-0197,venue_site,https://www.denvercomedyunderground.com/events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00343,den-0198,venue_site,https://www.churchandunion.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-den-00344,den-0198,venue_site,https://www.churchandunion.com/nashville-tn-private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00345,den-0199,venue_site,https://www.besocialcolorado.com/stoutstsocial,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-den-00346,den-0199,venue_site,https://www.besocialcolorado.com/group-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00347,den-0200,venue_site,https://usa.brewdog.com/pages/bars/denver,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -25131,7 +25108,6 @@ src-bna-00013,bna-0009,venue_site,https://www.nashvillelivedowntown.com/,"websit
 src-bna-00014,bna-0009,venue_site,https://www.nashvillelivedowntown.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bna-00015,bna-0010,venue_site,https://mdcnashville.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bna-00016,bna-0011,venue_site,https://www.category10.com/private-events/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-bna-00017,bna-0011,venue_site,https://www.category10.com/lasvegas/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bna-00018,bna-0012,venue_site,https://www.gaylordsprings.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bna-00019,bna-0012,venue_site,https://www.gaylordsprings.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bna-00020,bna-0013,venue_site,https://thebackninegolf.com/local/east-nashville-tn,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -26220,7 +26196,6 @@ src-atl-00187,atl-0117,venue_site,https://masonfineartandevents.com/events,"even
 src-atl-00188,atl-0118,venue_site,https://buckhead.5church-atlanta.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-atl-00189,atl-0118,venue_site,https://buckhead.5church-atlanta.com/atlanta-buckhead-5church-buckhead-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-atl-00190,atl-0119,venue_site,https://chopslobsterbar.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-atl-00191,atl-0119,venue_site,https://chopslobsterbar.com/locations/boca-raton/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-atl-00192,atl-0120,venue_site,https://www.georgiaaquarium.org/booking/venues/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-atl-00193,atl-0120,venue_site,https://www.georgiaaquarium.org/live-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-atl-00194,atl-0121,venue_site,https://www.luckystrikeent.com/location/lucky-strike-atlantic-station,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -26714,7 +26689,6 @@ src-phx-00303,phx-0183,venue_site,https://www.gcollectioncars.com/,"website,phon
 src-phx-00304,phx-0184,venue_site,https://www.diwhyevents.com/venues/skylanes/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-phx-00305,phx-0184,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-phx-00306,phx-0185,venue_site,https://dierkswhiskeyrow.com/scottsdale-az/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-phx-00307,phx-0185,venue_site,https://dierkswhiskeyrow.com/denver-co/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-phx-00308,phx-0186,venue_site,https://elhefe.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-phx-00309,phx-0186,venue_site,https://elhefe.com/scottsdale-az/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-phx-00310,phx-0187,venue_site,https://riothouse.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -26858,7 +26832,6 @@ src-dca-00028,dca-0017,venue_site,https://moiwashington.com/,"website,phone,emai
 src-dca-00029,dca-0017,venue_site,https://moiwashington.com/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00030,dca-0018,venue_site,https://buildingbridgesdc.org/thearc-theater/venues/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00031,dca-0019,venue_site,https://piscoynazca.com/washington-dc/private-events/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-dca-00032,dca-0019,venue_site,https://piscoynazca.com/doral/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00033,dca-0020,venue_site,https://www.umayadc.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00034,dca-0020,venue_site,https://www.umayadc.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00035,dca-0021,venue_site,https://fstreet.proper21.com,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -26892,7 +26865,6 @@ src-dca-00062,dca-0034,venue_site,https://www.sushibybou.com/private-events/,"ev
 src-dca-00063,dca-0035,venue_site,https://athillyer.org/hillyer-events/event-rentals/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00064,dca-0035,venue_site,https://athillyer.org/hillyer-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00065,dca-0036,venue_site,https://www.charliepalmersteak.com/location/washington-dc/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-dca-00066,dca-0036,venue_site,https://www.charliepalmersteak.com/private-dining-reno/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00067,dca-0037,venue_site,https://barreldc.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00068,dca-0037,venue_site,https://barreldc.com/washington-capitol-hill-eastern-market-metro-shakespeare-theatre-national-mall-barrel-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00069,dca-0038,venue_site,https://fathomgallery.org/georgetown/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -26924,7 +26896,6 @@ src-dca-00094,dca-0052,venue_site,https://www.raresteaks.com/dc-private-events/,
 src-dca-00095,dca-0052,venue_site,https://www.raresteaks.com/private-events-venue/the-main-dining-room/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00096,dca-0053,venue_site,https://www.perrysam.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00097,dca-0054,venue_site,https://www.zaytinya.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-dca-00098,dca-0054,venue_site,https://www.zaytinya.com/las-vegas-private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00099,dca-0055,venue_site,https://www.rosemarinoditalia.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00100,dca-0055,venue_site,https://www.rosemarinoditalia.com/contact,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00101,dca-0056,venue_site,https://www.alhambradc.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27664,7 +27635,6 @@ src-phl-00317,phl-0173,venue_site,https://www.cescaphe.com/,"website,phone,email
 src-phl-00318,phl-0174,venue_site,https://www.chc.edu/events-rentals/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00319,phl-0174,venue_site,https://www.chc.edu/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00320,phl-0175,venue_site,https://estiarestaurant.com/index.asp,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00321,phl-0175,venue_site,https://estiarestaurant.com/naples-fl/private-dining.asp,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00322,phl-0176,venue_site,https://frankybradleys.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00323,phl-0176,venue_site,https://www.frankybradleys.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00324,phl-0177,venue_site,https://starfinderfoundation.org/field-rental/rent-our-field/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27677,7 +27647,6 @@ src-phl-00330,phl-0180,venue_site,https://onenorthbroad.com/corporate-events/,"e
 src-phl-00331,phl-0181,venue_site,https://jamhospitality.com/venues/racquet-club-of-philadelphia/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00332,phl-0181,venue_site,https://jamhospitality.com/what-we-do/catering-and-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00333,phl-0182,venue_site,https://www.urbanfarmersteakhouse.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00334,phl-0182,venue_site,https://www.urbanfarmersteakhouse.com/denver-private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00335,phl-0183,venue_site,https://whitedog.com/universitycity/parties,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00336,phl-0184,venue_site,https://www.thecommonplacephilly.org/events/host-an-event/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00337,phl-0185,venue_site,https://www.stmarysatpenn.org/our-news,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -28009,7 +27978,6 @@ src-iah-00154,iah-0089,venue_site,https://sageandblush.co/,"website,phone,email,
 src-iah-00155,iah-0090,venue_site,https://gigglesandfun.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00156,iah-0090,venue_site,https://gigglesandfun.com/group-play/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00157,iah-0091,venue_site,https://www.shotofart.com/city/houston,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-iah-00158,iah-0091,venue_site,https://www.shotofart.com/events-irvine,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00159,iah-0092,venue_site,https://cosmicairpark.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00160,iah-0092,venue_site,https://cosmicairpark.com/event-menu,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00161,iah-0093,venue_site,https://www.maggianos.com/locations,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -28217,7 +28185,6 @@ src-iah-00362,iah-0203,venue_site,https://imperialbanquethall.com/,"website,phon
 src-iah-00363,iah-0204,venue_site,https://pappadeaux.com/locations/290-at-hollister/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00364,iah-0204,venue_site,https://pappadeaux.com/locations/downtown-houston/private-dining/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00365,iah-0205,venue_site,https://www.3forks.com/private-dining/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-iah-00366,iah-0205,venue_site,https://www.3forks.com/private-dining/austin/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00367,iah-0206,venue_site,https://www.paintingwithatwist.com/studio/houston/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00368,iah-0207,venue_site,https://www.thekbchouston.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00369,iah-0207,venue_site,https://www.thekbchouston.com/social-events-banquets,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
@@ -29703,7 +29670,6 @@ src-clt-00077,clt-0046,venue_site,https://specialevents.livenation.com/,"events_
 src-clt-00078,clt-0047,venue_site,https://heistbrewery.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-clt-00079,clt-0047,venue_site,https://heistbrewery.com/events/host-a-private-event/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-clt-00080,clt-0048,venue_site,https://thegameshowchallenge.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-clt-00081,clt-0048,venue_site,https://thegameshowchallenge.com/atlanta/team-building/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-clt-00082,clt-0049,venue_site,https://blackstoneshooting.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-clt-00083,clt-0049,venue_site,https://blackstoneshooting.com/private-parties-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-clt-00084,clt-0050,venue_site,https://specialevents.livenation.com/venues/the-fillmore-charlotte,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -29799,7 +29765,6 @@ src-clt-00173,clt-0103,venue_site,https://www.moreheadinn.com/Restaurants/,"even
 src-clt-00174,clt-0104,venue_site,https://www.pleasantgrovefarmvenue.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-clt-00175,clt-0105,venue_site,https://www.wedgewoodweddings.com/venues/alexander-homestead,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-clt-00176,clt-0106,venue_site,https://bullagastrobar.com/charlottes-daily-specials/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-clt-00177,clt-0106,venue_site,https://bullagastrobar.com/private-dining/doral/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-clt-00178,clt-0107,venue_site,https://ballantyneclub.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-clt-00179,clt-0107,venue_site,https://ballantyneclub.com/web/pages/private-room-descriptions,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-clt-00180,clt-0108,venue_site,https://raintreecountryclub.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -30577,7 +30542,6 @@ src-mco-00091,mco-0054,venue_site,https://www.verandaevents.com/,"website,phone,
 src-mco-00092,mco-0055,venue_site,https://fun-spot.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00093,mco-0055,venue_site,https://fun-spot.com/group-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00094,mco-0056,venue_site,https://www.jojosshakebar.com/orlando-events,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-mco-00095,mco-0056,venue_site,https://www.jojosshakebar.com/chicago-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00096,mco-0057,venue_site,https://www.daveandbusters.com/us/en/about/locations/orlando,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00097,mco-0057,venue_site,https://www.daveandbusters.com/us/en/celebrate,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00098,mco-0058,venue_site,https://www.thegreensindoorgolf.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -30676,7 +30640,6 @@ src-mco-00190,mco-0112,venue_site,https://orlandoelks.com/facilities/,"website,p
 src-mco-00191,mco-0113,venue_site,https://tibbys.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00192,mco-0113,venue_site,https://tibbys.com/private-parties/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00193,mco-0114,venue_site,https://bullagastrobar.com/private-dining/winter-park/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-mco-00194,mco-0114,venue_site,https://bullagastrobar.com/private-dining/doral/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00195,mco-0115,venue_site,https://www.bostoncoffeehouse.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00196,mco-0116,venue_site,https://www.flemingssteakhouse.com/locations/fl/orlando-winter-park,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00197,mco-0116,venue_site,https://www.flemingssteakhouse.com/locations/fl/orlando-winter-park/private-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
@@ -30886,7 +30849,6 @@ src-sat-00006,sat-0003,venue_site,https://rancholamission.com/insurance/,"events
 src-sat-00007,sat-0004,venue_site,https://www.unique-creations-plus.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00008,sat-0004,venue_site,https://www.unique-creations-plus.com/banquethalls,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-sat-00009,sat-0005,venue_site,https://seaworld.com/group-events/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-sat-00010,sat-0005,venue_site,https://seaworld.com/orlando/group-events/private-event-options/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-sat-00011,sat-0006,venue_site,https://texasriverbar.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00012,sat-0006,venue_site,https://texasriverbar.com/host-an-event-1,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-sat-00013,sat-0007,venue_site,https://cafe.hardrock.com/san-antonio/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -31046,7 +31008,6 @@ src-sat-00166,sat-0095,venue_site,https://www.marriott.com/meeting-event-hotels/
 src-sat-00167,sat-0096,venue_site,https://exquisiteelegancesa.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00168,sat-0097,venue_site,https://www.thecontemporaryheights.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00169,sat-0098,venue_site,https://ironcactus.com/locations/san-antonio-mexican-restaurant/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-sat-00170,sat-0098,venue_site,https://ironcactus.com/book-an-event/austin-private-event-spaces-dining-rooms/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-sat-00171,sat-0099,venue_site,https://www.tuscanyvenue.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00172,sat-0100,venue_site,https://www.k1speed.com/san-antonio-location.html,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-sat-00173,sat-0101,venue_site,https://www.wyndhamhotels.com/laquinta/san-antonio-texas/la-quinta-san-antonio-riverwalk,"website,phone,email,og_image,booking_software,category",2026-12-21

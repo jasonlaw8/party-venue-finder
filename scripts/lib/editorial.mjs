@@ -4,6 +4,7 @@ import { renderDocument } from "./html.mjs";
 import { citySlug, brandTitle, clampDescription, isThinListing, selectCapacityHubs } from "./seo.mjs";
 import { crumbs, stickyCta } from "./ui.mjs";
 import { MIN_VENUES_FOR_RANGE, money, summarizeTyped, venuePriceLines } from "./prices.mjs";
+import { exampleBlockedSpaceIds } from "./wrong-city.mjs";
 
 export const EDITORIAL_GUIDES = [
   {
@@ -498,11 +499,13 @@ export function seatedStandingStats(listings, spaces = [], extras = {}) {
       };
     })
     .filter((band) => band.n >= 20);
+  const blocked = exampleBlockedSpaceIds(listings, spaces);
   const examples = [];
   const usedMetro = new Set();
   for (const row of rooms) {
     if (row.thin) continue;
     if (row.ratio < 1 || row.ratio > 3) continue;
+    if (blocked.has(row.space.id)) continue;
     if (usedMetro.has(row.listing.metro)) continue;
     examples.push(row);
     usedMetro.add(row.listing.metro);
@@ -668,9 +671,11 @@ export function twentyGuestRoomStats(listings, spaces = []) {
     .sort((a, b) => b.rooms - a.rooms || a.label.localeCompare(b.label));
   const seatedExact = rooms.filter((row) => row.seated === 20).length;
   const withHeadroom = rooms.filter((row) => row.capacity >= 24 && row.capacity <= 32).length;
+  const blocked = exampleBlockedSpaceIds(listings, spaces);
   const examples = [];
   const usedMetro = new Set();
   for (const row of rooms) {
+    if (blocked.has(row.space.id)) continue;
     if (usedMetro.has(row.listing.metro)) continue;
     examples.push(row);
     usedMetro.add(row.listing.metro);

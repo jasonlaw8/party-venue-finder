@@ -1269,7 +1269,6 @@ sp-bna-00353,bna-0159,Terrace House Suite,true,,,30,Up to 30 guests,high,venue_s
 sp-bna-00354,bna-0159,Arbor House Suite,true,,,30,Up to 30 guests,high,venue_site,https://www.1hotels.com/nashville/gather/private-events,2026-12-20
 sp-bna-00355,bna-0160,(name not published),false,,100,100,Standing/reception up to 100,high,venue_site,https://www.drifthotels.co/nashville/events-groups,2026-12-20
 sp-bna-00357,bna-0167,(name not published),false,,,200,Up to 200 guests,high,venue_site,https://anatolia-restaurant.com/,2026-12-20
-sp-bna-00359,bna-0169,(name not published),false,,,50,Up to 50 guests,high,venue_site,https://www.diwhyevents.com/venues/nashville-tn/,2026-12-20
 sp-bna-00360,bna-0170,Bar,true,,,14,Up to 14 guests,high,venue_site,https://www.eagleandivytn.com/events,2026-12-20
 sp-bna-00361,bna-0170,Dining Room,true,,,42,Up to 42 guests,high,venue_site,https://www.eagleandivytn.com/events,2026-12-20
 sp-bna-00362,bna-0170,Lounge Areas,true,,,,,high,venue_site,https://www.eagleandivytn.com/events,2026-12-20
@@ -1330,7 +1329,6 @@ sp-bna-00417,bna-0215,Hillside Pavilion,true,,,,,medium,venue_site,https://www.g
 sp-bna-00418,bna-0216,Full Venue Buyout,true,,,,,medium,venue_site,https://www.coaltownpublichouse.com/parties-events,2026-12-20
 sp-bna-00419,bna-0216,Lakeside Room,true,,,,,medium,venue_site,https://www.coaltownpublichouse.com/parties-events,2026-12-20
 sp-bna-00420,bna-0216,Magli Green Room,true,,,,,medium,venue_site,https://www.coaltownpublichouse.com/parties-events,2026-12-20
-sp-bna-00421,bna-0217,(name not published),false,,,50,Up to 50 guests,high,venue_site,https://www.diwhyevents.com/venues/nashville-tn/,2026-12-20
 sp-bna-00423,bna-0222,Mockingbird Theater Bar,true,,,,,medium,venue_site,https://www.mockingbirdtheater.com/events,2026-12-20
 sp-bna-00424,bna-0222,The Courtyard at the Mockingbird Theater,true,,,,,medium,venue_site,https://www.mockingbirdtheater.com/events,2026-12-20
 sp-bna-00425,bna-0224,The Banquet Hall,true,,,160,Up to 160 guests,high,venue_site,https://www.springhilleventcenters.com/events-wedding-receptions-and-banquets.html,2026-12-20
@@ -2755,9 +2753,6 @@ sp-clt-00199,clt-0103,Inn (Main Floor),true,,,,,medium,venue_site,https://www.mo
 sp-clt-00200,clt-0103,Library,true,,,,,medium,venue_site,https://www.moreheadinn.com/Restaurants/,2026-12-21
 sp-clt-00201,clt-0103,Tea Room,true,,,,,medium,venue_site,https://www.moreheadinn.com/Restaurants/,2026-12-21
 sp-clt-00202,clt-0103,The Great Room,true,,,,,medium,venue_site,https://www.moreheadinn.com/Restaurants/,2026-12-21
-sp-clt-00203,clt-0105,Riverwood Manor,true,,,280,Up to 280 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/alexander-homestead,2026-12-21
-sp-clt-00204,clt-0105,Separk Mansion,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/alexander-homestead,2026-12-21
-sp-clt-00205,clt-0105,Molly's Lakeside,true,,,150,Up to 150 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/alexander-homestead,2026-12-21
 sp-clt-00208,clt-0107,Main Dining Room,true,180,250,250,Seated up to 180; Standing/reception up to 250,high,venue_site,https://ballantyneclub.com/web/pages/private-room-descriptions,2026-12-21
 sp-clt-00209,clt-0107,Event Lawn,true,,,500,Up to 500 guests,high,venue_site,https://ballantyneclub.com/web/pages/private-room-descriptions,2026-12-21
 sp-clt-00210,clt-0107,Governors Room,true,,,16,Up to 16 guests,high,venue_site,https://ballantyneclub.com/web/pages/private-room-descriptions,2026-12-21
@@ -2904,9 +2899,6 @@ sp-clt-00353,clt-0181,Main House,true,,,,,medium,venue_site,https://brawleyestat
 sp-clt-00354,clt-0181,Outdoor Space,true,,,,,medium,venue_site,https://brawleyestate.com/events/,2026-12-21
 sp-clt-00355,clt-0182,Inside Tuscan Ridge,true,,,175,Up to 175 guests,high,venue_site,https://tuscanridgevenue.com/,2026-12-21
 sp-clt-00356,clt-0183,(name not published),false,,,300,Up to 300 guests,high,venue_site,https://heritagehousevenue.com/,2026-12-21
-sp-clt-00358,clt-0185,Alexander Homestead,true,,,220,Up to 220 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/riverwood-manor,2026-12-21
-sp-clt-00359,clt-0185,Separk Mansion,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/riverwood-manor,2026-12-21
-sp-clt-00360,clt-0185,Molly's Lakeside,true,,,150,Up to 150 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/riverwood-manor,2026-12-21
 sp-clt-00361,clt-0187,Magnolia Woods Ballroom,true,,,,,medium,venue_site,https://www.magnoliawoodsevents.com/,2026-12-21
 sp-clt-00362,clt-0187,Magnolia Woods Commons,true,,,,,medium,venue_site,https://www.magnoliawoodsevents.com/,2026-12-21
 sp-clt-00363,clt-0189,Ballroom,true,,,,,medium,venue_site,https://www.emeraldlakegolfclub.com/event-calendar,2026-12-21
@@ -3306,14 +3298,9 @@ sp-dca-00356,dca-0183,Moxley Gardens,true,,,,,medium,venue_site,https://www.rigg
 sp-dca-00357,dca-0184,(name not published),false,,,350,Up to 350 guests,high,venue_site,https://nationalparkseminaryapts.com/ballroom/,2026-12-21
 sp-dca-00358,dca-0185,The Main Ballroom,true,,,,,medium,venue_site,https://www.columbusclubevents.com/photo-gallery/Columbus-Club-Events-Gallery,2026-12-21
 sp-dca-00359,dca-0185,The Paradise Ballroom,true,,,,,medium,venue_site,https://www.columbusclubevents.com/photo-gallery/Columbus-Club-Events-Gallery,2026-12-21
-sp-dca-00360,dca-0187,Alexandria Black History Museum,true,,,120,Up to 120 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
-sp-dca-00361,dca-0187,Friendship Firehouse Museum,true,,,55,Up to 55 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
 sp-dca-00362,dca-0187,Gadsby's Tavern Museum,true,,,160,Up to 160 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
 sp-dca-00363,dca-0188,(name not published),false,,,200,Up to 200 guests,high,venue_site,https://www.thegarden.net/event-space,2026-12-21
 sp-dca-00364,dca-0189,(name not published),false,,,150,Up to 150 guests,high,venue_site,https://woodendsanctuary.org/social-corporate-events/,2026-12-21
-sp-dca-00365,dca-0190,Alexandria Black History Museum,true,,,120,Up to 120 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
-sp-dca-00366,dca-0190,Friendship Firehouse Museum,true,,,55,Up to 55 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
-sp-dca-00367,dca-0190,Gadsby's Tavern Museum,true,,,160,Up to 160 guests,high,venue_site,https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-historic-properties,2026-12-21
 sp-dca-00368,dca-0191,(name not published),false,220,700,700,Seated up to 220; Standing/reception up to 700,high,venue_site,https://torpedofactory.org/rent/,2026-12-21
 sp-dca-00369,dca-0191,Main Hall,true,220,700,700,Seated up to 220; Standing/reception up to 700,high,venue_site,https://torpedofactory.org/rent/,2026-12-21
 sp-dca-00370,dca-0191,Third Floor,true,25,200,200,Seated up to 25; Standing/reception up to 200,high,venue_site,https://torpedofactory.org/rent/,2026-12-21
@@ -3413,7 +3400,6 @@ sp-dca-00464,dca-0231,Belmont,true,,,,,medium,venue_site,https://www.viceroyhote
 sp-dca-00465,dca-0231,Hedy's Rooftop,true,,,,,medium,venue_site,https://www.viceroyhotelsandresorts.com/zena/activities/experiences,2026-12-21
 sp-dca-00466,dca-0231,Figleaf,true,,,,,medium,venue_site,https://www.viceroyhotelsandresorts.com/zena/activities/experiences,2026-12-21
 sp-dca-00467,dca-0231,Bethune,true,,,,,medium,venue_site,https://www.viceroyhotelsandresorts.com/zena/activities/experiences,2026-12-21
-sp-dca-00468,dca-0232,Pearl Street,true,,,250,Up to 250 guests,high,venue_site,https://www.unionstagepresents.com/private-events,2026-12-21
 sp-dca-00469,dca-0234,Aliche Room,true,16,25,25,Seated up to 16; Standing/reception up to 25,high,venue_site,https://www.fioladc.com/private-events,2026-12-21
 sp-dca-00470,dca-0234,Luca Room,true,,20,20,Standing/reception up to 20,high,venue_site,https://www.fioladc.com/private-events,2026-12-21
 sp-dca-00471,dca-0234,Patio,true,,30,30,Standing/reception up to 30,high,venue_site,https://www.fioladc.com/private-events,2026-12-21
@@ -3465,7 +3451,6 @@ sp-dca-00517,dca-0252,Mezzanine,true,,,,,medium,venue_site,https://sequoiadc.com
 sp-dca-00518,dca-0253,Atrium,true,,,,,medium,venue_site,https://tothevents.com/reservation/,2026-12-21
 sp-dca-00519,dca-0253,Minuteman Ballroom,true,,,,,medium,venue_site,https://tothevents.com/reservation/,2026-12-21
 sp-dca-00520,dca-0253,Symposium Center,true,,,,,medium,venue_site,https://tothevents.com/reservation/,2026-12-21
-sp-dca-00521,dca-0254,Pearl Street,true,,,250,Up to 250 guests,high,venue_site,https://www.unionstagepresents.com/private-events,2026-12-21
 sp-dca-00522,dca-0255,Ella Burling Hall,true,,,,,medium,venue_site,https://ihousedc.org/public-events/,2026-12-21
 sp-dca-00523,dca-0255,Garden,true,,,,,medium,venue_site,https://ihousedc.org/public-events/,2026-12-21
 sp-dca-00524,dca-0255,Dining Room,true,,,,,medium,venue_site,https://ihousedc.org/public-events/,2026-12-21
@@ -3710,9 +3695,6 @@ sp-den-00213,den-0094,Social Hall,true,,,,,medium,venue_site,https://www.savoyde
 sp-den-00214,den-0094,Savoy Studio,true,,,,,medium,venue_site,https://www.savoydenver.com/,2026-12-20
 sp-den-00215,den-0095,Moon Room,true,,,,,medium,venue_site,https://specialevents.livenation.com/,2026-12-20
 sp-den-00216,den-0095,Music Hall,true,,,,,medium,venue_site,https://specialevents.livenation.com/,2026-12-20
-sp-den-00217,den-0096,The Pines,true,,,180,Up to 180 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/brittany-hill,2026-12-20
-sp-den-00218,den-0096,Boulder Creek,true,,,250,Up to 250 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/brittany-hill,2026-12-20
-sp-den-00219,den-0096,Ashley Ridge,true,,,250,Up to 250 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/brittany-hill,2026-12-20
 sp-den-00221,den-0098,El Agave,true,,,,,medium,venue_site,https://tamayodenver.com/private-events,2026-12-20
 sp-den-00222,den-0098,El Centro,true,,,,,medium,venue_site,https://tamayodenver.com/private-events,2026-12-20
 sp-den-00223,den-0098,La Estrella,true,,,,,medium,venue_site,https://tamayodenver.com/private-events,2026-12-20
@@ -4022,9 +4004,6 @@ sp-den-00541,den-0243,Banquet Hall,true,,,100,Up to 100 guests,high,venue_site,h
 sp-den-00542,den-0245,(name not published),false,80,100,100,Seated up to 80; Standing/reception up to 100,high,venue_site,https://twistedpinebrewing.com/book-an-event,2026-12-20
 sp-den-00543,den-0250,Private Parties & Celebrations,true,,,200,Up to 200 guests,high,venue_site,https://www.besocialcolorado.com/group-dining,2026-12-20
 sp-den-00544,den-0251,(name not published),false,,,150,Up to 150 guests,high,venue_site,https://flagstaffhouse.com/private-events/,2026-12-20
-sp-den-00545,den-0252,Lionscrest Manor,true,,,220,Up to 220 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/boulder-creek,2026-12-20
-sp-den-00546,den-0252,Brittany Hill,true,,,250,Up to 250 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/boulder-creek,2026-12-20
-sp-den-00547,den-0252,The Pines,true,,,180,Up to 180 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/boulder-creek,2026-12-20
 sp-den-00548,den-0254,(name not published),false,,,35,Up to 35 guests,high,venue_site,https://thestudioboulder.com/events,2026-12-20
 sp-den-00549,den-0254,Full Events,true,,,300,Up to 300 guests,high,venue_site,https://thestudioboulder.com/events,2026-12-20
 sp-den-00550,den-0254,Conference Room,true,,,10,Up to 10 guests,high,venue_site,https://thestudioboulder.com/events,2026-12-20
@@ -4051,7 +4030,6 @@ sp-dfw-00012,dfw-0004,(name not published),false,200,200,200,Seated up to 200; S
 sp-dfw-00013,dfw-0004,(name not published),false,,,80,Up to 80 guests,high,venue_site,https://mataharihouse.com/events/,2026-12-20
 sp-dfw-00014,dfw-0005,Venues in Dallas,true,,,900,Up to 900 guests,high,venue_site,https://www.diwhyevents.com/venues/dallas-tx/,2026-12-20
 sp-dfw-00015,dfw-0005,(name not published),false,,,900,Up to 900 guests,high,venue_site,https://www.diwhyevents.com/venues/dallas-tx/,2026-12-20
-sp-dfw-00016,dfw-0005,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/dallas-tx/,2026-12-20
 sp-dfw-00017,dfw-0005,(name not published),false,,,900,Up to 900 guests,high,venue_site,https://www.diwhyevents.com/venues/dallas-tx/,2026-12-20
 sp-dfw-00018,dfw-0005,(name not published),false,,,900,Up to 900 guests,high,venue_site,https://www.diwhyevents.com/venues/dallas-tx/,2026-12-20
 sp-dfw-00019,dfw-0006,Victor N. Agather STEM Innovation Hangar,true,,,,,medium,venue_site,https://flynaec.org/events/,2026-12-20
@@ -4060,8 +4038,6 @@ sp-dfw-00021,dfw-0006,Think Tank,true,,,,,medium,venue_site,https://flynaec.org/
 sp-dfw-00022,dfw-0006,Arsenal of Democracy,true,,,,,medium,venue_site,https://flynaec.org/events/,2026-12-20
 sp-dfw-00023,dfw-0006,Home Front,true,,,,,medium,venue_site,https://flynaec.org/events/,2026-12-20
 sp-dfw-00025,dfw-0009,Dallas Design District,true,,,125,Up to 125 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
-sp-dfw-00026,dfw-0009,Frisco,true,,,100,Up to 100 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
-sp-dfw-00027,dfw-0009,Galleria,true,,,80,Up to 80 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
 sp-dfw-00028,dfw-0010,Entire Clubhouse,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/brookhaven-country-club/host-an-event-form-private-events/,2026-12-20
 sp-dfw-00029,dfw-0010,Main Dining Room,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/brookhaven-country-club/host-an-event-form-private-events/,2026-12-20
 sp-dfw-00030,dfw-0010,Fireside Room,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/brookhaven-country-club/host-an-event-form-private-events/,2026-12-20
@@ -4114,9 +4090,6 @@ sp-dfw-00076,dfw-0042,BARREL ROOM - Accommodates up to 45 people,true,,,45,Up to
 sp-dfw-00077,dfw-0042,MAIN WINERY ROOM - Accommodates up to 65 people,true,,,65,Up to 65 guests,high,venue_site,https://timestencellars.com/dallas-lakewood-east-dallas-times-ten-cellars-party,2026-12-20
 sp-dfw-00079,dfw-0048,Large Semi-Private Dining Room,true,,,,,medium,venue_site,https://www.bobs-steakandchop.com/bobs-steak-and-chop-house-location/dallas-lamar,2026-12-20
 sp-dfw-00080,dfw-0048,Small Private Dining Room,true,,,,,medium,venue_site,https://www.bobs-steakandchop.com/bobs-steak-and-chop-house-location/dallas-lamar,2026-12-20
-sp-dfw-00081,dfw-0049,"Plano, TX - Private Dining Room",true,,40,40,Standing/reception up to 40,high,venue_site,https://www.delfriscosgrille.com/private-events-plano-tx/,2026-12-20
-sp-dfw-00082,dfw-0049,"Plano, TX - Mezzanine",true,,60,60,Standing/reception up to 60,high,venue_site,https://www.delfriscosgrille.com/private-events-plano-tx/,2026-12-20
-sp-dfw-00083,dfw-0049,"Plano, TX - Patio",true,,40,40,Standing/reception up to 40,high,venue_site,https://www.delfriscosgrille.com/private-events-plano-tx/,2026-12-20
 sp-dfw-00084,dfw-0052,(name not published),false,,,24,Up to 24 guests,high,venue_site,https://topgolf.com/us/dallas/plan-an-event/,2026-12-20
 sp-dfw-00085,dfw-0052,(name not published),false,,,24,Up to 24 guests,high,venue_site,https://topgolf.com/us/dallas/plan-an-event/,2026-12-20
 sp-dfw-00086,dfw-0052,(name not published),false,,,100,Up to 100 guests,high,venue_site,https://topgolf.com/us/dallas/plan-an-event/,2026-12-20
@@ -4212,8 +4185,6 @@ sp-dfw-00188,dfw-0110,Zoo North Pavilion,true,,,,,medium,venue_site,https://www.
 sp-dfw-00189,dfw-0112,First Floor Commerce Event Room,true,250,450,450,Seated up to 250; Standing/reception up to 450,high,venue_site,https://www.2616commerce.com/multi-level-event-spaces,2026-12-20
 sp-dfw-00190,dfw-0112,Third Floor Penthouse,true,200,,200,Seated up to 200,high,venue_site,https://www.2616commerce.com/multi-level-event-spaces,2026-12-20
 sp-dfw-00191,dfw-0112,Rooftop Deck,true,200,,200,Seated up to 200,high,venue_site,https://www.2616commerce.com/multi-level-event-spaces,2026-12-20
-sp-dfw-00192,dfw-0113,Dallas Design District,true,,,125,Up to 125 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
-sp-dfw-00193,dfw-0113,Frisco,true,,,100,Up to 100 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
 sp-dfw-00194,dfw-0113,Galleria,true,,,80,Up to 80 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
 sp-dfw-00195,dfw-0114,South Side Ballroom,true,,,,,medium,venue_site,https://www.gilleysdallas.com/,2026-12-20
 sp-dfw-00196,dfw-0114,Federal Reserve Room,true,,,,,medium,venue_site,https://www.gilleysdallas.com/,2026-12-20
@@ -4441,9 +4412,7 @@ sp-dfw-00433,dfw-0234,The Opal Hall,true,,,,,medium,venue_site,https://www.opalb
 sp-dfw-00434,dfw-0235,Lookout Lounge & Bar,true,,,,,medium,venue_site,https://grandionvenue.com/services-banquet-halls-in-frisco/,2026-12-20
 sp-dfw-00435,dfw-0235,Private Preparation Room,true,,,,,medium,venue_site,https://grandionvenue.com/services-banquet-halls-in-frisco/,2026-12-20
 sp-dfw-00436,dfw-0235,Main Hall,true,,,,,medium,venue_site,https://grandionvenue.com/services-banquet-halls-in-frisco/,2026-12-20
-sp-dfw-00437,dfw-0236,Dallas Design District,true,,,125,Up to 125 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
 sp-dfw-00438,dfw-0236,Frisco,true,,,100,Up to 100 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
-sp-dfw-00439,dfw-0236,Galleria,true,,,80,Up to 80 guests,high,venue_site,https://jamboxevents.com/,2026-12-20
 sp-dfw-00440,dfw-0237,Briar Room,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/stonebriar-country-club/get-started/host-an-event-form-private-events/,2026-12-20
 sp-dfw-00441,dfw-0237,Clarendon Room and Formal Lounge,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/stonebriar-country-club/get-started/host-an-event-form-private-events/,2026-12-20
 sp-dfw-00442,dfw-0237,Collins Boardroom,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/stonebriar-country-club/get-started/host-an-event-form-private-events/,2026-12-20
@@ -5173,9 +5142,6 @@ sp-las-00238,las-0149,West Lawn,true,,,,,medium,venue_site,https://www.caesars.c
 sp-las-00239,las-0150,Sunset Gardens,true,,,50,Up to 50 guests,high,venue_site,https://sunsetgardens.com/banquet-event-package/,2026-12-21
 sp-las-00240,las-0150,Side Yard,true,,,,,high,venue_site,https://sunsetgardens.com/banquet-event-package/,2026-12-21
 sp-las-00241,las-0150,Banquet,true,,,,,high,venue_site,https://sunsetgardens.com/banquet-event-package/,2026-12-21
-sp-las-00242,las-0151,Bermuda Dunes,true,,,250,Up to 250 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/stallion-mountain,2026-12-21
-sp-las-00243,las-0151,Edwards Mansion,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/stallion-mountain,2026-12-21
-sp-las-00244,las-0151,Sierra La Verne,true,,,250,Up to 250 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/stallion-mountain,2026-12-21
 sp-las-00245,las-0152,Student Union Ballroom,true,,,,,medium,venue_site,https://www.unlv.edu/student-union-event-services/about,2026-12-21
 sp-las-00246,las-0152,Student Union Theatre,true,,,,,medium,venue_site,https://www.unlv.edu/student-union-event-services/about,2026-12-21
 sp-las-00247,las-0153,Misora Venue,true,,,100,Up to 100 guests,high,venue_site,https://www.theplatinumhotel.com/weddings-events/,2026-12-21
@@ -5509,7 +5475,7 @@ sp-lax-00204,lax-0094,Petit CUT (Private Dining Room,true,24,,24,up to 24 seated
 sp-lax-00205,lax-0094,Entire Restaurant,true,160,,160,up to 160 seated; 300 reception,high,venue_site,https://wolfgangpuck.com/privateevents/cut-beverly-hills/,2026-12-06
 sp-lax-00206,lax-0094,CUT Lounge,true,60,,60,up to 60 seated; 100 reception,high,venue_site,https://wolfgangpuck.com/privateevents/cut-beverly-hills/,2026-12-06
 sp-lax-00207,lax-0096,PRIVATE ROOM 1&2,true,100,,100,Seating Capacity: 100,high,venue_site,https://fogodechao.com/group-dining/beverly-hills/,2026-12-06
-sp-lax-00208,lax-0096,(name not published),false,300,,300,The dining area seats 300+ guests and offers views of the vast wine cellar private room and grand white Carrara Market Table.,medium,venue_site,https://fogodechao.com/group-dining/beverly-hills/,2026-12-06
+sp-lax-00208,lax-0096,(name not published),false,,,,,medium,venue_site,https://fogodechao.com/group-dining/beverly-hills/,2026-12-06
 sp-lax-00209,lax-0098,Restaurant,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-00211,lax-0099,Private Parties,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-00212,lax-0099,The Bar,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -5664,7 +5630,7 @@ sp-lax-00403,lax-0212,(name not published),false,,,550,LA Banquets venues are co
 sp-lax-00404,lax-0212,Glenoaks Ballroom,true,450,,450,"A glamorous, sophisticated ballroom in the heart of Glendale, seating up to 450 guests across 4,500 square feet of refined luxury. Indoor and outdoor ceremony spaces, special-effects lighting, and a b",high,venue_site,https://www.labanquets.com/events/wedding-venues,2026-12-06
 sp-lax-00405,lax-0212,of Glenoaks Ballroom,true,,,450,"Your arrival unfolds as a moment of true distinction. Mountain views and manicured grounds surround you as you are greeted by a valet. Begin with cocktails under the open sky on an elegant terrace, th",high,venue_site,https://www.labanquets.com/venues/glenoaks-ballroom,2026-12-06
 sp-lax-00406,lax-0213,VENUE FEATURES,true,,,270,CAPACITY 270,high,venue_site,https://legacy.la/venue/,2026-12-06
-sp-lax-00407,lax-0214,Modern Ballroom,true,,,400,"Able to comfortably accommodate 400+ guests, the Modern Ballroom will make your partners, employees, or investors feel like VIP members. Its unique atmosphere includes a beautiful and innovative ceili",high,venue_site,https://metropolbanquet.com/corporate-events-venue-los-angeles/,2026-12-06
+sp-lax-00407,lax-0214,Modern Ballroom,true,,,,,high,venue_site,https://metropolbanquet.com/corporate-events-venue-los-angeles/,2026-12-06
 sp-lax-00408,lax-0214,Grand Ballroom,true,,,450,Capacity: 450 Guests,high,venue_site,https://metropolbanquet.com/corporate-events-venue-los-angeles/,2026-12-06
 sp-lax-00409,lax-0214,Crystal Ballroom,true,,,140,Capacity: 140 Guests,high,venue_site,https://metropolbanquet.com/corporate-events-venue-los-angeles/,2026-12-06
 sp-lax-00410,lax-0214,Glendale banquet hall,true,,,140,Capacity: 140 Guests,high,venue_site,https://metropolbanquet.com/event-venues-los-angeles/,2026-12-06
@@ -5944,8 +5910,8 @@ sp-lax-00763,lax-0406,Partial Buyout,true,,,32,17-32 guests,high,venue_site,http
 sp-lax-00764,lax-0408,Ballroom,true,,,250,Ballroom: Up to 250 guests,high,venue_site,https://www.chesterwashington.com/private-events-weddings/,2026-12-06
 sp-lax-00765,lax-0408,Patio space,true,,,200,Patio space: 200 guests,high,venue_site,https://www.chesterwashington.com/private-events-weddings/,2026-12-06
 sp-lax-00766,lax-0408,(name not published),false,250,,250,Seated up to 250,medium,venue_site,https://www.chesterwashington.com/private-events-weddings/,2026-12-06
-sp-lax-00768,lax-0412,(name not published),false,,,32,"If your group is larger than 32 participants, or if you would like to add catering, or rent a meeting room, or if you have any questions,",medium,venue_site,https://gameshowbattlerooms.com/teambuildingevents/,2026-12-06
-sp-lax-00769,lax-0412,(name not published),false,,,64,What if My Group is Larger Than 64 Participants?,medium,venue_site,https://gameshowbattlerooms.com/teambuildingevents/,2026-12-06
+sp-lax-00768,lax-0412,(name not published),false,,,,,medium,venue_site,https://gameshowbattlerooms.com/teambuildingevents/,2026-12-06
+sp-lax-00769,lax-0412,(name not published),false,,,,,medium,venue_site,https://gameshowbattlerooms.com/teambuildingevents/,2026-12-06
 sp-lax-00770,lax-0412,THE BEST GAME SHOW ROOM IN,true,,,36,(8-36 GUESTS),high,venue_site,https://gameshowbattlerooms.com/losangeles/,2026-12-06
 sp-lax-00771,lax-0412,ROOM IN,true,,,36,(8-36 GUESTS),high,venue_site,https://gameshowbattlerooms.com/losangeles/,2026-12-06
 sp-lax-00772,lax-0417,The Garden Terrace,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -5980,7 +5946,7 @@ sp-lax-00800,lax-0452,Full Venue Buyout,true,,,600,"– Exclusive use of all spa
 sp-lax-00801,lax-0456,(name not published),false,,,65,Up to 65 guests,medium,venue_site,https://www.kiezla.com/private-events,2026-12-06
 sp-lax-00803,lax-0457,(name not published),false,,,20,"Book one of our event spaces, or request a full buyout of the entire venue. Table reservations available for up to 20 guests. Ask about special pricing for community fundraisers and nonprofit organiza",high,venue_site,https://lawlessbeer.com/taproom/,2026-12-06
 sp-lax-00804,lax-0459,(name not published),false,,,80,- We can accommodate up to 80 guests for your celebration.,high,venue_site,https://sanpedrobrewing.com/-party,2026-12-06
-sp-lax-00805,lax-0461,(name not published),false,,,6,"For parties larger than 6 guests, you can book a private party in The Greenhouse, The Deck, the Garden Bar, and Grandpa. Please inquire for more info.",medium,venue_site,https://www.alltimelosangeles.com/private-dining,2026-12-06
+sp-lax-00805,lax-0461,(name not published),false,,,,,medium,venue_site,https://www.alltimelosangeles.com/private-dining,2026-12-06
 sp-lax-00806,lax-0461,The Deck,true,18,,18,"Our deck seats up to 18 guests for a seated, outdoor private dinner. The Deck can be combined with The Greenhouse for a larger private event. The two spaces are adjacent but not continuous.",high,venue_site,https://www.alltimelosangeles.com/private-dining,2026-12-06
 sp-lax-00807,lax-0461,The Garden Bar,true,,,15,"Our backyard garden has a standing bar which can accommodate up to 15 guests, standing only. This is a contained private area behind the restaurant, with a mature desert mesquite tree at the center th",high,venue_site,https://www.alltimelosangeles.com/private-dining,2026-12-06
 sp-lax-00808,lax-0462,(name not published),false,,,50,"Pair the espresso and gelato carts for a full Italian café experience at your event. Three hours for up to 50 guests is $1,490, plus $11 per additional guest; ask us about larger gatherings and specia",medium,venue_site,https://www.castaneacafe.com/events,2026-12-06
@@ -6277,7 +6243,7 @@ sp-lax-01165,lax-0673,The Lounge,true,,,,,listing_name_only,eventective_listing,
 sp-lax-01166,lax-0675,Small,true,,,60,Up to 60 guests,high,venue_site,https://moonlightrentals.la/events,2026-12-06
 sp-lax-01167,lax-0675,Medium,true,,,150,Up to 150 guests,high,venue_site,https://moonlightrentals.la/events,2026-12-06
 sp-lax-01168,lax-0675,Large,true,,,250,Up to 250 guests,high,venue_site,https://moonlightrentals.la/events,2026-12-06
-sp-lax-01169,lax-0675,FILM & PHOTO STUDIO RENTAL,true,,,25,"A half day (up to 5 hours) is $1,100, a full day (up to 12 hours) is $2,200, and a commercial or large crew day (up to 14 hours, 25+ people) is $3,300. Final pricing is built around your budget and cr",high,venue_site,https://moonlightrentals.la/,2026-12-06
+sp-lax-01169,lax-0675,FILM & PHOTO STUDIO RENTAL,true,,,,,high,venue_site,https://moonlightrentals.la/,2026-12-06
 sp-lax-01170,lax-0677,Amat House Conference Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-01171,lax-0677,Doheny Mansion North or South Lawn,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-01172,lax-0677,Stimson House,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -6865,7 +6831,7 @@ sp-lax-01908,lax-1018,dining room,true,60,75,75,"Capacity: 60 seated, 75 standin
 sp-lax-01909,lax-1018,Casita,true,34,50,50,"Capacity: 34 seated, 50 standing",high,venue_site,https://www.si-mon.la/events,2026-12-06
 sp-lax-01910,lax-1022,Noodle Bar Uptown,true,,,20,Noodle Bar Uptown | Up to 20 people,high,venue_site,https://www.momofuku.com/pages/private-events,2026-12-06
 sp-lax-01911,lax-1022,Los Angeles,true,36,55,55,"Majordōmo’s private dining space is fully enclosed, featuring murals by artist James Jean and a floor-to-ceiling view into the wine cellar. The space can accommodate up to 36 guests seated or up to 55",high,venue_site,https://www.momofuku.com/pages/private-events,2026-12-06
-sp-lax-01912,lax-1022,(name not published),false,,,8,"Yes. You can book reservations up to 8 people on OpenTable. For groups larger than 8, please reach out to spccevents@momofuku.com.",medium,venue_site,https://www.momofuku.com/restaurants/super-peach,2026-12-06
+sp-lax-01912,lax-1022,(name not published),false,,,,,medium,venue_site,https://www.momofuku.com/restaurants/super-peach,2026-12-06
 sp-lax-01913,lax-1026,Bonnie Prince Charlie Room,true,85,,85,Seated up to 85,high,venue_site,https://www.lawrysonline.com/tam-o-shanter/private-events/,2026-12-06
 sp-lax-01926,lax-1031,Our patio is open until 10:30 PM nightly,true,,,9,For parties up to 9 guests please select the reservation button below,high,venue_site,https://www.theblackcatla.com/private-events/,2026-12-06
 sp-lax-01927,lax-1031,The Back Cat,true,30,40,40,"The Back Cat at The Black Cat is a private dining and event space that can accommodate afternoon and evening dinner parties from 12 to 30 guests, and up to 40 guests for cocktail parties, receptions a",high,venue_site,https://www.theblackcatla.com/private-events/,2026-12-06
@@ -7125,7 +7091,7 @@ sp-lax-02229,lax-1184,(name not published),false,,,100,"A fully furnished party 
 sp-lax-02230,lax-1184,Room to roam,true,100,,100,Seats up to 100,high,venue_site,https://kidspacemuseum.org/parties/,2026-12-06
 sp-lax-02231,lax-1184,Our most accessible party space,true,50,,50,Seats up to 50,high,venue_site,https://kidspacemuseum.org/parties/,2026-12-06
 sp-lax-02233,lax-1185,(name not published),false,,,70,"This facility can accommodate a maximum of 70 people, and there are 35 parking spaces available.",high,venue_site,https://www.cityofpasadena.net/parks-and-rec/parks/la-casita-del-arroyo/,2026-12-06
-sp-lax-02235,lax-1186,"2,500+ square feet of flexible open space",true,,,100,Capacity for 100+ guests,high,venue_site,https://livery.studio/events,2026-12-06
+sp-lax-02235,lax-1186,"2,500+ square feet of flexible open space",true,,,,,high,venue_site,https://livery.studio/events,2026-12-06
 sp-lax-02240,lax-1188,(name not published),false,,,60,Our Boutique Weddings are back! This package is perfectly designed for the couple who wants to share their wedding with just their closest family and friends. The Boutique Wedding package includes use,high,venue_site,https://www.maxwellhousepasadena.com/boutique-weddings-private-events,2026-12-06
 sp-lax-02241,lax-1189,Sanctuary,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-02242,lax-1189,The Garden,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -7271,7 +7237,7 @@ sp-lax-02397,lax-1280,(name not published),false,,,80,Up to 80 guests,medium,ven
 sp-lax-02400,lax-1287,Dining Room,true,200,,200,Capacity: Seated = 200 guests,high,venue_site,https://www.mortons.com/santa-ana-ca-private-dining/,2026-12-06
 sp-lax-02401,lax-1287,(name not published),false,,,144,"Additionally, three private Board Rooms can accommodate anywhere from 2 to 144 guests for any special event.",high,venue_site,https://www.mortons.com/location/mortons-the-steakhouse-santa-ana-ca/,2026-12-06
 sp-lax-02402,lax-1288,(name not published),false,,,175,"As the renter, you will have access to the entire gallery (excluding storage areas). Interior capacity allows for a maximum occupancy of 175 people, including up to three OCCCA oversight staff. You wi",high,venue_site,https://www.occca.org/gallery-rental,2026-12-06
-sp-lax-02403,lax-1288,(name not published),false,,,10,The Grand Gallery holds up to 10 standard round event tables with 10 guests per table.,medium,venue_site,https://www.occca.org/gallery-rental,2026-12-06
+sp-lax-02403,lax-1288,(name not published),false,,,,,medium,venue_site,https://www.occca.org/gallery-rental,2026-12-06
 sp-lax-02404,lax-1289,(name not published),false,,,17,Oct 17 / 2027 (capacity table),high,venue_site,https://www.santaanazoo.org/events/,2026-12-06
 sp-lax-02405,lax-1290,Board Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-02406,lax-1290,Library,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -7484,7 +7450,7 @@ sp-lax-02656,lax-1404,Old Town,true,,,,,listing_name_only,eventective_listing,,2
 sp-lax-02657,lax-1408,Full Restaurant Buyout,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-02658,lax-1408,Private Arcade,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-02659,lax-1408,Semi-Private Area,true,,,,,listing_name_only,eventective_listing,,2026-12-06
-sp-lax-02660,lax-1412,(name not published),false,,,300,"Mic Drop is the perfect venue for your company party, wedding celebration, or birthday blowout. We can accommodate 300+ guests, with our main stage capacity of 120 along with multiple configurations o",medium,venue_site,https://micdropkaraoke.com/private-events,2026-12-06
+sp-lax-02660,lax-1412,(name not published),false,,,,,medium,venue_site,https://micdropkaraoke.com/private-events,2026-12-06
 sp-lax-02665,lax-1419,The Roxy Theater,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-lax-02666,lax-1420,Cabanas,true,,,125,422-487 sq.ft. - Up to 125 in Reception,high,venue_site,https://www.valorianhotel.com/meetings-events/,2026-12-06
 sp-lax-02667,lax-1420,Gallery A,true,,,60,756 sq.ft. - Up to 60 in Reception,high,venue_site,https://www.valorianhotel.com/meetings-events/,2026-12-06
@@ -8034,8 +8000,8 @@ sp-mia-00127,mia-0078,(name not published),false,,300,300,Standing/reception up 
 sp-mia-00128,mia-0078,Buyouts,true,750,1000,1000,Seated up to 750; Standing/reception up to 1000,high,venue_site,https://www.montysrawbar.com/weddings-events/,2026-12-20
 sp-mia-00130,mia-0080,(name not published),false,14,60,60,Seated up to 14; Standing/reception up to 60,high,venue_site,https://maisonmura.wine/pages/private-events,2026-12-20
 sp-mia-00131,mia-0081,Outdoor covered space,true,,,,,medium,venue_site,https://www.medialunaranch.com/en,2026-12-20
-sp-mia-00132,mia-0083,Two private rooms,true,,,60,Up to 60 guests,high,venue_site,https://bullagastrobar.com/private-dining/plano/,2026-12-20
-sp-mia-00133,mia-0083,Patio,true,48,,48,Seated up to 48,high,venue_site,https://bullagastrobar.com/private-dining/plano/,2026-12-20
+sp-mia-00132,mia-0083,Barcelona & Sevilla combined,true,60,70,70,Seated up to 60; Standing/reception up to 70,high,venue_site,https://bullagastrobar.com/private-dining/doral/,2026-12-20
+sp-mia-00133,mia-0083,Wrap-around patio,true,54,,54,Seated up to 54,high,venue_site,https://bullagastrobar.com/private-dining/doral/,2026-12-20
 sp-mia-00134,mia-0084,OSO Miami,true,,,,,medium,venue_site,https://osomiami.com/,2026-12-20
 sp-mia-00137,mia-0086,th Floor Media Lounge,true,,,,,medium,venue_site,https://www.galehotelmiami.com/dining#private-events,2026-12-20
 sp-mia-00138,mia-0086,East Terrace,true,,,,,medium,venue_site,https://www.galehotelmiami.com/dining#private-events,2026-12-20
@@ -9339,10 +9305,6 @@ sp-nyc-00336,nyc-0171,Barrel Room,true,50,65,65,Seated up to 50; Standing/recept
 sp-nyc-00337,nyc-0171,Mezzanine Level,true,150,225,225,Seated up to 150; Standing/reception up to 225,high,venue_site,https://citywinery.com/pages/new-york-city-private-events,2026-12-20
 sp-nyc-00338,nyc-0171,The Loft,true,,175,175,Standing/reception up to 175,high,venue_site,https://citywinery.com/pages/new-york-city-private-events,2026-12-20
 sp-nyc-00339,nyc-0173,(name not published),false,,,50,Up to 50 guests,high,venue_site,https://www.thewrennyc.com/private-events/,2026-12-20
-sp-nyc-00340,nyc-0174,The Lounge,true,,,60,Up to 60 guests,high,venue_site,https://www.felicerestaurants.com/events-spaces-and-private-dining/,2026-12-20
-sp-nyc-00341,nyc-0174,at Felice Columbus,true,,,60,Up to 60 guests,high,venue_site,https://www.felicerestaurants.com/events-spaces-and-private-dining/,2026-12-20
-sp-nyc-00342,nyc-0174,Felice 83,true,,,150,Up to 150 guests,high,venue_site,https://www.felicerestaurants.com/events-spaces-and-private-dining/,2026-12-20
-sp-nyc-00343,nyc-0174,Felice Boca Raton,true,14,,14,Seated up to 14,high,venue_site,https://www.felicerestaurants.com/events-spaces-and-private-dining/,2026-12-20
 sp-nyc-00344,nyc-0175,Bar-K,true,,,,,medium,venue_site,http://www.cowgirlnyc.com/privatedining,2026-12-20
 sp-nyc-00345,nyc-0175,Main Dining Hall,true,,,,,medium,venue_site,http://www.cowgirlnyc.com/privatedining,2026-12-20
 sp-nyc-00346,nyc-0175,The Antler Bar,true,,,,,medium,venue_site,http://www.cowgirlnyc.com/privatedining,2026-12-20
@@ -9352,9 +9314,6 @@ sp-nyc-00349,nyc-0176,Cafe,true,,,,,medium,venue_site,https://www.silvana-nyc.co
 sp-nyc-00350,nyc-0176,Downstairs,true,,,,,medium,venue_site,https://www.silvana-nyc.com/,2026-12-20
 sp-nyc-00351,nyc-0177,Dining Room,true,,,,,medium,venue_site,https://www.missionceviche.com/,2026-12-20
 sp-nyc-00352,nyc-0177,Venue Buyout,true,,,,,medium,venue_site,https://www.missionceviche.com/,2026-12-20
-sp-nyc-00354,nyc-0179,Art Room 1,true,,,,,medium,venue_site,https://www.shotofart.com/events-irvine,2026-12-20
-sp-nyc-00355,nyc-0179,Art Room 2,true,,,,,medium,venue_site,https://www.shotofart.com/events-irvine,2026-12-20
-sp-nyc-00356,nyc-0179,Fluid Art Room,true,,,,,medium,venue_site,https://www.shotofart.com/events-irvine,2026-12-20
 sp-nyc-00357,nyc-0180,Parlor,true,,,,,medium,venue_site,https://www.thebarroomnyc.com/,2026-12-20
 sp-nyc-00358,nyc-0180,Skylight Room,true,,,,,medium,venue_site,https://www.thebarroomnyc.com/,2026-12-20
 sp-nyc-00359,nyc-0180,Venue Buyout,true,,,,,medium,venue_site,https://www.thebarroomnyc.com/,2026-12-20
@@ -9418,9 +9377,7 @@ sp-nyc-00421,nyc-0202,(name not published),false,,,80,Up to 80 guests,high,venue
 sp-nyc-00422,nyc-0202,(name not published),false,,,500,Up to 500 guests,high,venue_site,https://obrienspubsbrandon.com/private-events-vip-room/,2026-12-20
 sp-nyc-00423,nyc-0202,Ultimate Buyout,true,,,500,Up to 500 guests,high,venue_site,https://obrienspubsbrandon.com/private-events-vip-room/,2026-12-20
 sp-nyc-00424,nyc-0203,Entire Third Floor in the Heart of Times Square,true,,,,,medium,venue_site,https://www.566seventh.com/,2026-12-20
-sp-nyc-00425,nyc-0204,MAMO Soho New York,true,36,,36,Seated up to 36,high,venue_site,https://mamorestaurant.com/book-a-party,2026-12-20
-sp-nyc-00426,nyc-0204,MAMO Midtown New York,true,,,,,high,venue_site,https://mamorestaurant.com/book-a-party,2026-12-20
-sp-nyc-00427,nyc-0204,MAMO Miami,true,,,,,high,venue_site,https://mamorestaurant.com/book-a-party,2026-12-20
+sp-nyc-00425,nyc-0204,Private Dinner Room,true,36,50,50,Seated up to 36; Standing/reception up to 50,high,venue_site,https://mamorestaurant.com/book-a-party,2026-12-20
 sp-nyc-00428,nyc-0205,Tap Haus 33,true,,,,,medium,venue_site,https://taphaus33.net/party,2026-12-20
 sp-nyc-00430,nyc-0207,Suite Jane,true,12,,12,Seated up to 12,high,venue_site,https://moxyeastvillage.com/meetings-and-events/,2026-12-20
 sp-nyc-00431,nyc-0208,Cocktail Bar,true,,,,,medium,venue_site,https://membersonly.com/pages/lounge,2026-12-20
@@ -9603,88 +9560,8 @@ sp-nyc-00618,nyc-0314,(name not published),false,30,,30,Seated up to 30,high,ven
 sp-nyc-00619,nyc-0314,The Gantry,true,,,40,Up to 40 guests,high,venue_site,https://www.americanbrasslic.com/private-dining/,2026-12-20
 sp-nyc-00620,nyc-0314,The Boulevard,true,,,56,Up to 56 guests,high,venue_site,https://www.americanbrasslic.com/private-dining/,2026-12-20
 sp-nyc-00621,nyc-0314,Full Buyout,true,,,150,Up to 150 guests,high,venue_site,https://www.americanbrasslic.com/private-dining/,2026-12-20
-sp-nyc-00622,nyc-0315,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00623,nyc-0315,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00624,nyc-0315,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00625,nyc-0315,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00626,nyc-0315,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00627,nyc-0315,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00628,nyc-0315,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00629,nyc-0315,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
 sp-nyc-00630,nyc-0316,Cozy Art Land,true,,,,,medium,venue_site,https://cozyartland.com/event/,2026-12-20
-sp-nyc-00631,nyc-0317,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00632,nyc-0317,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00633,nyc-0317,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00634,nyc-0317,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00635,nyc-0317,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00636,nyc-0317,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00637,nyc-0317,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00638,nyc-0317,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00639,nyc-0318,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00640,nyc-0318,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00641,nyc-0318,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00642,nyc-0318,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00643,nyc-0318,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00644,nyc-0318,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00645,nyc-0318,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00646,nyc-0318,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00647,nyc-0319,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00648,nyc-0319,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00649,nyc-0319,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00650,nyc-0319,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00651,nyc-0319,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00652,nyc-0319,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00653,nyc-0319,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00654,nyc-0319,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
 sp-nyc-00655,nyc-0321,Private Rooms,true,24,,24,Seated up to 24,high,venue_site,https://www.maiellalic.com/special-events/,2026-12-20
-sp-nyc-00656,nyc-0322,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00657,nyc-0322,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00658,nyc-0322,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00659,nyc-0322,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00660,nyc-0322,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00661,nyc-0322,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00662,nyc-0322,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00663,nyc-0322,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00664,nyc-0323,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00665,nyc-0323,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00666,nyc-0323,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00667,nyc-0323,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00668,nyc-0323,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00669,nyc-0323,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00670,nyc-0323,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00671,nyc-0323,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00672,nyc-0324,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00673,nyc-0324,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00674,nyc-0324,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00675,nyc-0324,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00676,nyc-0324,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00677,nyc-0324,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00678,nyc-0324,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00679,nyc-0324,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00680,nyc-0325,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00681,nyc-0325,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00682,nyc-0325,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00683,nyc-0325,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00684,nyc-0325,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00685,nyc-0325,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00686,nyc-0325,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00687,nyc-0325,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00688,nyc-0326,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00689,nyc-0326,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00690,nyc-0326,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00691,nyc-0326,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00692,nyc-0326,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00693,nyc-0326,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00694,nyc-0326,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00695,nyc-0326,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00696,nyc-0328,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00697,nyc-0328,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00698,nyc-0328,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00699,nyc-0328,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00700,nyc-0328,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00701,nyc-0328,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00702,nyc-0328,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00703,nyc-0328,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
 sp-nyc-00704,nyc-0329,The Main Space,true,,,,,medium,venue_site,https://www.thefoundry.info/,2026-12-20
 sp-nyc-00705,nyc-0329,The Courtyard,true,,,,,medium,venue_site,https://www.thefoundry.info/,2026-12-20
 sp-nyc-00706,nyc-0329,The Greenhouse,true,,,,,medium,venue_site,https://www.thefoundry.info/,2026-12-20
@@ -9694,14 +9571,6 @@ sp-nyc-00709,nyc-0330,Reception Hall,true,,600,600,Standing/reception up to 600,
 sp-nyc-00710,nyc-0330,Marigold Hall,true,50,80,80,Seated up to 50; Standing/reception up to 80,high,venue_site,https://www.5starbanquethall.com/events,2026-12-20
 sp-nyc-00711,nyc-0330,Main Hall,true,,600,600,Standing/reception up to 600,high,venue_site,https://www.5starbanquethall.com/events,2026-12-20
 sp-nyc-00712,nyc-0330,Rooftop,true,,1000,1000,Standing/reception up to 1000,high,venue_site,https://www.5starbanquethall.com/events,2026-12-20
-sp-nyc-00713,nyc-0331,Elevated,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00714,nyc-0331,Elevated Main Lounge,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00715,nyc-0331,The Elevated Deck,true,,,200,Up to 200 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00716,nyc-0331,The Immersive Lounge,true,,,25,Up to 25 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00717,nyc-0331,The Bar at Elevated,true,,,40,Up to 40 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00718,nyc-0331,Kakes NYC,true,,,100,Up to 100 guests,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00719,nyc-0331,The Garden at Kakes,true,65,100,100,Seated up to 65; Standing/reception up to 100,high,venue_site,https://elevatedevents.nyc/,2026-12-20
-sp-nyc-00720,nyc-0331,Partake NYC,true,75,150,150,Seated up to 75; Standing/reception up to 150,high,venue_site,https://elevatedevents.nyc/,2026-12-20
 sp-nyc-00721,nyc-0332,(name not published),false,,225,225,Standing/reception up to 225,high,venue_site,https://www.ravelhotel.com/weddings-events/event-spaces#content,2026-12-20
 sp-nyc-00722,nyc-0333,(name not published),false,250,400,400,Seated up to 250; Standing/reception up to 400,high,venue_site,https://thebordonelic.com/explore-nyc-event-space,2026-12-20
 sp-nyc-00723,nyc-0334,Main Gallery,true,,,,,medium,venue_site,https://rogallerymuseumoflic.com/,2026-12-20
@@ -9774,7 +9643,7 @@ sp-pdx-00024,pdx-0051,Half Dining Room,true,25,,25,Half Dining Room: 25 people,h
 sp-pdx-00025,pdx-0051,The Cellar,true,,,6,The Cellar: 6 people,high,venue_site,https://www.syndicatewines.com/private-events,2026-12-05
 sp-pdx-00026,pdx-0051,(name not published),false,,,60,Many Groups have been 25-60 people. Some groups have added on our custom photo booth or trivia/bingo activities to fully enrich their event.,medium,venue_site,https://www.syndicatewines.com/private-events,2026-12-05
 sp-pdx-00027,pdx-0051,patio,true,,,26,Capacity: 26,high,venue_site,https://www.syndicatewines.com/,2026-12-05
-sp-pdx-00028,pdx-0052,(name not published),false,,,75,"With space for parties up to 75+, Árdíri’s seasoned event coordinator will work with you to make your meeting or event a success.",medium,venue_site,https://ardiriwine.com/private-events/,2026-12-05
+sp-pdx-00028,pdx-0052,(name not published),false,,,,,medium,venue_site,https://ardiriwine.com/private-events/,2026-12-05
 sp-pdx-00029,pdx-0055,The Solarium,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-pdx-00030,pdx-0055,The Pavilion,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-pdx-00031,pdx-0055,The Veranda,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -11167,12 +11036,6 @@ sp-phx-00140,phx-0073,Pool Deck,true,,,,,medium,venue_site,https://www.foundreho
 sp-phx-00141,phx-0073,Lounge,true,,,,,medium,venue_site,https://www.foundrehotels.com/events/,2026-12-20
 sp-phx-00142,phx-0073,Restaurant Patio,true,,,,,medium,venue_site,https://www.foundrehotels.com/events/,2026-12-20
 sp-phx-00143,phx-0074,(name not published),false,500,,500,Seated up to 500,high,venue_site,https://thesquarephx.org/events/venue-rentals/,2026-12-20
-sp-phx-00145,phx-0076,Croft Downtown,true,,,275,Up to 275 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/secret-garden,2026-12-20
-sp-phx-00146,phx-0076,Clayton House,true,,,350,Up to 350 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/secret-garden,2026-12-20
-sp-phx-00147,phx-0076,Lindsay Grove,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/secret-garden,2026-12-20
-sp-phx-00148,phx-0077,Secret Garden,true,,,225,Up to 225 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/croft-downtown,2026-12-20
-sp-phx-00149,phx-0077,Clayton House,true,,,350,Up to 350 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/croft-downtown,2026-12-20
-sp-phx-00150,phx-0077,Lindsay Grove,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/croft-downtown,2026-12-20
 sp-phx-00151,phx-0078,(name not published),false,,,150,Up to 150 guests,high,venue_site,https://arcisgolf.com/clubs/stonecreek-golf-club/private-events,2026-12-20
 sp-phx-00152,phx-0080,Perimeter83 Theater,true,,,,,medium,venue_site,https://www.perimeter83.com/eventspace,2026-12-20
 sp-phx-00153,phx-0081,The Fieldhouse,true,,,,,medium,venue_site,https://www.scottsdaleaz.gov/special-events,2026-12-20
@@ -11224,9 +11087,6 @@ sp-phx-00201,phx-0101,Carson Ballroom,true,,,,,medium,venue_site,https://oldmain
 sp-phx-00202,phx-0101,Crown Conference Room,true,,,,,medium,venue_site,https://oldmain.asu.edu/private-parties,2026-12-20
 sp-phx-00203,phx-0101,Dotts Conference Room,true,,,,,medium,venue_site,https://oldmain.asu.edu/private-parties,2026-12-20
 sp-phx-00204,phx-0101,Front Steps/Fountain Area,true,,,,,medium,venue_site,https://oldmain.asu.edu/private-parties,2026-12-20
-sp-phx-00205,phx-0102,Lindsay Grove,true,,,200,Up to 200 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/clayton-house,2026-12-20
-sp-phx-00206,phx-0102,Croft Downtown,true,,,275,Up to 275 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/clayton-house,2026-12-20
-sp-phx-00207,phx-0102,Secret Garden,true,,,225,Up to 225 guests,high,venue_site,https://www.wedgewoodweddings.com/venues/clayton-house,2026-12-20
 sp-phx-00208,phx-0103,Heritage Ballroom,true,,,,,medium,venue_site,https://www.thescottresort.com/,2026-12-20
 sp-phx-00209,phx-0103,Laguna Lawn,true,,,,,medium,venue_site,https://www.thescottresort.com/,2026-12-20
 sp-phx-00210,phx-0103,Orangedale Ballrom,true,,,,,medium,venue_site,https://www.thescottresort.com/,2026-12-20
@@ -11258,7 +11118,6 @@ sp-phx-00240,phx-0114,Corporate Parties & Company Meetings,true,,,120,Up to 120 
 sp-phx-00241,phx-0114,(name not published),false,,,120,Up to 120 guests,high,venue_site,https://bonfirektap.com/private-events,2026-12-20
 sp-phx-00242,phx-0114,(name not published),false,,,120,Up to 120 guests,high,venue_site,https://bonfirektap.com/private-events,2026-12-20
 sp-phx-00243,phx-0114,(name not published),false,,,120,Up to 120 guests,high,venue_site,https://bonfirektap.com/private-events,2026-12-20
-sp-phx-00244,phx-0115,(name not published),false,60,,60,Seated up to 60,high,venue_site,https://paulmartinsamericangrill.com/group-dining/,2026-12-20
 sp-phx-00245,phx-0116,Ballroom Lounge,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/gainey-ranch-golf-club/host-an-event-form-private-events/,2026-12-20
 sp-phx-00246,phx-0116,The Ballroom,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/gainey-ranch-golf-club/host-an-event-form-private-events/,2026-12-20
 sp-phx-00247,phx-0116,Ballroom Patio,true,,,,,medium,venue_site,https://www.invitedclubs.com/clubs/gainey-ranch-golf-club/host-an-event-form-private-events/,2026-12-20
@@ -11338,7 +11197,6 @@ sp-phx-00321,phx-0153,Lobby,true,,,,,medium,venue_site,https://specialevents.liv
 sp-phx-00322,phx-0153,The Ak-Chin Lounge,true,,,,,medium,venue_site,https://specialevents.livenation.com/,2026-12-20
 sp-phx-00323,phx-0153,Theatre,true,,,,,medium,venue_site,https://specialevents.livenation.com/,2026-12-20
 sp-phx-00324,phx-0153,VIP Suites,true,,,,,medium,venue_site,https://specialevents.livenation.com/,2026-12-20
-sp-phx-00326,phx-0154,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,2026-12-20
 sp-phx-00334,phx-0158,Reception,true,,,,,high,venue_site,https://mortgagematchupcenter.com/private-events/,2026-12-20
 sp-phx-00336,phx-0158,Pavilion,true,,326,326,Standing/reception up to 326,high,venue_site,https://mortgagematchupcenter.com/private-events/,2026-12-20
 sp-phx-00337,phx-0158,(name not published),false,,326,326,Standing/reception up to 326,high,venue_site,https://mortgagematchupcenter.com/private-events/,2026-12-20
@@ -11373,16 +11231,12 @@ sp-phx-00368,phx-0170,Conference Room,true,,,,,medium,venue_site,https://www.wyn
 sp-phx-00369,phx-0170,Desert,true,,,,,medium,venue_site,https://www.wyndhamhotels.com/wyndham/tempe-arizona/wyndham-phoenix-airport-tempe,2026-12-20
 sp-phx-00370,phx-0170,Sky Harbor,true,,,,,medium,venue_site,https://www.wyndhamhotels.com/wyndham/tempe-arizona/wyndham-phoenix-airport-tempe,2026-12-20
 sp-phx-00371,phx-0172,(name not published),false,,,13,Up to 13 guests,high,venue_site,https://www.shin-bay.com/,2026-12-20
-sp-phx-00373,phx-0173,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,2026-12-20
 sp-phx-00376,phx-0174,Lower Patio,true,,,,,medium,venue_site,https://elchorro.com/weddings-and-events/,2026-12-20
 sp-phx-00377,phx-0174,Hampton Room,true,,,,,medium,venue_site,https://elchorro.com/weddings-and-events/,2026-12-20
 sp-phx-00378,phx-0174,Gallery Room,true,,,,,medium,venue_site,https://elchorro.com/weddings-and-events/,2026-12-20
 sp-phx-00379,phx-0174,Classroom Bar & Bocce Lawn,true,,,,,medium,venue_site,https://elchorro.com/weddings-and-events/,2026-12-20
 sp-phx-00380,phx-0174,Casa Paloma,true,,,,,medium,venue_site,https://elchorro.com/weddings-and-events/,2026-12-20
 sp-phx-00381,phx-0175,(name not published),false,,,120,Up to 120 guests,high,venue_site,https://cavallovineyard.com/,2026-12-20
-sp-phx-00383,phx-0181,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,2026-12-20
-sp-phx-00387,phx-0182,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,2026-12-20
-sp-phx-00391,phx-0184,Venues in other cities,true,,,,,high,venue_site,https://www.diwhyevents.com/venues/scottsdale-az/,2026-12-20
 sp-phx-00395,phx-0189,Basil Boardroom,true,,,,,medium,venue_site,https://www.hoteladeline.com/,2026-12-20
 sp-phx-00396,phx-0189,Hayden Ballroom,true,,,,,medium,venue_site,https://www.hoteladeline.com/,2026-12-20
 sp-phx-00397,phx-0189,Patio,true,,,,,medium,venue_site,https://www.hoteladeline.com/,2026-12-20
@@ -11627,7 +11481,7 @@ sp-sac-00151,sac-0087,San Francisco,true,,,,,listing_name_only,eventective_listi
 sp-sac-00152,sac-0088,(name not published),false,,,160,Indoor event space for up to 160 guests,medium,venue_site,https://www.whitneyoaksgolf.com/club/scripts/section/section.asp?GRP=26126&NS=WB&APP=0,2026-12-06
 sp-sac-00153,sac-0088,(name not published),false,,,160,Garden Ceremony & Indoor Reception spaces for up to 160 guests,medium,venue_site,https://www.whitneyoaksgolf.com/club/scripts/section/section.asp?GRP=26126&NS=WB&APP=0,2026-12-06
 sp-sac-00154,sac-0089,All 6 Quarry Adventures,true,,,60,Up to 60 guests per start time,high,venue_site,https://quarrypark.com/group-adventures/,2026-12-06
-sp-sac-00155,sac-0089,(name not published),false,,,120,Your group is larger than 120 guests,medium,venue_site,https://quarrypark.com/group-adventures/,2026-12-06
+sp-sac-00155,sac-0089,(name not published),false,,,,,medium,venue_site,https://quarrypark.com/group-adventures/,2026-12-06
 sp-sac-00156,sac-0091,AMF Rocklin Lanes,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-sac-00157,sac-0093,(name not published),false,,,100,"Instead of traditional activities, we offer world-class, interactive entertainment for groups up to 100 guests. Our venue activities include:",medium,venue_site,https://nexusloungevr.com/team-building,2026-12-06
 sp-sac-00158,sac-0093,Zero Latency Free-Roam VR,true,,,8,"A massive 1,500 sq ft arena where up to 8 players can roam freely and cooperate in intense virtual reality missions — including",high,venue_site,https://nexusloungevr.com/team-building,2026-12-06
@@ -11668,7 +11522,6 @@ sp-sac-00203,sac-0114,CLUB,true,50,,200,"At La Huaca Peruvian Cuisine, we can ac
 sp-sac-00208,sac-0115,Meeting Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-sac-00209,sac-0117,(name not published),false,,,250,"Relax with your guests on the patio for cocktails, then continue your celebration in our pavilion that can accommodate up to 250 guests.",medium,venue_site,https://www.morgancreekclub.com/weddings-and-events/,2026-12-06
 sp-sac-00211,sac-0117,(name not published),false,,,350,"Relax with your guests on the patio for cocktails, then continue your celebration in our pavilion that can accommodate up to 350 guests.",high,venue_site,https://www.morgancreekclub.com/,2026-12-06
-sp-sac-00212,sac-0118,Irvine,true,14,,14,"At our Irvine location, our semi-private wine cellar table seats up to 14 guests.",high,venue_site,https://paulmartinsamericangrill.com/group-dining/,2026-12-06
 sp-sac-00214,sac-0125,Courtyard ll Meeting Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-sac-00215,sac-0125,Creekside Boardroom,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-sac-00216,sac-0125,Galleria Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -12007,7 +11860,7 @@ sp-san-00208,san-0109,Wine Bar,true,,,,,listing_name_only,eventective_listing,,2
 sp-san-00209,san-0110,The Venue,true,,,300,"Functioning as a blank canvas for couples to personalize and enhance, this outdoor space can host seated parties of up to 300 guests. Scroll through the below photos to explore.",high,venue_site,https://www.ranchoguejitoweddings.com/weddings,2026-12-06
 sp-san-00210,san-0111,Sameday Studio,true,,,20,Sameday Studio - <20 People,high,venue_site,https://www.sameday.tv/studio,2026-12-06
 sp-san-00211,san-0113,Panorama Point,true,30,,50,"Capacity: 50 max, 30 seated",high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
-sp-san-00212,san-0113,Diamond Ridge,true,300,,500,"Capacity: 500+ max, 300 seated",high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
+sp-san-00212,san-0113,Diamond Ridge,true,,,,,high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
 sp-san-00213,san-0113,Crystal Ridge,true,165,,200,"Capacity: 200 max, 165 seated",high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
 sp-san-00214,san-0113,Sunset Heights,true,165,,200,"Capacity: 200 max, 165 seated",high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
 sp-san-00215,san-0113,Delta Ridge,true,16,,20,"Capacity: 20 max, 16 seated",high,venue_site,https://thecentreescondido.com/corporate-events/,2026-12-06
@@ -12039,7 +11892,7 @@ sp-san-00246,san-0127,Tasting Room,true,,,,,listing_name_only,eventective_listin
 sp-san-00247,san-0129,(name not published),false,,,100,Our event space capacity is 100 people in our main space.,medium,venue_site,https://www.thewellsd.org/events,2026-12-06
 sp-san-00248,san-0130,El Cajon Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00249,san-0130,La Mesa Meeting Room,true,,,,,listing_name_only,eventective_listing,,2026-12-06
-sp-san-00250,san-0132,LA MESA,true,,,14,"In order to provide the best service possible to you and all of your guests, we may require groups larger than 14 persons to order from a ‘reduced’ menu. We have course selections and sample menus ava",high,venue_site,https://myfarmerstable.com/private-events/la-mesa/,2026-12-06
+sp-san-00250,san-0132,LA MESA,true,,,,,high,venue_site,https://myfarmerstable.com/private-events/la-mesa/,2026-12-06
 sp-san-00251,san-0132,(name not published),false,30,40,40,Private Dining Room: 30 seated // 40 standing,high,venue_site,https://myfarmerstable.com/private-events/la-mesa/,2026-12-06
 sp-san-00252,san-0132,Main Dining Room,true,50,60,60,Main Dining Room: 50 seated // 60 standing,high,venue_site,https://myfarmerstable.com/private-events/la-mesa/,2026-12-06
 sp-san-00253,san-0132,Patio,true,20,30,30,Patio: 20 seated // 30 standing,high,venue_site,https://myfarmerstable.com/private-events/la-mesa/,2026-12-06
@@ -12138,7 +11991,6 @@ sp-san-00363,san-0229,(name not published),false,,,500,"Our tasting room has mul
 sp-san-00364,san-0229,Upstairs Mezzanine,true,120,,200,SEATING CAPACITY: 120 guests,high,venue_site,https://alesmith.com/private-event-space/,2026-12-06
 sp-san-00365,san-0229,Dugout 19,true,,,75,CAPACITY: up to 50-75 guests,high,venue_site,https://alesmith.com/private-event-space/,2026-12-06
 sp-san-00366,san-0229,Barrel Cellar,true,,500,500,Up to 500 guests standing,high,venue_site,https://alesmith.com/private-event-space/,2026-12-06
-sp-san-00367,san-0230,(name not published),false,80,,400,Accommodates up to 400 guests reception,high,venue_site,https://ballastpoint.com/landing_pages/anaheim-private-events/,2026-12-06
 sp-san-00371,san-0247,Beer Garden,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00372,san-0247,The Brew Master's Patio,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00373,san-0247,The Elevated Sky Deck,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -12598,7 +12450,7 @@ sp-san-00935,san-0480,Leave of Absence,true,,,,,listing_name_only,eventective_li
 sp-san-00936,san-0480,Octavio Ballroom,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00937,san-0480,Rosario Boardroom,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00938,san-0480,Xavier,true,,,,,listing_name_only,eventective_listing,,2026-12-06
-sp-san-00940,san-0481,(name not published),false,,,40,"seating in the Fountain Patio area, with capacity for 40+ guests, and pizza from Bianchi Pizza & Pasta. Package enhancements available, sold separately. Package is subject to availability, blackout da",high,venue_site,https://www.bahiahotel.com/meetings-italian-market-experience,2026-12-06
+sp-san-00940,san-0481,(name not published),false,,,,,high,venue_site,https://www.bahiahotel.com/meetings-italian-market-experience,2026-12-06
 sp-san-00941,san-0481,(name not published),false,,,10,"Host your next private event at Bianchi Pizza & Pasta, where authentic Italian flavors, handcrafted cocktails, and heartfelt hospitality create a warm and memorable experience. Our private dining room",medium,venue_site,https://www.bahiahotel.com/meetings-italian-market-experience,2026-12-06
 sp-san-00946,san-0483,Amici,true,,,,,listing_name_only,eventective_listing,,2026-12-06
 sp-san-00947,san-0483,Above Ash- Full Venue,true,,,,,listing_name_only,eventective_listing,,2026-12-06
@@ -12806,7 +12658,7 @@ sp-san-01186,san-0550,Outside Reception,true,,50,50,Outside Reception: Up to 50 
 sp-san-01187,san-0552,AT Buga Restaurantant,true,8,,20,2 tables (8 seats each),high,venue_site,https://www.bugabbq.com/special-event,2026-12-06
 sp-san-01188,san-0552,Room on the Side,true,8,,9,1 table (8 seats),high,venue_site,https://www.bugabbq.com/special-event,2026-12-06
 sp-san-01189,san-0554,(name not published),false,,,35,"This unique setting is dedicated to private dining for up to 35 guests, with a recommended minimum of 25 to best capture its intimate atmosphere.",medium,venue_site,https://cesarinarestaurant.com/private-dining/,2026-12-06
-sp-san-01202,san-0559,(name not published),false,,,14,"Currently we cannot host parties larger than 14 people or private events, we sincerely appreciate your understanding.",medium,venue_site,https://cocina35.com/catering/,2026-12-06
+sp-san-01202,san-0559,(name not published),false,,,,,medium,venue_site,https://cocina35.com/catering/,2026-12-06
 sp-san-01203,san-0561,(name not published),false,,,50,We have a fleet of 3 BBQ trailers that can handle events from 50 to 5000 people.,medium,venue_site,https://corbinsq.com/pages/events,2026-12-06
 sp-san-01204,san-0564,(name not published),false,,,28,accommodates up to 28 guests,medium,venue_site,https://www.urbankitchengroup.com/cucina-urbana-bankers-hill/group-dining/,2026-12-06
 sp-san-01205,san-0564,wine wall + adjoining area,true,,,44,accommodates up to 44 guests,high,venue_site,https://www.urbankitchengroup.com/cucina-urbana-bankers-hill/group-dining/,2026-12-06
@@ -12815,7 +12667,6 @@ sp-san-01207,san-0564,restaurant buy-out,true,,,110,accommodates up to 110 guest
 sp-san-01209,san-0571,Prohibition,true,,,200,Capacity 25–200 guests,high,venue_site,https://elchingon.com/san-diego/private-events/,2026-12-06
 sp-san-01210,san-0571,Main Dining,true,,,25,Capacity – 25 guests,high,venue_site,https://elchingon.com/san-diego/private-events/,2026-12-06
 sp-san-01211,san-0571,Full Venue Buyout,true,150,200,400,Seated Capacity – 150 guests maximum | Standing Capacity – 200 guests,high,venue_site,https://elchingon.com/san-diego/private-events/,2026-12-06
-sp-san-01212,san-0571,El Chingon Fort Worth,true,,,300,Capacity 25–300 guests,high,venue_site,https://elchingon.com/fort-worth/el-chingon-fort-worth-private-events/,2026-12-06
 sp-san-01213,san-0573,(name not published),false,,,40,- We host private events for up to 40 guests.,medium,venue_site,https://elviejonseafood.com/-party?source=pop_up&spot_id=117109&destination=private_parties&promotion=holiday_party,2026-12-06
 sp-san-01214,san-0574,GAUCHO ROOMS 1&2,true,120,,120,Seating Capacity: 120,high,venue_site,https://fogodechao.com/group-dining/san-diego/,2026-12-06
 sp-san-01215,san-0574,GAUCHO ROOM 1,true,60,,60,Seating Capacity: 60,high,venue_site,https://fogodechao.com/group-dining/san-diego/,2026-12-06
@@ -13415,7 +13266,7 @@ sp-sea-00196,sea-0103,Flight Deck,true,,,,,listing_name_only,eventective_listing
 sp-sea-00197,sea-0103,Hangar,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00198,sea-0103,Runway,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00201,sea-0105,(name not published),false,,,6,(6 Participants),high,venue_site,https://gameonnw.com/party-packages,2026-12-05
-sp-sea-00202,sea-0105,(name not published),false,,,200,"Group larger than 200 people? Try our outdoor venue for a Corporate Picnic, Moral Event or Team Building",medium,venue_site,https://gameonnw.com/private-events,2026-12-05
+sp-sea-00202,sea-0105,(name not published),false,,,,,medium,venue_site,https://gameonnw.com/private-events,2026-12-05
 sp-sea-00203,sea-0106,(name not published),false,,,8,8 Guest,high,venue_site,https://www.hightrekeverett.com/groups/parties,2026-12-05
 sp-sea-00204,sea-0106,(name not published),false,,,8,8 Guest,high,venue_site,https://www.hightrekeverett.com/groups/parties,2026-12-05
 sp-sea-00205,sea-0106,(name not published),false,,,10,Laser Tag Private Party (Up to 10 players),high,venue_site,https://www.hightrekeverett.com/groups/parties,2026-12-05
@@ -13489,7 +13340,7 @@ sp-sea-00283,sea-0157,Squire A + B,true,,,,,listing_name_only,eventective_listin
 sp-sea-00284,sea-0157,Outdoor Spaces,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00286,sea-0166,(name not published),false,,,90,We can accommodate up to 90 guests.,medium,venue_site,https://luckyhouseinkent.com/-party?source=pop_up&spot_id=833001&destination=private_parties&promotion=private_parties,2026-12-05
 sp-sea-00287,sea-0169,(name not published),false,,,18,PRIVATE: $518+tax for up to 18 players,medium,venue_site,https://www.lazerxarena.com/birthday-parties,2026-12-05
-sp-sea-00288,sea-0169,(name not published),false,,,18,click here for teams larger than 18 players,high,venue_site,https://www.lazerxarena.com/team-events-1,2026-12-05
+sp-sea-00288,sea-0169,(name not published),false,,,,,high,venue_site,https://www.lazerxarena.com/team-events-1,2026-12-05
 sp-sea-00289,sea-0169,(name not published),false,,,54,Group size: 19-54 players. Depending on group size: multiple turns in each experience. Moderate customization.,medium,venue_site,https://www.lazerxarena.com/birthday-parties,2026-12-05
 sp-sea-00291,sea-0174,(name not published),false,,,10,Host a private party for up to 10 guests,medium,venue_site,https://wholecatandkaboodle.com/privateeventsinfo,2026-12-05
 sp-sea-00293,sea-0177,One large room (45’x28’) with one bathroom,true,,,75,· Capacity: 75 people,high,venue_site,https://www.kirklandwomansclub.org/rental-info,2026-12-05
@@ -13512,8 +13363,6 @@ sp-sea-00315,sea-0196,Main Dining Room,true,170,,170,Round tables seats 170,high
 sp-sea-00316,sea-0196,Living Room,true,60,,60,Round tables seat 60,high,venue_site,https://www.golftcgc.com/special-events/,2026-12-05
 sp-sea-00317,sea-0196,NEW CONTENT FROM WRITER,true,,,100,"Dinner seating for up to 100, the downstairs Grill Room offers a private bar and lake patio",high,venue_site,https://www.golftcgc.com/special-events/,2026-12-05
 sp-sea-00318,sea-0199,(name not published),false,,,125,"Grand restored rooms on the first floor as well as the Loggia and sunken English garden can be made available for small, intimate parties or large events. Up to 125 guests can be accommodated for indo",medium,venue_site,https://www.thornewoodcastle.com/corporate-parties,2026-12-05
-sp-sea-00319,sea-0202,Carl Gipson Center,true,,,350,Cascade View room can host up to 350 guests and features a commercial kitchen.,high,venue_site,https://www.voaww.org/rentals,2026-12-05
-sp-sea-00320,sea-0202,Sky Valley Center,true,,,120,Host up to 120 Guests,high,venue_site,https://www.voaww.org/rentals,2026-12-05
 sp-sea-00321,sea-0202,Lynnwood Neighborhood Center,true,,550,550,"Our large event rooms—Alder, Birch, and Cedar—can be rented individually or combined into one expansive space, accommodating 130–550 standing guests depending on configuration.",high,venue_site,https://www.voaww.org/rentals,2026-12-05
 sp-sea-00324,sea-0204,(name not published),false,80,,80,Unity in Lynnwood is a newer facility in a parklike setting. Floor-to-ceiling windows provide a breathtaking backdrop to any occasion. UIL’s grounds boast over 5 acres of walking trails and intimate g,high,venue_site,https://www.unityinlynnwood.org/events-1,2026-12-05
 sp-sea-00328,sea-0207,Bainbridge Boardroom,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -13533,8 +13382,8 @@ sp-sea-00343,sea-0220,(name not published),false,,,800,"With up to 800 anticipat
 sp-sea-00345,sea-0225,Private Rooms,true,,,50,"Private room can be booked for up to 50 people. We have two private rooms side by side, so we can accommodate 100+ people.",high,venue_site,https://www.lapalmerafmr.com/private-events/,2026-12-05
 sp-sea-00346,sea-0227,second floor,true,,,25,"and accommodates up to 25 guests. If you have a larger party, you are welcome to rent the entire building with a capacity of up to 75 guests. (separate minimum applies).",high,venue_site,https://uptownkoffeeandkafe.com/507-2/,2026-12-05
 sp-sea-00347,sea-0229,BANQUETS,true,,,64,"We have a full bar, craft root beer, and fun beverages to pair with your event menu. This room can host up to 64 people max.",high,venue_site,https://diamondknot.com/banquets,2026-12-05
-sp-sea-00348,sea-0234,At The Port,true,150,,150,"With indoor seating for 150+ guests and a spacious patio that hosts over 120, it’s the perfect setting for everything from casual gatherings to full-scale celebrations.",high,venue_site,https://www.tappedpublichouse.com/catering,2026-12-05
-sp-sea-00349,sea-0236,(name not published),false,20,,20,"The Chalet is centrally located in Puyallup and can take care of your team, family, friends or club. Our private room seats 20+ people and is perfect for birthdays, reunions, anniversary parties, foot",medium,venue_site,https://chaletbarandgrill.com/,2026-12-05
+sp-sea-00348,sea-0234,At The Port,true,,,,,high,venue_site,https://www.tappedpublichouse.com/catering,2026-12-05
+sp-sea-00349,sea-0236,(name not published),false,,,,,medium,venue_site,https://chaletbarandgrill.com/,2026-12-05
 sp-sea-00351,sea-0239,The Grounds,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00352,sea-0239,The Mansion,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00354,sea-0240,The Facility,true,,,350,"Pioneer Park Pavilion consists of a large, 8600 square foot multi-purpose room that will be perfect for your event. The facility provides a prep kitchen for your use or to accommodate a licensed cater",high,venue_site,https://puyallupwa.gov/2569/31044/Rent-Pioneer-Park-Pavilion,2026-12-05
@@ -13732,10 +13581,6 @@ sp-sea-00587,sea-0365,The Gold Room,true,,,14,The Gold Room can host a private f
 sp-sea-00588,sea-0365,Mezzanine,true,,,20,The Mezzanine can host a private family style dinner for up to 20 or a mix/mingle private party for up to 30. A great feature of the Mezzanine is the bar right in the middle allowing for the choice of,high,venue_site,https://deadlineseattle.com/events/,2026-12-05
 sp-sea-00589,sea-0365,Full Buy Outs,true,,,250,We’re also happy to handle buy outs for both the Gold Room and Mezzanine for parties of 35 or more up to full lounge buy outs for parties over 50 and up to 250.,high,venue_site,https://deadlineseattle.com/events/,2026-12-05
 sp-sea-00590,sea-0365,(name not published),false,,,35,Parties up to 35 or full lounge buyouts up to 100,high,venue_site,https://deadlineseattle.com/,2026-12-05
-sp-sea-00591,sea-0366,(name not published),false,,,12,"Additionally, we offer private cocktail classes for those looking to sharpen their skills and learn from our expert team, with a maximum of 12 guests.",high,venue_site,https://www.deathandcompany.com/private-events/,2026-12-05
-sp-sea-00592,sea-0366,New York,true,,,50,"Death & Co New York is available for a private, full bar buyout for up to 50 guests.",high,venue_site,https://www.deathandcompany.com/private-events/,2026-12-05
-sp-sea-00593,sea-0366,Denver,true,,,40,"Death & Co Denver is available for a private buyout of our Mezzanine bar, Suite 6a, for up to 40 guests. Bookings are available every day of the week during regular operating hours. For more informati",high,venue_site,https://www.deathandcompany.com/private-events/,2026-12-05
-sp-sea-00594,sea-0366,Los Angeles,true,,,40,"Death & Co Los Angeles is available for buyouts of Standing Room (accommodates up to 40 guests), the Death & Co Marquee Bar (accommodates up to 75 guests), or a full buyout of both spaces.",high,venue_site,https://www.deathandcompany.com/private-events/,2026-12-05
 sp-sea-00595,sea-0368,(name not published),false,,,20,Private Dining Terrace — up to 20 guests,medium,venue_site,https://www.driftwoodseattle.com/private-events-seattle/,2026-12-05
 sp-sea-00596,sea-0368,Full Restaurant Buyout,true,38,68,68,Seated up to 38; Standing/reception up to 68,high,venue_site,https://www.driftwoodseattle.com/private-events-seattle/,2026-12-05
 sp-sea-00597,sea-0368,(name not published),false,,,20,"Our private dining terrace offers an intimate setting for gatherings of up to 20 guests at one long table. Enclosed and heated for cooler evenings and open to the coastal air in warmer months, it offe",medium,venue_site,https://www.driftwoodseattle.com/private-events-seattle/,2026-12-05
@@ -13829,11 +13674,11 @@ sp-sea-00697,sea-0469,(name not published),false,,,250,Accommodates up to 250 gu
 sp-sea-00698,sea-0471,The Loft,true,,,50,Up to 50 people,high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
 sp-sea-00699,sea-0471,The Living Room,true,,,60,Up to 60 people,high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
 sp-sea-00700,sea-0471,The Backyard,true,,,120,Up to 120 people,high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
-sp-sea-00701,sea-0471,Spaces and pricing,true,,,8,Outside food is welcome for groups of up to 8. Groups of 9 or more bringing outside food need to book a private space in advance.,high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
-sp-sea-00702,sea-0471,(name not published),false,,,8,Outside food is welcome for groups of up to 8. Groups of 9 or more bringing outside food need to book a private space in advance. A minimum spend applies and varies by space and time. Your group's pur,medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
+sp-sea-00701,sea-0471,Spaces and pricing,true,,,,,high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
+sp-sea-00702,sea-0471,(name not published),false,,,,,medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
 sp-sea-00703,sea-0471,Mexican Seoul,true,,,20,"No. You're welcome to come in with your group, but tables are first come, first served and we can't guarantee there will be space. Groups of 9 or more bringing outside food need to book a private spac",high,venue_site,https://www.project9brewing.com/taproom,2026-12-05
-sp-sea-00704,sea-0471,(name not published),false,,,8,"Yes, for groups of up to 8. Groups of 9 or more bringing outside food need to book a private space in advance. Mexican Seoul is on site and serves daily from 11 a.m. to 9 p.m.",medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
-sp-sea-00705,sea-0471,(name not published),false,,,8,Outside food is welcome for groups of up to 8. Groups of 9 or more bringing outside food need to book a private space in advance.,medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
+sp-sea-00704,sea-0471,(name not published),false,,,,,medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
+sp-sea-00705,sea-0471,(name not published),false,,,,,medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
 sp-sea-00706,sea-0471,(name not published),false,,,60,Group size (up to 60),medium,venue_site,https://www.project9brewing.com/taproom,2026-12-05
 sp-sea-00707,sea-0472,The Barrel House,true,,,200,"Up to 200 guests, warm rustic vibe and wooden barrels stacked floor to ceiling. Perfect for larger gatherings with an authentic brewery feeling.",high,venue_site,https://reubensbrews.com/private-events/,2026-12-05
 sp-sea-00708,sea-0472,(name not published),false,,,60,"Up to 60 guests, brewery-industrial setting with stainless steel brewing equipment and modern fixtures. Full view into our brewery and canning line. Ideal for intimate gatherings and corporate events.",medium,venue_site,https://reubensbrews.com/private-events/,2026-12-05
@@ -13908,7 +13753,7 @@ sp-sea-00786,sea-0519,Room,true,,,40,$60/hr | 970 sq.ft. | 40 capacity,high,venu
 sp-sea-00787,sea-0519,Multi-Purpose Room Amenities,true,,,100,"With capacity for up to 100 people, our Multipurpose room is ideal from bringing people together.",high,venue_site,https://bethaday.techaccess.org/halls-events/,2026-12-05
 sp-sea-00788,sea-0519,Assembly Room Amenities,true,,,40,Our Assembly room is the perfect place for sparking connection and conversation with space for up to 40.,high,venue_site,https://bethaday.techaccess.org/halls-events/,2026-12-05
 sp-sea-00789,sea-0519,(name not published),false,,,100,"With capacity for up to 100 people, our Multipurpose room is ideal from bringing people together. Our Assembly room is the perfect place for sparking connection and conversation with space for up to 4",high,venue_site,https://bethaday.techaccess.org/,2026-12-05
-sp-sea-00790,sea-0519,Green Space,true,,,40,BCLS is nestled into a lovely 40 acre Seattle park surrounded by trees and infused with natural light.,high,venue_site,https://bethaday.techaccess.org/,2026-12-05
+sp-sea-00790,sea-0519,Green Space,true,,,,,high,venue_site,https://bethaday.techaccess.org/,2026-12-05
 sp-sea-00792,sea-0521,(name not published),false,600,,600,"Step into our inspiring venue for your next conference, company meeting, networking event, product launch, or holiday party. The sky is the limit with two light filled, industrial chic spaces capable",medium,venue_site,https://www.block41.com/gallery-corporate,2026-12-05
 sp-sea-00795,sea-0524,Hilltop,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-00796,sea-0524,Lakeview,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -14412,22 +14257,6 @@ sp-sea-01398,sea-0832,(name not published),false,20,,250,20 Seated in the Privat
 sp-sea-01399,sea-0833,HALF ATRIUM,true,,,20,"HALF ATRIUM: 1 to 20 guests, but you want a larger space",high,venue_site,https://www.herbandbitter.com/large-party-reservations,2026-12-05
 sp-sea-01400,sea-0833,FULL ATRIUM,true,48,,48,FULL ATRIUM: 29 to 48 seated or 49 to 100 mingling only,high,venue_site,https://www.herbandbitter.com/large-party-reservations,2026-12-05
 sp-sea-01401,sea-0834,(name not published),false,40,,50,"We’d love to host your event! Our intimate venue, attentive service, and creative fare are perfect for weddings, baby showers, birthdays, anniversaries, and more. Our dining room seats up to 40 for a",high,venue_site,https://www.restauranthomer.com/private-events-seattle,2026-12-05
-sp-sea-01402,sea-0835,Cortina,true,,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01403,sea-0835,(name not published),false,20,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01404,sea-0835,The Cellar Room at Staple & Fancy,true,,,18,Staple & Fancy offers a private cellar room below the restaurant that accommodates 18 guests for seated dinner at a large wood table. This unique space is ideal for private business dinners or special,high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01405,sea-0835,Bombo,true,,,150,"Bombo is nestled inside Seattle's new Convention Center, in the heart of downtown. With private dining options ranging from intimate gatherings to a maximum capacity of 150 guests, our spaces are desi",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01406,sea-0835,Red Cow,true,,,20,"Enjoy a delightful fully private dining experience for up to 20 guests at our French brasserie, Red Cow, located in the heart of Madrona. Transport your party to the French Countryside in this delight",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01407,sea-0835,(name not published),false,,,30,"Up to 30 people can enjoy semi-private dining on the intimate mezzanine level, or the entire restaurant can accommodate 100 guests for an epic family-style meal of fresh, Italian-influenced cuisine wi",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01408,sea-0835,(name not published),false,20,,20,The semi-private dining room can host up to 20 guests for a seated shared feast dinner in a lovely semi-private space solely occupied by your group.,medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01409,sea-0835,(name not published),false,,,70,"Located in the heart of South Lake Union, Victor Tavern SLU offers three distinct private and semi-private spaces perfect for everything from casual happy hours to lively receptions and fully seated d",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01410,sea-0836,Cortina,true,,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01411,sea-0836,(name not published),false,20,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01412,sea-0836,The Cellar Room at Staple & Fancy,true,,,18,Staple & Fancy offers a private cellar room below the restaurant that accommodates 18 guests for seated dinner at a large wood table. This unique space is ideal for private business dinners or special,high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01413,sea-0836,Bombo,true,,,150,"Bombo is nestled inside Seattle's new Convention Center, in the heart of downtown. With private dining options ranging from intimate gatherings to a maximum capacity of 150 guests, our spaces are desi",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01414,sea-0836,Red Cow,true,,,20,"Enjoy a delightful fully private dining experience for up to 20 guests at our French brasserie, Red Cow, located in the heart of Madrona. Transport your party to the French Countryside in this delight",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01415,sea-0836,(name not published),false,,,30,"Up to 30 people can enjoy semi-private dining on the intimate mezzanine level, or the entire restaurant can accommodate 100 guests for an epic family-style meal of fresh, Italian-influenced cuisine wi",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01416,sea-0836,(name not published),false,20,,20,The semi-private dining room can host up to 20 guests for a seated shared feast dinner in a lovely semi-private space solely occupied by your group.,medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01417,sea-0836,(name not published),false,,,70,"Located in the heart of South Lake Union, Victor Tavern SLU offers three distinct private and semi-private spaces perfect for everything from casual happy hours to lively receptions and fully seated d",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
 sp-sea-01418,sea-0839,(name not published),false,,,50,"Weekday events: starting at $3,500 (50 people)",medium,venue_site,https://www.lupofremont.com/buyouts,2026-12-05
 sp-sea-01419,sea-0843,Overlooking Elliott Bay,true,,,120,"the Kalakala Room puts one of the most sought after views in Seattle directly in your hands. Featuring private space for up to 120, you and your guests will enjoy the wall-to-wall window which frames",high,venue_site,https://www.ivars.com/group-dining,2026-12-05
 sp-sea-01420,sea-0844,Overlooking Elliott Bay,true,,,120,"the Kalakala Room puts one of the most sought after views in Seattle directly in your hands. Featuring private space for up to 120, you and your guests will enjoy the wall-to-wall window which frames",high,venue_site,https://www.ivars.com/group-dining,2026-12-05
@@ -14498,14 +14327,7 @@ sp-sea-01491,sea-0929,Cafe Fireside Room,true,,,30,A cozy semi-private dining sp
 sp-sea-01492,sea-0929,Boathouse Dining Room,true,,,12,Perfect for intimate gatherings of up to 12 guests in our scenic 1st floor Boathouse dining room atop Puget Sound.,high,venue_site,https://www.rays.com/holidayparties/,2026-12-05
 sp-sea-01493,sea-0929,THE NORTHWEST ROOM,true,120,225,225,Seated up to 120; Standing/reception up to 225,high,venue_site,https://www.rays.com/celebrations/,2026-12-05
 sp-sea-01494,sea-0931,(name not published),false,,,16,Now accepting large party reservations from 7 - 16 people nightly. Call or email to make your reservation today!,medium,venue_site,https://www.recklessnoodles.com/,2026-12-05
-sp-sea-01495,sea-0932,Cortina,true,,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01496,sea-0932,(name not published),false,20,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01497,sea-0932,The Cellar Room at Staple & Fancy,true,,,18,Staple & Fancy offers a private cellar room below the restaurant that accommodates 18 guests for seated dinner at a large wood table. This unique space is ideal for private business dinners or special,high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01498,sea-0932,Bombo,true,,,150,"Bombo is nestled inside Seattle's new Convention Center, in the heart of downtown. With private dining options ranging from intimate gatherings to a maximum capacity of 150 guests, our spaces are desi",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
 sp-sea-01499,sea-0932,Red Cow,true,,,20,"Enjoy a delightful fully private dining experience for up to 20 guests at our French brasserie, Red Cow, located in the heart of Madrona. Transport your party to the French Countryside in this delight",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01500,sea-0932,(name not published),false,,,30,"Up to 30 people can enjoy semi-private dining on the intimate mezzanine level, or the entire restaurant can accommodate 100 guests for an epic family-style meal of fresh, Italian-influenced cuisine wi",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01501,sea-0932,(name not published),false,20,,20,The semi-private dining room can host up to 20 guests for a seated shared feast dinner in a lovely semi-private space solely occupied by your group.,medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01502,sea-0932,(name not published),false,,,70,"Located in the heart of South Lake Union, Victor Tavern SLU offers three distinct private and semi-private spaces perfect for everything from casual happy hours to lively receptions and fully seated d",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
 sp-sea-01503,sea-0933,(name not published),false,,,350,"The spacious Pacific Ballroom accommodates up to 350 guests for a reception or 240 for a sit-down dinner and can be divided into smaller sections, making it perfect for breakout sessions or private ev",medium,venue_site,https://www.coasthotels.com/coast-seattle-downtown-hotel-by-apa/plan-an-event/meetings,2026-12-05
 sp-sea-01504,sea-0933,(name not published),false,,,350,"This large, versatile event space is ideal for conferences or banquets, accommodating up to 350 guests for a reception or 240 for a sit-down dinner. It can also be split into two smaller sections, Win",high,venue_site,https://www.coasthotels.com/coast-seattle-downtown-hotel-by-apa/plan-an-event/meetings,2026-12-05
 sp-sea-01505,sea-0933,(name not published),false,,,350,"with ease in our versatile facilities, accommodating up to 350 guests. With over 3,800 square feet of flexible function space, we can customize the setup for anything from small gatherings to large co",medium,venue_site,https://www.coasthotels.com/coast-seattle-downtown-hotel-by-apa/plan-an-event/meetings,2026-12-05
@@ -14523,7 +14345,7 @@ sp-sea-01517,sea-0945,Pier 60,true,,,,,listing_name_only,eventective_listing,,20
 sp-sea-01519,sea-0949,(name not published),false,12,,40,Our library is ideal for small business gatherings or intimate parties. The library is a private space just off the main floor dining room. It is enclosed by a sliding door below an open-air window to,medium,venue_site,https://serafinaseattle.com/catering/,2026-12-05
 sp-sea-01520,sea-0950,South Room | Semi-Private,true,16,25,25,seated: 16 guests | reception style: 25 guests,high,venue_site,https://www.seriouspieseattle.com/privatedining-downtown/,2026-12-05
 sp-sea-01521,sea-0952,(name not published),false,70,,70,Seated up to 70,medium,venue_site,https://shakerandspear.com/private-events,2026-12-05
-sp-sea-01522,sea-0952,Chef's Counter,true,24,,24,5 Seats | 24-Hour Advance Booking | $135 pp,high,venue_site,https://shakerandspear.com/events,2026-12-05
+sp-sea-01522,sea-0952,Chef's Counter,true,,,,,high,venue_site,https://shakerandspear.com/events,2026-12-05
 sp-sea-01523,sea-0954,Belvedere,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-01524,sea-0954,Cabinet,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-01525,sea-0954,Congress,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -14543,14 +14365,6 @@ sp-sea-01538,sea-0959,(name not published),false,,,150,Up to 150 for cocktail re
 sp-sea-01539,sea-0960,(name not published),false,12,,48,There is a semi-private space in the restaurant which seats up to 12 guests; this space can be reserved from either 5:00-7:30 PM or from 7:30-10:00 PM. Please inquire below for pricing and availabilit,medium,venue_site,https://sushikashiba.com/events,2026-12-05
 sp-sea-01540,sea-0961,Michelle,true,,,120,"We ordered vegan sushi catering trays for our wedding cocktail hour and they were a huge hit. The team gave us a perfect estimate for our ~120 guests, and the platters looked beautiful with our summer",high,venue_site,https://thesushisamurai.com/,2026-12-05
 sp-sea-01545,sea-0965,Back,true,,,,,high,venue_site,https://www.talaricospizza.com/large-parties,2026-12-05
-sp-sea-01546,sea-0968,Cortina,true,,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01547,sea-0968,(name not published),false,20,,40,"Cortina’s private dining room offers 800 square feet of versatile event space in the heart of downtown Seattle. Perfect for seated dinners of up to 40 guests or standing receptions for up to 55, the s",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01548,sea-0968,The Cellar Room at Staple & Fancy,true,,,18,Staple & Fancy offers a private cellar room below the restaurant that accommodates 18 guests for seated dinner at a large wood table. This unique space is ideal for private business dinners or special,high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01549,sea-0968,Bombo,true,,,150,"Bombo is nestled inside Seattle's new Convention Center, in the heart of downtown. With private dining options ranging from intimate gatherings to a maximum capacity of 150 guests, our spaces are desi",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01550,sea-0968,Red Cow,true,,,20,"Enjoy a delightful fully private dining experience for up to 20 guests at our French brasserie, Red Cow, located in the heart of Madrona. Transport your party to the French Countryside in this delight",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01551,sea-0968,(name not published),false,,,30,"Up to 30 people can enjoy semi-private dining on the intimate mezzanine level, or the entire restaurant can accommodate 100 guests for an epic family-style meal of fresh, Italian-influenced cuisine wi",medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01552,sea-0968,(name not published),false,20,,20,The semi-private dining room can host up to 20 guests for a seated shared feast dinner in a lovely semi-private space solely occupied by your group.,medium,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
-sp-sea-01553,sea-0968,(name not published),false,,,70,"Located in the heart of South Lake Union, Victor Tavern SLU offers three distinct private and semi-private spaces perfect for everything from casual happy hours to lively receptions and fully seated d",high,venue_site,https://onehousehospitality.com/group-dining,2026-12-05
 sp-sea-01554,sea-0971,(name not published),false,,,20,"For groups up to 20ppl, we offer curated prix fixe menus to ensure a seamless and high-quality dining experience.",high,venue_site,https://theballardcut.com/events/,2026-12-05
 sp-sea-01555,sea-0972,Entire Exhibition,true,,,1500,"For one of the most unique and distinctive Seattle experiences combine the Glasshouse and Galleries. With an event encompassing the entire Exhibition, guests enjoy an exceptional venue for corporate a",high,venue_site,https://www.chihulygardenandglass.com/events/private,2026-12-05
 sp-sea-01556,sea-0972,The Bar,true,,,60,"At The Bar, your guests will enjoy creative cocktails and delectable bites while surrounded by many of Dale Chihuly’s colorful, eclectic collections. Perfect for receptions of up to 60 people, and dur",high,venue_site,https://www.chihulygardenandglass.com/events/private,2026-12-05
@@ -14867,7 +14681,7 @@ sp-sfo-00151,sfo-0107,Commodore Hornblower,true,,,,,listing_name_only,eventectiv
 sp-sfo-00152,sfo-0107,Empress Hornblower,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00153,sfo-0107,Pacific Hornblower,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00154,sfo-0107,Sunset Hornblower,true,,,,,listing_name_only,eventective_listing,,2026-12-05
-sp-sfo-00155,sfo-0110,(name not published),false,,,35,"Visit our reservation page to inquire about day time large parties up to 35+ for breakfast, lunch, or brunch",medium,venue_site,https://www.lanoterestaurant.com/large-party-reservations,2026-12-05
+sp-sfo-00155,sfo-0110,(name not published),false,,,,,medium,venue_site,https://www.lanoterestaurant.com/large-party-reservations,2026-12-05
 sp-sfo-00156,sfo-0111,(name not published),false,,,100,"La Val's caters to wherever you are, and we also have space to accommodate groups from 8–100 people at the restaurant! Enjoy special pricing as well — keeping your group happy and you under budget.",medium,venue_site,https://lavals.com/groups/,2026-12-05
 sp-sfo-00157,sfo-0112,(name not published),false,,,25,"Celebrate in style at the Limewood Private Dining Room, an elegant semi-private space with stunning décor and sweeping Bay views just off the main dining room. Ideal for birthdays, holidays, corporate",medium,venue_site,https://claremontresortandclub.com/dine/limewood/,2026-12-05
 sp-sfo-00158,sfo-0116,(name not published),false,60,80,80,"Our Private Dining Room offers the perfect setting for graduation celebrations and milestone gatherings, accommodating up to 60 guests seated or 80 for a standing reception. This elegant, glass‑walled",medium,venue_site,https://www.skatesonthebay.com/private-events/,2026-12-05
@@ -14997,7 +14811,7 @@ sp-sfo-00282,sfo-0193,Gathering Room,true,,,,,listing_name_only,eventective_list
 sp-sfo-00283,sfo-0194,The Board Room,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00284,sfo-0194,The Mezzanine,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00285,sfo-0194,Wine Library,true,,,,,listing_name_only,eventective_listing,,2026-12-05
-sp-sfo-00286,sfo-0195,(name not published),false,,,200,"Home Eat Santa Clara has a banquet hall that can accommodate 200+ people. Large place, round tables, special dishes and multi-media make it a good place to host private events.",medium,venue_site,https://www.homeeat.com/catering,2026-12-05
+sp-sfo-00286,sfo-0195,(name not published),false,,,,,medium,venue_site,https://www.homeeat.com/catering,2026-12-05
 sp-sfo-00287,sfo-0197,Cali Ballroom,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00288,sfo-0197,Parkview Ballroom,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-00289,sfo-0197,Parkview Patio,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -15153,7 +14967,7 @@ sp-sfo-00442,sfo-0300,(name not published),false,,,70,20-70 guests,high,venue_si
 sp-sfo-00443,sfo-0302,Augusta & Pebble Beach Room,true,80,,80,can host up to 80 seated. This room has a beautiful lakeside view with floor to ceiling natural lighting. Our audio visual equipment is perfect for your presentation. We have onsite tech support to he,high,venue_site,https://shorelinelinks.com/corporate-business-meetings/,2026-12-05
 sp-sfo-00444,sfo-0302,St. Andrews Room,true,60,,60,is the perfect fit. This room can host up to 60 seated and has an intimate patio that overlooks our golf course & lake. This space also has audio visual equipment included.,high,venue_site,https://shorelinelinks.com/corporate-business-meetings/,2026-12-05
 sp-sfo-00445,sfo-0303,(name not published),false,,,160,With our newly remodeled facility we can accommodate up to 160 guests. Our open floor plan and numerous windows throughout the dining area give our guests incredible views of the golf course and easy,medium,venue_site,https://www.moffettgolf.com/catering-events/,2026-12-05
-sp-sfo-00446,sfo-0304,(name not published),false,,,60,If your group is larger than 60 people or you don’t find the information you are looking for below please,medium,venue_site,https://computerhistory.org/visit/group-visits/,2026-12-05
+sp-sfo-00446,sfo-0304,(name not published),false,,,,,medium,venue_site,https://computerhistory.org/visit/group-visits/,2026-12-05
 sp-sfo-00447,sfo-0306,Augusta & Pebble Beach Room,true,80,,80,can host up to 80 seated. This room has a beautiful lakeside view with floor to ceiling natural lighting. Our audio visual equipment is perfect for your presentation. We have onsite tech support to he,high,venue_site,https://shorelinelinks.com/corporate-business-meetings/,2026-12-05
 sp-sfo-00448,sfo-0306,St. Andrews Room,true,60,,60,is the perfect fit. This room can host up to 60 seated and has an intimate patio that overlooks our golf course & lake. This space also has audio visual equipment included.,high,venue_site,https://shorelinelinks.com/corporate-business-meetings/,2026-12-05
 sp-sfo-00449,sfo-0308,Dining Room,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -15508,7 +15322,7 @@ sp-sfo-00813,sfo-0560,(name not published),false,100,,225,Host your private or s
 sp-sfo-00814,sfo-0560,Full Buyout,true,173,,173,"The whole shebang. Capacity for 173 seated, 250 reception",high,venue_site,https://www.bartletthall.com/private-events/,2026-12-05
 sp-sfo-00815,sfo-0560,Partial Buyout,true,106,120,120,"Includes Gold Rush, Barbary Coast+ and Brewhouse, capacity for 106 seated, 120 standing",high,venue_site,https://www.bartletthall.com/private-events/,2026-12-05
 sp-sfo-00816,sfo-0560,Fireside Lounge,true,,25,25,Capacity for 25 standing reception,high,venue_site,https://www.bartletthall.com/private-events/,2026-12-05
-sp-sfo-00817,sfo-0562,(name not published),false,,,685,"For private parties and receptions up to 685+ and dinners from 150-475+, Bimbo’s provides a classic and memorable setting. Come see why we have been San Francisco’s favorite nightspot for 95 years and",medium,venue_site,https://bimbos365club.com/private-events/,2026-12-05
+sp-sfo-00817,sfo-0562,(name not published),false,,,,,medium,venue_site,https://bimbos365club.com/private-events/,2026-12-05
 sp-sfo-00818,sfo-0566,The Courtyard Lounge,true,,,22,This room can accommodate 22 guests for a seated dinner and will hold around 35 people for a standing cocktail reception. It can also be used as a base for larger parties.,high,venue_site,https://www.cigarbarandgrill.com/index.php/private-events,2026-12-05
 sp-sfo-00819,sfo-0566,The Parlor,true,,,22,This room can accommodate 22 guests for a seated dinner and will hold around 35 people for a standing cocktail reception. It can also be used as a base for larger parties.,high,venue_site,https://www.cigarbarandgrill.com/index.php/private-events,2026-12-05
 sp-sfo-00820,sfo-0566,(name not published),false,12,15,15,Seated up to 12; Standing/reception up to 15,medium,venue_site,https://www.cigarbarandgrill.com/index.php/private-events,2026-12-05
@@ -15525,7 +15339,7 @@ sp-sfo-00830,sfo-0574,1930s art deco jazz bar interior,true,,,1000,"1930s art de
 sp-sfo-00831,sfo-0579,THE GRAND BAR,true,200,,200,"The 2,500 square foot, 110-year old bar includes a large main room with historic, elegant accents. It includes both bar and table seating and ample standing room. The full space seats 200 guests in to",high,venue_site,https://www.thehouseofshields.com/private-events.html,2026-12-05
 sp-sfo-00832,sfo-0582,The Cellar,true,70,120,120,A spacious room that accommodates up to 70 guests seated or 120 for a standing reception.,high,venue_site,https://www.johnnyfoleys.com/group-dining,2026-12-05
 sp-sfo-00833,sfo-0583,(name not published),false,,,225,"Events at KAIYŌ Rooftop can accommodate up to 225 guests concurrently, and even more if arranged as a flow of arrivals. There are certain prerequisites, including minimum spend requirements for both f",medium,venue_site,https://www.kaiyosf.com/group-events,2026-12-05
-sp-sfo-00834,sfo-0584,(name not published),false,,,300,- Main bar & Upstairs Event Space exclusive to you (up to 300+ guests).,medium,venue_site,https://kilowattbar.com/private-events,2026-12-05
+sp-sfo-00834,sfo-0584,(name not published),false,,,,,medium,venue_site,https://kilowattbar.com/private-events,2026-12-05
 sp-sfo-00835,sfo-0584,MAIN BAR ONLY,true,,,250,"- Private stage & sound access w/ dance floor, pool and darts available (up to 250 guests).",high,venue_site,https://kilowattbar.com/private-events,2026-12-05
 sp-sfo-00836,sfo-0586,(name not published),false,,,70,7–70 Guests,high,venue_site,https://www.leftdoor.com/events,2026-12-05
 sp-sfo-00837,sfo-0586,Union Street Lounge,true,,,30,Union Street Lounge gives 15–30 guests room to circulate across a,high,venue_site,https://www.leftdoor.com/events,2026-12-05
@@ -15659,7 +15473,7 @@ sp-sfo-00966,sfo-0685,(name not published),false,280,400,400,Reception capacity:
 sp-sfo-00967,sfo-0685,(name not published),false,100,350,350,Reception capacity: 350,medium,venue_site,https://www.calacademy.org/groups,2026-12-05
 sp-sfo-00968,sfo-0685,(name not published),false,70,120,120,Reception capacity: 120,medium,venue_site,https://www.calacademy.org/groups,2026-12-05
 sp-sfo-00969,sfo-0685,(name not published),false,440,800,800,Reception capacity: 800,medium,venue_site,https://www.calacademy.org/groups,2026-12-05
-sp-sfo-00970,sfo-0685,(name not published),false,250,300,300,Reception capacity: 300+,medium,venue_site,https://www.calacademy.org/groups,2026-12-05
+sp-sfo-00970,sfo-0685,(name not published),false,,,,,medium,venue_site,https://www.calacademy.org/groups,2026-12-05
 sp-sfo-00971,sfo-0686,4th Floor Lounge,true,,,50,"Up to 50 people, varies by layout",high,venue_site,https://www.canopy.space/event-spaces-in-san-francisco/,2026-12-05
 sp-sfo-00972,sfo-0686,4th Floor terrace,true,,,50,"Up to 50 people, varies by layout",high,venue_site,https://www.canopy.space/event-spaces-in-san-francisco/,2026-12-05
 sp-sfo-00973,sfo-0686,5th Floor Lounge,true,,,30,"Up to 30 people, varies by layout",high,venue_site,https://www.canopy.space/event-spaces-in-san-francisco/,2026-12-05
@@ -15882,7 +15696,6 @@ sp-sfo-01193,sfo-0799,(name not published),false,,,50,"We also offer private eve
 sp-sfo-01194,sfo-0801,The Lounge,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-01195,sfo-0801,The Private Dining Room,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-01196,sfo-0802,(name not published),false,,40,40,Lounge (20-40 standing reception),medium,venue_site,https://sobremesaoak.com/oakland-downtown-oakland-sobre-mesa-events-private,2026-12-05
-sp-sfo-01197,sfo-0803,The Regency Ballroom,true,,,1400,"1,400 Max Capacity",high,venue_site,https://www.theregencyballroom.com/rental-info/,2026-12-05
 sp-sfo-01198,sfo-0803,Social Hall,true,,,600,600 Max Capacity,high,venue_site,https://www.theregencyballroom.com/rental-info/,2026-12-05
 sp-sfo-01199,sfo-0804,Dance Studio,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-01200,sfo-0804,Main Event Space,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -15943,7 +15756,7 @@ sp-sfo-01254,sfo-0828,Half Space,true,,,,,listing_name_only,eventective_listing,
 sp-sfo-01255,sfo-0829,The Great American Music Hall,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-01256,sfo-0830,San Francisco’s Most Unique Event Space,true,,,1500,"The Hibernia’s soaring classical architecture is matched by state-of-the-art technology and unparalleled flexibility, including a private outdoor roofdeck and four large, unique spaces for breakout ac",high,venue_site,https://thehiberniasf.com/sf-event-venue/,2026-12-05
 sp-sfo-01257,sfo-0830,"40,000 square feet of usable space across four levels",true,,,1500,"Capacity: 1,500",high,venue_site,https://thehiberniasf.com/conferences-meetings/,2026-12-05
-sp-sfo-01258,sfo-0830,(name not published),false,,,1500,"With four flexible event spaces and capacity for over 1,500+ guests, The Hibernia is ideal for corporate events, conferences, product launches, holiday parties, award ceremonies, nonprofit galas, wedd",medium,venue_site,https://thehiberniasf.com/sf-event-venue/,2026-12-05
+sp-sfo-01258,sfo-0830,(name not published),false,,,,,medium,venue_site,https://thehiberniasf.com/sf-event-venue/,2026-12-05
 sp-sfo-01259,sfo-0831,Gallery,true,40,80,80,"40 Seated, 80 Standing",high,venue_site,https://www.thelaundrysf.com/private-events,2026-12-05
 sp-sfo-01260,sfo-0831,Upper Capp St. Gallery,true,15,25,25,"15 Seated, 25 Standing",high,venue_site,https://www.thelaundrysf.com/private-events,2026-12-05
 sp-sfo-01261,sfo-0831,Full Buyout,true,,210,210,210 standing,high,venue_site,https://www.thelaundrysf.com/private-events,2026-12-05
@@ -15959,7 +15772,7 @@ sp-sfo-01270,sfo-0835,(name not published),false,70,175,175,Seated up to 70; Sta
 sp-sfo-01271,sfo-0835,Gallery,true,,250,250,Up to 250 standing guests.,high,venue_site,https://corporate.themidwaysf.com/event-spaces-san-francisco/,2026-12-05
 sp-sfo-01272,sfo-0835,Patio,true,150,400,400,Seated up to 150; Standing/reception up to 400,high,venue_site,https://corporate.themidwaysf.com/event-spaces-san-francisco/,2026-12-05
 sp-sfo-01273,sfo-0837,(name not published),false,,,80,"The venue comfortably accommodates up to 80 guests. For those envisioning a rooftop wedding, our private roof deck provides a stunning and memorable setting for your special day.",medium,venue_site,https://www.newhallnest.com/corporate-event-venue-san-francisco,2026-12-05
-sp-sfo-01274,sfo-0838,Two raised platform areas (former stages,true,,,120,Capacity: 120+ seated guests,high,venue_site,https://www.524union.com/home/event-space,2026-12-05
+sp-sfo-01274,sfo-0838,Two raised platform areas (former stages,true,,,,,high,venue_site,https://www.524union.com/home/event-space,2026-12-05
 sp-sfo-01275,sfo-0839,(name not published),false,,,800,"The Pearl is an art-filled, three-level event venue in San Francisco's Dogpatch, with a Bay-view rooftop, a main floor under a 31-foot cedar ceiling, a mezzanine and the School Night bar, hosting wedd",medium,venue_site,https://www.thepearlsf.com/events/corporate-events,2026-12-05
 sp-sfo-01276,sfo-0840,Rent The Julia Morgan Ballroom For Special Occasions,true,,,200,"The Julia Morgan Ballroom is a perfect indoor-outdoor venue for weddings, corporate gatherings, birthday parties, and other large events. Offering stunning views, 22’ high ceilings, capacity for 200 g",high,venue_site,https://www.thenabe.org/facility-rental,2026-12-05
 sp-sfo-01277,sfo-0840,Fraser Room,true,,,40,40 people,high,venue_site,https://www.thenabe.org/facility-rental,2026-12-05
@@ -16266,7 +16079,6 @@ sp-sfo-01586,sfo-0900,BEI Ballroom,true,,,144,"2,800 sq ft · Up to 144 guests",
 sp-sfo-01587,sfo-0900,Outdoor Terrace,true,,,180,"4,000 sq ft · Up to 180 guests",high,venue_site,https://www.beihotelsf.com/meetings-events,2026-12-05
 sp-sfo-01588,sfo-0901,Butterfly Lounge,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-01589,sfo-0901,The Majestic Ballroom,true,,,,,listing_name_only,eventective_listing,,2026-12-05
-sp-sfo-01590,sfo-0902,The Regency Ballroom,true,,,1400,"1,400 Max Capacity",high,venue_site,https://www.theregencyballroom.com/rental-info/,2026-12-05
 sp-sfo-01591,sfo-0903,Room for Forty,true,40,,70,"Seat up to 40 guests for a meeting, or welcome up to 70 for a cocktail party in the Salon.",high,venue_site,https://www.queenanne.com/meetings-events,2026-12-05
 sp-sfo-01592,sfo-0903,(name not published),false,,,40,"Chandeliers overhead, antiques all around, and seating for up to 40, or 70 at a cocktail party. Among the meeting rooms San Francisco companies can book, few carry this much character, and it works ju",medium,venue_site,https://www.queenanne.com/meetings-events,2026-12-05
 sp-sfo-01593,sfo-0904,Ballroom Foyer,true,,,,,listing_name_only,eventective_listing,,2026-12-05
@@ -16719,12 +16531,12 @@ sp-sfo-02059,sfo-1231,Sacramento,true,,,,,listing_name_only,eventective_listing,
 sp-sfo-02061,sfo-1234,(name not published),false,,,200,"Host a birthday dinner, engagement party, company reception or full-venue buyout at IGNITE in San Pedro Square. Choose indoor private dining or a heated covered patio with standing layouts for up to 2",medium,venue_site,https://www.eatatignite.com/private-events,2026-12-05
 sp-sfo-02062,sfo-1234,Indoor private dining,true,80,120,120,Up to 80 seated · 100–120 standing,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
 sp-sfo-02063,sfo-1234,Covered patio receptions,true,80,150,150,Up to 80 seated · 125–150 standing,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
-sp-sfo-02064,sfo-1234,Full venue buyouts,true,,300,300,250–300 standing across both spaces by layout; ask about 300+ guests,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
+sp-sfo-02064,sfo-1234,Full venue buyouts,true,,,,,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
 sp-sfo-02065,sfo-1234,Indoor dining,true,80,120,120,Up to 80 seated · 100–120 standing,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
 sp-sfo-02066,sfo-1234,Covered patio,true,80,150,150,Up to 80 seated · 125–150 standing,high,venue_site,https://www.eatatignite.com/private-events,2026-12-05
 sp-sfo-02067,sfo-1237,TERRACE & PATIO,true,91,140,140,Seated up to 91; Standing/reception up to 140,high,venue_site,https://www.kingsfishhouse.com/sanjose,2026-12-05
 sp-sfo-02068,sfo-1238,(name not published),false,,,20,Groups up to 20 can be accomodated at any time without a reservation.,medium,venue_site,https://www.kukarshouseofpizza.com,2026-12-05
-sp-sfo-02069,sfo-1238,Full bar and draft craft beers,true,,,20,"On Fridays, Saturdays, and Sundays groups larger than 20 people cannot be accomidated without a reservation. Reserve your large group event",high,venue_site,https://www.kukarshouseofpizza.com,2026-12-05
+sp-sfo-02069,sfo-1238,Full bar and draft craft beers,true,,,,,high,venue_site,https://www.kukarshouseofpizza.com,2026-12-05
 sp-sfo-02070,sfo-1242,(name not published),false,,,200,Large-Scale Events (50–200 Guests),medium,venue_site,https://littlestlittleitaly.com/littlest-little-italy-events-parties/,2026-12-05
 sp-sfo-02071,sfo-1243,(name not published),false,,,250,"We work closely with groups to plan perfect events. Business luncheons, weddings and rehearsal dinners, big birthday or anniversary celebrations, school reunions, themed parties and corporate dinners",medium,venue_site,https://loftsj.com/banquets/,2026-12-05
 sp-sfo-02072,sfo-1243,(name not published),false,,,250,"With plenty of space to dine and relax indoor and out, we certainly cater to the masses. As an event venue, we can accommodate up to 250 people for banquets,",high,venue_site,https://loftsj.com,2026-12-05
@@ -16760,8 +16572,8 @@ sp-sfo-02102,sfo-1275,THE PATIO,true,48,60,60,48 guests seated or 60 standing,hi
 sp-sfo-02103,sfo-1275,(name not published),false,35,,35,seating up to 35,high,venue_site,https://pressroomsj.com/private-events,2026-12-05
 sp-sfo-02104,sfo-1275,completely private bar,true,,60,60,30 and room for up to 60 standing,high,venue_site,https://pressroomsj.com/private-events,2026-12-05
 sp-sfo-02105,sfo-1275,entire restaurant,true,,,300,300 guests,high,venue_site,https://pressroomsj.com/private-events,2026-12-05
-sp-sfo-02106,sfo-1282,(name not published),false,,,6,Party packages accommodate 6 bowlers per lane.,medium,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Company-Group-Parties,2026-12-05
-sp-sfo-02107,sfo-1282,(name not published),false,,,6,"minimum of 10 guests, with up to 6 bowlers per lane. Larger groups",medium,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Company-Group-Parties,2026-12-05
+sp-sfo-02106,sfo-1282,(name not published),false,,,,,medium,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Company-Group-Parties,2026-12-05
+sp-sfo-02107,sfo-1282,(name not published),false,,,,,medium,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Company-Group-Parties,2026-12-05
 sp-sfo-02108,sfo-1282,(name not published),false,,,6,We accommodate up to 6 bowlers,medium,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Company-Group-Parties,2026-12-05
 sp-sfo-02109,sfo-1282,(name not published),false,20,40,40,Approx. 20 Seated Guests,high,venue_site,https://www.belmateobowl.com/PARTIES-EVENTS/Gallery,2026-12-05
 sp-sfo-02111,sfo-1290,Innovative Spaces for Events in San Mateo,true,,,1000,"With more than 23,000 square feet of versatile meeting and event space, Crowne Plaza Foster City can accommodate up to 1,000 guests.",high,venue_site,https://www.eventscp.com/meetings-events,2026-12-05
@@ -16991,7 +16803,7 @@ sp-sfo-02341,sfo-1419,Main Dining Room,true,,,,,listing_name_only,eventective_li
 sp-sfo-02342,sfo-1419,Sala Dalí,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sfo-02343,sfo-1421,"5,000 square foot space, including outdoor patio",true,,,150,125-150 person capacity,high,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
 sp-sfo-02344,sfo-1421,"Open air, private space, fire pit",true,,,35,Seated meal: can accommodate 30-35 guests,high,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
-sp-sfo-02345,sfo-1421,(name not published),false,,40,40,Reception: can accommodate 40+ guests,medium,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
+sp-sfo-02345,sfo-1421,(name not published),false,,,,,medium,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
 sp-sfo-02346,sfo-1421,"1,000 square foot space",true,,,40,35-40 person capacity,high,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
 sp-sfo-02347,sfo-1421,Upscale royal dining experience,true,,,25,Upscale royal dining experience: (up to 25 people) includes traditional Thai golden dishware and setting,high,venue_site,https://torsapthaikitchen.com/events-catering/walnut-creek/,2026-12-05
 sp-tpa-00001,tpa-0001,(name not published),false,,,120,Up to 120 guests,high,venue_site,https://districteventvenue.com/blog/,2026-12-21
