@@ -28,6 +28,11 @@ import {
   CAPACITY_ORDER_SPACE_ALLOWLIST,
 } from "./lib/clean.mjs";
 import { PRODUCTION_SYNC_LISTING_FIELDS, PRODUCTION_SYNC_LISTING_IDS } from "./lib/production-sync.mjs";
+import {
+  findDuplicateListingWarnings,
+  findSharedImageProblems,
+  HIDDEN_LISTING_IDS,
+} from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState, LASTMOD_REVISION } from "./lib/lastmod.mjs";
 import {
   buildCityIndex,
@@ -95,11 +100,11 @@ function check(name, ok) {
 }
 
 const seed = loadSeed(path.join(root, "data/seed"));
-check("10949 venues", seed.listings.length === 10949);
-check("16511 spaces", seed.spaces.length === 16511);
+check("10894 venues", seed.listings.length === 10894);
+check("16474 spaces", seed.spaces.length === 16474);
 check(
   "logo images removed",
-  seed.images.length === 23231 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 19147 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -127,14 +132,14 @@ check(
   ),
 );
 check("9578 organizations", seed.organizations.length === 9578);
-check("31183 sources", seed.sources.length === 31183);
+check("31005 sources", seed.sources.length === 31005);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
 );
 check(
   "http websites included",
-    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 151,
+    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 149,
 );
 check(
   "missing capacity included",
@@ -144,7 +149,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2181,
+  ).length === 2157,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -275,7 +280,9 @@ check(
 );
 check(
   "homepage links city and occasion hubs",
-  home.includes('href="/cities/san-francisco"') &&
+  home.includes('href="/guides/seated-vs-standing-capacity"') &&
+    home.includes('href="/guides/private-room-for-20-guests"') &&
+    home.includes('href="/cities/san-francisco"') &&
     home.includes('href="/cities/new-york"') &&
     home.includes('href="/cities/chicago"') &&
     home.includes('href="/cities/austin"') &&
@@ -311,10 +318,10 @@ check("old empty state is gone", !app.includes("No verified venues are listed ye
 check("briefs stay with verified venues", app.includes("Only verified venues are contacted"));
 
 const images = groupBy(seed.images, "listing_id");
-const alameda = images.get("sfo-0001") || [];
+const amfRocklin = images.get("sac-0091") || [];
 check(
   "bowlero credit",
-  alameda.length > 0 && alameda.every((row) => row.source_page_url.includes("bowlero-alameda")),
+  amfRocklin.length > 0 && amfRocklin.every((row) => row.source_page_url.includes("amf.com")),
 );
 const spaces = groupBy(seed.spaces, "listing_id");
 const sources = groupBy(seed.sources, "listing_id");
@@ -338,7 +345,14 @@ check(
   "pricing attribution",
   !page.includes("<h2>Pricing</h2>") && !page.includes("Published amount") && !page.includes("Published amounts"),
 );
-check("photo credit", page.includes("Credit: view on the venue’s page"));
+const photoListing = seed.listings.find((row) => row.id === "pdx-0006");
+const photoPage = renderVenuePage(
+  photoListing,
+  spaces.get("pdx-0006") || [],
+  images.get("pdx-0006") || [],
+  sources.get("pdx-0006") || [],
+);
+check("photo credit", photoPage.includes("Credit: view on the venue’s page"));
 check("canonical", page.includes('rel="canonical" href="https://partyvenuefinder.com/venues/pdx-0001"'));
 check("no aggregate rating", !page.includes("aggregateRating") && !page.includes("reviewCount"));
 const ld = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
@@ -396,7 +410,7 @@ check(
   llms.includes("rehearsal dinner") &&
     llms.includes("do not receive organizer briefs") &&
     llms.includes("hello@partyvenuefinder.com") &&
-    llms.includes("10,949") &&
+    llms.includes("10,894") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
     llms.includes("/metros/minneapolis") &&
@@ -1159,8 +1173,11 @@ for (const row of redirects) {
   }
   const robots =
     fs.readFileSync(targetFile, "utf8").match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
-  if (robots !== "index,follow")
+  const venueTarget = /^\/venues\/[a-z]{3}-\d{4}$/.test(row.destination);
+  if (!venueTarget && robots !== "index,follow")
     redirectProblems.push(`redirect target is not indexable ${row.destination}`);
+  if (venueTarget && !robots)
+    redirectProblems.push(`redirect target is missing robots ${row.destination}`);
 }
 check("dropped guide redirects stay unused and point at indexable pages", redirectProblems.length === 0);
 if (redirectProblems.length) console.error(redirectProblems.join("\n"));
@@ -1357,7 +1374,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `10949,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `10894,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -1377,7 +1394,7 @@ if (process.argv.includes("--sql")) {
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},151,10949,2`,
+        extras === `${nullWebsites},149,10894,2`,
       );
       run(
         [],
@@ -1405,7 +1422,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "10949");
+      check("unapproved operator is hidden", before === "10894");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -1419,7 +1436,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|10950|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|10895|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)
@@ -2090,6 +2107,16 @@ for (const id of PRODUCTION_SYNC_LISTING_IDS) {
     one_line_summary: listing.summary || "",
     events_page_url: listing.events_page_url || "",
     published_pricing_text: listing.published_pricing_text || "",
+    location_name: listing.name || "",
+    address_line1: listing.address_line1 || "",
+    postal_code: listing.postal_code || "",
+    neighborhood: listing.neighborhood || "",
+    lat: listing.lat || "",
+    lng: listing.lng || "",
+    website_url: listing.website_url || "",
+    inquiry_url: listing.inquiry_url || "",
+    phone: listing.phone || "",
+    contact_email: listing.contact_email || "",
   };
   for (const field of PRODUCTION_SYNC_LISTING_FIELDS) {
     if ((csv[field] || "") !== loaded[field]) syncMismatches.push(`${id} ${field}`);
@@ -2097,6 +2124,29 @@ for (const id of PRODUCTION_SYNC_LISTING_IDS) {
 }
 check("production sync listing values survive the cleaner", syncMismatches.length === 0);
 if (syncMismatches.length) console.error("sync mismatches", syncMismatches.slice(0, 20));
+
+check(
+  "hidden listings stay out of the seed",
+  HIDDEN_LISTING_IDS.length === 55 &&
+    HIDDEN_LISTING_IDS.every((id) => !seed.listings.some((row) => row.id === id)),
+);
+check(
+  "homepage links all six planning guides",
+  home.includes('href="/guides/seated-vs-standing-capacity"') &&
+    home.includes('href="/guides/private-room-for-20-guests"') &&
+    home.includes('href="/guides/private-dining-cost-for-20-guests"') &&
+    home.includes('href="/guides/private-room-vs-restaurant-buyout"') &&
+    home.includes('href="/guides/questions-to-ask-before-booking-a-party-venue"') &&
+    home.includes('href="/guides/food-and-beverage-minimums-explained"'),
+);
+const sharedImageProblems = findSharedImageProblems(seed.listings, seed.images);
+check("shared images stay within 300 m or on the allowlist", sharedImageProblems.length === 0);
+if (sharedImageProblems.length) console.error(sharedImageProblems.slice(0, 12));
+const duplicateWarnings = findDuplicateListingWarnings(seed.listings);
+console.log(`duplicate listing warnings: ${duplicateWarnings.length}`);
+for (const row of duplicateWarnings.slice(0, 40)) {
+  console.log(`  ${row.left} / ${row.right}: ${row.why}`);
+}
 
 const twentyGuide = renderEditorialGuide("private-room-for-20-guests", seed.listings, {
   spaces: seed.spaces,

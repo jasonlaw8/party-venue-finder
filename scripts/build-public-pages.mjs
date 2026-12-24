@@ -39,6 +39,7 @@ import {
 } from "./lib/seo.mjs";
 import { publicSpaces } from "./lib/clean.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
+import { findDuplicateListingWarnings, findSharedImageProblems } from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -258,3 +259,17 @@ console.log(`Noindexed thin or overlapping hubs: ${noindexHubs.size}`);
 console.log(`City hubs: ${hubs.length}`);
 console.log(`Sitemap URLs: ${sitemapUrls}`);
 for (const [slug, count] of byOccasion) console.log(`  ${slug}: ${count} cities`);
+const sharedImages = findSharedImageProblems(seed.listings, seed.images);
+if (sharedImages.length) {
+  throw new Error(
+    `Shared venue images remain: ${sharedImages
+      .slice(0, 8)
+      .map((row) => `${row.filename} (${row.ids.join(", ")})`)
+      .join("; ")}`,
+  );
+}
+const duplicateWarnings = findDuplicateListingWarnings(seed.listings);
+console.log(`Duplicate listing warnings: ${duplicateWarnings.length}`);
+for (const row of duplicateWarnings.slice(0, 40)) {
+  console.log(`  ${row.left} / ${row.right}: ${row.why}`);
+}

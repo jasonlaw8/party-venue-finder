@@ -31,8 +31,6 @@ const DROP_HTTP_HOSTS = new Set([
 
 const NAME_OVERRIDES = {
   "pdx-0266": "13th Moon Brouwerij",
-  "sfo-0286": "Bowlero Milpitas",
-  "san-0673": "Bowlero San Marcos",
   "sac-0106": "The Grounds",
 };
 
@@ -857,6 +855,7 @@ export function isLogoImage(url) {
   if (/\.svg(?:$|\?)/i.test(value)) return true;
   if (/favicon|apple-touch-icon/i.test(value)) return true;
   if (/logo/i.test(value)) return true;
+  if (/(?:^|[^a-z0-9])(?:wordmark|placeholder|spacer|pixel)(?:[^a-z0-9]|$)/i.test(value)) return true;
   const sized = value.match(/(?:^|[^\d])(\d{1,4})x(\d{1,4})(?:[^\d]|$)/g);
   if (sized) {
     const pair = /(?:^|[^\d])(\d{1,4})x(\d{1,4})(?:[^\d]|$)/;

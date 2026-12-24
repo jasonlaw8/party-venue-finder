@@ -180,6 +180,11 @@
   padding: 2px 20px;
   scrollbar-width: none;
 }
+.guide-links a {
+  flex: 0 0 auto;
+  max-width: none;
+  white-space: nowrap;
+}
 .guide-links::-webkit-scrollbar {
   display: none;
 }

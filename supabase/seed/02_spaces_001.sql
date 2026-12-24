@@ -467,10 +467,6 @@ insert into pvf.listing_spaces (
   ('sp-atl-00508', 'atl-0220', 'Room D', true, null, null, null, null, 'high', 'venue_site', 'https://bonesrestaurant.com/private-dining/', date '2026-12-20'),
   ('sp-atl-00509', 'atl-0220', 'Room F', true, null, null, null, null, 'high', 'venue_site', 'https://bonesrestaurant.com/private-dining/', date '2026-12-20'),
   ('sp-atl-00510', 'atl-0220', 'Room G', true, null, null, 65, 'Up to 65 guests', 'high', 'venue_site', 'https://bonesrestaurant.com/private-dining/', date '2026-12-20'),
-  ('sp-atl-00511', 'atl-0221', 'Boardroom', true, null, null, null, null, 'medium', 'venue_site', 'https://www.brookhavenatlantahotel.com/', date '2026-12-20'),
-  ('sp-atl-00512', 'atl-0221', 'Dogwood', true, null, null, null, null, 'medium', 'venue_site', 'https://www.brookhavenatlantahotel.com/', date '2026-12-20'),
-  ('sp-atl-00513', 'atl-0221', 'Magnolia', true, null, null, null, null, 'medium', 'venue_site', 'https://www.brookhavenatlantahotel.com/', date '2026-12-20'),
-  ('sp-atl-00514', 'atl-0221', 'Azalea', true, null, null, null, null, 'medium', 'venue_site', 'https://www.brookhavenatlantahotel.com/', date '2026-12-20'),
   ('sp-atl-00515', 'atl-0223', 'Attic Bar', true, 40, null, 40, 'Seated up to 40', 'high', 'venue_site', 'https://oldviningsinn.net/party', date '2026-12-20'),
   ('sp-atl-00516', 'atl-0223', 'Main & Garden', true, 30, null, 30, 'Seated up to 30', 'high', 'venue_site', 'https://oldviningsinn.net/party', date '2026-12-20'),
   ('sp-atl-00517', 'atl-0223', 'Wine Room', true, null, null, 20, 'Up to 20 guests', 'high', 'venue_site', 'https://oldviningsinn.net/party', date '2026-12-20'),
@@ -2518,7 +2514,7 @@ insert into pvf.listing_spaces (
   ('sp-clt-00058', 'clt-0031', 'Tent', true, null, null, null, null, 'medium', 'venue_site', 'https://www.deeprootscpsfarm.com/private-gatherings-at-deep-roots', date '2026-12-21'),
   ('sp-clt-00059', 'clt-0031', 'Tiny House', true, null, null, null, null, 'medium', 'venue_site', 'https://www.deeprootscpsfarm.com/private-gatherings-at-deep-roots', date '2026-12-21'),
   ('sp-clt-00060', 'clt-0032', 'Second Floor Party Space at J. Major''s', true, null, null, null, null, 'medium', 'venue_site', 'https://www.jmajors.com/', date '2026-12-21'),
-  ('sp-clt-00061', 'clt-0035', 'AMF - Centennial Lanes', true, null, null, null, null, 'medium', 'venue_site', 'https://www.bowlero.com/booking/rfp', date '2026-12-21'),
+  ('sp-clt-00061', 'clt-0035', 'Bowlero - Centennial Lanes', true, null, null, null, null, 'medium', 'venue_site', 'https://www.bowlero.com/booking/rfp', date '2026-12-21'),
   ('sp-clt-00062', 'clt-0037', 'King George', true, null, null, null, null, 'medium', 'venue_site', 'https://www.flemingssteakhouse.com/locations/nc/charlotte/private-dining', date '2026-12-21'),
   ('sp-clt-00063', 'clt-0037', 'Prince Regent', true, null, null, null, null, 'medium', 'venue_site', 'https://www.flemingssteakhouse.com/locations/nc/charlotte/private-dining', date '2026-12-21'),
   ('sp-clt-00064', 'clt-0037', 'Queen Charlotte', true, null, null, null, null, 'medium', 'venue_site', 'https://www.flemingssteakhouse.com/locations/nc/charlotte/private-dining', date '2026-12-21'),
@@ -2583,7 +2579,11 @@ insert into pvf.listing_spaces (
   ('sp-clt-00123', 'clt-0068', 'Lounge', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
   ('sp-clt-00124', 'clt-0068', 'Main Lanes', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
   ('sp-clt-00125', 'clt-0068', 'Queen City Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
-  ('sp-clt-00126', 'clt-0069', 'Entire Space Rental', true, null, null, null, null, 'medium', 'venue_site', 'https://eatsouthbound.com/events/', date '2026-12-21')
+  ('sp-clt-00126', 'clt-0069', 'Entire Space Rental', true, null, null, null, null, 'medium', 'venue_site', 'https://eatsouthbound.com/events/', date '2026-12-21'),
+  ('sp-clt-00127', 'clt-0070', 'Full Facility Rental', true, null, null, null, null, 'medium', 'venue_site', 'https://protagonistbeer.com/events/', date '2026-12-21'),
+  ('sp-clt-00128', 'clt-0070', 'Private Patio', true, null, null, null, null, 'medium', 'venue_site', 'https://protagonistbeer.com/events/', date '2026-12-21'),
+  ('sp-clt-00129', 'clt-0070', 'The Barrel Room', true, null, null, null, null, 'medium', 'venue_site', 'https://protagonistbeer.com/events/', date '2026-12-21'),
+  ('sp-clt-00130', 'clt-0070', 'The Mezzanine', true, null, null, null, null, 'medium', 'venue_site', 'https://protagonistbeer.com/events/', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,
