@@ -22,6 +22,7 @@
 - [Questions to ask before booking a party venue](https://partyvenuefinder.com/guides/questions-to-ask-before-booking-a-party-venue)
 - [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)
 - [Seated vs standing capacity](https://partyvenuefinder.com/guides/seated-vs-standing-capacity)
+- [Private room for 20 guests](https://partyvenuefinder.com/guides/private-room-for-20-guests)
 - [Portland](https://partyvenuefinder.com/metros/portland) — 703 venues
 - [Bay Area](https://partyvenuefinder.com/metros/bay-area) — 1,422 venues
 - [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,138 venues
@@ -160,7 +161,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in Nashville](https://partyvenuefinder.com/birthday-party-venues/nashville) — 48 venues
 - [Graduation party venues in Nashville](https://partyvenuefinder.com/graduation-party-venues/nashville) — 7 venues
 - [Holiday party venues in Nashville](https://partyvenuefinder.com/holiday-party-venues/nashville) — 35 venues
-- [Private dining venues in Nashville](https://partyvenuefinder.com/private-dining-venues/nashville) — 48 venues
+- [Private dining venues in Nashville](https://partyvenuefinder.com/private-dining-venues/nashville) — 47 venues
 - [Rehearsal dinner venues in Nashville](https://partyvenuefinder.com/rehearsal-dinner-venues/nashville) — 12 venues
 - [Team offsite venues in Nashville](https://partyvenuefinder.com/team-offsite-venues/nashville) — 47 venues
 - [Anniversary venues in New Orleans](https://partyvenuefinder.com/anniversary-party-venues/new-orleans) — 23 venues
@@ -190,7 +191,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in Philadelphia](https://partyvenuefinder.com/birthday-party-venues/philadelphia) — 65 venues
 - [Graduation party venues in Philadelphia](https://partyvenuefinder.com/graduation-party-venues/philadelphia) — 14 venues
 - [Holiday party venues in Philadelphia](https://partyvenuefinder.com/holiday-party-venues/philadelphia) — 33 venues
-- [Private dining venues in Philadelphia](https://partyvenuefinder.com/private-dining-venues/philadelphia) — 56 venues
+- [Private dining venues in Philadelphia](https://partyvenuefinder.com/private-dining-venues/philadelphia) — 55 venues
 - [Rehearsal dinner venues in Philadelphia](https://partyvenuefinder.com/rehearsal-dinner-venues/philadelphia) — 12 venues
 - [Baby and bridal shower venues in Philadelphia](https://partyvenuefinder.com/baby-bridal-shower-venues/philadelphia) — 13 venues
 - [Team offsite venues in Philadelphia](https://partyvenuefinder.com/team-offsite-venues/philadelphia) — 55 venues
@@ -494,11 +495,10 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Holiday party venues in Newport Beach](https://partyvenuefinder.com/holiday-party-venues/newport-beach) — 7 venues
 - [Graduation party venues in Newport Beach](https://partyvenuefinder.com/graduation-party-venues/newport-beach) — 6 venues
 - [Anniversary venues in Newport Beach](https://partyvenuefinder.com/anniversary-party-venues/newport-beach) — 7 venues
-- [Private dining venues in Newport Beach](https://partyvenuefinder.com/private-dining-venues/newport-beach) — 13 venues
+- [Private dining venues in Newport Beach](https://partyvenuefinder.com/private-dining-venues/newport-beach) — 12 venues
 
 ### Orange
 
-- [Birthday party venues in Orange](https://partyvenuefinder.com/birthday-party-venues/orange) — 8 venues
 
 ### Pasadena
 
@@ -892,7 +892,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Rehearsal dinner venues in Nashville](https://partyvenuefinder.com/rehearsal-dinner-venues/nashville) — 12 venues
 - [Graduation party venues in Nashville](https://partyvenuefinder.com/graduation-party-venues/nashville) — 7 venues
 - [Anniversary venues in Nashville](https://partyvenuefinder.com/anniversary-party-venues/nashville) — 14 venues
-- [Private dining venues in Nashville](https://partyvenuefinder.com/private-dining-venues/nashville) — 48 venues
+- [Private dining venues in Nashville](https://partyvenuefinder.com/private-dining-venues/nashville) — 47 venues
 
 ### Franklin
 
@@ -984,7 +984,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in Philadelphia](https://partyvenuefinder.com/baby-bridal-shower-venues/philadelphia) — 13 venues
 - [Graduation party venues in Philadelphia](https://partyvenuefinder.com/graduation-party-venues/philadelphia) — 14 venues
 - [Anniversary venues in Philadelphia](https://partyvenuefinder.com/anniversary-party-venues/philadelphia) — 29 venues
-- [Private dining venues in Philadelphia](https://partyvenuefinder.com/private-dining-venues/philadelphia) — 56 venues
+- [Private dining venues in Philadelphia](https://partyvenuefinder.com/private-dining-venues/philadelphia) — 55 venues
 
 ### King of Prussia
 
@@ -1115,7 +1115,6 @@ A guide is published only when at least six venues match. Private dining pages a
 
 - [Birthday party venues in Winter Park](https://partyvenuefinder.com/birthday-party-venues/winter-park) — 8 venues
 - [Team offsite venues in Winter Park](https://partyvenuefinder.com/team-offsite-venues/winter-park) — 8 venues
-- [Holiday party venues in Winter Park](https://partyvenuefinder.com/holiday-party-venues/winter-park) — 6 venues
 - [Private dining venues in Winter Park](https://partyvenuefinder.com/private-dining-venues/winter-park) — 8 venues
 
 ### San Antonio
@@ -1137,23 +1136,20 @@ A guide is published only when at least six venues match. Private dining pages a
 These pages exist only when at least six venues match.
 
 - [Private rooms for 10–20 guests in Austin](https://partyvenuefinder.com/private-rooms-10-20/austin) — 6 venues
-- [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 7 venues
-- [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 8 venues
-- [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 7 venues
-- [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 10 venues
-- [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 16 venues
-- [Private rooms for 20–40 guests in Minneapolis](https://partyvenuefinder.com/private-rooms-20-40/minneapolis) — 6 venues
-- [Private rooms for 20–40 guests in New Orleans](https://partyvenuefinder.com/private-rooms-20-40/new-orleans) — 10 venues
+- [Private rooms for 20–40 guests in Austin](https://partyvenuefinder.com/private-rooms-20-40/austin) — 6 venues
+- [Private rooms for 20–40 guests in Nashville](https://partyvenuefinder.com/private-rooms-20-40/nashville) — 7 venues
+- [Private rooms for 20–40 guests in Chicago](https://partyvenuefinder.com/private-rooms-20-40/chicago) — 6 venues
+- [Private rooms for 20–40 guests in Washington](https://partyvenuefinder.com/private-rooms-20-40/washington) — 8 venues
+- [Private rooms for 20–40 guests in Los Angeles](https://partyvenuefinder.com/private-rooms-20-40/los-angeles) — 17 venues
 - [Private rooms for 10–20 guests in New York](https://partyvenuefinder.com/private-rooms-10-20/new-york) — 7 venues
 - [Private rooms for 20–40 guests in New York](https://partyvenuefinder.com/private-rooms-20-40/new-york) — 10 venues
-- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 8 venues
+- [Private rooms for 10–20 guests in Portland](https://partyvenuefinder.com/private-rooms-10-20/portland) — 7 venues
 - [Private rooms for 20–40 guests in Portland](https://partyvenuefinder.com/private-rooms-20-40/portland) — 39 venues
-- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 9 venues
-- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 13 venues
-- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 19 venues
+- [Private rooms for 10–20 guests in San Diego](https://partyvenuefinder.com/private-rooms-10-20/san-diego) — 8 venues
+- [Private rooms for 20–40 guests in San Diego](https://partyvenuefinder.com/private-rooms-20-40/san-diego) — 14 venues
+- [Private rooms for 10–20 guests in Seattle](https://partyvenuefinder.com/private-rooms-10-20/seattle) — 18 venues
 - [Private rooms for 20–40 guests in Seattle](https://partyvenuefinder.com/private-rooms-20-40/seattle) — 47 venues
 - [Private rooms for 20–40 guests in Berkeley](https://partyvenuefinder.com/private-rooms-20-40/berkeley) — 7 venues
-- [Private rooms for 20–40 guests in Oakland](https://partyvenuefinder.com/private-rooms-20-40/oakland) — 6 venues
 - [Private rooms for 10–20 guests in San Francisco](https://partyvenuefinder.com/private-rooms-10-20/san-francisco) — 8 venues
 - [Private rooms for 20–40 guests in San Francisco](https://partyvenuefinder.com/private-rooms-20-40/san-francisco) — 19 venues
 - [Private rooms for 20–40 guests in San Jose](https://partyvenuefinder.com/private-rooms-20-40/san-jose) — 6 venues

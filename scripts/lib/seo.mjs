@@ -765,6 +765,7 @@ export function collectSitemapEntries({
     ["/guides/questions-to-ask-before-booking-a-party-venue", TEMPLATE_LASTMOD.editorial],
     ["/guides/food-and-beverage-minimums-explained", TEMPLATE_LASTMOD.editorial],
     ["/guides/seated-vs-standing-capacity", "2026-12-23"],
+    ["/guides/private-room-for-20-guests", "2026-12-24"],
     ...METROS.map(([id, , slug]) => [
       `/metros/${slug}`,
       latestChecked(listingsByMetro.get(id) || [], TEMPLATE_LASTMOD.metro),

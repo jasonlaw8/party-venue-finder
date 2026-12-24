@@ -9,6 +9,7 @@ import {
   isNonVenueCapacityEvidence,
   shouldClearListingAreaCodeCapacity,
 } from "./lib/clean.mjs";
+import { PRODUCTION_SYNC_LISTING_IDS } from "./lib/production-sync.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 
 const dir = path.resolve(import.meta.dirname, "../data/seed");
@@ -49,6 +50,7 @@ for (const row of rawSpaces) {
   for (const cap of caps) keptCapsByVenue.get(row.venue_id).add(cap);
 }
 for (const venue of venues) {
+  if (PRODUCTION_SYNC_LISTING_IDS.has(venue.venue_id)) continue;
   const junk = junkCapsByVenue.get(venue.venue_id);
   if (!junk?.size) continue;
   const kept = keptCapsByVenue.get(venue.venue_id) || new Set();
@@ -108,6 +110,7 @@ for (const space of cleanedSpaces) {
   spacesByVenue.get(space.venue_id).push(space);
 }
 for (const venue of venues) {
+  if (PRODUCTION_SYNC_LISTING_IDS.has(venue.venue_id)) continue;
   const rows = spacesByVenue.get(venue.venue_id) || [];
   let cleared = false;
   for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {

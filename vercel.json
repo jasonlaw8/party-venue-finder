@@ -35,7 +35,10 @@
     { "source": "/private-rooms-20-40/houston", "destination": "/cities/houston", "permanent": true },
     { "source": "/private-rooms-20-40/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
     { "source": "/private-rooms-20-40/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
-    { "source": "/private-rooms-20-40/scottsdale", "destination": "/cities/scottsdale", "permanent": true }
+    { "source": "/private-rooms-20-40/scottsdale", "destination": "/cities/scottsdale", "permanent": true },
+    { "source": "/private-rooms-20-40/minneapolis", "destination": "/cities/minneapolis", "permanent": true },
+    { "source": "/private-rooms-20-40/new-orleans", "destination": "/cities/new-orleans", "permanent": true },
+    { "source": "/private-rooms-20-40/oakland", "destination": "/cities/oakland", "permanent": true }
   ],
   "rewrites": [
     {

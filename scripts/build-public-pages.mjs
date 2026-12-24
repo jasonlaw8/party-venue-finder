@@ -39,6 +39,7 @@ import {
 } from "./lib/seo.mjs";
 import { publicSpaces } from "./lib/clean.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
+import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -217,7 +218,7 @@ for (const [file, active] of [
     .replace(/<!--shell:footer-->[\s\S]*?<!--\/shell:footer-->/, () => `<!--shell:footer-->\n${shellFooter()}\n<!--/shell:footer-->`);
   fs.writeFileSync(target, html);
 }
-const { staticEntries, metroEntries } = collectSitemapEntries({
+const collected = collectSitemapEntries({
   listings: seed.listings,
   pages,
   hubs,
@@ -225,6 +226,13 @@ const { staticEntries, metroEntries } = collectSitemapEntries({
   categoryHubs,
   thin: venueContext.thin,
   noindexHubs,
+});
+const lastmodState = loadLastmodState(path.join(root, "data/lastmod.json"));
+const { staticEntries, metroEntries } = applyStoredLastmods({
+  publicDir,
+  staticEntries: collected.staticEntries,
+  metroEntries: collected.metroEntries,
+  state: lastmodState,
 });
 const sitemaps = buildSitemaps({ staticEntries, metroEntries });
 fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemaps.index);

@@ -45,7 +45,7 @@ const PARTY_CONTEXT_RE =
 const MENU_PROMO_RE =
   /\b(?:three-course|3-course|brunch|rodizio|prix[- ]fixe|tasting menu|nightly|weekend brunch|christmas eve|dinner|lunch|menu|class)\b/i;
 const SEGMENT_EXCLUDE_RE =
-  /\b(?:extra visits?|visits before your event|technician|house manager|musicians?|yacht|charter|open bar|additional guests?|ready-to-serve|holiday bundles?|rehearsals?|filming|photo shoots?|coworking|unlimited bowling|open bowling|per lane|additional lanes?|regular tours?|tour pricing|guided tours?|tour with guide|tour price|couples spend|average wedding|per performance|truck operation|\d+-hour class|extra guests|additional \$\s*\d+|additional hours?|additional time|tee time|brand bar|charters?|event coordinator|event photography|omakase|nerf battles|party bus|servers? are|rage rooms?|workshops?|shared cocktails?|swing analysis|golf coaching|pga professional)\b/i;
+  /\b(?:extra visits?|visits before your event|technician|house manager|musicians?|yacht|charter|open bar|additional guests?|ready-to-serve|holiday bundles?|rehearsals?|filming|photo shoots?|coworking|unlimited bowling|open bowling|per lane|additional lanes?|regular tours?|tour pricing|guided tours?|tour with guide|tour price|historical homes tour|sightseeing tour|couples spend|average wedding|per performance|truck operation|\d+-hour class|extra guests|additional \$\s*\d+|additional hours?|additional time|tee time|brand bar|charters?|event coordinator|event photography|omakase|nerf battles|party bus|servers? are|rage rooms?|workshops?|shared cocktails?|cocktail add-?ons?|swing analysis|golf coaching|coaching fee|golf lessons?|pga professional|practice tee)\b/i;
 
 const TIME_OR_GUEST_MINIMUM_RE =
   /\b(?:\d+|one|two|three|four|five|six)[\s-]*(?:hour|hr)s?\s+minimum\b|\bminimum age\b|\b(?:guest|people|person)s?\s+minimum\b|\bminimum of \d+\s*(?:guests?|people|persons?)\b/i;
@@ -113,6 +113,10 @@ function excluded(context) {
   if (FEE_RE.test(context) && !ROOM_FEE_RE.test(context)) return true;
   if (/\bwin\s*\$/i.test(context) || /\$\s*\d[\d,]*(?:\.\d+)?\s*!/.test(context)) return true;
   if (/\+\s*\$/.test(context) || /\badd[- ]ons?\b/i.test(context)) return true;
+  if (/\b(?:shared cocktails?|cocktail add-?ons?)\b/i.test(context)) return true;
+  if (/\b(?:tour price|guided tours?|tour with guide|historical homes tour)\b/i.test(context)) return true;
+  if (/\b(?:golf coaching|coaching fee|swing analysis|golf lessons?|practice tee)\b/i.test(context))
+    return true;
   return false;
 }
 
