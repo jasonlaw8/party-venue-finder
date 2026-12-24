@@ -683,6 +683,11 @@ ${relatedHtml(
   })),
 )}
 ${relatedHtml("Nearby city guides", nearbyCityLinks(page))}
+${
+  page.spec.slug.startsWith("private-rooms-")
+    ? `<p class="hub-links"><a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a></p>`
+    : ""
+}
 ${aboutHtml(intro + roomNote, facts.planning)}
 ${faqHtml(faqs)}
 </div>
@@ -875,7 +880,7 @@ ${typedPriceTable(row.byCategory, "Category")}
 ${typeSections}
 <section class="about"><h2>How these numbers work</h2><p>${esc(methodology)}</p><p>Tax, service charge, and tip vary by venue. Ask what is included before you compare two published figures.</p></section>
 ${faqHtml(faqs)}
-<p class="hub-links">Free for venues and organizers during launch. <a href="/guides">Planning guides</a> · <a href="/guides/food-and-beverage-minimums-explained">Food and beverage minimums</a> · <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
+<p class="hub-links">Free for venues and organizers during launch. <a href="/guides">Planning guides</a> · <a href="/guides/food-and-beverage-minimums-explained">Food and beverage minimums</a> · <a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a> · <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`,
@@ -959,6 +964,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
     "- [Private room vs restaurant buyout](https://partyvenuefinder.com/guides/private-room-vs-restaurant-buyout)",
     "- [Questions to ask before booking a party venue](https://partyvenuefinder.com/guides/questions-to-ask-before-booking-a-party-venue)",
     "- [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)",
+    "- [Seated vs standing capacity](https://partyvenuefinder.com/guides/seated-vs-standing-capacity)",
     ...metroLines,
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",

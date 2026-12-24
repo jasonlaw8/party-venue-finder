@@ -178,7 +178,14 @@ fs.writeFileSync(path.join(publicDir, "guides/index.html"), renderGuidesIndex(se
 for (const guide of EDITORIAL_GUIDES) {
   const dir = path.join(publicDir, "guides", guide.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderEditorialGuide(guide.slug, seed.listings));
+  fs.writeFileSync(
+    path.join(dir, "index.html"),
+    renderEditorialGuide(guide.slug, seed.listings, {
+      spaces: seed.spaces,
+      thin: venueContext.thin,
+      imageCounts,
+    }),
+  );
 }
 fs.mkdirSync(path.join(publicDir, "for-venues"), { recursive: true });
 fs.writeFileSync(path.join(publicDir, "for-venues/index.html"), renderForVenuesPage());

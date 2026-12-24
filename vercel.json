@@ -24,12 +24,18 @@
     { "source": "/private-rooms-20-40/sacramento", "destination": "/cities/sacramento", "permanent": true },
     { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true },
     { "source": "/private-rooms-10-20/los-angeles", "destination": "/cities/los-angeles", "permanent": true },
-    { "source": "/private-rooms-10-20/austin", "destination": "/cities/austin", "permanent": true },
+    { "source": "/private-rooms-10-20/chicago", "destination": "/cities/chicago", "permanent": true },
+    { "source": "/private-rooms-10-20/houston", "destination": "/cities/houston", "permanent": true },
     { "source": "/private-rooms-10-20/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
     { "source": "/private-rooms-10-20/oakland", "destination": "/cities/oakland", "permanent": true },
     { "source": "/private-rooms-10-20/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
     { "source": "/private-rooms-10-20/washington", "destination": "/cities/washington", "permanent": true },
-    { "source": "/private-rooms-20-40/las-vegas", "destination": "/cities/las-vegas", "permanent": true }
+    { "source": "/private-rooms-20-40/atlanta", "destination": "/cities/atlanta", "permanent": true },
+    { "source": "/private-rooms-20-40/boston", "destination": "/cities/boston", "permanent": true },
+    { "source": "/private-rooms-20-40/houston", "destination": "/cities/houston", "permanent": true },
+    { "source": "/private-rooms-20-40/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
+    { "source": "/private-rooms-20-40/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
+    { "source": "/private-rooms-20-40/scottsdale", "destination": "/cities/scottsdale", "permanent": true }
   ],
   "rewrites": [
     {

@@ -1,6 +1,7 @@
-import { esc, fmt, SITE } from "./format.mjs";
+import { publicSpaces } from "./clean.mjs";
+import { esc, fmt, METROS, SITE } from "./format.mjs";
 import { renderDocument } from "./html.mjs";
-import { brandTitle, clampDescription } from "./seo.mjs";
+import { brandTitle, clampDescription, isThinListing } from "./seo.mjs";
 import { crumbs, stickyCta } from "./ui.mjs";
 import { money, summarizeTyped, venuePriceLines } from "./prices.mjs";
 
@@ -28,6 +29,14 @@ export const EDITORIAL_GUIDES = [
     path: "/guides/food-and-beverage-minimums-explained",
     title: "Food and beverage minimums explained",
     h1: "What is a food and beverage minimum?",
+  },
+  {
+    slug: "seated-vs-standing-capacity",
+    path: "/guides/seated-vs-standing-capacity",
+    title: "Seated vs standing capacity: how big a room do you need?",
+    h1: "How many guests fit seated vs standing?",
+    dateModified: "2026-12-23",
+    note: "By Party Venue Finder. Figures below are computed from venue-published seated and standing capacities in this directory.",
   },
 ];
 
@@ -58,7 +67,7 @@ function articleShell({ guide, description, body, faqs = [] }) {
       headline: guide.h1,
       description,
       url: canonical,
-      dateModified: "2026-12-22",
+      dateModified: guide.dateModified || "2026-12-22",
       author: { "@type": "Organization", name: "Party Venue Finder", url: `${SITE}/` },
       publisher: { "@type": "Organization", name: "Party Venue Finder", url: `${SITE}/` },
     },
@@ -94,7 +103,7 @@ function articleShell({ guide, description, body, faqs = [] }) {
 ${crumbs([{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { label: guide.title }])}
 <p class="eyebrow">Party Venue Finder</p>
 <h1>${esc(guide.h1)}</h1>
-<p class="note">By Party Venue Finder. Figures below are computed from venue-published prices in this directory.</p>
+<p class="note">${esc(guide.note || "By Party Venue Finder. Figures below are computed from venue-published prices in this directory.")}</p>
 </div></section>
 <div class="wrap layout"><div class="main-col">
 ${body}
@@ -114,7 +123,7 @@ function statsBlock(listings) {
 export function renderGuidesIndex(listings) {
   const stats = statsBlock(listings);
   const description =
-    "Plain guides to private dining cost, room vs buyout, booking questions, and food and beverage minimums, using typed prices from venue sites.";
+    "Plain guides to private dining cost, seated versus standing capacity, booking questions, and food and beverage minimums from venue sites.";
   const cards = EDITORIAL_GUIDES.map(
     (guide) =>
       `<li><a href="${esc(guide.path)}"><strong>${esc(guide.title)}</strong><span>${esc(guide.h1)}</span></a></li>`,
@@ -165,13 +174,14 @@ ${crumbs([{ href: "/", label: "Home" }, { label: "Guides" }])}
   });
 }
 
-export function renderEditorialGuide(slug, listings) {
+export function renderEditorialGuide(slug, listings, extras = {}) {
   const guide = EDITORIAL_GUIDES.find((item) => item.slug === slug);
   if (!guide) throw new Error(`Unknown guide ${slug}`);
   const stats = statsBlock(listings);
   if (slug === "private-dining-cost-for-20-guests") return costGuide(guide, listings, stats);
   if (slug === "private-room-vs-restaurant-buyout") return roomGuide(guide, listings, stats);
   if (slug === "questions-to-ask-before-booking-a-party-venue") return questionsGuide(guide, listings, stats);
+  if (slug === "seated-vs-standing-capacity") return capacityGuide(guide, listings, extras);
   return minimumGuide(guide, listings, stats);
 }
 
@@ -221,6 +231,7 @@ function costGuide(guide, listings, stats) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/cities/chicago", label: "Chicago venues" },
@@ -262,6 +273,7 @@ function roomGuide(guide, listings, stats) {
 </section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
@@ -318,6 +330,7 @@ function questionsGuide(guide, listings, stats) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/birthday-party-venues/oakland", label: "Oakland birthday venues" },
     { href: "/baby-bridal-shower-venues/san-jose", label: "San Jose shower venues" },
     { href: "/cities/portland", label: "Portland venues" },
@@ -360,12 +373,240 @@ function minimumGuide(guide, listings, stats) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/cities/seattle", label: "Seattle venues" },
     { href: "/cities/portland", label: "Portland venues" },
     { href: "/occasions", label: "Occasion guides" },
   ])}</section>`;
   return articleShell({ guide, description, body });
+}
+
+function percentile(nums, p) {
+  const sorted = [...nums].sort((a, b) => a - b);
+  if (!sorted.length) return null;
+  const idx = (sorted.length - 1) * p;
+  const lo = Math.floor(idx);
+  const hi = Math.ceil(idx);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] * (hi - idx) + sorted[hi] * (idx - lo);
+}
+
+function formatStat(value) {
+  if (value == null || !Number.isFinite(value)) return "";
+  const rounded = Math.round(value * 100) / 100;
+  return Number.isInteger(rounded) ? fmt(rounded) : String(rounded);
+}
+
+function publishedRoomName(space) {
+  return (
+    space.name_published &&
+    space.name &&
+    space.name !== "(name not published)" &&
+    space.name !== "Room name not published"
+  );
+}
+
+function groupSpaces(spaces = []) {
+  const grouped = new Map();
+  for (const space of spaces) {
+    const id = space.listing_id;
+    if (!grouped.has(id)) grouped.set(id, []);
+    grouped.get(id).push(space);
+  }
+  return grouped;
+}
+
+export function seatedStandingRooms(listings, spaces = [], extras = {}) {
+  const listingById = new Map(listings.map((row) => [row.id, row]));
+  const spacesByListing = groupSpaces(spaces);
+  const imageCounts = extras.imageCounts || new Map();
+  const thin = extras.thin;
+  const rooms = [];
+  for (const space of publicSpaces(spaces)) {
+    if (!publishedRoomName(space) || space.source_type !== "venue_site") continue;
+    const seated = space.seated_capacity;
+    const standing = space.standing_capacity;
+    if (seated == null || standing == null) continue;
+    if (seated < 8 || seated > 500) continue;
+    if (standing < seated || standing > 1500) continue;
+    const listing = listingById.get(space.listing_id);
+    if (!listing) continue;
+    const listingSpaces = spacesByListing.get(listing.id) || [];
+    const isThin =
+      thin instanceof Set
+        ? thin.has(listing.id)
+        : isThinListing(listing, {
+            spaces: publicSpaces(listingSpaces).length,
+            images: imageCounts.get(listing.id) || 0,
+          });
+    rooms.push({
+      space,
+      listing,
+      seated,
+      standing,
+      ratio: standing / seated,
+      thin: isThin,
+    });
+  }
+  rooms.sort(
+    (a, b) =>
+      a.listing.metro.localeCompare(b.listing.metro) ||
+      a.listing.id.localeCompare(b.listing.id) ||
+      a.space.id.localeCompare(b.space.id),
+  );
+  return rooms;
+}
+
+export function seatedStandingStats(listings, spaces = [], extras = {}) {
+  const rooms = seatedStandingRooms(listings, spaces, extras);
+  const ratios = rooms.map((row) => row.ratio);
+  const bands = [
+    { id: "8-20", label: "8–20 seated", min: 8, max: 20 },
+    { id: "21-40", label: "21–40 seated", min: 21, max: 40 },
+    { id: "41-60", label: "41–60 seated", min: 41, max: 60 },
+    { id: "61-100", label: "61–100 seated", min: 61, max: 100 },
+    { id: "101+", label: "101+ seated", min: 101, max: 500 },
+  ]
+    .map((band) => {
+      const rows = rooms.filter((row) => row.seated >= band.min && row.seated <= band.max);
+      return {
+        ...band,
+        n: rows.length,
+        medianSeated: percentile(
+          rows.map((row) => row.seated),
+          0.5,
+        ),
+        medianStanding: percentile(
+          rows.map((row) => row.standing),
+          0.5,
+        ),
+        medianRatio: percentile(
+          rows.map((row) => row.ratio),
+          0.5,
+        ),
+      };
+    })
+    .filter((band) => band.n >= 20);
+  const examples = [];
+  const usedMetro = new Set();
+  for (const row of rooms) {
+    if (row.thin) continue;
+    if (row.ratio < 1 || row.ratio > 3) continue;
+    if (usedMetro.has(row.listing.metro)) continue;
+    examples.push(row);
+    usedMetro.add(row.listing.metro);
+    if (examples.length === 8) break;
+  }
+  return {
+    rooms: rooms.length,
+    venues: new Set(rooms.map((row) => row.listing.id)).size,
+    p25: percentile(ratios, 0.25),
+    median: percentile(ratios, 0.5),
+    p75: percentile(ratios, 0.75),
+    bands,
+    examples,
+    dataDate: "23 December 2026",
+  };
+}
+
+function metroName(id) {
+  return METROS.find((row) => row[0] === id)?.[1] || id;
+}
+
+function capacityGuide(guide, listings, extras = {}) {
+  const stats = seatedStandingStats(listings, extras.spaces || [], extras);
+  const medianRatio = stats.median;
+  const description =
+    "Rooms that publish both numbers usually hold about 1.5 times as many guests standing as seated. See the ratios by room size.";
+  const faqs = [
+    {
+      q: "Why is standing capacity higher than seated capacity?",
+      a: "A seated layout needs tables, chairs, and aisle space. A standing reception can use more of the same floor, so the published standing number is usually higher.",
+    },
+    {
+      q: "Which number should I use for a dinner?",
+      a: "Use the seated number when guests will sit down to eat. Ask the venue to confirm that count for your table plan.",
+    },
+    {
+      q: "Does the median ratio apply to every room?",
+      a: "No. The median describes rooms that publish both numbers. A large dance floor or heavy AV can fit fewer standing guests than the median suggests.",
+    },
+    {
+      q: "What about theater or classroom seating?",
+      a: "Theater and classroom layouts are neither a dinner nor a standing reception. Ask for the count that matches your program.",
+    },
+    {
+      q: "What should I ask the venue?",
+      a: "Ask for the seated count for your meal, the standing count for a reception, and whether a buffet, bar, dance floor, or AV setup reduces either number.",
+    },
+  ];
+  const bandRows = stats.bands
+    .map(
+      (band) =>
+        `<tr><th scope="row">${esc(band.label)}</th><td>${fmt(band.n)}</td><td>${formatStat(band.medianSeated)}</td><td>${formatStat(band.medianStanding)}</td><td>${formatStat(band.medianRatio)}</td></tr>`,
+    )
+    .join("");
+  const partyRows = [12, 20, 30, 40]
+    .map((party) => {
+      const standing = Math.round(party * medianRatio);
+      return `<tr><th scope="row">${fmt(party)} guests</th><td>A room that seats ${fmt(party)}</td><td>About ${fmt(standing)} standing (estimate, not a venue promise)</td></tr>`;
+    })
+    .join("");
+  const exampleItems = stats.examples
+    .map((row) => {
+      const metro = metroName(row.listing.metro);
+      return `<li><a href="/venues/${esc(row.listing.id)}">${esc(row.listing.name)}</a> in ${esc(row.listing.city)} (${esc(metro)}) lists ${esc(row.space.name)} at ${fmt(row.seated)} seated and ${fmt(row.standing)} standing.</li>`;
+    })
+    .join("");
+  const body = `<p>Among rooms that publish both a seated and a standing capacity, the median standing-to-seated ratio is ${formatStat(medianRatio)} (n=${fmt(stats.rooms)} rooms at ${fmt(stats.venues)} venues, figures as of ${esc(stats.dataDate)}). A room that seats 20 therefore often holds about ${fmt(Math.round(20 * medianRatio))} guests standing. That ratio is a planning estimate from venue-published pairs, not a promise from any one venue.</p>
+<p>Use the seated number when people will sit down to eat. Use the standing number only for a reception, and still ask the venue to confirm the layout. Tables, a buffet, a bar, a dance floor, and AV gear all take floor space that standing guests could otherwise use.</p>
+<section class="card-sec"><h2>Ratios by seated room size</h2>
+<p>Each row counts named rooms with seated capacity 8–500 and standing capacity from the seated figure up to 1,500. A band appears only with at least 20 rooms. Across all counted rooms, the 25th percentile ratio is ${formatStat(stats.p25)}, the median is ${formatStat(stats.median)}, and the 75th is ${formatStat(stats.p75)}.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Seated size</th><th scope="col">Rooms</th><th scope="col">Median seated</th><th scope="col">Median standing</th><th scope="col">Median ratio</th></tr></thead>
+<tbody>${bandRows}</tbody>
+</table></div>
+</section>
+<section class="card-sec"><h2>A practical starting point for common party sizes</h2>
+<p>If the event is a meal, look for a room that seats the guest count. The standing column multiplies that size by the median ratio of ${formatStat(medianRatio)}. Treat it as an estimate, not a venue promise.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Party size</th><th scope="col">Seated room size to look for</th><th scope="col">Typical standing count at the median ratio</th></tr></thead>
+<tbody>${partyRows}</tbody>
+</table></div>
+</section>
+<section class="card-sec"><h2>Why the two numbers differ</h2>
+<p>A seated dinner needs a chair and table space for each guest, plus room for servers. A standing reception can put more people on the same floor, but a buffet, bar, dance floor, or AV riser still occupies space. If the event mixes a reception with a meal, plan from the seated count and ask whether the room can change layouts.</p>
+<p>Trust the seated number for a lunch or dinner. Ask for a written layout if speeches or assigned seats matter. Theater seating, with rows of chairs and no tables, often fits more people than a dinner and fewer than a reception. Classroom seating usually fits fewer people than theater seating. Do not infer either layout from the standing number alone.</p>
+</section>
+<section class="card-sec"><h2>What to ask the venue</h2>
+<ul>
+<li>What is the seated count for our meal and table plan?</li>
+<li>What is the standing or reception count for the same room?</li>
+<li>Does a buffet, bar, dance floor, stage, or AV setup reduce either number?</li>
+<li>Can the room change from standing to seated during the event, and how long does that take?</li>
+<li>Are theater or classroom counts published separately from seated dinner counts?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Published room examples</h2>
+<p>These rooms publish both numbers on the venue’s own site. They are spread across metros by taking the first matching room in each metro after sorting by metro, venue, and room, skipping ratios above 3. Open the venue page for the rest of that listing.</p>
+<ul>${exampleItems}</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>The figures use only named rooms that publish both a seated and a standing capacity on the venue’s own site. Rooms with only one of the two numbers are left out. Layouts vary, so a directory ratio does not replace asking the venue you plan to book. Counts were computed on ${esc(stats.dataDate)}.</p>
+</section>
+<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/private-room-vs-restaurant-buyout", label: "Private room vs restaurant buyout" },
+    { href: "/private-rooms-10-20/portland", label: "Portland rooms for 10–20 guests" },
+    { href: "/private-rooms-20-40/chicago", label: "Chicago rooms for 20–40 guests" },
+    { href: "/pricing", label: "Published prices" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
 }
 
 export function editorialGuideLinks() {

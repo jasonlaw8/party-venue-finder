@@ -51,32 +51,31 @@ A brand-new database still needs `supabase/migrations/20261206153000_public_list
 29. `supabase/seed/02_spaces_005.sql`
 30. `supabase/seed/02_spaces_006.sql`
 31. `supabase/seed/02_spaces_007.sql`
-32. `supabase/seed/02_spaces_008.sql`
-33. `supabase/seed/03_images_001.sql`
-34. `supabase/seed/03_images_002.sql`
-35. `supabase/seed/03_images_003.sql`
-36. `supabase/seed/03_images_004.sql`
-37. `supabase/seed/03_images_005.sql`
-38. `supabase/seed/03_images_006.sql`
-39. `supabase/seed/03_images_007.sql`
-40. `supabase/seed/03_images_008.sql`
-41. `supabase/seed/03_images_009.sql`
-42. `supabase/seed/03_images_010.sql`
-43. `supabase/seed/03_images_011.sql`
-44. `supabase/seed/04_sources_001.sql`
-45. `supabase/seed/04_sources_002.sql`
-46. `supabase/seed/04_sources_003.sql`
-47. `supabase/seed/04_sources_004.sql`
-48. `supabase/seed/04_sources_005.sql`
-49. `supabase/seed/04_sources_006.sql`
-50. `supabase/seed/04_sources_007.sql`
-51. `supabase/seed/04_sources_008.sql`
-52. `supabase/seed/04_sources_009.sql`
-53. `supabase/seed/04_sources_010.sql`
-54. `supabase/seed/04_sources_011.sql`
-55. `supabase/seed/04_sources_012.sql`
-56. `supabase/seed/04_sources_013.sql`
-57. `supabase/seed/99_cleanup.sql`
+32. `supabase/seed/03_images_001.sql`
+33. `supabase/seed/03_images_002.sql`
+34. `supabase/seed/03_images_003.sql`
+35. `supabase/seed/03_images_004.sql`
+36. `supabase/seed/03_images_005.sql`
+37. `supabase/seed/03_images_006.sql`
+38. `supabase/seed/03_images_007.sql`
+39. `supabase/seed/03_images_008.sql`
+40. `supabase/seed/03_images_009.sql`
+41. `supabase/seed/03_images_010.sql`
+42. `supabase/seed/03_images_011.sql`
+43. `supabase/seed/04_sources_001.sql`
+44. `supabase/seed/04_sources_002.sql`
+45. `supabase/seed/04_sources_003.sql`
+46. `supabase/seed/04_sources_004.sql`
+47. `supabase/seed/04_sources_005.sql`
+48. `supabase/seed/04_sources_006.sql`
+49. `supabase/seed/04_sources_007.sql`
+50. `supabase/seed/04_sources_008.sql`
+51. `supabase/seed/04_sources_009.sql`
+52. `supabase/seed/04_sources_010.sql`
+53. `supabase/seed/04_sources_011.sql`
+54. `supabase/seed/04_sources_012.sql`
+55. `supabase/seed/04_sources_013.sql`
+56. `supabase/seed/99_cleanup.sql`
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
@@ -101,7 +100,7 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **10,949 venues, 17,013 spaces, 23,353 images**.
+Expected after this reseed: **10,949 venues, 16,877 spaces, 23,353 images**.
 
 Also expected:
 
@@ -116,7 +115,7 @@ select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null
    and max_capacity_any is null
-   and listing_max_capacity is null; -- 2141
+   and listing_max_capacity is null; -- 2159
 select count(*) from pvf.listings l
   join pvf.venues v on v.external_id = l.id; -- 0
 ```

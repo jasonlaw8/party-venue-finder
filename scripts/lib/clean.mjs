@@ -674,6 +674,94 @@ export function shouldClearCapacityEvidence(text, name = "", values = [], id = "
   return values.some((value) => isUnprovenYearCapacity(value, text, id));
 }
 
+// Three-digit US area codes only. A capacity that equals the venue phone area code
+// is treated as a scrape error when the only evidence is machine-made text.
+const MACHINE_AREA_CODE_PHRASE =
+  /(?:(?:seated|standing(?:\/reception)?)\s+up to\s+[\d,]+|up to\s+[\d,]+\s+guests)/i;
+
+export function phoneAreaCode(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  const national = digits.length === 11 && digits.startsWith("1") ? digits.slice(1) : digits;
+  if (national.length !== 10) return "";
+  const code = national.slice(0, 3);
+  return /^[2-9]\d{2}$/.test(code) ? code : "";
+}
+
+export function capacityEqualsPhoneAreaCode(value, phone) {
+  const code = phoneAreaCode(phone);
+  if (!code || value == null || value === "") return false;
+  const n = Number(String(value).replace(/,/g, ""));
+  return Number.isInteger(n) && n === Number(code);
+}
+
+export function isMachineMadeAreaCodeEvidence(text) {
+  const blob = String(text || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\.+$/, "");
+  if (!blob) return false;
+  const leftover = blob
+    .replace(/(?:seated|standing(?:\/reception)?)\s+up to\s+[\d,]+/gi, " ")
+    .replace(/up to\s+[\d,]+\s+guests/gi, " ")
+    .replace(/[;,\s]+/g, "");
+  return leftover === "" && MACHINE_AREA_CODE_PHRASE.test(blob);
+}
+
+export function venueWordingSupportsCapacity(evidence, value) {
+  const blob = String(evidence || "").replace(/\s+/g, " ").trim();
+  if (!blob || isMachineMadeAreaCodeEvidence(blob)) return false;
+  return hasRealCapacityWording(blob, value);
+}
+
+export function shouldClearAreaCodeCapacity(value, evidence, phone) {
+  if (!capacityEqualsPhoneAreaCode(value, phone)) return false;
+  if (venueWordingSupportsCapacity(evidence, value)) return false;
+  return isMachineMadeAreaCodeEvidence(evidence);
+}
+
+export function listingAreaCodeEvidence(spaces = [], summary = "") {
+  return [...spaces.map((space) => space.capacity_evidence), summary]
+    .map((text) => String(text || "").trim())
+    .filter(Boolean);
+}
+
+export function shouldClearListingAreaCodeCapacity(value, spaces, summary, phone) {
+  if (!capacityEqualsPhoneAreaCode(value, phone)) return false;
+  const evidence = listingAreaCodeEvidence(spaces, summary);
+  if (evidence.some((text) => venueWordingSupportsCapacity(text, value))) return false;
+  return evidence.some((text) => isMachineMadeAreaCodeEvidence(text));
+}
+
+// Existing rows whose seated or standing figure is larger than the published max.
+// Do not invent a replacement number; the directory check allowlists exactly these ids.
+export const CAPACITY_ORDER_VENUE_ALLOWLIST = new Set([
+  "clt-0054",
+  "dca-0001",
+  "dca-0233",
+  "dca-0245",
+  "dca-0256",
+  "iah-0055",
+  "msp-0040",
+  "phl-0227",
+  "tpa-0076",
+]);
+
+export const CAPACITY_ORDER_SPACE_ALLOWLIST = new Set([
+  "sp-atl-00213",
+  "sp-bna-00471",
+  "sp-bos-00383",
+  "sp-den-00430",
+  "sp-den-00431",
+  "sp-den-00432",
+  "sp-dfw-00115",
+  "sp-las-00377",
+  "sp-msy-00228",
+  "sp-msy-00229",
+  "sp-nyc-00241",
+  "sp-nyc-00503",
+  "sp-nyc-00504",
+]);
+
 export function publicSpaces(spaces = []) {
   return spaces.filter(
     (space) =>
@@ -684,7 +772,7 @@ export function publicSpaces(spaces = []) {
   );
 }
 
-export function cleanSpaceRow(row) {
+export function cleanSpaceRow(row, venue = null) {
   if (DROP_SPACE_IDS.has(row.space_id)) return null;
   const next = { ...row };
   if (next.source_type === "venue_site" && !String(next.source_url || "").trim()) return null;
@@ -703,6 +791,23 @@ export function cleanSpaceRow(row) {
     next.standing_capacity = "";
     next.max_capacity = "";
     next.capacity_evidence = "";
+  }
+  const phone = venue?.phone || "";
+  if (phone) {
+    let clearedAreaCode = false;
+    for (const field of ["seated_capacity", "standing_capacity", "max_capacity"]) {
+      if (shouldClearAreaCodeCapacity(next[field], next.capacity_evidence, phone)) {
+        next[field] = "";
+        clearedAreaCode = true;
+      }
+    }
+    if (
+      clearedAreaCode &&
+      ![next.seated_capacity, next.standing_capacity, next.max_capacity].some((value) =>
+        String(value || "").trim(),
+      )
+    )
+      next.capacity_evidence = "";
   }
   if (isJunkRoomName(next.name)) {
     next.name = "(name not published)";

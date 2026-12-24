@@ -10,6 +10,7 @@ import {
   isPriceOrParkingLine,
   isUnprovenYearCapacity,
   publicSpaces,
+  shouldClearListingAreaCodeCapacity,
 } from "./clean.mjs";
 import { parseCsv } from "./csv.mjs";
 import { METROS } from "./format.mjs";
@@ -153,7 +154,7 @@ export function loadSeed(dir) {
   const spaces = mapRows(
     "spaces.csv",
     (raw) => {
-      const row = cleanSpaceRow(raw);
+      const row = cleanSpaceRow(raw, venueById.get(raw.venue_id));
       if (!row) return null;
       return {
       id: row.space_id,
@@ -247,6 +248,25 @@ export function loadSeed(dir) {
       if (value == null) continue;
       const proof = evidence.join(" ") || listing.summary || "";
       if (isUnprovenYearCapacity(value, proof, listing.id)) {
+        listing[field] = null;
+        cleared = true;
+      }
+    }
+    if (
+      cleared &&
+      listing.max_capacity_any == null &&
+      listing.max_seated_capacity == null &&
+      listing.max_standing_capacity == null
+    )
+      listing.capacity_confidence = "low";
+  }
+  for (const listing of listings) {
+    const rows = spacesByListing.get(listing.id) || [];
+    let cleared = false;
+    for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+      const value = listing[field];
+      if (value == null) continue;
+      if (shouldClearListingAreaCodeCapacity(value, rows, listing.summary, listing.phone)) {
         listing[field] = null;
         cleared = true;
       }
