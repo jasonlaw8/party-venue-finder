@@ -1219,7 +1219,6 @@ insert into pvf.listing_spaces (
   ('sp-bna-00354', 'bna-0159', 'Arbor House Suite', true, null, null, 30, 'Up to 30 guests', 'high', 'venue_site', 'https://www.1hotels.com/nashville/gather/private-events', date '2026-12-20'),
   ('sp-bna-00355', 'bna-0160', '(name not published)', false, null, 100, 100, 'Standing/reception up to 100', 'high', 'venue_site', 'https://www.drifthotels.co/nashville/events-groups', date '2026-12-20'),
   ('sp-bna-00357', 'bna-0167', '(name not published)', false, null, null, 200, 'Up to 200 guests', 'high', 'venue_site', 'https://anatolia-restaurant.com/', date '2026-12-20'),
-  ('sp-bna-00359', 'bna-0169', '(name not published)', false, null, null, 50, 'Up to 50 guests', 'high', 'venue_site', 'https://www.diwhyevents.com/venues/nashville-tn/', date '2026-12-20'),
   ('sp-bna-00360', 'bna-0170', 'Bar', true, null, null, 14, 'Up to 14 guests', 'high', 'venue_site', 'https://www.eagleandivytn.com/events', date '2026-12-20'),
   ('sp-bna-00361', 'bna-0170', 'Dining Room', true, null, null, 42, 'Up to 42 guests', 'high', 'venue_site', 'https://www.eagleandivytn.com/events', date '2026-12-20'),
   ('sp-bna-00362', 'bna-0170', 'Lounge Areas', true, null, null, null, null, 'high', 'venue_site', 'https://www.eagleandivytn.com/events', date '2026-12-20'),
@@ -1280,7 +1279,6 @@ insert into pvf.listing_spaces (
   ('sp-bna-00418', 'bna-0216', 'Full Venue Buyout', true, null, null, null, null, 'medium', 'venue_site', 'https://www.coaltownpublichouse.com/parties-events', date '2026-12-20'),
   ('sp-bna-00419', 'bna-0216', 'Lakeside Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.coaltownpublichouse.com/parties-events', date '2026-12-20'),
   ('sp-bna-00420', 'bna-0216', 'Magli Green Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.coaltownpublichouse.com/parties-events', date '2026-12-20'),
-  ('sp-bna-00421', 'bna-0217', '(name not published)', false, null, null, 50, 'Up to 50 guests', 'high', 'venue_site', 'https://www.diwhyevents.com/venues/nashville-tn/', date '2026-12-20'),
   ('sp-bna-00423', 'bna-0222', 'Mockingbird Theater Bar', true, null, null, null, null, 'medium', 'venue_site', 'https://www.mockingbirdtheater.com/events', date '2026-12-20'),
   ('sp-bna-00424', 'bna-0222', 'The Courtyard at the Mockingbird Theater', true, null, null, null, null, 'medium', 'venue_site', 'https://www.mockingbirdtheater.com/events', date '2026-12-20'),
   ('sp-bna-00425', 'bna-0224', 'The Banquet Hall', true, null, null, 160, 'Up to 160 guests', 'high', 'venue_site', 'https://www.springhilleventcenters.com/events-wedding-receptions-and-banquets.html', date '2026-12-20'),
@@ -2583,7 +2581,9 @@ insert into pvf.listing_spaces (
   ('sp-clt-00121', 'clt-0068', 'Kingpin Bar Area', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
   ('sp-clt-00122', 'clt-0068', 'Kingpin Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
   ('sp-clt-00123', 'clt-0068', 'Lounge', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
-  ('sp-clt-00124', 'clt-0068', 'Main Lanes', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21')
+  ('sp-clt-00124', 'clt-0068', 'Main Lanes', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
+  ('sp-clt-00125', 'clt-0068', 'Queen City Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.luckystrikeent.com/parties', date '2026-12-21'),
+  ('sp-clt-00126', 'clt-0069', 'Entire Space Rental', true, null, null, null, null, 'medium', 'venue_site', 'https://eatsouthbound.com/events/', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

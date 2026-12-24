@@ -2,11 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('bos-0173', 'https://www.charleshotel.com/images/content/gatheringsaltrowslider/1350x900/bw-wedding-couple-kissing-1.jpg?020314048027580645', 'https://www.charleshotel.com/gather/overview', 'events_page', date '2026-12-20'),
-  ('bos-0173', 'https://www.charleshotel.com/images/content/gatheringsaltrowslider/1350x900/man-in-navy-suit-in-meeting.jpg?05872003724830599', 'https://www.charleshotel.com/gather/overview', 'events_page', date '2026-12-20'),
-  ('bos-0173', 'https://www.charleshotel.com/images/hero/small/charles-courtyard-yellow-string-lights-in-trees.jpg', 'https://www.charleshotel.com/gather/overview', 'events_page', date '2026-12-20'),
-  ('bos-0174', 'https://www.rhino-lounge.com/maglev/assets/52a77213-6c54-4f91-8f02-855c84d98ab5-fb5taxvxyddr7f1dj83sybfdw65i.jpeg', 'https://www.rhino-lounge.com/private-events', 'events_page', date '2026-12-20'),
-  ('bos-0174', 'https://www.rhino-lounge.com/maglev/assets/5d5a9b0a-3b60-43c4-abfd-b2f1467eadd2-victoria-dining-room-58bf0f44e2b05-768x513.jpg', 'https://www.rhino-lounge.com/private-events', 'events_page', date '2026-12-20'),
   ('bos-0174', 'https://www.rhino-lounge.com/maglev/assets/7eca56d4-8730-4dcb-a075-392f4e4f1a8f-setup-f-deco-768x512.jpg', 'https://www.rhino-lounge.com/private-events', 'events_page', date '2026-12-20'),
   ('bos-0175', 'https://bellevuegolfclub.com/documents/10184/0/2023-04-02+320+Pub+4.jpg/28f8925d-ebf3-4347-95e0-8171692a2b07?t=1728496747000', 'https://bellevuegolfclub.com/web/pages/bellevue-rooms', 'events_page', date '2026-12-20'),
   ('bos-0175', 'https://bellevuegolfclub.com/documents/10184/0/clubhouse+%281%29.jpg/6378c5cd-19c9-4dfa-ba72-ca5235d8301f?t=1728499173000', 'https://bellevuegolfclub.com/web/pages/bellevue-rooms', 'events_page', date '2026-12-20'),
@@ -539,9 +534,6 @@ insert into pvf.listing_images (
   ('chi-0106', 'https://images.squarespace-cdn.com/content/v1/5cd384b4797f74367df010ef/1563502470472-F7TPOTZ9HIHFRV2MHBSF/Photos+Beer+Garden.jpg', 'https://www.sheffieldschicago.com/private-parties-1', 'events_page', date '2026-12-20'),
   ('chi-0106', 'https://images.squarespace-cdn.com/content/v1/5cd384b4797f74367df010ef/1563502485933-B5UIEYYJ178FUJP1Y7QG/Screen+Shot+2019-07-18+at+9.08.37+PM.png', 'https://www.sheffieldschicago.com/private-parties-1', 'events_page', date '2026-12-20'),
   ('chi-0107', 'https://cdn.prod.website-files.com/6671c9790bdb34ef55abc2d6/69a206351baabc6c189f7a6e_66bf9ca47bb05df5b7dae2c1_OpenGrapgh.avif', 'https://www.shotofart.com/city/chicago', 'og_image', date '2026-12-20'),
-  ('chi-0107', 'https://www.shotofart.com/__img-proxy?url=https%3A%2F%2Fcdn.prod.website-files.com%2F6671c9790bdb34ef55abc2ae%2F6671c9790bdb34ef55abc329_d35a19862abd99615081c17bf571fcf8_Group%25202832.avif', 'https://www.shotofart.com/events-irvine', 'events_page', date '2026-12-20'),
-  ('chi-0107', 'https://www.shotofart.com/__img-proxy?url=https%3A%2F%2Fcdn.prod.website-files.com%2F6671c9790bdb34ef55abc2d6%2F6b088df04c4662bd551338cb_6b088aa9cfc873b0c8076c44_party-art-splash-gallery-1.webp', 'https://www.shotofart.com/events-irvine', 'events_page', date '2026-12-20'),
-  ('chi-0107', 'https://www.shotofart.com/__img-proxy?url=https%3A%2F%2Fcdn.prod.website-files.com%2F6671c9790bdb34ef55abc2d6%2F6b088df04c4662bd551338d1_6b088aa96944ec414899e715_party-art-splash-gallery-2.webp', 'https://www.shotofart.com/events-irvine', 'events_page', date '2026-12-20'),
   ('chi-0108', 'https://static.spotapps.co/website_images/ab_websites/8862_website_v1/social_share_img.jpg', 'https://turquoisedining.com/', 'og_image', date '2026-12-20'),
   ('chi-0110', 'https://storage.googleapis.com/osteriaviastato2022_bucket/wp-content/themes/lettuce/images/Osteria circular stamp for web.png', 'https://www.osteriaviastato.com/parties/', 'events_page', date '2026-12-20'),
   ('chi-0110', 'https://storage.googleapis.com/osteriaviastato2022_bucket/wp-content/uploads/932b5a56-osteria-via-stato_spaghetti-arrabiata_2.jpg', 'https://www.osteriaviastato.com/', 'og_image', date '2026-12-20'),
@@ -1265,8 +1257,6 @@ insert into pvf.listing_images (
   ('clt-0105', 'https://www.wedgewoodweddings.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F95n97i7v%2Fproduction%2F44197931b17f3a0a0c9baf1d616dd4f06727e6a9-5000x3333.jpg%3Fw%3D3840%26q%3D85%26fit%3Dmax%26auto%3Dformat&w=3840&q=85', 'https://www.wedgewoodweddings.com/venues/alexander-homestead', 'events_page', date '2026-12-21'),
   ('clt-0105', 'https://www.wedgewoodweddings.com/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2F95n97i7v%2Fproduction%2F8489c5a9c77d40ff536a39419cc1f62374a5e3f9-5000x3333.jpg%3Fw%3D3840%26q%3D85%26fit%3Dmax%26auto%3Dformat&w=3840&q=85', 'https://www.wedgewoodweddings.com/venues/alexander-homestead', 'events_page', date '2026-12-21'),
   ('clt-0105', 'https://www.wedgewoodweddings.com/_next/image?url=https%3A%2F%2Fimage.mux.com%2FKUxZe01vTIi5Axb5lA8Qf7bk6n02pwcJFJwhkW5ed53AE%2Fthumbnail.jpg%3Fwidth%3D1920%26height%3D1080%26fit_mode%3Dsmartcrop%26time%3D0&w=3840&q=75', 'https://www.wedgewoodweddings.com/venues/alexander-homestead', 'events_page', date '2026-12-21'),
-  ('clt-0106', 'https://bullagastrobar.com/wp-content/uploads/2016/08/doral_dining-600x400.jpg', 'https://bullagastrobar.com/private-dining/doral/', 'events_page', date '2026-12-21'),
-  ('clt-0106', 'https://bullagastrobar.com/wp-content/uploads/2019/01/DoralPDR2-1-600x480.jpg', 'https://bullagastrobar.com/private-dining/doral/', 'events_page', date '2026-12-21'),
   ('clt-0106', 'https://bullagastrobar.com/wp-content/uploads/2025/03/Charlotte-Specials-post_.jpg', 'https://bullagastrobar.com/charlottes-daily-specials/', 'og_image', date '2026-12-21'),
   ('clt-0107', 'https://ballantyneclub.com/documents/20124/61322/WR_AA_Masters-Summers_2045.jpg/dfc543c8-3fb9-e37c-5fe2-26c2bf46215d', 'https://ballantyneclub.com/web/pages/private-room-descriptions', 'events_page', date '2026-12-21'),
   ('clt-0107', 'https://ballantyneclub.com/documents/20124/61322/WR_AA_Merriam-Goldrick_0692.jpg/75742e1f-93ba-9dda-fd61-a0b37a3f05f5', 'https://ballantyneclub.com/web/pages/private-room-descriptions', 'events_page', date '2026-12-21'),
@@ -1567,8 +1557,6 @@ insert into pvf.listing_images (
   ('dca-0018', 'https://buildingbridgesdc.org/wp-content/uploads/2024/01/A5C161F0-3050-435B-948B-53862AD7A7F9_1_105_c.jpeg', 'https://buildingbridgesdc.org/thearc-theater/venues/', 'events_page', date '2026-12-21'),
   ('dca-0018', 'https://buildingbridgesdc.org/wp-content/uploads/2024/01/meteor-lighting-thearc-auditorium-red-seating-and-interior-design-1920x1920-1-870x570.jpg', 'https://buildingbridgesdc.org/thearc-theater/venues/', 'events_page', date '2026-12-21'),
   ('dca-0018', 'https://buildingbridgesdc.org/wp-content/uploads/2024/01/meteor-lighting-thearc-auditorium-red-seating-and-interior-design-1920x1920-1.jpg', 'https://buildingbridgesdc.org/thearc-theater/venues/', 'og_image', date '2026-12-21'),
-  ('dca-0019', 'https://piscoynazca.com/wp-content/uploads/2019/02/Doral_PrivateEvents_1.jpg', 'https://piscoynazca.com/doral/private-events/', 'events_page', date '2026-12-21'),
-  ('dca-0019', 'https://piscoynazca.com/wp-content/uploads/2019/02/Doral_PrivateEvents_2.jpg', 'https://piscoynazca.com/doral/private-events/', 'events_page', date '2026-12-21'),
   ('dca-0019', 'https://piscoynazca.com/wp-content/uploads/2019/04/champagne.jpg', 'https://piscoynazca.com/washington-dc/private-events/', 'og_image', date '2026-12-21'),
   ('dca-0020', 'https://images.getbento.com/accounts/015e7104cae0c5d6323487ee51d3891d/media/images/4668Umaya-4_1.jpg?w=1200&fit=crop&auto=compress,format&cs=origin&h=600', 'https://www.umayadc.com/private-events/', 'og_image', date '2026-12-21'),
   ('dca-0021', 'https://static.spotapps.co/website_images/ab_websites/61817_website_v1/social_share_img.jpg', 'https://fstreet.proper21.com', 'og_image', date '2026-12-21'),
@@ -2182,7 +2170,19 @@ insert into pvf.listing_images (
   ('dca-0254', 'https://cdn.prod.website-files.com/6902734080a4b345f41078da/6932308e5e50f25e5a3fca5b_Jammin_Java_07-1024x683.webp', 'https://www.unionstagepresents.com/private-events', 'events_page', date '2026-12-21'),
   ('dca-0255', 'https://ihousedc.org/wp-content/uploads/2025/05/54554330259_d25b106185_o-2-scaled-1.jpg', 'https://ihousedc.org/public-events/', 'events_page', date '2026-12-21'),
   ('dca-0255', 'https://ihousedc.org/wp-content/uploads/2026/05/Untitled-2560-x-1280-px-1.webp', 'https://ihousedc.org/', 'og_image', date '2026-12-21'),
-  ('dca-0256', 'https://static.spotapps.co/website_images/ab_websites/114735_website/order_left.jpg', 'https://bobbyvans15thdc.com/', 'og_image', date '2026-12-21')
+  ('dca-0256', 'https://static.spotapps.co/website_images/ab_websites/114735_website/order_left.jpg', 'https://bobbyvans15thdc.com/', 'og_image', date '2026-12-21'),
+  ('dca-0256', 'https://static.spotapps.co/website_images/ab_websites/114735_website/parties_new/labor_room_1.png', 'https://bobbyvans15thdc.com/washington-bobby-van-s-15th-dc-private-parties', 'events_page', date '2026-12-21'),
+  ('dca-0256', 'https://static.spotapps.co/website_images/ab_websites/114735_website/parties_new/labor_room_2.png', 'https://bobbyvans15thdc.com/washington-bobby-van-s-15th-dc-private-parties', 'events_page', date '2026-12-21'),
+  ('dca-0256', 'https://static.spotapps.co/website_images/ab_websites/114735_website/parties_new/labor_room_3.png', 'https://bobbyvans15thdc.com/washington-bobby-van-s-15th-dc-private-parties', 'events_page', date '2026-12-21'),
+  ('dca-0257', 'https://www.cafeberlin-dc.com/wp-content/uploads/2025/09/Cafe-Berlin-2-scaled-e1762916143970-768x558.jpg', 'https://www.cafeberlin-dc.com/events/', 'events_page', date '2026-12-21'),
+  ('dca-0257', 'https://www.cafeberlin-dc.com/wp-content/uploads/2025/09/Cafe-Berlin-56-1-scaled-e1762916257919-768x558.jpg', 'https://www.cafeberlin-dc.com/events/', 'events_page', date '2026-12-21'),
+  ('dca-0257', 'https://www.cafeberlin-dc.com/wp-content/uploads/2025/09/Cafe-Berlin-79-scaled-e1762897652647-768x558.jpg', 'https://www.cafeberlin-dc.com/events/', 'events_page', date '2026-12-21'),
+  ('dca-0258', 'https://images.getbento.com/accounts/94d7c0eebe8c5743d369e32524589f82/media/images/46106DCFB790A-124A-412D-9886-4478639D2929.jpg?w=1200&fit=crop&auto=compress,format&cs=origin&h=600', 'https://www.luckybuns.com/private-events/', 'og_image', date '2026-12-21'),
+  ('dca-0260', 'https://bellavitafarm.com/wp-content/uploads/2020/04/aquaponics-500.png', 'https://bellavitafarm.com/gatherings/gatherings/social-events/', 'events_page', date '2026-12-21'),
+  ('dca-0260', 'https://bellavitafarm.com/wp-content/uploads/2020/04/map-292x300.jpg', 'https://bellavitafarm.com/gatherings/gatherings/social-events/', 'events_page', date '2026-12-21'),
+  ('dca-0260', 'https://bellavitafarm.com/wp-content/uploads/2020/06/graduation.jpg', 'https://bellavitafarm.com/gatherings/gatherings/social-events/', 'events_page', date '2026-12-21'),
+  ('dca-0260', 'https://bellavitafarm.com/wp-content/uploads/2020/06/the-farm-blog.jpg', 'https://bellavitafarm.com/', 'og_image', date '2026-12-21'),
+  ('dca-0261', 'https://www.invitedclubs.com/globalassets/clubs/_shared-images/_istock-images/.general-use-images-includes-divested-club-images/wedding-shower.jpg', 'https://www.invitedclubs.com/clubs/norbeck-country-club/get-started/host-an-event-form-private-events/', 'events_page', date '2026-12-21')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

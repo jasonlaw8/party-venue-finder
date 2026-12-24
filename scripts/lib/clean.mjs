@@ -1,6 +1,7 @@
 import {
   PRODUCTION_SYNC_LISTING_FIELDS,
   PRODUCTION_SYNC_LISTING_IDS,
+  PRODUCTION_SYNC_SPACE_FIELDS,
   PRODUCTION_SYNC_SPACE_IDS,
 } from "./production-sync.mjs";
 
@@ -840,10 +841,7 @@ export function cleanSpaceRow(row, venue = null) {
   if (next.capacity_evidence)
     next.capacity_evidence = rewriteProvenance(next.capacity_evidence);
   if (PRODUCTION_SYNC_SPACE_IDS.has(next.space_id)) {
-    next.seated_capacity = row.seated_capacity ?? "";
-    next.standing_capacity = row.standing_capacity ?? "";
-    next.max_capacity = row.max_capacity ?? "";
-    next.capacity_evidence = row.capacity_evidence ?? "";
+    for (const field of PRODUCTION_SYNC_SPACE_FIELDS) next[field] = row[field] ?? "";
   }
   return next;
 }

@@ -84,26 +84,57 @@ const AMBIGUOUS_CITIES = new Set([
 ]);
 
 const STATE_NAMES = {
-  WA: "washington",
-  OR: "oregon",
-  CA: "california",
-  NV: "nevada",
+  AL: "alabama",
+  AK: "alaska",
   AZ: "arizona",
-  TX: "texas",
-  NY: "new york",
-  IL: "illinois",
-  MA: "massachusetts",
+  AR: "arkansas",
+  CA: "california",
+  CO: "colorado",
+  CT: "connecticut",
+  DE: "delaware",
+  DC: "washington",
   FL: "florida",
   GA: "georgia",
-  CO: "colorado",
-  TN: "tennessee",
-  DC: "washington",
-  PA: "pennsylvania",
+  HI: "hawaii",
+  ID: "idaho",
+  IL: "illinois",
+  IN: "indiana",
+  IA: "iowa",
+  KS: "kansas",
+  KY: "kentucky",
   LA: "louisiana",
-  MN: "minnesota",
-  NC: "carolina",
+  ME: "maine",
   MD: "maryland",
+  MA: "massachusetts",
+  MI: "michigan",
+  MN: "minnesota",
+  MS: "mississippi",
+  MO: "missouri",
+  MT: "montana",
+  NE: "nebraska",
+  NV: "nevada",
+  NH: "new hampshire",
+  NJ: "new jersey",
+  NM: "new mexico",
+  NY: "new york",
+  NC: "north carolina",
+  ND: "north dakota",
+  OH: "ohio",
+  OK: "oklahoma",
+  OR: "oregon",
+  PA: "pennsylvania",
+  RI: "rhode island",
+  SC: "south carolina",
+  SD: "south dakota",
+  TN: "tennessee",
+  TX: "texas",
+  UT: "utah",
+  VT: "vermont",
   VA: "virginia",
+  WA: "washington",
+  WV: "west virginia",
+  WI: "wisconsin",
+  WY: "wyoming",
 };
 
 const EXTRA_CITIES = [
@@ -203,7 +234,7 @@ export function urlNamesDifferentCity(url, listing, index) {
     const tokenHit = containsPlace(tokens, city);
     if (!segmentHit && !tokenHit) continue;
     if (AMBIGUOUS_CITIES.has(city) && !segments.includes(city)) continue;
-    if (stateName && city === stateName) continue;
+    if (stateName && (city === stateName || stateName.endsWith(` ${city}`) || stateName.startsWith(`${city} `))) continue;
     if ([...local].some((place) => place === city || containsPlace(place, city))) continue;
     if (metro.has(city)) continue;
     if ([...metro, ...local].some((place) => place !== city && containsPlace(place, city))) continue;
@@ -213,18 +244,114 @@ export function urlNamesDifferentCity(url, listing, index) {
   return "";
 }
 
+function publishedSpaceName(space) {
+  if (!space?.name) return "";
+  if (space.name_published === false) return "";
+  const name = String(space.name).trim();
+  if (!name || name === "(name not published)" || name === "Room name not published") return "";
+  return name;
+}
+
+function websiteDomain(url) {
+  if (!url) return "";
+  try {
+    return new URL(url).hostname.replace(/^www\./i, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function venueStateCode(listing) {
+  return String(listing.region_code || listing.state || "").toUpperCase();
+}
+
+function roomNameStateMarker(name, listing) {
+  const raw = String(name || "");
+  const venueState = venueStateCode(listing);
+  const abbr = raw.match(/,\s*([A-Za-z]{2})\b/);
+  if (abbr) {
+    const code = abbr[1].toUpperCase();
+    if (STATE_NAMES[code] && code !== venueState) return code.toLowerCase();
+  }
+  const normalized = normalizePlace(raw);
+  const venueStateName = STATE_NAMES[venueState] || "";
+  for (const [code, stateName] of Object.entries(STATE_NAMES)) {
+    if (!stateName || code === venueState) continue;
+    if (venueStateName && (stateName === venueStateName || venueStateName.includes(stateName))) continue;
+    if (containsPlace(normalized, stateName)) return stateName;
+  }
+  return "";
+}
+
+export function roomNameNamesDifferentPlace(name, listing, index) {
+  const published = publishedSpaceName({ name, name_published: true });
+  if (!published || !listing) return "";
+  const normalized = normalizePlace(published);
+  if (!normalized) return "";
+  const local = venueLocalPlaces(listing);
+  const venueName = normalizePlace(listing.name);
+  const stateHit = roomNameStateMarker(published, listing);
+  for (const city of index.allCities) {
+    if (city.length < 5 && city !== "miami") continue;
+    if (!containsPlace(normalized, city)) continue;
+    if (AMBIGUOUS_CITIES.has(city) && !stateHit && !new RegExp(`(?:^|\\s)${city}\\s+[a-z]{2}(?:\\s|$)`).test(normalized))
+      continue;
+    if ([...local].some((place) => place === city || containsPlace(place, city))) continue;
+    if (containsPlace(venueName, city)) continue;
+    return city;
+  }
+  return stateHit;
+}
+
+function siblingNamesByDomain(listings) {
+  const byDomain = new Map();
+  for (const listing of listings) {
+    const domain = websiteDomain(listing.website_url);
+    const name = normalizePlace(listing.name);
+    if (!domain || !name) continue;
+    if (!byDomain.has(domain)) byDomain.set(domain, []);
+    byDomain.get(domain).push({ id: listing.id, name });
+  }
+  return byDomain;
+}
+
+export function roomNameMatchesSiblingListing(space, listing, siblingsByDomain) {
+  const published = publishedSpaceName(space);
+  const domain = websiteDomain(listing?.website_url);
+  if (!published || !domain) return "";
+  const roomName = normalizePlace(published);
+  for (const sibling of siblingsByDomain.get(domain) || []) {
+    if (sibling.id === listing.id) continue;
+    if (sibling.name && sibling.name === roomName) return sibling.name;
+  }
+  return "";
+}
+
+export function exampleBlockedSpaceIds(listings = [], spaces = []) {
+  const blocked = new Set();
+  for (const warning of wrongCityWarnings({ listings, spaces, images: [] })) {
+    if (!warning.space_id) continue;
+    if (warning.kind === "room" || warning.kind === "room_name" || warning.kind === "sibling_name") {
+      blocked.add(warning.space_id);
+    }
+  }
+  return blocked;
+}
+
 export function wrongCityWarnings({ listings = [], spaces = [], images = [] } = {}) {
   const index = buildCityIndex(listings);
   const listingById = new Map(listings.map((row) => [row.id, row]));
+  const siblingsByDomain = siblingNamesByDomain(listings);
   const warnings = [];
   const seen = new Set();
-  const push = (kind, listing, url, city) => {
-    const key = `${kind}\0${listing.id}\0${url}\0${city}`;
+  const push = (kind, listing, url, city, spaceId = "") => {
+    const key = `${kind}\0${listing.id}\0${spaceId}\0${url}\0${city}`;
     if (seen.has(key)) return;
     seen.add(key);
     warnings.push({
       kind,
       listing_id: listing.id,
+      space_id: spaceId,
       venue: listing.name,
       city: listing.city,
       metro: listing.metro,
@@ -239,9 +366,17 @@ export function wrongCityWarnings({ listings = [], spaces = [], images = [] } = 
   }
   for (const space of spaces) {
     const listing = listingById.get(space.listing_id);
-    if (!listing || !space.source_url) continue;
-    const city = urlNamesDifferentCity(space.source_url, listing, index);
-    if (city) push("room", listing, space.source_url, city);
+    if (!listing) continue;
+    if (space.source_url) {
+      const city = urlNamesDifferentCity(space.source_url, listing, index);
+      if (city) push("room", listing, space.source_url, city, space.id || "");
+    }
+    const roomName = publishedSpaceName(space);
+    if (!roomName) continue;
+    const namedPlace = roomNameNamesDifferentPlace(roomName, listing, index);
+    if (namedPlace) push("room_name", listing, roomName, namedPlace, space.id || "");
+    const sibling = roomNameMatchesSiblingListing(space, listing, siblingsByDomain);
+    if (sibling) push("sibling_name", listing, roomName, sibling, space.id || "");
   }
   for (const image of images) {
     const listing = listingById.get(image.listing_id);
@@ -259,6 +394,7 @@ export function wrongCityWarnings({ listings = [], spaces = [], images = [] } = 
     (a, b) =>
       a.listing_id.localeCompare(b.listing_id) ||
       a.kind.localeCompare(b.kind) ||
+      String(a.space_id || "").localeCompare(String(b.space_id || "")) ||
       a.url.localeCompare(b.url),
   );
   return warnings;
