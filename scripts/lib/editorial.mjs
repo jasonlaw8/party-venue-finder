@@ -1,9 +1,9 @@
 import { publicSpaces } from "./clean.mjs";
 import { esc, fmt, METROS, SITE } from "./format.mjs";
 import { renderDocument } from "./html.mjs";
-import { brandTitle, clampDescription, isThinListing } from "./seo.mjs";
+import { citySlug, brandTitle, clampDescription, isThinListing, selectCapacityHubs } from "./seo.mjs";
 import { crumbs, stickyCta } from "./ui.mjs";
-import { money, summarizeTyped, venuePriceLines } from "./prices.mjs";
+import { MIN_VENUES_FOR_RANGE, money, summarizeTyped, venuePriceLines } from "./prices.mjs";
 
 export const EDITORIAL_GUIDES = [
   {
@@ -37,6 +37,14 @@ export const EDITORIAL_GUIDES = [
     h1: "How many guests fit seated vs standing?",
     dateModified: "2026-12-23",
     note: "By Party Venue Finder. Figures below are computed from venue-published seated and standing capacities in this directory.",
+  },
+  {
+    slug: "private-room-for-20-guests",
+    path: "/guides/private-room-for-20-guests",
+    title: "Private room for 20 guests",
+    h1: "How do you book a private room for about 20 guests?",
+    dateModified: "2026-12-24",
+    note: "By Party Venue Finder. Figures below are computed from named rooms whose venue website publishes a capacity.",
   },
 ];
 
@@ -182,6 +190,7 @@ export function renderEditorialGuide(slug, listings, extras = {}) {
   if (slug === "private-room-vs-restaurant-buyout") return roomGuide(guide, listings, stats);
   if (slug === "questions-to-ask-before-booking-a-party-venue") return questionsGuide(guide, listings, stats);
   if (slug === "seated-vs-standing-capacity") return capacityGuide(guide, listings, extras);
+  if (slug === "private-room-for-20-guests") return twentyGuestRoomGuide(guide, listings, extras);
   return minimumGuide(guide, listings, stats);
 }
 
@@ -232,6 +241,7 @@ function costGuide(guide, listings, stats) {
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
+    { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/cities/chicago", label: "Chicago venues" },
@@ -604,6 +614,182 @@ function capacityGuide(guide, listings, extras = {}) {
     { href: "/private-rooms-10-20/portland", label: "Portland rooms for 10–20 guests" },
     { href: "/private-rooms-20-40/chicago", label: "Chicago rooms for 20–40 guests" },
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
+}
+
+function roomPublishedCapacity(space) {
+  if (space.seated_capacity != null) return space.seated_capacity;
+  if (space.max_capacity != null) return space.max_capacity;
+  return null;
+}
+
+export function twentyGuestRooms(listings, spaces = []) {
+  const listingById = new Map(listings.map((row) => [row.id, row]));
+  const rooms = [];
+  for (const space of publicSpaces(spaces)) {
+    if (!publishedRoomName(space) || space.source_type !== "venue_site") continue;
+    const capacity = roomPublishedCapacity(space);
+    if (capacity == null || capacity < 20 || capacity > 40) continue;
+    const listing = listingById.get(space.listing_id);
+    if (!listing) continue;
+    rooms.push({ space, listing, capacity, seated: space.seated_capacity });
+  }
+  rooms.sort(
+    (a, b) =>
+      a.listing.metro.localeCompare(b.listing.metro) ||
+      a.listing.id.localeCompare(b.listing.id) ||
+      a.space.id.localeCompare(b.space.id),
+  );
+  return rooms;
+}
+
+export function twentyGuestRoomStats(listings, spaces = []) {
+  const rooms = twentyGuestRooms(listings, spaces);
+  const byMetro = new Map();
+  for (const row of rooms) {
+    if (!byMetro.has(row.listing.metro)) {
+      byMetro.set(row.listing.metro, { rooms: [], venues: new Set() });
+    }
+    const bucket = byMetro.get(row.listing.metro);
+    bucket.rooms.push(row.capacity);
+    bucket.venues.add(row.listing.id);
+  }
+  const metros = [...byMetro.entries()]
+    .map(([metro, bucket]) => ({
+      metro,
+      label: metroName(metro),
+      rooms: bucket.rooms.length,
+      venues: bucket.venues.size,
+      median: percentile(bucket.rooms, 0.5),
+    }))
+    .filter((row) => row.rooms >= 10)
+    .sort((a, b) => b.rooms - a.rooms || a.label.localeCompare(b.label));
+  const seatedExact = rooms.filter((row) => row.seated === 20).length;
+  const withHeadroom = rooms.filter((row) => row.capacity >= 24 && row.capacity <= 32).length;
+  const examples = [];
+  const usedMetro = new Set();
+  for (const row of rooms) {
+    if (usedMetro.has(row.listing.metro)) continue;
+    examples.push(row);
+    usedMetro.add(row.listing.metro);
+    if (examples.length === 8) break;
+  }
+  return {
+    rooms: rooms.length,
+    venues: new Set(rooms.map((row) => row.listing.id)).size,
+    metros,
+    seatedExact,
+    withHeadroom,
+    examples,
+    dataDate: "24 December 2026",
+  };
+}
+
+function twentyGuestRoomGuide(guide, listings, extras = {}) {
+  const stats = twentyGuestRoomStats(listings, extras.spaces || []);
+  const standing = seatedStandingStats(listings, extras.spaces || [], extras);
+  const priceStats = statsBlock(listings);
+  const description =
+    "Named rooms that publish a capacity of 20 to 40 are the first place to look for a party of about 20. See the metro counts and what to ask.";
+  const faqs = [
+    {
+      q: "Is a room that seats 20 enough for 20 guests?",
+      a: "It can be, if every guest will sit and the published count is for your layout. Ask whether a buffet, AV cart, or cake table reduces that number.",
+    },
+    {
+      q: "Should I use standing capacity for a dinner for 20?",
+      a: "No. Use the seated or dinner count. Standing numbers are for a reception, and they are often higher than the seated count.",
+    },
+    {
+      q: "What if the venue only publishes a food and beverage minimum?",
+      a: "A minimum is a spending floor, not a room size. Confirm the room capacity separately, then ask what counts toward the minimum.",
+    },
+    {
+      q: "Where can I read what 20 guests may cost?",
+      a: "This page is about room size. For published per-person prices and minimums, use the private dining cost guide.",
+    },
+  ];
+  const metroRows = stats.metros
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.rooms)}</td><td>${fmt(row.venues)}</td><td>${formatStat(row.median)}</td></tr>`,
+    )
+    .join("");
+  const exampleItems = stats.examples
+    .map(
+      (row) =>
+        `<li><a href="/venues/${esc(row.listing.id)}">${esc(row.listing.name)}</a> in ${esc(row.listing.city)} lists ${esc(row.space.name)} at ${fmt(row.capacity)}.</li>`,
+    )
+    .join("");
+  const capacityHubs = selectCapacityHubs(listings).filter((hub) => hub.spec.slug === "private-rooms-20-40");
+  const hubLinks = capacityHubs
+    .slice()
+    .sort((a, b) => b.venues.length - a.venues.length || a.city.name.localeCompare(b.city.name))
+    .slice(0, 8)
+    .map((hub) => ({ href: hub.path, label: `${hub.city.name} rooms for 20–40 guests` }));
+  const cityLinks = [];
+  const seenCity = new Set();
+  for (const row of stats.examples) {
+    const slug = citySlug(row.listing.city);
+    if (!slug || seenCity.has(slug)) continue;
+    seenCity.add(slug);
+    cityLinks.push({ href: `/cities/${slug}`, label: `${row.listing.city} venues` });
+  }
+  const standingFor20 =
+    standing.median != null ? Math.round(20 * standing.median) : null;
+  const minimumCopy = priceStats.minimum.range
+    ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(priceStats.minimum.median)} (n=${fmt(priceStats.minimum.n)}${priceStats.minimum.n < 20 ? ", a small sample" : ""}). A row is reported only when at least ${MIN_VENUES_FOR_RANGE} brands contribute.`
+    : `Too few venue brands publish a classified food and beverage minimum to report a starting-price median. A row needs at least ${MIN_VENUES_FOR_RANGE} brands.`;
+  const body = `<p>This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a capacity of 20 to 40 (figures as of ${esc(stats.dataDate)}). Those rooms are the first place to look for a party of about 20. A venue-level maximum is not enough: the private room can be smaller than the building.</p>
+<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>.</p>
+<section class="card-sec"><h2>Rooms that publish 20 to 40 by metro</h2>
+<p>A metro appears only when it has at least 10 qualifying rooms. The median is the middle published capacity of those rooms, using seated capacity when the venue printed one and otherwise the room maximum.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Rooms</th><th scope="col">Venues</th><th scope="col">Median capacity</th></tr></thead>
+<tbody>${metroRows}</tbody>
+</table></div>
+</section>
+<section class="card-sec"><h2>How much headroom to ask for</h2>
+<p>${fmt(stats.seatedExact)} of these rooms publish a seated count of exactly 20. ${fmt(stats.withHeadroom)} publish a capacity of 24 to 32, which leaves a few spare seats if the count is late or a guest brings a child who still needs a chair. Ask the venue to confirm the seated count for your table plan, not only the largest number on the page.</p>
+<p>If speeches, a projector, or a buffet are part of the event, ask whether those items reduce the seated count. A room that seats 24 on paper can feel tight at 20 once the extra furniture is in.</p>
+</section>
+<section class="card-sec"><h2>Standing vs seated for 20</h2>
+<p>${
+    standing.median != null
+      ? `Among named rooms that publish both numbers, the median standing-to-seated ratio is ${formatStat(standing.median)} (n=${fmt(standing.rooms)} rooms at ${fmt(standing.venues)} venues). A dinner for 20 therefore needs a room that seats 20. The same room might hold about ${fmt(standingFor20)} guests standing, which is a reception estimate, not a dinner count.`
+      : "Use the seated number for a meal. Standing counts are for a reception."
+  } See <a href="/guides/seated-vs-standing-capacity">seated vs standing capacity</a> for the ratios by room size.</p>
+</section>
+<section class="card-sec"><h2>How published minimums apply</h2>
+<p>${minimumCopy} A minimum does not tell you whether the room fits 20 people. Ask whether the minimum is for the room, the day, or the guest count, and whether tax and service count toward it. Details are in <a href="/guides/food-and-beverage-minimums-explained">food and beverage minimums explained</a>.</p>
+</section>
+<section class="card-sec"><h2>Questions to ask</h2>
+<ul>
+<li>What is the seated count for our table plan in this named room?</li>
+<li>Is the room exclusive, semi-private, or a reserved table in the main dining room?</li>
+<li>Does a buffet, bar, dance floor, or AV setup reduce the seated count?</li>
+<li>Is there a food and beverage minimum, a room fee, or a per-person menu for 20 guests?</li>
+<li>What is due to hold the date, and when does a cancellation still get a refund?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Published room examples</h2>
+<p>These named rooms publish a capacity of 20 to 40 on the venue’s own site. They are spread across metros by taking the first matching room in each metro after sorting by metro, venue, and room.</p>
+<ul>${exampleItems}</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>The counts use only named rooms from the venue’s own site with a published seated capacity, or a published maximum when seated capacity is blank. The capacity must be 20 to 40. Rooms without a published name are left out. A directory count does not replace asking the venue you plan to book. Counts were computed on ${esc(stats.dataDate)}.</p>
+</section>
+<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    ...hubLinks,
+    ...cityLinks.slice(0, 4),
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });

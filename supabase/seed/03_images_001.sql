@@ -256,8 +256,6 @@ insert into pvf.listing_images (
   ('atl-0118', 'https://static.spotapps.co/website_images/ab_websites/83840_website_v2/slide/slide_photo_3.jpg', 'https://buckhead.5church-atlanta.com/atlanta-buckhead-5church-buckhead-party', 'events_page', date '2026-12-20'),
   ('atl-0118', 'https://static.spotapps.co/website_images/ab_websites/83840_website_v2/social_share_new.jpg', 'https://buckhead.5church-atlanta.com/', 'og_image', date '2026-12-20'),
   ('atl-0119', 'https://chopslobsterbar.com/_astro/atlanta-private-dining.D2sNLA2I_1Lz1JU.webp', 'https://chopslobsterbar.com/locations/atlanta-buckhead/private-events', 'events_page', date '2026-12-20'),
-  ('atl-0119', 'https://chopslobsterbar.com/_astro/boca-boardroom.DXKGzisU_1LB2uO.webp', 'https://chopslobsterbar.com/locations/boca-raton/private-events', 'events_page', date '2026-12-20'),
-  ('atl-0119', 'https://chopslobsterbar.com/_astro/boca-terrace.B-SOx20M_ZxXihc.webp', 'https://chopslobsterbar.com/locations/boca-raton/private-events', 'events_page', date '2026-12-20'),
   ('atl-0119', 'https://chopslobsterbar.com/og-social.jpg', 'https://chopslobsterbar.com/', 'og_image', date '2026-12-20'),
   ('atl-0120', 'https://www.georgiaaquarium.org/wp-content/uploads/2024/08/menu-feat-hotels-2-500x625.jpg', 'https://www.georgiaaquarium.org/live-events/', 'events_page', date '2026-12-20'),
   ('atl-0120', 'https://www.georgiaaquarium.org/wp-content/uploads/2025/03/event-services_Full-Facility-scaled.jpg', 'https://www.georgiaaquarium.org/booking/venues/', 'og_image', date '2026-12-20'),
@@ -952,7 +950,6 @@ insert into pvf.listing_images (
   ('aus-0163', 'https://archerhotel.com/images/headers/416.jpg?v=1643224980', 'https://archerhotel.com/austin/rfp', 'events_page', date '2026-12-20'),
   ('aus-0163', 'https://archerhotel.com/images/tiles/182.jpg?v=1788458814', 'https://archerhotel.com/austin/rfp', 'events_page', date '2026-12-20'),
   ('aus-0163', 'https://archerhotel.com/images/tiles/183.jpg?v=1788289940', 'https://archerhotel.com/austin/rfp', 'events_page', date '2026-12-20'),
-  ('aus-0165', 'https://ironcactus.com/__l5e/assets-v1/3579cdce-f373-4c84-9bd9-e4ec170596c5/riverwalk-sa3.jpg', 'https://ironcactus.com/book-an-event/san-antonio-private-event-spaces-dining-rooms/', 'events_page', date '2026-12-20'),
   ('aus-0165', 'https://ironcactus.com/__l5e/assets-v1/c908b6ab-ad12-4bb5-8623-b2c4630f2038/cactus-room-neon.webp', 'https://ironcactus.com/book-an-event/austin-private-event-spaces-dining-rooms/', 'events_page', date '2026-12-20'),
   ('aus-0165', 'https://ironcactus.com/__l5e/assets-v1/de985d78-3c39-4db1-9d65-00e84ad78960/dining-room-v2.webp', 'https://ironcactus.com/book-an-event/austin-private-event-spaces-dining-rooms/', 'events_page', date '2026-12-20'),
   ('aus-0165', 'https://ironcactus.com/__l5e/assets-v1/f1050bb9-aabd-4da5-8ac7-a94547f3e12b/rooftop-6th-street.webp', 'https://ironcactus.com/locations/austin-mexican-restaurant/', 'og_image', date '2026-12-20'),
@@ -2206,7 +2203,11 @@ insert into pvf.listing_images (
   ('bos-0170', 'https://www.marriott.com/content/dam/marriott-renditions/MEXXR/mexxr-smoak-garden-8504-sq.jpg.transform/mcom-hp-transform-522x522/image.jpg', 'https://www.marriott.com/loyalty/earn/rewarding-events.mi', 'events_page', date '2026-12-20'),
   ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/1721240783985-7JMDPNLZ82HUU0WAKDWV/Caitlin_Jon-484.jpeg', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
   ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/37b85acc-5979-42ba-ad8b-2ebbb6d59b8a/Cummings-30-Mil.jpg', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
-  ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/d4857f95-07bd-4f66-8ffb-0eb5774562a5/CRMII+Header+text+2.png', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20')
+  ('bos-0171', 'https://images.squarespace-cdn.com/content/v1/559f7e16e4b009271a8fa1b5/d4857f95-07bd-4f66-8ffb-0eb5774562a5/CRMII+Header+text+2.png', 'https://www.charlesrivermuseum.org/contact-private-events', 'events_page', date '2026-12-20'),
+  ('bos-0171', 'https://static1.squarespace.com/static/559f7e16e4b009271a8fa1b5/t/61e84257793dec0bef3e12e2/1642611287979/Screen+Shot+2018-10-02+at+11.40.35+AM.png?format=1500w', 'https://www.charlesrivermuseum.org/', 'og_image', date '2026-12-20'),
+  ('bos-0172', 'https://mountauburn.org/app/themes/cm_core/public/assets/flourish.png', 'https://mountauburn.org/events/', 'events_page', date '2026-12-20'),
+  ('bos-0172', 'https://mountauburn.org/app/uploads/2024/05/Wordmark.png', 'https://mountauburn.org/events/', 'events_page', date '2026-12-20'),
+  ('bos-0172', 'https://mountauburn.org/app/uploads/2025/04/53821417166_89eeea9f1f_k-e1745681445391.jpg', 'https://mountauburn.org/events/', 'events_page', date '2026-12-20')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  capacityFollowedByNonGuestUnit,
   cleanImageRow,
   cleanOrganizationRow,
   cleanSourceRow,
@@ -12,6 +13,7 @@ import {
   publicSpaces,
   shouldClearListingAreaCodeCapacity,
 } from "./clean.mjs";
+import { PRODUCTION_SYNC_LISTING_IDS } from "./production-sync.mjs";
 import { parseCsv } from "./csv.mjs";
 import { METROS } from "./format.mjs";
 
@@ -198,6 +200,7 @@ export function loadSeed(dir) {
   const capsOf = (space) =>
     [space.max_capacity, space.seated_capacity, space.standing_capacity].filter((n) => n != null);
   for (const listing of listings) {
+    if (PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
     const rows = spacesByListing.get(listing.id) || [];
     const parkingCaps = new Set(
       rows.filter((space) => isPriceOrParkingLine(space.name)).flatMap(capsOf),
@@ -214,6 +217,7 @@ export function loadSeed(dir) {
     }
   }
   for (const listing of listings) {
+    if (PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
     const rows = spacesByListing.get(listing.id) || [];
     const junkCaps = new Set(
       rows
@@ -239,7 +243,7 @@ export function loadSeed(dir) {
       listing.capacity_confidence = "low";
   }
   for (const listing of listings) {
-    if (listing.id === "dfw-0180") continue;
+    if (listing.id === "dfw-0180" || PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
     const rows = spacesByListing.get(listing.id) || [];
     const evidence = rows.map((space) => space.capacity_evidence).filter(Boolean);
     let cleared = false;
@@ -261,6 +265,7 @@ export function loadSeed(dir) {
       listing.capacity_confidence = "low";
   }
   for (const listing of listings) {
+    if (PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
     const rows = spacesByListing.get(listing.id) || [];
     let cleared = false;
     for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
@@ -280,6 +285,27 @@ export function loadSeed(dir) {
       listing.capacity_confidence = "low";
   }
   for (const listing of listings) {
+    if (PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
+    const evidence = [listing.summary, listing.published_pricing_text].filter(Boolean).join(" ");
+    let cleared = false;
+    for (const field of ["max_capacity_any", "max_seated_capacity", "max_standing_capacity"]) {
+      const value = listing[field];
+      if (value == null) continue;
+      if (capacityFollowedByNonGuestUnit(evidence, [value])) {
+        listing[field] = null;
+        cleared = true;
+      }
+    }
+    if (
+      cleared &&
+      listing.max_capacity_any == null &&
+      listing.max_seated_capacity == null &&
+      listing.max_standing_capacity == null
+    )
+      listing.capacity_confidence = "low";
+  }
+  for (const listing of listings) {
+    if (PRODUCTION_SYNC_LISTING_IDS.has(listing.id)) continue;
     if (!listing.summary || !/Spaces include /i.test(listing.summary)) continue;
     const rooms = publicSpaces(spacesByListing.get(listing.id) || []).filter(
       (space) =>

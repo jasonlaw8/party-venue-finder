@@ -11,6 +11,7 @@ import {
   isLogoImage,
   isCateringCapacityEvidence,
   isFalseCapacityEvidence,
+  capacityFollowedByNonGuestUnit,
   isMachineMadeCapacityEvidence,
   isNonVenueCapacityEvidence,
   isUnprovenYearCapacity,
@@ -26,6 +27,9 @@ import {
   CAPACITY_ORDER_VENUE_ALLOWLIST,
   CAPACITY_ORDER_SPACE_ALLOWLIST,
 } from "./lib/clean.mjs";
+import { PRODUCTION_SYNC_LISTING_FIELDS, PRODUCTION_SYNC_LISTING_IDS } from "./lib/production-sync.mjs";
+import { applyStoredLastmods, loadLastmodState, LASTMOD_REVISION } from "./lib/lastmod.mjs";
+import { wrongCityWarnings } from "./lib/wrong-city.mjs";
 import { emailDomainMatchesSite } from "./lib/domain-match.mjs";
 import { cardCapacity, jsonLd, METROS } from "./lib/format.mjs";
 import {
@@ -49,7 +53,7 @@ import {
   PARTY_OPTIONS,
   selectLandings,
 } from "./lib/landings.mjs";
-import { seatedStandingStats } from "./lib/editorial.mjs";
+import { seatedStandingStats, twentyGuestRoomStats } from "./lib/editorial.mjs";
 import {
   classifiedPrices,
   extractTypedPrices,
@@ -74,6 +78,7 @@ import {
   splitSentences,
 } from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -85,10 +90,10 @@ function check(name, ok) {
 
 const seed = loadSeed(path.join(root, "data/seed"));
 check("10949 venues", seed.listings.length === 10949);
-check("16877 spaces", seed.spaces.length === 16877);
+check("16687 spaces", seed.spaces.length === 16687);
 check(
   "logo images removed",
-  seed.images.length === 23353 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 23297 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -133,7 +138,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2159,
+  ).length === 2176,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -394,6 +399,7 @@ check(
     llms.includes("/metros/orlando") &&
     llms.includes("/metros/san-antonio") &&
     llms.includes("/guides/seated-vs-standing-capacity") &&
+    llms.includes("/guides/private-room-for-20-guests") &&
     llms.includes("How posting works"),
 );
 const pages = selectLandings(seed.listings);
@@ -560,7 +566,7 @@ const venueContext = prepareVenueContext(
   new Set(hubs.map((hub) => hub.slug)),
   spaces,
 );
-const { staticEntries, metroEntries } = collectSitemapEntries({
+const collectedSitemaps = collectSitemapEntries({
   listings: seed.listings,
   pages,
   hubs,
@@ -568,6 +574,13 @@ const { staticEntries, metroEntries } = collectSitemapEntries({
   categoryHubs,
   thin: venueContext.thin,
   noindexHubs,
+});
+const lastmodState = loadLastmodState(path.join(root, "data/lastmod.json"));
+const { staticEntries, metroEntries } = applyStoredLastmods({
+  publicDir: path.join(root, "public"),
+  staticEntries: collectedSitemaps.staticEntries,
+  metroEntries: collectedSitemaps.metroEntries,
+  state: lastmodState,
 });
 const sitemaps = buildSitemaps({ staticEntries, metroEntries });
 const sitemapText = sitemaps.index + sitemaps.files.map((file) => file.body).join("\n");
@@ -577,13 +590,16 @@ const seoSource = fs.readFileSync(path.join(root, "scripts/lib/seo.mjs"), "utf8"
 const sitemapLastmods = [...sitemapText.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
 const allowedLastmods = new Set([
   ...Object.values(TEMPLATE_LASTMOD),
+  LASTMOD_REVISION,
+  lastmodState.revision,
+  ...Object.values(lastmodState.pages).map((row) => row.date).filter(Boolean),
   ...seed.listings.map((listing) => listing.date_checked).filter(Boolean),
 ]);
 const venueLastmodOk = seed.listings.every((listing) => {
   if (venueContext.thin.has(listing.id)) return true;
-  const expected = [listing.date_checked, TEMPLATE_LASTMOD.venue].filter(Boolean).sort().at(-1);
   const entry = [...metroEntries.values()].flat().find((row) => row.loc.endsWith(`/venues/${listing.id}`));
-  return entry?.lastmod === expected;
+  const stored = lastmodState.pages[`/venues/${listing.id}`];
+  return Boolean(entry?.lastmod) && (!stored || entry.lastmod === stored.date || entry.lastmod === LASTMOD_REVISION);
 });
 check(
   "sitemap guides",
@@ -591,6 +607,7 @@ check(
     sitemapText.includes("https://partyvenuefinder.com/pricing") &&
     sitemapText.includes("https://partyvenuefinder.com/guides") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/seated-vs-standing-capacity") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/private-room-for-20-guests") &&
     sitemapText.includes("https://partyvenuefinder.com/occasions") &&
     sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
@@ -599,7 +616,8 @@ check(
 );
 check(
   "honest sitemap lastmod",
-  !/CONTENT_LASTMOD|new Date\(/.test(seoSource) &&
+  !/new Date\(/.test(seoSource) &&
+    !/new Date\(/.test(fs.readFileSync(path.join(root, "scripts/lib/lastmod.mjs"), "utf8")) &&
     sitemapLastmods.length > 0 &&
     sitemapLastmods.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && allowedLastmods.has(date)) &&
     venueLastmodOk &&
@@ -1864,6 +1882,164 @@ check(
     !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(visibleGuide),
 );
 if (guideWords < 700 || guideWords > 1000) console.error("guide word count", guideWords);
+
+check(
+  "speed, time, and area units are not treated as guest capacity",
+  capacityFollowedByNonGuestUnit("karts reach speeds of up to 45 mph", [45]) &&
+    capacityFollowedByNonGuestUnit("cancel up to 48 hours", [48]) &&
+    capacityFollowedByNonGuestUnit("514 sq. ft.", [514]) &&
+    capacityFollowedByNonGuestUnit("setup takes 30 minutes", [30]) &&
+    isFalseCapacityEvidence("karts reach speeds of up to 45 mph", "", [45]) &&
+    isFalseCapacityEvidence("cancel up to 48 hours", "", [48]) &&
+    isFalseCapacityEvidence("The mezzanine is 514 sq. ft.", "", [514]) &&
+    !capacityFollowedByNonGuestUnit("Private dining room seats 45 guests", [45]) &&
+    !isFalseCapacityEvidence("Our Private Dining Room accommodates up to 10 guests", "", [10]) &&
+    !capacityFollowedByNonGuestUnit("holds 48 guests; cancel up to 48 hours", [48]),
+);
+check(
+  "wrong-city detector flags another city and keeps local names",
+  (() => {
+    const listings = [
+      { id: "chi-0092", name: "Hawksmoor Chicago", city: "Chicago", metro: "chicago", neighborhood: "River North", region_code: "IL" },
+      { id: "dca-0099", name: "Columbus Club", city: "Arlington", metro: "washington_dc", neighborhood: "", region_code: "VA" },
+      { id: "sea-0001", name: "Harbor Room", city: "Bellevue", metro: "seattle", neighborhood: "", region_code: "WA" },
+    ];
+    const indexListings = listings;
+    const chicago = wrongCityWarnings({
+      listings: indexListings,
+      spaces: [
+        {
+          listing_id: "chi-0092",
+          source_url: "https://thehawksmoor.com/us/locations/boston/private-dining/",
+        },
+      ],
+      images: [],
+    });
+    const club = wrongCityWarnings({
+      listings: indexListings,
+      spaces: [],
+      images: [
+        {
+          listing_id: "dca-0099",
+          source_page_url: "https://columbusclub.example/arlington/events",
+          image_url: "https://columbusclub.example/photos/columbus-club-room.jpg",
+        },
+      ],
+    });
+    const suburb = wrongCityWarnings({
+      listings: indexListings,
+      spaces: [
+        {
+          listing_id: "sea-0001",
+          source_url: "https://harbor.example/seattle/bellevue/private-dining",
+        },
+      ],
+      images: [],
+    });
+    return chicago.length === 1 && club.length === 0 && suburb.length === 0;
+  })(),
+);
+const cityWarnings = wrongCityWarnings({
+  listings: seed.listings,
+  spaces: seed.spaces,
+  images: seed.images,
+});
+console.log(`wrong-city warnings: ${cityWarnings.length}`);
+for (const warning of cityWarnings) {
+  console.log(
+    `warning ${warning.kind} ${warning.listing_id} ${warning.city} named ${warning.named_city} ${warning.url}`,
+  );
+}
+
+check(
+  "add-on, coaching, and tour prices stay unclassified",
+  classifiedPrices("Shared cocktails +$15 per person One shared cocktail for every 4 guests.").every(
+    (row) => row.type !== "per_person",
+  ) &&
+    classifiedPrices("Cost: $150 plus $25 per person Video Swing Analysis").every(
+      (row) => row.type !== "per_person",
+    ) &&
+    classifiedPrices("Tour Price: Starting at $62 per person Package: Minimum of 30 Person").every(
+      (row) => row.type !== "per_person",
+    ) &&
+    classifiedPrices("Private events from $70 per guest").some((row) => row.type === "per_person") &&
+    venuePriceLines(seed.listings.find((row) => row.id === "bos-0039")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "phx-0244")).length === 0 &&
+    venuePriceLines(seed.listings.find((row) => row.id === "atl-0096")).length === 0,
+);
+
+const csvVenues = new Map(
+  parseCsv(fs.readFileSync(path.join(root, "data/seed/venues.csv"), "utf8")).map((row) => [row.venue_id, row]),
+);
+const syncMismatches = [];
+for (const id of PRODUCTION_SYNC_LISTING_IDS) {
+  const listing = seed.listings.find((row) => row.id === id);
+  const csv = csvVenues.get(id);
+  if (!listing || !csv) {
+    syncMismatches.push(id);
+    continue;
+  }
+  const loaded = {
+    max_capacity_any: listing.max_capacity_any == null ? "" : String(listing.max_capacity_any),
+    max_seated_capacity: listing.max_seated_capacity == null ? "" : String(listing.max_seated_capacity),
+    max_standing_capacity: listing.max_standing_capacity == null ? "" : String(listing.max_standing_capacity),
+    capacity_confidence: listing.capacity_confidence || "",
+    one_line_summary: listing.summary || "",
+    events_page_url: listing.events_page_url || "",
+    published_pricing_text: listing.published_pricing_text || "",
+  };
+  for (const field of PRODUCTION_SYNC_LISTING_FIELDS) {
+    if ((csv[field] || "") !== loaded[field]) syncMismatches.push(`${id} ${field}`);
+  }
+}
+check("production sync listing values survive the cleaner", syncMismatches.length === 0);
+if (syncMismatches.length) console.error("sync mismatches", syncMismatches.slice(0, 20));
+
+const twentyGuide = renderEditorialGuide("private-room-for-20-guests", seed.listings, {
+  spaces: seed.spaces,
+  thin: venueContext.thin,
+});
+const twentyStats = twentyGuestRoomStats(seed.listings, seed.spaces);
+const twentyLd = JSON.parse(twentyGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const twentyGraph = twentyLd["@graph"] || [];
+const twentyFaq = twentyGraph.find((node) => node["@type"] === "FAQPage");
+const twentyArticle = twentyGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+const twentyVisible = twentyArticle
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+const twentyWords = twentyVisible.split(" ").filter(Boolean).length;
+check(
+  "private room for 20 guide uses computed first-party figures",
+  twentyStats.rooms >= 20 &&
+    twentyStats.venues >= 10 &&
+    twentyGuide.includes(`${twentyStats.rooms.toLocaleString("en-US")} named rooms`) &&
+    twentyGuide.includes("/guides/private-dining-cost-for-20-guests") &&
+    twentyGuide.includes("/guides/seated-vs-standing-capacity") &&
+    twentyGuide.includes("named rooms whose venue website publishes a capacity") &&
+    twentyGraph.some((node) => node["@type"] === "Article") &&
+    twentyGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (twentyFaq?.mainEntity?.length || 0) >= 4 &&
+    twentyGuide.includes("<h1>How do you book a private room for about 20 guests?</h1>") &&
+    twentyStats.examples.every((row) => twentyGuide.includes(`/venues/${row.listing.id}`)) &&
+    twentyStats.metros.every((row) => row.rooms >= 10) &&
+    twentyWords >= 650 &&
+    twentyWords <= 1100 &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(twentyVisible) &&
+    !twentyGuide.includes("aggregateRating"),
+);
+if (twentyWords < 650 || twentyWords > 1100) console.error("twenty guide word count", twentyWords);
+
+check(
+  "stored lastmod state covers current sitemap urls",
+  fs.existsSync(path.join(root, "data/lastmod.json")) &&
+    [...staticEntries, ...[...metroEntries.values()].flat()].every((entry) => {
+      const urlPath = entry.loc.replace("https://partyvenuefinder.com", "") || "/";
+      return Boolean(lastmodState.pages[urlPath]?.hash);
+    }),
+);
 
 if (failed.length) {
   console.error(failed.join("\n"));

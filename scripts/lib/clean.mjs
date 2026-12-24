@@ -1,3 +1,9 @@
+import {
+  PRODUCTION_SYNC_LISTING_FIELDS,
+  PRODUCTION_SYNC_LISTING_IDS,
+  PRODUCTION_SYNC_SPACE_IDS,
+} from "./production-sync.mjs";
+
 // Directory-competitor hosts. Booking tools the venue itself uses (Tripleseat, OpenTable) stay.
 const COMPETITOR_HOSTS = [
   "eventective.com",
@@ -288,6 +294,9 @@ export function cleanVenueRow(row) {
     }
   } else {
     next.location_name = cleaned || row.location_name;
+  }
+  if (PRODUCTION_SYNC_LISTING_IDS.has(next.venue_id)) {
+    for (const field of PRODUCTION_SYNC_LISTING_FIELDS) next[field] = row[field] ?? "";
   }
   return next;
 }
@@ -590,6 +599,12 @@ const REAL_CAPACITY_WORDING =
 const FALSE_CAPACITY_UNIT =
   /\b(?:per\s+(?:golf\s+)?bay|per\s+(?:bowling\s+)?lane|per\s+table|people per (?:golf )?bay|bowlers? per lane|per[- ]room[- ]night|room[- ]nights?|bedroom occupancy|hotel occupancy|sleeps\s+\d+|minimum[- ]group|minimum group(?: size)?|reservation limit|membership size)\b/i;
 
+const NON_GUEST_UNIT_AFTER =
+  /^(?:mph|km\/h|kph|hours?|hrs?|minutes?|mins?|seconds?|secs?|sq\.?\s*f(?:t|eet)\.?|sqft|square\s+f(?:oo|ee)t|sq\.?\s*m(?:eters?)?|square\s+met(?:er|re)s?|acres?|miles?|kilometers?|kilometres?)\b/i;
+
+const GUEST_UNIT_AFTER =
+  /^(?:guests?|people|persons?|pax|attendees?|seated|standing|diners?)\b/i;
+
 const OUTSIDE_FOOD_RULE = /\boutside food\b/i;
 
 const TRUE_SMALL_ROOM =
@@ -642,9 +657,35 @@ function thresholdMatchesCapacity(blob, values) {
   return false;
 }
 
+export function capacityFollowedByNonGuestUnit(text, values = []) {
+  const blob = String(text || "").replace(/\s+/g, " ").trim();
+  if (!blob) return false;
+  const caps = capacityValues(values);
+  const numbers = caps.length
+    ? caps
+    : [...blob.matchAll(/\b(\d[\d,]*)\b/g)].map((match) => Number(match[1].replace(/,/g, "")));
+  for (const cap of numbers) {
+    if (!Number.isFinite(cap)) continue;
+    const tokens = [...new Set([String(cap), cap.toLocaleString("en-US")])];
+    let sawUnit = false;
+    let sawGuests = false;
+    for (const token of tokens) {
+      const pattern = new RegExp(`(?:^|[^\\d,])${token.replace(".", "\\.")}(?![\\d,])`, "g");
+      for (const match of blob.matchAll(pattern)) {
+        const after = blob.slice(match.index + match[0].length).replace(/^[\s:.-]+/, "");
+        if (GUEST_UNIT_AFTER.test(after)) sawGuests = true;
+        if (NON_GUEST_UNIT_AFTER.test(after)) sawUnit = true;
+      }
+    }
+    if (sawUnit && !sawGuests) return true;
+  }
+  return false;
+}
+
 export function isFalseCapacityEvidence(text, name = "", values = []) {
   const blob = `${name || ""} ${text || ""}`.replace(/\s+/g, " ").trim();
   if (!blob) return false;
+  if (capacityFollowedByNonGuestUnit(blob, values)) return true;
   if (TRUE_SMALL_ROOM.test(blob) && /accommodat(?:e|es|ed|ing).{0,40}up to \d+\s+guests/i.test(blob))
     return false;
   if (FALSE_CAPACITY_UNIT.test(blob)) return true;
@@ -734,33 +775,9 @@ export function shouldClearListingAreaCodeCapacity(value, spaces, summary, phone
 
 // Existing rows whose seated or standing figure is larger than the published max.
 // Do not invent a replacement number; the directory check allowlists exactly these ids.
-export const CAPACITY_ORDER_VENUE_ALLOWLIST = new Set([
-  "clt-0054",
-  "dca-0001",
-  "dca-0233",
-  "dca-0245",
-  "dca-0256",
-  "iah-0055",
-  "msp-0040",
-  "phl-0227",
-  "tpa-0076",
-]);
+export const CAPACITY_ORDER_VENUE_ALLOWLIST = new Set([]);
 
-export const CAPACITY_ORDER_SPACE_ALLOWLIST = new Set([
-  "sp-atl-00213",
-  "sp-bna-00471",
-  "sp-bos-00383",
-  "sp-den-00430",
-  "sp-den-00431",
-  "sp-den-00432",
-  "sp-dfw-00115",
-  "sp-las-00377",
-  "sp-msy-00228",
-  "sp-msy-00229",
-  "sp-nyc-00241",
-  "sp-nyc-00503",
-  "sp-nyc-00504",
-]);
+export const CAPACITY_ORDER_SPACE_ALLOWLIST = new Set([]);
 
 export function publicSpaces(spaces = []) {
   return spaces.filter(
@@ -784,6 +801,7 @@ export function cleanSpaceRow(row, venue = null) {
     (value) => String(value || "").trim(),
   );
   if (
+    !PRODUCTION_SYNC_SPACE_IDS.has(next.space_id) &&
     shouldClearCapacityEvidence(next.capacity_evidence, next.name, spaceCaps, next.space_id) &&
     next.space_id !== "sp-dfw-00332"
   ) {
@@ -821,6 +839,12 @@ export function cleanSpaceRow(row, venue = null) {
   if (next.space_id === "sp-sfo-00003") next.max_capacity = "500";
   if (next.capacity_evidence)
     next.capacity_evidence = rewriteProvenance(next.capacity_evidence);
+  if (PRODUCTION_SYNC_SPACE_IDS.has(next.space_id)) {
+    next.seated_capacity = row.seated_capacity ?? "";
+    next.standing_capacity = row.standing_capacity ?? "";
+    next.max_capacity = row.max_capacity ?? "";
+    next.capacity_evidence = row.capacity_evidence ?? "";
+  }
   return next;
 }
 
