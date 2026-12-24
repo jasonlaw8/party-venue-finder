@@ -86,7 +86,7 @@ const CITY_GUIDES = {
       { href: "/cities/burbank", label: "Burbank" },
       { href: "/cities/culver-city", label: "Culver City" },
       { href: "/graduation-party-venues/pasadena", label: "Pasadena graduation parties" },
-      { href: "/graduation-party-venues/burbank", label: "Burbank graduation parties" },
+      { href: "/cities/burbank", label: "Burbank venues" },
     ],
     planning: [
       "Los Angeles graduation parties of 8–40 work best when the neighborhood matches where guests already are. Downtown, Hollywood, Koreatown, Los Feliz, Westchester, and the Valley show up often in this directory. Pick one area, then compare rooms instead of asking everyone to cross the city.",

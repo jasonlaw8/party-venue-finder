@@ -4,41 +4,456 @@
   "buildCommand": "node scripts/build-public-pages.mjs && node scripts/check-secrets.mjs",
   "outputDirectory": "public",
   "redirects": [
-    { "source": "/birthday-party-venues/chula-vista", "destination": "/cities/chula-vista", "permanent": true },
-    { "source": "/birthday-party-venues/citrus-heights", "destination": "/metros/sacramento", "permanent": true },
-    { "source": "/birthday-party-venues/coronado", "destination": "/cities/coronado", "permanent": true },
-    { "source": "/birthday-party-venues/davis", "destination": "/cities/davis", "permanent": true },
-    { "source": "/birthday-party-venues/del-mar", "destination": "/cities/del-mar", "permanent": true },
-    { "source": "/birthday-party-venues/encinitas", "destination": "/metros/san-diego", "permanent": true },
-    { "source": "/birthday-party-venues/folsom", "destination": "/cities/folsom", "permanent": true },
-    { "source": "/birthday-party-venues/hermosa-beach", "destination": "/metros/los-angeles", "permanent": true },
-    { "source": "/birthday-party-venues/kent", "destination": "/cities/kent", "permanent": true },
-    { "source": "/birthday-party-venues/lynnwood", "destination": "/cities/lynnwood", "permanent": true },
-    { "source": "/birthday-party-venues/rancho-cordova", "destination": "/cities/rancho-cordova", "permanent": true },
-    { "source": "/birthday-party-venues/rocklin", "destination": "/cities/rocklin", "permanent": true },
-    { "source": "/birthday-party-venues/tustin", "destination": "/cities/tustin", "permanent": true },
-    { "source": "/cities/citrus-heights", "destination": "/metros/sacramento", "permanent": true },
-    { "source": "/cities/encinitas", "destination": "/metros/san-diego", "permanent": true },
-    { "source": "/cities/hermosa-beach", "destination": "/metros/los-angeles", "permanent": true },
-    { "source": "/private-rooms-20-40/redmond", "destination": "/cities/redmond", "permanent": true },
-    { "source": "/private-rooms-20-40/sacramento", "destination": "/cities/sacramento", "permanent": true },
-    { "source": "/team-offsite-venues/issaquah", "destination": "/cities/issaquah", "permanent": true },
-    { "source": "/private-rooms-10-20/los-angeles", "destination": "/cities/los-angeles", "permanent": true },
-    { "source": "/private-rooms-10-20/chicago", "destination": "/cities/chicago", "permanent": true },
-    { "source": "/private-rooms-10-20/houston", "destination": "/cities/houston", "permanent": true },
-    { "source": "/private-rooms-10-20/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
-    { "source": "/private-rooms-10-20/oakland", "destination": "/cities/oakland", "permanent": true },
-    { "source": "/private-rooms-10-20/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
-    { "source": "/private-rooms-10-20/washington", "destination": "/cities/washington", "permanent": true },
-    { "source": "/private-rooms-20-40/atlanta", "destination": "/cities/atlanta", "permanent": true },
-    { "source": "/private-rooms-20-40/boston", "destination": "/cities/boston", "permanent": true },
-    { "source": "/private-rooms-20-40/houston", "destination": "/cities/houston", "permanent": true },
-    { "source": "/private-rooms-20-40/las-vegas", "destination": "/cities/las-vegas", "permanent": true },
-    { "source": "/private-rooms-20-40/philadelphia", "destination": "/cities/philadelphia", "permanent": true },
-    { "source": "/private-rooms-20-40/scottsdale", "destination": "/cities/scottsdale", "permanent": true },
-    { "source": "/private-rooms-20-40/minneapolis", "destination": "/cities/minneapolis", "permanent": true },
-    { "source": "/private-rooms-20-40/new-orleans", "destination": "/cities/new-orleans", "permanent": true },
-    { "source": "/private-rooms-20-40/oakland", "destination": "/cities/oakland", "permanent": true }
+    {
+      "source": "/birthday-party-venues/chula-vista",
+      "destination": "/cities/chula-vista",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/citrus-heights",
+      "destination": "/metros/sacramento",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/coronado",
+      "destination": "/cities/coronado",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/davis",
+      "destination": "/cities/davis",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/del-mar",
+      "destination": "/cities/del-mar",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/encinitas",
+      "destination": "/metros/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/folsom",
+      "destination": "/cities/folsom",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/hermosa-beach",
+      "destination": "/metros/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/kent",
+      "destination": "/cities/kent",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/lynnwood",
+      "destination": "/cities/lynnwood",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/rancho-cordova",
+      "destination": "/cities/rancho-cordova",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/rocklin",
+      "destination": "/cities/rocklin",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venues/tustin",
+      "destination": "/cities/tustin",
+      "permanent": true
+    },
+    {
+      "source": "/cities/citrus-heights",
+      "destination": "/metros/sacramento",
+      "permanent": true
+    },
+    {
+      "source": "/cities/encinitas",
+      "destination": "/metros/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/cities/hermosa-beach",
+      "destination": "/metros/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/redmond",
+      "destination": "/cities/redmond",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/sacramento",
+      "destination": "/cities/sacramento",
+      "permanent": true
+    },
+    {
+      "source": "/team-offsite-venues/issaquah",
+      "destination": "/cities/issaquah",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/los-angeles",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/chicago",
+      "destination": "/cities/chicago",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/houston",
+      "destination": "/cities/houston",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/las-vegas",
+      "destination": "/cities/las-vegas",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/oakland",
+      "destination": "/cities/oakland",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/philadelphia",
+      "destination": "/cities/philadelphia",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-10-20/washington",
+      "destination": "/cities/washington",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/atlanta",
+      "destination": "/cities/atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/boston",
+      "destination": "/cities/boston",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/houston",
+      "destination": "/cities/houston",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/las-vegas",
+      "destination": "/cities/las-vegas",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/philadelphia",
+      "destination": "/cities/philadelphia",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/scottsdale",
+      "destination": "/cities/scottsdale",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/minneapolis",
+      "destination": "/cities/minneapolis",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/new-orleans",
+      "destination": "/cities/new-orleans",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/oakland",
+      "destination": "/cities/oakland",
+      "permanent": true
+    },
+    {
+      "source": "/venues/den-0046",
+      "destination": "/venues/den-0203",
+      "permanent": true
+    },
+    {
+      "source": "/venues/iah-0208",
+      "destination": "/venues/iah-0015",
+      "permanent": true
+    },
+    {
+      "source": "/venues/iah-0230",
+      "destination": "/venues/iah-0069",
+      "permanent": true
+    },
+    {
+      "source": "/venues/las-0068",
+      "destination": "/venues/las-0069",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0293",
+      "destination": "/venues/lax-0292",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0163",
+      "destination": "/venues/lax-0150",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0118",
+      "destination": "/venues/lax-0117",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0305",
+      "destination": "/venues/lax-0269",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0397",
+      "destination": "/venues/lax-0401",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1157",
+      "destination": "/venues/lax-1158",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0348",
+      "destination": "/venues/pdx-0349",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0069",
+      "destination": "/venues/pdx-0082",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0632",
+      "destination": "/venues/pdx-0631",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0638",
+      "destination": "/venues/pdx-0639",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0816",
+      "destination": "/venues/sea-0332",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0526",
+      "destination": "/venues/sea-0525",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0481",
+      "destination": "/venues/sea-0482",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0615",
+      "destination": "/venues/sea-0614",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0569",
+      "destination": "/venues/sea-1097",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0042",
+      "destination": "/venues/sea-0041",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0286",
+      "destination": "/venues/sfo-0287",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1117",
+      "destination": "/venues/sfo-1118",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0001",
+      "destination": "/venues/sfo-0002",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0252",
+      "destination": "/venues/sfo-0241",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0326",
+      "destination": "/venues/sfo-0306",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1243",
+      "destination": "/venues/sfo-1173",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0995",
+      "destination": "/venues/sfo-0741",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0757",
+      "destination": "/venues/sfo-1011",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0762",
+      "destination": "/venues/sfo-0756",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1163",
+      "destination": "/venues/sfo-1164",
+      "permanent": true
+    },
+    {
+      "source": "/venues/nyc-0317",
+      "destination": "/venues/nyc-0318",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dca-0074",
+      "destination": "/venues/dca-0057",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0952",
+      "destination": "/venues/lax-0925",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sac-0166",
+      "destination": "/cities/sacramento",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0299",
+      "destination": "/cities/renton",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1381",
+      "destination": "/cities/sunnyvale",
+      "permanent": true
+    },
+    {
+      "source": "/venues/chi-0179",
+      "destination": "/cities/chicago",
+      "permanent": true
+    },
+    {
+      "source": "/venues/aus-0206",
+      "destination": "/cities/round-rock",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dfw-0037",
+      "destination": "/cities/dallas",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0591",
+      "destination": "/cities/portland",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dfw-0216",
+      "destination": "/cities/plano",
+      "permanent": true
+    },
+    {
+      "source": "/venues/msp-0103",
+      "destination": "/cities/saint-paul",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0607",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0197",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0017",
+      "destination": "/cities/bellevue",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0645",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1439",
+      "destination": "/cities/west-hollywood",
+      "permanent": true
+    },
+    {
+      "source": "/venues/atl-0221",
+      "destination": "/cities/atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0502",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1427",
+      "destination": "/cities/west-hollywood",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bna-0237",
+      "destination": "/metros/nashville",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dfw-0142",
+      "destination": "/metros/dallas-fort-worth",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0143",
+      "destination": "/cities/costa-mesa",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dfw-0208",
+      "destination": "/cities/fort-worth",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0493",
+      "destination": "/cities/portland",
+      "permanent": true
+    }
   ],
   "rewrites": [
     {

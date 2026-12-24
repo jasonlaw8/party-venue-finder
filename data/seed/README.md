@@ -4,36 +4,36 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21; Wave 2D Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio appended 2026-12-22). **10,949 venues and 19,262 space rows** across twenty-six metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21; Wave 2D Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio appended 2026-12-22; duplicate, closed, and lapsed-domain listings removed 2026-12-24). **10,894 venues and 17,168 space rows** across twenty-six metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
-| `portland` | `pdx-` | 703 | 781 | 658 (93.6%) |
-| `bay_area` | `sfo-` | 1,422 | 2,348 | 895 (62.9%) |
-| `seattle` | `sea-` | 1,138 | 1,779 | 835 (73.4%) |
-| `los_angeles` | `lax-` | 1,466 | 2,740 | 977 (66.6%) |
-| `san_diego` | `san-` | 699 | 1,389 | 629 (90.0%) |
-| `sacramento` | `sac-` | 304 | 482 | 119 (39.1%) |
-| `new_york` | `nyc-` | 366 | 770 | 331 (90.4%) |
-| `chicago` | `chi-` | 299 | 655 | 197 (65.9%) |
-| `austin` | `aus-` | 235 | 456 | 135 (57.4%) |
-| `miami` | `mia-` | 227 | 405 | 146 (64.3%) |
-| `dallas_fort_worth` | `dfw-` | 288 | 536 | 143 (49.7%) |
-| `denver` | `den-` | 259 | 559 | 194 (74.9%) |
-| `nashville` | `bna-` | 269 | 488 | 210 (78.1%) |
-| `boston` | `bos-` | 273 | 580 | 200 (73.3%) |
-| `atlanta` | `atl-` | 236 | 530 | 176 (74.6%) |
-| `phoenix` | `phx-` | 247 | 533 | 177 (71.7%) |
-| `washington_dc` | `dca-` | 275 | 567 | 236 (85.8%) |
-| `philadelphia` | `phl-` | 275 | 556 | 153 (55.6%) |
-| `houston` | `iah-` | 275 | 418 | 165 (60.0%) |
-| `las_vegas` | `las-` | 275 | 428 | 252 (91.6%) |
-| `new_orleans` | `msy-` | 198 | 295 | 167 (84.3%) |
-| `minneapolis` | `msp-` | 265 | 459 | 200 (75.5%) |
-| `charlotte` | `clt-` | 242 | 417 | 163 (67.4%) |
-| `tampa` | `tpa-` | 271 | 408 | 177 (65.3%) |
-| `orlando` | `mco-` | 238 | 374 | 161 (67.6%) |
-| `san_antonio` | `sat-` | 204 | 309 | 111 (54.4%) |
+| `portland` | `pdx-` | 697 | 745 | 652 (93.5%) |
+| `bay_area` | `sfo-` | 1,411 | 2,266 | 891 (63.1%) |
+| `seattle` | `sea-` | 1,128 | 1,423 | 829 (73.5%) |
+| `los_angeles` | `lax-` | 1,455 | 2,201 | 972 (66.8%) |
+| `san_diego` | `san-` | 698 | 1,084 | 628 (90.0%) |
+| `sacramento` | `sac-` | 303 | 344 | 118 (38.9%) |
+| `new_york` | `nyc-` | 365 | 634 | 330 (90.4%) |
+| `chicago` | `chi-` | 298 | 617 | 196 (65.8%) |
+| `austin` | `aus-` | 234 | 435 | 135 (57.7%) |
+| `miami` | `mia-` | 227 | 370 | 146 (64.3%) |
+| `dallas_fort_worth` | `dfw-` | 284 | 485 | 142 (50.0%) |
+| `denver` | `den-` | 258 | 521 | 193 (74.8%) |
+| `nashville` | `bna-` | 268 | 452 | 209 (78.0%) |
+| `boston` | `bos-` | 273 | 554 | 200 (73.3%) |
+| `atlanta` | `atl-` | 235 | 493 | 176 (74.9%) |
+| `phoenix` | `phx-` | 247 | 469 | 177 (71.7%) |
+| `washington_dc` | `dca-` | 274 | 536 | 235 (85.8%) |
+| `philadelphia` | `phl-` | 275 | 535 | 153 (55.6%) |
+| `houston` | `iah-` | 273 | 401 | 164 (60.1%) |
+| `las_vegas` | `las-` | 274 | 413 | 251 (91.6%) |
+| `new_orleans` | `msy-` | 198 | 288 | 167 (84.3%) |
+| `minneapolis` | `msp-` | 264 | 448 | 199 (75.4%) |
+| `charlotte` | `clt-` | 242 | 400 | 163 (67.4%) |
+| `tampa` | `tpa-` | 271 | 399 | 177 (65.3%) |
+| `orlando` | `mco-` | 238 | 355 | 161 (67.6%) |
+| `san_antonio` | `sat-` | 204 | 300 | 104 (51.0%) |
 
 Every venue has `status = unclaimed`: none has been verified or opted in, so none may be shown as a participating venue until the operator claims and verifies it (HANDOFF.md section 1). Unclaimed rows are recruiting pipeline and profile seed data.
 

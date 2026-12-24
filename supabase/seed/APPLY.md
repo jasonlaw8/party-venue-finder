@@ -60,22 +60,23 @@ A brand-new database still needs `supabase/migrations/20261206153000_public_list
 38. `supabase/seed/03_images_007.sql`
 39. `supabase/seed/03_images_008.sql`
 40. `supabase/seed/03_images_009.sql`
-41. `supabase/seed/03_images_010.sql`
-42. `supabase/seed/03_images_011.sql`
-43. `supabase/seed/04_sources_001.sql`
-44. `supabase/seed/04_sources_002.sql`
-45. `supabase/seed/04_sources_003.sql`
-46. `supabase/seed/04_sources_004.sql`
-47. `supabase/seed/04_sources_005.sql`
-48. `supabase/seed/04_sources_006.sql`
-49. `supabase/seed/04_sources_007.sql`
-50. `supabase/seed/04_sources_008.sql`
-51. `supabase/seed/04_sources_009.sql`
-52. `supabase/seed/04_sources_010.sql`
-53. `supabase/seed/04_sources_011.sql`
-54. `supabase/seed/04_sources_012.sql`
-55. `supabase/seed/04_sources_013.sql`
-56. `supabase/seed/99_cleanup.sql`
+41. `supabase/seed/04_sources_001.sql`
+42. `supabase/seed/04_sources_002.sql`
+43. `supabase/seed/04_sources_003.sql`
+44. `supabase/seed/04_sources_004.sql`
+45. `supabase/seed/04_sources_005.sql`
+46. `supabase/seed/04_sources_006.sql`
+47. `supabase/seed/04_sources_007.sql`
+48. `supabase/seed/04_sources_008.sql`
+49. `supabase/seed/04_sources_009.sql`
+50. `supabase/seed/04_sources_010.sql`
+51. `supabase/seed/04_sources_011.sql`
+52. `supabase/seed/04_sources_012.sql`
+53. `supabase/seed/04_sources_013.sql`
+54. `supabase/seed/99_cleanup.sql`
+55. `supabase/seed/99_cleanup_images_001.sql`
+56. `supabase/seed/99_cleanup_images_002.sql`
+57. `supabase/seed/99_cleanup_images_003.sql`
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
@@ -100,22 +101,22 @@ select
   (select count(*) from pvf.listing_images) as images;
 ```
 
-Expected after this reseed: **10,949 venues, 16,511 spaces, 23,231 images**.
+Expected after this reseed: **10,894 venues, 16,474 spaces, 19,147 images**.
 
 Also expected:
 
 ```sql
 select count(*) from pvf.listing_organizations; -- 9578
-select count(*) from pvf.listing_sources; -- 31183
-select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 10949
-select count(*) from pvf.listings where website_url is null; -- 36
-select count(*) from pvf.listings where website_url like 'http://%'; -- 151
+select count(*) from pvf.listing_sources; -- 31005
+select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 10894
+select count(*) from pvf.listings where website_url is null; -- 37
+select count(*) from pvf.listings where website_url like 'http://%'; -- 149
 select count(*) from pvf.listing_images where image_url like 'http://%'; -- 0
 select count(*) from pvf.listings
  where max_seated_capacity is null
    and max_standing_capacity is null
    and max_capacity_any is null
-   and listing_max_capacity is null; -- 2181
+   and listing_max_capacity is null; -- 2157
 select count(*) from pvf.listings l
   join pvf.venues v on v.external_id = l.id; -- 0
 ```

@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DELETED_SOURCE_IDS, HIDDEN_LISTING_IDS } from "./seed-guards.mjs";
+
 const MAX_BYTES = 450 * 1024;
 
 function quote(value) {
@@ -262,13 +266,21 @@ ${updateAssignments(LISTING_COLUMNS, preserved)},
   date_checked = excluded.date_checked;
 `,
   );
-  return [...organizations, ...listings, ...spaces, ...images, ...sources, renderCleanupSql()];
+  return [...organizations, ...listings, ...spaces, ...images, ...sources, ...renderCleanupSql()];
+}
+
+function sqlList(values) {
+  return values.map((value) => quote(value)).join(", ");
 }
 
 function renderCleanupSql() {
-  return {
-    name: "99_cleanup.sql",
-    body: `-- Idempotent. Run after the image seed. Removes leftover http images and credits for a different location.
+  const hidden = sqlList(HIDDEN_LISTING_IDS);
+  const sources = sqlList(DELETED_SOURCE_IDS);
+  const files = [
+    {
+      name: "99_cleanup.sql",
+      body: `-- Idempotent. Run after the image seed. Removes leftover http images and credits for a different location.
+-- Also keeps the 24 December 2026 dropped and removed listings suppressed.
 delete from pvf.listing_images where image_url like 'http://%';
 
 delete from pvf.listing_images i
@@ -290,8 +302,47 @@ using pvf.listings l
 where i.listing_id = l.id
   and i.source_page_url ilike '%/location/waterfront%'
   and coalesce(l.website_url, '') not ilike '%waterfront%';
+
+update pvf.listings
+set suppressed_at = coalesce(suppressed_at, now())
+where id in (${hidden});
+
+delete from pvf.listing_spaces where listing_id in (${hidden});
+delete from pvf.listing_images where listing_id in (${hidden});
+delete from pvf.listing_sources where listing_id in (${hidden});
+delete from pvf.listing_sources where id in (${sources});
 `,
+    },
+  ];
+  const removedImages = JSON.parse(
+    fs.readFileSync(path.join(import.meta.dirname, "../../data/removed-images.json"), "utf8"),
+  );
+  const lines = removedImages.map(
+    (row) =>
+      `delete from pvf.listing_images where listing_id = ${quote(row.listing_id)} and (image_url = ${quote(row.image_url)} or image_url = ${quote(String(row.image_url).replace(":443", ""))});`,
+  );
+  const prefix = "-- Idempotent. Deletes venue images removed on 24 December 2026.\n";
+  let batch = [];
+  let size = Buffer.byteLength(prefix);
+  let index = 1;
+  const flush = () => {
+    if (!batch.length) return;
+    files.push({
+      name: `99_cleanup_images_${String(index).padStart(3, "0")}.sql`,
+      body: `${prefix}${batch.join("\n")}\n`,
+    });
+    index += 1;
+    batch = [];
+    size = Buffer.byteLength(prefix);
   };
+  for (const line of lines) {
+    const bytes = Buffer.byteLength(line) + 1;
+    if (batch.length && size + bytes > MAX_BYTES) flush();
+    batch.push(line);
+    size += bytes;
+  }
+  flush();
+  return files;
 }
 
 export function renderApplyDoc(files, stats) {

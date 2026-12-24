@@ -38,8 +38,6 @@ supabase/seed/03_images_006.sql
 supabase/seed/03_images_007.sql
 supabase/seed/03_images_008.sql
 supabase/seed/03_images_009.sql
-supabase/seed/03_images_010.sql
-supabase/seed/03_images_011.sql
 supabase/seed/04_sources_001.sql
 supabase/seed/04_sources_002.sql
 supabase/seed/04_sources_003.sql
@@ -54,3 +52,6 @@ supabase/seed/04_sources_011.sql
 supabase/seed/04_sources_012.sql
 supabase/seed/04_sources_013.sql
 supabase/seed/99_cleanup.sql
+supabase/seed/99_cleanup_images_001.sql
+supabase/seed/99_cleanup_images_002.sql
+supabase/seed/99_cleanup_images_003.sql
