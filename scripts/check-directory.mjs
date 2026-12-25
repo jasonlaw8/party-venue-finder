@@ -100,11 +100,11 @@ function check(name, ok) {
 }
 
 const seed = loadSeed(path.join(root, "data/seed"));
-check("10894 venues", seed.listings.length === 10894);
-check("16474 spaces", seed.spaces.length === 16474);
+check("10830 venues", seed.listings.length === 10830);
+check("16378 spaces", seed.spaces.length === 16378);
 check(
   "logo images removed",
-  seed.images.length === 19147 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 19013 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -132,14 +132,14 @@ check(
   ),
 );
 check("9578 organizations", seed.organizations.length === 9578);
-check("31005 sources", seed.sources.length === 31005);
+check("30788 sources", seed.sources.length === 30788);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
 );
 check(
   "http websites included",
-    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 149,
+    seed.listings.filter((row) => row.website_url?.startsWith("http://")).length === 148,
 );
 check(
   "missing capacity included",
@@ -149,7 +149,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2157,
+  ).length === 2132,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -345,12 +345,12 @@ check(
   "pricing attribution",
   !page.includes("<h2>Pricing</h2>") && !page.includes("Published amount") && !page.includes("Published amounts"),
 );
-const photoListing = seed.listings.find((row) => row.id === "pdx-0006");
+const photoListing = seed.listings.find((row) => row.id === "pdx-0002");
 const photoPage = renderVenuePage(
   photoListing,
-  spaces.get("pdx-0006") || [],
-  images.get("pdx-0006") || [],
-  sources.get("pdx-0006") || [],
+  spaces.get("pdx-0002") || [],
+  images.get("pdx-0002") || [],
+  sources.get("pdx-0002") || [],
 );
 check("photo credit", photoPage.includes("Credit: view on the venue’s page"));
 check("canonical", page.includes('rel="canonical" href="https://partyvenuefinder.com/venues/pdx-0001"'));
@@ -410,7 +410,7 @@ check(
   llms.includes("rehearsal dinner") &&
     llms.includes("do not receive organizer briefs") &&
     llms.includes("hello@partyvenuefinder.com") &&
-    llms.includes("10,894") &&
+    llms.includes("10,830") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
     llms.includes("/metros/minneapolis") &&
@@ -1374,7 +1374,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `10894,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `10830,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -1389,12 +1389,12 @@ if (process.argv.includes("--sql")) {
         `select (select count(*) from pvf.listings where website_url is null)
           || ',' || (select count(*) from pvf.listings where website_url like 'http://%')
           || ',' || (select count(*) from pvf.listings where claim_status = 'unclaimed')
-          || ',' || (select count(*) from pvf.listing_images where listing_id = 'pdx-0006' and image_url like '%blue-spray%');`,
+          || ',' || (select count(*) from pvf.listing_images where listing_id = 'pdx-0002');`,
       ).trim();
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},149,10894,2`,
+        extras === `${nullWebsites},148,10830,${(images.get("pdx-0002") || []).length}`,
       );
       run(
         [],
@@ -1422,7 +1422,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "10894");
+      check("unapproved operator is hidden", before === "10830");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -1436,7 +1436,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|10895|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|10831|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)
@@ -2127,9 +2127,26 @@ if (syncMismatches.length) console.error("sync mismatches", syncMismatches.slice
 
 check(
   "hidden listings stay out of the seed",
-  HIDDEN_LISTING_IDS.length === 55 &&
+  HIDDEN_LISTING_IDS.length === 119 &&
     HIDDEN_LISTING_IDS.every((id) => !seed.listings.some((row) => row.id === id)),
 );
+const hiddenPublicHits = [];
+function walkHidden(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkHidden(full);
+    else if (/\.(html|json|txt|xml)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      for (const id of HIDDEN_LISTING_IDS) {
+        if (text.includes(id)) hiddenPublicHits.push(`${path.relative(root, full)} ${id}`);
+      }
+    }
+  }
+}
+walkHidden(path.join(root, "public"));
+check("removed venue ids stay out of generated pages", hiddenPublicHits.length === 0);
+if (hiddenPublicHits.length) console.error(hiddenPublicHits.slice(0, 20).join("\n"));
 check(
   "homepage links all six planning guides",
   home.includes('href="/guides/seated-vs-standing-capacity"') &&

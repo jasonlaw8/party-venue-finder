@@ -59,7 +59,6 @@ insert into pvf.listing_images (
   ('atl-0032', 'https://marriott.cdn.tambourine.com/hotel-colee/media/hotel-colee-rooftop-5fcfa663313e6.jpeg', 'https://www.hotelcolee.com/', 'og_image', date '2026-12-20'),
   ('atl-0032', 'https://marriott.cdn.tambourine.com/hotel-colee/media/hotelcolee-header-meet-5fca668c1470e.jpg', 'https://www.hotelcolee.com/atlanta-meeting-venues', 'events_page', date '2026-12-20'),
   ('atl-0035', 'https://images.getbento.com/accounts/af9848ccc05c8eb147e35a87adee2d85/media/images/69268MSSR_CNN.jpg?w=1200&fit=crop&auto=compress,format&cs=origin&h=600', 'https://www.mccormickandschmicks.com/location/mccormick-schmicks-atlanta-ga/', 'og_image', date '2026-12-20'),
-  ('atl-0036', 'https://davios.com/sites/default/files/images/Chefs%20Table_NYC.jpeg', 'https://davios.com/user/login?destination=/atl', 'events_page', date '2026-12-20'),
   ('atl-0037', 'https://images.squarespace-cdn.com/content/693077bb9dd3fc2e5a9d28b7/6359c04a-e669-45f4-bff9-5869c216b357/gas-event-reception-5042.jpg?content-type=image%2Fjpeg', 'https://www.galleryandersonsmith.com/private-event-rentals-atlanta', 'events_page', date '2026-12-20'),
   ('atl-0037', 'https://images.squarespace-cdn.com/content/v1/693077bb9dd3fc2e5a9d28b7/0e3511d2-873b-4f8c-a729-fbad1db243f0/IMG_5845.JPG', 'https://www.galleryandersonsmith.com/private-event-rentals-atlanta', 'events_page', date '2026-12-20'),
   ('atl-0037', 'https://images.squarespace-cdn.com/content/v1/693077bb9dd3fc2e5a9d28b7/cd6f094d-f637-4000-b094-afb07792a103/IMG_5827.JPG', 'https://www.galleryandersonsmith.com/private-event-rentals-atlanta', 'events_page', date '2026-12-20'),
@@ -1079,10 +1078,6 @@ insert into pvf.listing_images (
   ('bna-0037', 'https://images.squarespace-cdn.com/content/v1/5b1e8d4b3c3a53b2bb434f9c/1648214247972-U0KR2QWEX9SN16GXAVAG/09.jpg', 'https://www.indonashville.com/studio-space-for-rent', 'events_page', date '2026-12-20'),
   ('bna-0037', 'https://images.squarespace-cdn.com/content/v1/5b1e8d4b3c3a53b2bb434f9c/1648215220184-YP4PV3Q0STWEHIA9ZJQB/IMG_6015.jpg', 'https://www.indonashville.com/studio-space-for-rent', 'events_page', date '2026-12-20'),
   ('bna-0037', 'https://static1.squarespace.com/static/5b1e8d4b3c3a53b2bb434f9c/t/64f4efa01e67627eb1cf3805/1693773730691/IND_0995.jpg?format=1500w', 'https://www.indonashville.com/events-1', 'og_image', date '2026-12-20'),
-  ('bna-0038', 'https://www.e3chophousesteamboat.com/wp-content/uploads/2020/03/E3_Chophouse_Private_Event_1-scaled.jpg', 'https://www.e3chophousesteamboat.com/special-events/', 'events_page', date '2026-12-20'),
-  ('bna-0038', 'https://www.e3chophousesteamboat.com/wp-content/uploads/2020/03/E3_Chophouse_Private_Event_2-scaled.jpg', 'https://www.e3chophousesteamboat.com/special-events/', 'events_page', date '2026-12-20'),
-  ('bna-0038', 'https://www.e3chophousesteamboat.com/wp-content/uploads/2020/03/E3_Chophouse_Private_Event_3-scaled.jpg', 'https://www.e3chophousesteamboat.com/special-events/', 'events_page', date '2026-12-20'),
-  ('bna-0038', 'https://www.e3chophousesteamboat.com/wp-content/uploads/2020/03/E3-CHOPHOUSE_STEAMBOAT_WHITE-e1584653580764.png', 'https://www.e3chophousesteamboat.com/', 'og_image', date '2026-12-20'),
   ('bna-0039', 'https://images.squarespace-cdn.com/content/v1/65cc3576268ed05fd2021195/1720468073793-WWKFP5LDZAM7KWRLYWYD/Screenshot+2024-07-08+at+2.45.08%E2%80%AFPM.png', 'https://www.tnimmigrant.org/events', 'events_page', date '2026-12-20'),
   ('bna-0039', 'https://images.squarespace-cdn.com/content/v1/65cc3576268ed05fd2021195/a91f04ce-a4a6-4d5e-8164-4d2ce0a6e6aa/tirrc-acronym-white-rgb-900px-w-72ppi.png?format=1500w', 'https://www.tnimmigrant.org/events', 'events_page', date '2026-12-20'),
   ('bna-0039', 'https://images.squarespace-cdn.com/content/v1/65cc3576268ed05fd2021195/e2b58664-4eff-4368-abf8-36f30440afa9/tirrc-primary-horizontal-inverted-rgb-900px-w-72ppi.png?format=1500w', 'https://www.tnimmigrant.org/events', 'events_page', date '2026-12-20'),
@@ -2210,7 +2205,12 @@ insert into pvf.listing_images (
   ('chi-0022', 'https://assets.milestoneinternet.com/cdn-cgi/image/f=auto/first-hospitality-corporate/elements-by-the-odyssey/site-images/home/a-bride-and-groom-joyfully-cut-their-cake-at-elements-by-the-odyssey.png?width=1500&height=600', 'https://www.elementsbytheodyssey.com/', 'og_image', date '2026-12-20'),
   ('chi-0022', 'https://assets.milestoneinternet.com/cdn-cgi/image/f=auto/first-hospitality-corporate/elements-by-the-odyssey/site-images/home/elegant-dining-setup-at-elements-by-the-odyssey-in-orland-park-il.jpg?width=1920&height=650', 'https://www.elementsbytheodyssey.com/social-events', 'events_page', date '2026-12-20'),
   ('chi-0022', 'https://assets.milestoneinternet.com/cdn-cgi/image/f=auto/first-hospitality-corporate/elements-by-the-odyssey/site-images/menu/delicious-salmon-dish-served-at-elements-by-the-odyssey-in-orland-park-il.jpg?cropY=1489&cropW=8192&cropH=2773&width=1920&height=650', 'https://www.elementsbytheodyssey.com/menu', 'events_page', date '2026-12-20'),
-  ('chi-0025', 'https://sound-bar.com/app/uploads/2026/12/01-COL-ALL-SIZES1080x1920-copy.jpg', 'https://sound-bar.com/events/mish-at-sound-bar/', 'events_page', date '2026-12-20')
+  ('chi-0025', 'https://sound-bar.com/app/uploads/2026/12/01-COL-ALL-SIZES1080x1920-copy.jpg', 'https://sound-bar.com/events/mish-at-sound-bar/', 'events_page', date '2026-12-20'),
+  ('chi-0026', 'https://mracewallace.com/social-preview.png', 'https://www.mracewallace.com/', 'og_image', date '2026-12-20'),
+  ('chi-0026', 'https://www.mracewallace.com/blackhawks-sport-court-concept-layout.jpg', 'https://www.mracewallace.com/', 'events_page', date '2026-12-20'),
+  ('chi-0026', 'https://www.mracewallace.com/blackhawks-sport-court-courtyard-overview.jpg', 'https://www.mracewallace.com/', 'events_page', date '2026-12-20'),
+  ('chi-0026', 'https://www.mracewallace.com/blackhawks-sport-court-courtyard-perspective.jpg', 'https://www.mracewallace.com/', 'events_page', date '2026-12-20'),
+  ('chi-0027', 'https://citywinery.com/cdn/shop/files/city-winery-Chicago-Vivenu-Private-Event-Type-WineExperiences-1300x1100.jpg?v=1761056811&width=900', 'https://citywinery.com/pages/chicago-private-events', 'events_page', date '2026-12-20')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

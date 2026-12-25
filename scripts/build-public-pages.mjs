@@ -39,12 +39,16 @@ import {
 } from "./lib/seo.mjs";
 import { publicSpaces } from "./lib/clean.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
-import { findDuplicateListingWarnings, findSharedImageProblems } from "./lib/seed-guards.mjs";
+import { findDuplicateListingWarnings, findSharedImageProblems, HIDDEN_LISTING_IDS } from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const seed = loadSeed(path.join(root, "data/seed"));
+const hiddenInSeed = HIDDEN_LISTING_IDS.filter((id) => seed.listings.some((row) => row.id === id));
+if (hiddenInSeed.length) {
+  throw new Error(`Removed venue ids reappeared in data/seed: ${hiddenInSeed.join(", ")}`);
+}
 const expected = renderSeedFiles(seed);
 const doc = renderApplyDoc(expected, {
   venues: seed.listings.length,
@@ -241,6 +245,24 @@ for (const file of sitemaps.files) {
   fs.writeFileSync(path.join(publicDir, file.name), file.body);
 }
 assertPublicFilesClean(publicDir);
+const hiddenOnPages = [];
+function walkPublic(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkPublic(full);
+    else if (/\.(html|json|txt|xml)$/.test(entry.name)) {
+      const text = fs.readFileSync(full, "utf8");
+      for (const id of HIDDEN_LISTING_IDS) {
+        if (text.includes(id)) hiddenOnPages.push(`${path.relative(publicDir, full)} ${id}`);
+      }
+    }
+  }
+}
+walkPublic(publicDir);
+if (hiddenOnPages.length) {
+  throw new Error(`Removed venue ids reappeared in generated pages:\n${hiddenOnPages.slice(0, 20).join("\n")}`);
+}
 const byOccasion = new Map();
 const byCity = new Map();
 for (const page of pages) {
