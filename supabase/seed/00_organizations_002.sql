@@ -2,7 +2,6 @@
 insert into pvf.listing_organizations (
   id, metro, name, website_url, claim_status
 ) values
-  ('org-mco-fe485b', 'orlando', 'Florida Hotel Orlando and Conference Center', 'https://www.thefloridahotelorlando.com/', 'unclaimed'),
   ('org-mco-fef3c3', 'orlando', 'Westgate Lakes Resort & Spa', 'https://www.westgateresorts.com/hotels/florida/orlando/westgate-lakes-resort/', 'unclaimed'),
   ('org-mia-01ea78', 'miami', 'Boat Yacht Rental Miami', 'https://miami-yacht.com/', 'unclaimed'),
   ('org-mia-035776', 'miami', 'Bowlero Miami', 'https://www.bowlero.com/location/bowlero-doral', 'unclaimed'),
@@ -4260,7 +4259,8 @@ insert into pvf.listing_organizations (
   ('org-sfo-40f6de', 'bay_area', 'burmalove.co', 'https://www.burmalove.co/', 'unclaimed'),
   ('org-sfo-41123b', 'bay_area', 'La Méditeranée', 'https://cafelamedberkeley.com/', 'unclaimed'),
   ('org-sfo-415da5', 'bay_area', 'Mile Limit', 'https://www.milelimitberkeley.com/', 'unclaimed'),
-  ('org-sfo-41b2dd', 'bay_area', 'Liquid Gold', 'https://www.liquidgoldsf.com/', 'unclaimed')
+  ('org-sfo-41b2dd', 'bay_area', 'Liquid Gold', 'https://www.liquidgoldsf.com/', 'unclaimed'),
+  ('org-sfo-425655', 'bay_area', 'North Italia', 'https://www.northitalia.com/locations/north-italia-walnut-creek-ca/', 'unclaimed')
 on conflict (id) do update set
   metro = excluded.metro,
   name = excluded.name,

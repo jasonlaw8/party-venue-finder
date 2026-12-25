@@ -2,7 +2,6 @@
 insert into pvf.listing_organizations (
   id, metro, name, website_url, claim_status
 ) values
-  ('org-sfo-425655', 'bay_area', 'North Italia', 'https://www.northitalia.com/locations/north-italia-walnut-creek-ca/', 'unclaimed'),
   ('org-sfo-42f25e', 'bay_area', 'Ozumo', 'https://www.ozumosantanarow.com/', 'unclaimed'),
   ('org-sfo-43148f', 'bay_area', 'Tarocco', 'https://mytarocco.com/', 'unclaimed'),
   ('org-sfo-432ecd', 'bay_area', 'Fleming''s Prime Steakhouse & Wine Bar', 'https://www.flemingssteakhouse.com/locations/ca/palo-alto/', 'unclaimed'),

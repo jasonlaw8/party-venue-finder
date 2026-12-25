@@ -2912,7 +2912,6 @@ src-sfo-00188,sfo-0047,venue_site,https://spiritedplaylabs.com/rental-space/,"ev
 src-sfo-00189,sfo-0047,openstreetmap,https://www.openstreetmap.org/node/11908084194,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-00190,sfo-0047,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Spirited+Play+Labs+Berkeley,"neighborhood,city_fallback",2026-12-05
 src-sfo-00191,sfo-0048,venue_site,https://touchstoneclimbing.com/team-training-center/,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sfo-00192,sfo-0048,venue_site,https://touchstoneclimbing.com/events/touchstone-climbing-series/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-00193,sfo-0048,openstreetmap,https://www.openstreetmap.org/node/9089896749,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-00194,sfo-0048,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Training+Center+Berkeley,"neighborhood,city_fallback",2026-12-05
 src-sfo-00195,sfo-0049,venue_site,https://www.acmebarandcompany.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -13115,8 +13114,8 @@ src-lax-00434,lax-0105,venue_site,https://debellgolf.com/special-events/,"events
 src-lax-00435,lax-0105,openstreetmap,https://www.openstreetmap.org/way/198648425,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-00436,lax-0105,eventective_listing,https://www.eventective.com/burbank-ca/de-bell-golf-club-69892.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-00437,lax-0105,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=DeBell+Golf+Club+Burbank,"neighborhood,city_fallback",2026-12-06
-src-lax-00438,lax-0106,venue_site,https://touchstoneclimbing.com,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-00439,lax-0106,venue_site,https://touchstoneclimbing.com/brewery/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
+src-lax-00438,lax-0106,venue_site,https://touchstoneclimbing.com/verdigo-boulders/,"website,phone,email,hours,og_image,booking_software",2026-12-06
+src-lax-00439,lax-0106,venue_site,https://touchstoneclimbing.com/verdigo-boulders/group-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-00440,lax-0106,openstreetmap,https://www.openstreetmap.org/node/14006830632,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-00441,lax-0106,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Verdigo+Boulders+Burbank,"neighborhood,city_fallback",2026-12-06
 src-lax-00442,lax-0107,venue_site,https://www.lincolnbeercompany.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -14207,14 +14206,6 @@ src-lax-01675,lax-0403,venue_site,https://www.escapology.com/en/citywalk-ca,"web
 src-lax-01676,lax-0403,venue_site,https://www.escapology.com/en/citywalk-ca/packages/group-bookings,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-01677,lax-0403,openstreetmap,https://www.openstreetmap.org/node/14375984222,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-01678,lax-0403,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Escapology+Los+Angeles,"neighborhood,city_fallback",2026-12-06
-src-lax-01679,lax-0404,venue_site,https://questroom.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-01680,lax-0404,venue_site,https://questroom.com/events/birthday-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
-src-lax-01681,lax-0404,eventective_listing,https://www.eventective.com/los-angeles-ca/questroom-hollywood-escape-rooms-753305.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
-src-lax-01682,lax-0404,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=QUESTROOM+-+Hollywood+Escape+Rooms+Los+Angeles,"neighborhood,city_fallback",2026-12-06
-src-lax-01683,lax-0405,venue_site,https://questroom.com/plano-escape-rooms,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-01684,lax-0405,venue_site,https://questroom.com/events/birthday-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
-src-lax-01685,lax-0405,eventective_listing,https://www.eventective.com/los-angeles-ca/questroom-los-angeles-escape-rooms-753309.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
-src-lax-01686,lax-0405,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=QUESTROOM+-+Los+Angeles+Escape+Rooms+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-01687,lax-0406,venue_site,https://theescapegame.com/la/,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-01688,lax-0406,venue_site,https://theescapegame.com/la/parties-and-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-01689,lax-0406,openstreetmap,https://www.openstreetmap.org/node/10181663260,"name,category,address,lat_lng,hours(osm)",2026-12-06
@@ -15372,10 +15363,6 @@ src-lax-02992,lax-0720,venue_site,https://www.pureheartcollective.com/,"website,
 src-lax-02993,lax-0720,venue_site,https://www.pureheartcollective.com/contact-8,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-02994,lax-0720,eventective_listing,https://www.eventective.com/sherman-oaks-ca/pure-heart-collective-786879.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-02995,lax-0720,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Pure+Heart+Collective+Los+Angeles,"neighborhood,city_fallback",2026-12-06
-src-lax-02996,lax-0721,venue_site,https://questroom.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-02997,lax-0721,venue_site,https://questroom.com/events/birthday-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
-src-lax-02998,lax-0721,eventective_listing,https://www.eventective.com/los-angeles-ca/questroom-culver-city-763398.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
-src-lax-02999,lax-0721,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Questroom+Culver+City+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-03000,lax-0722,venue_site,https://www.instagram.com/theraminstudio,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-03002,lax-0722,eventective_listing,https://www.eventective.com/los-angeles-ca/ramin-studio-758042.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-03003,lax-0722,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Ramin+Studio+Los+Angeles,"neighborhood,city_fallback",2026-12-06
@@ -17349,10 +17336,6 @@ src-lax-05195,lax-1252,venue_site,https://www.yakiya-us.com/,"website,phone,emai
 src-lax-05197,lax-1252,openstreetmap,https://www.openstreetmap.org/node/5680681378,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-05198,lax-1252,eventective_listing,https://www.eventective.com/pasadena-ca/yakiya-pasadena-792150.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-05199,lax-1252,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Yakiya+Pasadena,"neighborhood,city_fallback",2026-12-06
-src-lax-05200,lax-1253,venue_site,https://questroom.com/plano-escape-rooms,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-05201,lax-1253,venue_site,https://questroom.com/events/birthday-party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
-src-lax-05202,lax-1253,eventective_listing,https://www.eventective.com/redondo-beach-ca/questroom-redondo-beach-escape-rooms-753307.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
-src-lax-05203,lax-1253,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=QUESTROOM+-+Redondo+Beach+Escape+Rooms+Redondo+Beach,"neighborhood,city_fallback",2026-12-06
 src-lax-05204,lax-1254,venue_site,https://mnmlgolf.club/,"website,phone,email,hours,og_image,booking_software",2026-12-06
 src-lax-05205,lax-1254,venue_site,https://mnmlgolf.club/pages/book-your-event-today,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-05206,lax-1254,eventective_listing,https://www.eventective.com/redondo-beach-ca/mnml-golf-club-776654.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06

@@ -39,12 +39,21 @@ import {
 } from "./lib/seo.mjs";
 import { publicSpaces } from "./lib/clean.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
+import {
+  defaultPackagesPath,
+  loadBirthdayPackages,
+  packagesByVenue,
+} from "./lib/birthday-packages.mjs";
 import { findDuplicateListingWarnings, findSharedImageProblems, HIDDEN_LISTING_IDS } from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const seed = loadSeed(path.join(root, "data/seed"));
+const packageLoad = loadBirthdayPackages(defaultPackagesPath(root), {
+  listingIds: seed.listings.map((row) => row.id),
+});
+const packagesById = packagesByVenue(packageLoad.packages);
 const hiddenInSeed = HIDDEN_LISTING_IDS.filter((id) => seed.listings.some((row) => row.id === id));
 if (hiddenInSeed.length) {
   throw new Error(`Removed venue ids reappeared in data/seed: ${hiddenInSeed.join(", ")}`);
@@ -136,7 +145,7 @@ for (const listing of seed.listings) {
     spaces.get(listing.id) || [],
     listingImages,
     sources.get(listing.id) || [],
-    venueContext.contextFor(listing),
+    { ...venueContext.contextFor(listing), packages: packagesById.get(listing.id) || [] },
   );
   const dir = path.join(venueRoot, listing.id);
   fs.mkdirSync(dir, { recursive: true });
@@ -190,6 +199,7 @@ for (const guide of EDITORIAL_GUIDES) {
       spaces: seed.spaces,
       thin: venueContext.thin,
       imageCounts,
+      packages: packageLoad.packages,
     }),
   );
 }

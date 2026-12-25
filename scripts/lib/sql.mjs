@@ -280,7 +280,8 @@ function renderCleanupSql() {
     {
       name: "99_cleanup.sql",
       body: `-- Idempotent. Run after the image seed. Removes leftover http images and credits for a different location.
--- Also keeps the 24 December 2026 dropped, closed, and lapsed-domain listings suppressed.
+-- Also keeps the 24 December 2026 dropped, closed, and lapsed-domain listings suppressed,
+-- plus the four Los Angeles listings closed by 25 December 2026.
 delete from pvf.listing_images where image_url like 'http://%';
 
 delete from pvf.listing_images i

@@ -90,6 +90,12 @@ import {
   splitSentences,
 } from "./lib/seo.mjs";
 import { groupBy, loadSeed } from "./lib/model.mjs";
+import {
+  birthdayCostStats,
+  defaultPackagesPath,
+  loadBirthdayPackages,
+  packagesByVenue,
+} from "./lib/birthday-packages.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -101,11 +107,21 @@ function check(name, ok) {
 }
 
 const seed = loadSeed(path.join(root, "data/seed"));
-check("10830 venues", seed.listings.length === 10830);
+const packageLoad = loadBirthdayPackages(defaultPackagesPath(root), {
+  listingIds: seed.listings.map((row) => row.id),
+});
+const packagesById = packagesByVenue(packageLoad.packages);
+check("10826 venues", seed.listings.length === 10826);
+check(
+  "birthday packages load for known venues",
+  packageLoad.packages.length === 457 &&
+    packageLoad.dropped.length === 0 &&
+    packageLoad.packages.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
+);
 check("16378 spaces", seed.spaces.length === 16378);
 check(
   "logo images removed",
-  seed.images.length === 19013 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 19012 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -132,8 +148,8 @@ check(
       !/X-Amz-Credential=/i.test(`${row.image_url} ${row.source_page_url}`),
   ),
 );
-check("9578 organizations", seed.organizations.length === 9578);
-check("30753 sources", seed.sources.length === 30753);
+check("9577 organizations", seed.organizations.length === 9577);
+check("30736 sources", seed.sources.length === 30736);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
@@ -485,7 +501,8 @@ check(
   llms.includes("rehearsal dinner") &&
     llms.includes("do not receive organizer briefs") &&
     llms.includes("hello@partyvenuefinder.com") &&
-    llms.includes("10,830") &&
+    llms.includes("10,826") &&
+    llms.includes("/guides/kids-birthday-party-venue-cost") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
     llms.includes("/metros/minneapolis") &&
@@ -703,6 +720,7 @@ check(
     sitemapText.includes("https://partyvenuefinder.com/guides") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/seated-vs-standing-capacity") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/private-room-for-20-guests") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost") &&
     sitemapText.includes("https://partyvenuefinder.com/occasions") &&
     sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
@@ -1043,7 +1061,11 @@ recordHead(renderPricingPage(seed.listings), "pricing");
 recordHead(renderGuidesIndex(seed.listings), "guides");
 for (const guide of EDITORIAL_GUIDES)
   recordHead(
-    renderEditorialGuide(guide.slug, seed.listings, { spaces: seed.spaces, thin: venueContext.thin }),
+    renderEditorialGuide(guide.slug, seed.listings, {
+      spaces: seed.spaces,
+      thin: venueContext.thin,
+      packages: packageLoad.packages,
+    }),
     guide.path,
   );
 recordHead(renderForVenuesPage(), "for venues");
@@ -1449,7 +1471,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `10830,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `10826,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -1469,7 +1491,7 @@ if (process.argv.includes("--sql")) {
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},148,10830,${(images.get("pdx-0002") || []).length}`,
+        extras === `${nullWebsites},148,10826,${(images.get("pdx-0002") || []).length}`,
       );
       run(
         [],
@@ -1497,7 +1519,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "10830");
+      check("unapproved operator is hidden", before === "10826");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -1511,7 +1533,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|10831|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|10827|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)
@@ -2202,7 +2224,7 @@ if (syncMismatches.length) console.error("sync mismatches", syncMismatches.slice
 
 check(
   "hidden listings stay out of the seed",
-  HIDDEN_LISTING_IDS.length === 119 &&
+  HIDDEN_LISTING_IDS.length === 123 &&
     HIDDEN_LISTING_IDS.every((id) => !seed.listings.some((row) => row.id === id)),
 );
 const hiddenPublicHits = [];
@@ -2277,6 +2299,51 @@ check(
     !twentyGuide.includes("aggregateRating"),
 );
 if (twentyWords < 650 || twentyWords > 1100) console.error("twenty guide word count", twentyWords);
+
+const birthdayGuide = renderEditorialGuide("kids-birthday-party-venue-cost", seed.listings, {
+  packages: packageLoad.packages,
+});
+const birthdayStats = birthdayCostStats(packageLoad.packages, seed.listings);
+const birthdayLd = JSON.parse(birthdayGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const birthdayGraph = birthdayLd["@graph"] || [];
+const birthdayFaq = birthdayGraph.find((node) => node["@type"] === "FAQPage");
+const birthdayArticle = birthdayGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+const birthdayVisible = birthdayArticle
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+check(
+  "kids birthday cost guide uses computed first-party figures",
+  birthdayStats.overall.n === 96 &&
+    Math.round(birthdayStats.overall.median) === 350 &&
+    birthdayGuide.includes("<h1>How much does a kids&#39; birthday party venue cost?</h1>") &&
+    birthdayGuide.includes(`median of ${birthdayStats.overall.n} operators`) &&
+    birthdayGuide.includes("before tax and tip") &&
+    birthdayGuide.includes("weekday-only") &&
+    birthdayGuide.includes("not a random sample") &&
+    birthdayGuide.includes("/venues/chi-0209") &&
+    birthdayGuide.includes("/venues/msp-0121") &&
+    birthdayGuide.includes('"dateModified":"2026-12-25"') &&
+    birthdayGraph.some((node) => node["@type"] === "Article") &&
+    birthdayGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (birthdayFaq?.mainEntity?.length || 0) >= 4 &&
+    !birthdayGuide.includes("aggregateRating") &&
+    !birthdayGuide.includes('"@type":"Offer"') &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(birthdayVisible),
+);
+const packageVenueHtml = fs.existsSync(path.join(root, "public/venues/chi-0209/index.html"))
+  ? fs.readFileSync(path.join(root, "public/venues/chi-0209/index.html"), "utf8")
+  : "";
+check(
+  "venue pages with packages show the package table and omit quotes",
+  packageVenueHtml.includes("Birthday party packages") &&
+    packageVenueHtml.includes("Confirm the current price with the venue") &&
+    packageVenueHtml.includes("https://www.10pinchicago.com/birthday-parties/") &&
+    !packageVenueHtml.includes("Turkey - $32 Per Child") &&
+    packageVenueHtml.includes("Spare"),
+);
 
 check(
   "stored lastmod state covers current sitemap urls",

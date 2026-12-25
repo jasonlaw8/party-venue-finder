@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,830 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
+> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,826 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
 
 ## How posting works
 
@@ -23,10 +23,11 @@
 - [Food and beverage minimums explained](https://partyvenuefinder.com/guides/food-and-beverage-minimums-explained)
 - [Seated vs standing capacity](https://partyvenuefinder.com/guides/seated-vs-standing-capacity)
 - [Private room for 20 guests](https://partyvenuefinder.com/guides/private-room-for-20-guests)
+- [Kids' birthday party venue cost](https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost)
 - [Portland](https://partyvenuefinder.com/metros/portland) — 694 venues
 - [Bay Area](https://partyvenuefinder.com/metros/bay-area) — 1,393 venues
 - [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,125 venues
-- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles) — 1,442 venues
+- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles) — 1,438 venues
 - [San Diego](https://partyvenuefinder.com/metros/san-diego) — 693 venues
 - [Sacramento](https://partyvenuefinder.com/metros/sacramento) — 301 venues
 - [New York City](https://partyvenuefinder.com/metros/new-york) — 363 venues
@@ -135,14 +136,14 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Rehearsal dinner venues in Las Vegas](https://partyvenuefinder.com/rehearsal-dinner-venues/las-vegas) — 13 venues
 - [Baby and bridal shower venues in Las Vegas](https://partyvenuefinder.com/baby-bridal-shower-venues/las-vegas) — 9 venues
 - [Team offsite venues in Las Vegas](https://partyvenuefinder.com/team-offsite-venues/las-vegas) — 75 venues
-- [Anniversary venues in Los Angeles](https://partyvenuefinder.com/anniversary-party-venues/los-angeles) — 68 venues
-- [Birthday party venues in Los Angeles](https://partyvenuefinder.com/birthday-party-venues/los-angeles) — 325 venues
-- [Graduation party venues in Los Angeles](https://partyvenuefinder.com/graduation-party-venues/los-angeles) — 44 venues
+- [Anniversary venues in Los Angeles](https://partyvenuefinder.com/anniversary-party-venues/los-angeles) — 65 venues
+- [Birthday party venues in Los Angeles](https://partyvenuefinder.com/birthday-party-venues/los-angeles) — 322 venues
+- [Graduation party venues in Los Angeles](https://partyvenuefinder.com/graduation-party-venues/los-angeles) — 41 venues
 - [Holiday party venues in Los Angeles](https://partyvenuefinder.com/holiday-party-venues/los-angeles) — 76 venues
 - [Private dining venues in Los Angeles](https://partyvenuefinder.com/private-dining-venues/los-angeles) — 168 venues
 - [Rehearsal dinner venues in Los Angeles](https://partyvenuefinder.com/rehearsal-dinner-venues/los-angeles) — 41 venues
 - [Baby and bridal shower venues in Los Angeles](https://partyvenuefinder.com/baby-bridal-shower-venues/los-angeles) — 74 venues
-- [Team offsite venues in Los Angeles](https://partyvenuefinder.com/team-offsite-venues/los-angeles) — 246 venues
+- [Team offsite venues in Los Angeles](https://partyvenuefinder.com/team-offsite-venues/los-angeles) — 243 venues
 - [Anniversary venues in Miami](https://partyvenuefinder.com/anniversary-party-venues/miami) — 27 venues
 - [Birthday party venues in Miami](https://partyvenuefinder.com/birthday-party-venues/miami) — 65 venues
 - [Graduation party venues in Miami](https://partyvenuefinder.com/graduation-party-venues/miami) — 7 venues
@@ -404,13 +405,13 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### Los Angeles
 
-- [Birthday party venues in Los Angeles](https://partyvenuefinder.com/birthday-party-venues/los-angeles) — 325 venues
-- [Team offsite venues in Los Angeles](https://partyvenuefinder.com/team-offsite-venues/los-angeles) — 246 venues
+- [Birthday party venues in Los Angeles](https://partyvenuefinder.com/birthday-party-venues/los-angeles) — 322 venues
+- [Team offsite venues in Los Angeles](https://partyvenuefinder.com/team-offsite-venues/los-angeles) — 243 venues
 - [Holiday party venues in Los Angeles](https://partyvenuefinder.com/holiday-party-venues/los-angeles) — 76 venues
 - [Rehearsal dinner venues in Los Angeles](https://partyvenuefinder.com/rehearsal-dinner-venues/los-angeles) — 41 venues
 - [Baby and bridal shower venues in Los Angeles](https://partyvenuefinder.com/baby-bridal-shower-venues/los-angeles) — 74 venues
-- [Graduation party venues in Los Angeles](https://partyvenuefinder.com/graduation-party-venues/los-angeles) — 44 venues
-- [Anniversary venues in Los Angeles](https://partyvenuefinder.com/anniversary-party-venues/los-angeles) — 68 venues
+- [Graduation party venues in Los Angeles](https://partyvenuefinder.com/graduation-party-venues/los-angeles) — 41 venues
+- [Anniversary venues in Los Angeles](https://partyvenuefinder.com/anniversary-party-venues/los-angeles) — 65 venues
 - [Private dining venues in Los Angeles](https://partyvenuefinder.com/private-dining-venues/los-angeles) — 168 venues
 
 ### Anaheim
@@ -507,8 +508,8 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### Redondo Beach
 
-- [Birthday party venues in Redondo Beach](https://partyvenuefinder.com/birthday-party-venues/redondo-beach) — 11 venues
-- [Team offsite venues in Redondo Beach](https://partyvenuefinder.com/team-offsite-venues/redondo-beach) — 8 venues
+- [Birthday party venues in Redondo Beach](https://partyvenuefinder.com/birthday-party-venues/redondo-beach) — 10 venues
+- [Team offsite venues in Redondo Beach](https://partyvenuefinder.com/team-offsite-venues/redondo-beach) — 7 venues
 
 ### Santa Ana
 
@@ -1220,7 +1221,7 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in Los Angeles](https://partyvenuefinder.com/restaurant-private-rooms/los-angeles) — 121 venues
 - [Bars in Los Angeles](https://partyvenuefinder.com/bars/los-angeles) — 25 venues
 - [Breweries and wineries in Los Angeles](https://partyvenuefinder.com/breweries-wineries/los-angeles) — 16 venues
-- [Event spaces in Los Angeles](https://partyvenuefinder.com/event-spaces/los-angeles) — 453 venues
+- [Event spaces in Los Angeles](https://partyvenuefinder.com/event-spaces/los-angeles) — 452 venues
 - [Event spaces in Manhattan Beach](https://partyvenuefinder.com/event-spaces/manhattan-beach) — 12 venues
 - [Event spaces in Marina del Rey](https://partyvenuefinder.com/event-spaces/marina-del-rey) — 24 venues
 - [Restaurant private rooms in Newport Beach](https://partyvenuefinder.com/restaurant-private-rooms/newport-beach) — 11 venues

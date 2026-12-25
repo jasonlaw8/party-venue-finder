@@ -1,6 +1,7 @@
 import { PRODUCTION_SYNC_LISTING_IDS } from "./production-sync.mjs";
 
-// Listings dropped or removed in the 24 December 2026 production corrections.
+// Listings dropped or removed in the 24 December 2026 production corrections,
+// plus four Los Angeles listings closed by 25 December 2026.
 // Seed SQL keeps these ids suppressed so a later apply cannot republish them.
 export const HIDDEN_LISTING_IDS = [
   "atl-0036",
@@ -33,9 +34,12 @@ export const HIDDEN_LISTING_IDS = [
   "lax-0293",
   "lax-0305",
   "lax-0397",
+  "lax-0404",
+  "lax-0405",
   "lax-0433",
   "lax-0449",
   "lax-0645",
+  "lax-0721",
   "lax-0932",
   "lax-0952",
   "lax-0976",
@@ -45,6 +49,7 @@ export const HIDDEN_LISTING_IDS = [
   "lax-1225",
   "lax-1226",
   "lax-1243",
+  "lax-1253",
   "lax-1427",
   "lax-1439",
   "lax-1447",
@@ -156,6 +161,7 @@ export const DELETED_SOURCE_IDS = [
   "src-san-02748",
   "src-sea-02255",
   "src-sea-03049",
+  "src-sfo-00192",
   "src-sfo-01014",
   "src-sfo-03939",
   "src-sfo-04678",
