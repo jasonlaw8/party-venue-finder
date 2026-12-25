@@ -5,6 +5,12 @@ import { citySlug, brandTitle, clampDescription, isThinListing, selectCapacityHu
 import { crumbs, stickyCta } from "./ui.mjs";
 import { MIN_VENUES_FOR_RANGE, money, summarizeTyped, venuePriceLines } from "./prices.mjs";
 import { exampleBlockedSpaceIds } from "./wrong-city.mjs";
+import {
+  birthdayCostStats,
+  fifteenGuestCost,
+  packageMoney,
+  tenGuestCost,
+} from "./birthday-packages.mjs";
 
 export const EDITORIAL_GUIDES = [
   {
@@ -46,6 +52,14 @@ export const EDITORIAL_GUIDES = [
     h1: "How do you book a private room for about 20 guests?",
     dateModified: "2026-12-24",
     note: "By Party Venue Finder. Figures below are computed from named rooms whose venue website publishes a capacity.",
+  },
+  {
+    slug: "kids-birthday-party-venue-cost",
+    path: "/guides/kids-birthday-party-venue-cost",
+    title: "Kids' birthday party venue cost",
+    h1: "How much does a kids' birthday party venue cost?",
+    dateModified: "2026-12-25",
+    note: "By Party Venue Finder. Figures below are computed from birthday party packages published on venue or operator websites.",
   },
 ];
 
@@ -192,7 +206,188 @@ export function renderEditorialGuide(slug, listings, extras = {}) {
   if (slug === "questions-to-ask-before-booking-a-party-venue") return questionsGuide(guide, listings, stats);
   if (slug === "seated-vs-standing-capacity") return capacityGuide(guide, listings, extras);
   if (slug === "private-room-for-20-guests") return twentyGuestRoomGuide(guide, listings, extras);
+  if (slug === "kids-birthday-party-venue-cost") return birthdayCostGuide(guide, listings, extras);
   return minimumGuide(guide, listings, stats);
+}
+
+function roundMoney(value) {
+  return packageMoney(Math.round(value));
+}
+
+function findPackage(packages, venueId, name) {
+  return packages.find((row) => row.venue_id === venueId && row.package_name === name);
+}
+
+function birthdayCostGuide(guide, listings, extras = {}) {
+  const packages = extras.packages || [];
+  const stats = birthdayCostStats(packages, listings);
+  const overall = stats.overall;
+  const publishedTypes = stats.types.filter((row) => row.published);
+  const skippedTypes = stats.types.filter((row) => !row.published && row.n > 0);
+  const flat = stats.byBasis.package;
+  const perGuest = stats.byBasis.per_guest;
+  const como = findPackage(packages, "msp-0121", "Birthday Party (up to 15 people)");
+  const spare = findPackage(packages, "chi-0209", "Spare");
+  const cake = findPackage(packages, "dfw-0283", "Cake and Skate package");
+  const examples = [
+    ["chi-0209", "10pin Bowling Lounge", "Chicago"],
+    ["msp-0121", "Como Park Zoo And Conservatory", "Saint Paul"],
+    ["pdx-0006", "Sky Zone Beaverton", "Beaverton"],
+    ["atl-0172", "11th Frame", "Atlanta"],
+    ["dfw-0283", "Arlington Skatium", "Arlington"],
+    ["san-0006", "Agua Hedionda Lagoon Discovery Center", "Carlsbad"],
+  ]
+    .map(([id]) => listings.find((row) => row.id === id))
+    .filter(Boolean);
+  const description = overall.n
+    ? `Median 10-guest kids' birthday venue cost is ${roundMoney(overall.median)} before tax and tip. The middle half runs from ${roundMoney(overall.q1)} to ${roundMoney(overall.q3)} across ${fmt(overall.n)} operators.`
+    : "Kids' birthday venue package prices copied from venue websites, with the method and limits.";
+  const faqs = [
+    {
+      q: "What does the median kids' birthday venue cost cover?",
+      a: `It is the median cost of each operator's cheapest qualifying package for 10 guests, before tax and tip. In this set that median is ${roundMoney(overall.median)} (n=${fmt(overall.n)} operators). It is not a quote.`,
+    },
+    {
+      q: "Why is a weekday package sometimes the cheapest option?",
+      a: `Each operator contributes its cheapest qualifying package. ${fmt(stats.weekdayCheapest)} of those cheapest packages are weekday-only, so the median can sit below a weekend price.`,
+    },
+    {
+      q: "Are tax, tip, and deposits included?",
+      a: "No. The package prices used here are the amounts printed on the venue or operator page. Tax, tip, service charges, and deposits are extra unless that page says otherwise.",
+    },
+    {
+      q: "Does every venue in the directory publish a birthday package price?",
+      a: `No. This guide uses ${fmt(stats.packageCount)} packages from ${fmt(stats.venueCount)} venues in ${fmt(stats.metroCount)} metros. Venues that do not publish a package price are left out.`,
+    },
+  ];
+  const typeRows = publishedTypes
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${roundMoney(row.q1)}</td><td>${roundMoney(row.median)}</td><td>${roundMoney(row.q3)}</td></tr>`,
+    )
+    .join("");
+  const exampleHtml = examples
+    .map((venue) => {
+      const rows = packages.filter((row) => row.venue_id === venue.id);
+      const cheapest = rows
+        .map((row) => ({ row, cost: tenGuestOrNull(row) }))
+        .filter((item) => item.cost != null)
+        .sort((a, b) => a.cost - b.cost)[0];
+      const bit = cheapest
+        ? ` cheapest qualifying 10-guest package ${esc(cheapest.row.package_name)} at ${roundMoney(cheapest.cost)}`
+        : " published birthday packages";
+      return `<li><a href="/venues/${esc(venue.id)}">${esc(venue.name)}</a> in ${esc(venue.city)}:${bit}.</li>`;
+    })
+    .join("");
+  const comoCost = como ? fifteenGuestCost(como) : null;
+  const spareCost = spare ? fifteenGuestCost(spare) : null;
+  const cakeCost = cake ? fifteenGuestCost(cake) : null;
+  const body = `<p>A kids' birthday party venue in this directory typically costs about ${roundMoney(overall.median)} for 10 guests, before tax and tip. That figure is the median of ${fmt(overall.n)} operators that publish a package price; the middle half runs from ${roundMoney(overall.q1)} to ${roundMoney(overall.q3)}.</p>
+<p>Each operator counts once, using its cheapest qualifying package. Some of those cheapest packages are weekday-only, so a Saturday party can cost more than the median. Confirm the price with the venue.</p>
+<section class="card-sec"><h2>Cost by venue type</h2>
+<p>A type is listed only when at least 8 operators contribute. Skating packages are in the data, but fewer than 8 skating operators qualified, so skating is not given its own row. Venue type is assigned in code from the venue name, category, and a short id list.</p>
+<p class="note table-hint">On a narrow screen, scroll the table sideways to see the median and 75th percentile.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Venue type</th><th scope="col">Operators (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${typeRows}</tbody></table></div>
+${
+  skippedTypes.length
+    ? `<p class="note">${skippedTypes
+        .map((row) => `${esc(row.label)}: ${fmt(row.n)} operators, below the 8-operator minimum`)
+        .join(". ")}.</p>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>Flat packages and per-guest prices</h2>
+<p>A flat package is one price for a stated guest count. A per-guest price is multiplied by the guest count, or by the published minimum if that minimum is higher. Among operators whose cheapest qualifying package is a flat price, the median 10-guest cost is ${
+    flat.n ? `${roundMoney(flat.median)} (n=${fmt(flat.n)})` : "not reported"
+  }. Among operators whose cheapest qualifying package is per guest, the median is ${
+    perGuest.n ? `${roundMoney(perGuest.median)} (n=${fmt(perGuest.n)})` : "not reported"
+  }.</p>
+<p>These two groups are not the same venues. A per-guest price can look cheaper at 10 guests and still cost more once the group grows, or once a minimum guest count applies.</p>
+</section>
+<section class="card-sec"><h2>Worked example for 15 guests</h2>
+<p>Example only. These three published packages show how the 15-guest bill is built. Tax and tip are left out.</p>
+<ul>
+${
+  como && comoCost != null
+    ? `<li><a href="/venues/msp-0121">Como Park Zoo And Conservatory</a> lists ${esc(como.package_name)} at ${packageMoney(como.price)} covering ${fmt(como.included_guests)} guests. For 15 guests the package price stays ${packageMoney(comoCost)}.</li>`
+    : ""
+}
+${
+  spare && spareCost != null
+    ? `<li><a href="/venues/chi-0209">10pin Bowling Lounge</a> lists ${esc(spare.package_name)} at ${packageMoney(spare.price)} per guest${
+        spare.min_guests != null ? ` with ${spare.min_guests === 8 ? "an" : "a"} ${fmt(spare.min_guests)}-guest minimum` : ""
+      }. For 15 guests that is 15 × ${packageMoney(spare.price)} = ${packageMoney(spareCost)}.</li>`
+    : ""
+}
+${
+  cake && cakeCost != null
+    ? `<li><a href="/venues/dfw-0283">Arlington Skatium</a> lists ${esc(cake.package_name)} at ${packageMoney(cake.price)} covering ${fmt(cake.included_guests)} guests, with extra guests at ${packageMoney(cake.extra_guest_price)}. For 15 guests that is ${packageMoney(cake.price)} + 5 × ${packageMoney(cake.extra_guest_price)} = ${packageMoney(cakeCost)}.</li>`
+    : ""
+}
+</ul>
+</section>
+<section class="card-sec"><h2>What is usually included</h2>
+<p>Food is marked included or not included on ${fmt(stats.foodKnown)} of ${fmt(stats.packageCount)} packages. Of those ${fmt(stats.foodKnown)} packages, ${fmt(stats.foodIncluded)} include food and ${fmt(stats.foodExcluded)} do not. The other ${fmt(stats.foodUnknown)} packages do not say.</p>
+</section>
+<section class="card-sec"><h2>Party length</h2>
+<p>${
+    stats.duration.known
+      ? `${fmt(stats.duration.known)} packages publish a length. The median is ${fmt(stats.duration.median)} minutes, and the middle half runs from ${fmt(Math.round(stats.duration.q1))} to ${fmt(Math.round(stats.duration.q3))} minutes. The shortest published length is ${fmt(stats.duration.min)} minutes and the longest is ${fmt(stats.duration.max)} minutes.`
+      : "Too few packages publish a length to report a median."
+  } Ask whether setup and cleanup sit inside that time.</p>
+</section>
+<section class="card-sec"><h2>What raises the bill</h2>
+<ul>
+<li>Extra guests. ${fmt(stats.extraGuest.known)} packages publish an extra-guest price. The median extra-guest price is ${
+    stats.extraGuest.known ? packageMoney(stats.extraGuest.median) : "not reported"
+  }.</li>
+<li>Weekends. ${fmt(packages.filter((row) => row.days === "weekend").length)} packages are weekend-only and ${fmt(packages.filter((row) => row.days === "weekday").length)} are weekday-only. A weekday starting price is not a Saturday price.</li>
+<li>Minimums. A per-guest package with a minimum above your headcount is priced at that minimum in this guide.</li>
+<li>Tax and tip. The figures above are before tax and tip. Ask each venue what is added.</li>
+<li>Deposits. ${fmt(stats.deposit.known)} packages publish a deposit. The median published deposit is ${
+    stats.deposit.known ? packageMoney(stats.deposit.median) : "not reported"
+  }. A deposit holds the date and may or may not count toward the bill.</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Questions to ask</h2>
+<ul>
+<li>Does the published price cover 10 guests, or is it a starting price?</li>
+<li>What is the charge for each extra guest, and is there a guest minimum?</li>
+<li>Is the price the same on weekdays and weekends?</li>
+<li>Is food included, and can you bring a cake?</li>
+<li>How long is the party, and is setup included?</li>
+<li>What deposit is due, and is it refundable?</li>
+<li>What tax, service charge, or tip is added?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Published examples</h2>
+<p>These venue pages list first-party birthday packages. Open the page, then confirm the price with the venue.</p>
+<ul>${exampleHtml}</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Prices were read from venue or operator websites on 25 December 2026. For each package, the 10-guest cost is the flat price if it covers 10 or more guests; the flat price plus extra guests when it covers fewer and an extra-guest price is published; or the per-guest price times the larger of 10 and any published minimum. Packages that cannot be priced for 10 guests that way are left out. Teen packages are left out. ${fmt(stats.tenGuestExcluded)} packages whose price applies only to multiples of 12 guests are left out of the 10-guest comparison.</p>
+<p>Operators are grouped by the source URL domain, so a chain counts once. The median, 25th percentile, and 75th percentile use each operator's cheapest qualifying package. Only venues that publish a price are included. The packages come from ${fmt(stats.metroCount)} metros, not a random sample of US venues. ${fmt(stats.startingAt)} packages are marked as starting prices and are shown as "from" on venue pages; the 10-guest math uses the printed amount.</p>
+</section>
+<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/pricing", label: "Published prices" },
+    { href: "/birthday-party-venues/chicago", label: "Chicago birthday venues" },
+    { href: "/birthday-party-venues/portland", label: "Portland birthday venues" },
+    { href: "/birthday-party-venues/seattle", label: "Seattle birthday venues" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
+}
+
+function tenGuestOrNull(row) {
+  return tenGuestCost(row);
 }
 
 function costGuide(guide, listings, stats) {
@@ -240,6 +435,7 @@ function costGuide(guide, listings, stats) {
     .join("")}</section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
@@ -340,6 +536,7 @@ function questionsGuide(guide, listings, stats) {
     .join("")}</section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/birthday-party-venues/oakland", label: "Oakland birthday venues" },
@@ -384,6 +581,7 @@ function minimumGuide(guide, listings, stats) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/cities/seattle", label: "Seattle venues" },
@@ -748,7 +946,7 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(priceStats.minimum.median)} (n=${fmt(priceStats.minimum.n)}${priceStats.minimum.n < 20 ? ", a small sample" : ""}). A row is reported only when at least ${MIN_VENUES_FOR_RANGE} brands contribute.`
     : `Too few venue brands publish a classified food and beverage minimum to report a starting-price median. A row needs at least ${MIN_VENUES_FOR_RANGE} brands.`;
   const body = `<p>This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a capacity of 20 to 40 (figures as of ${esc(stats.dataDate)}). Those rooms are the first place to look for a party of about 20. A venue-level maximum is not enough: the private room can be smaller than the building.</p>
-<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>.</p>
+<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a> and <a href="/guides/kids-birthday-party-venue-cost">kids' birthday party venue cost</a>.</p>
 <section class="card-sec"><h2>Rooms that publish 20 to 40 by metro</h2>
 <p>A metro appears only when it has at least 10 qualifying rooms. The median is the middle published capacity of those rooms, using seated capacity when the venue printed one and otherwise the room maximum.</p>
 <div class="table-scroll"><table>
@@ -791,6 +989,7 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     .join("")}</section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     ...hubLinks,

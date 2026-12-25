@@ -2000,7 +2000,6 @@ insert into pvf.listing_images (
   ('lax-0395', 'https://www.districtwine.com/airo-assets/images/pages/events/hero', 'https://www.districtwine.com/events', 'events_page', date '2026-12-06'),
   ('lax-0395', 'https://www.districtwine.com/airo-assets/images/pages/events/private-dining', 'https://www.districtwine.com/events', 'events_page', date '2026-12-06'),
   ('lax-0396', 'https://static.spotapps.co/website_images/ab_websites/268851_website_v1/soc_share.jpg', 'https://zarapecocinacantina.com/', 'og_image', date '2026-12-06'),
-  ('lax-0404', 'https://cdn.gbase.online/Screenshot_2023_10_03_at_15_34_35_8e72e1a15f.jpg', 'https://questroom.com/', 'og_image', date '2026-12-06'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/event-lawn-wedding-ceremony.jpg', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/Table-Settting-2.png?w=1024', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/Table-Settting.png?w=1024', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),

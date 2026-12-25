@@ -124,7 +124,7 @@ export function formattedAddress(listing) {
     .join(", ");
 }
 
-export function venueOverview(listing, spaces = []) {
+export function venueOverview(listing, spaces = [], priceLines = null) {
   const kind = categoryNoun(listing);
   const place = locationLine(listing);
   const sentences = [`${listing.name} is ${indefinite(kind)} in ${place}.`];
@@ -143,7 +143,7 @@ export function venueOverview(listing, spaces = []) {
   }
   const cap = publishedCapacity(listing);
   if (cap != null) sentences.push(`The venue publishes capacity up to ${fmt(cap)} guests.`);
-  const prices = venuePriceLines(listing);
+  const prices = priceLines || venuePriceLines(listing);
   if (prices.length) {
     sentences.push(`Published prices include ${prices.slice(0, 2).join("; ")}.`);
   }
@@ -766,6 +766,7 @@ export function collectSitemapEntries({
     ["/guides/food-and-beverage-minimums-explained", TEMPLATE_LASTMOD.editorial],
     ["/guides/seated-vs-standing-capacity", "2026-12-23"],
     ["/guides/private-room-for-20-guests", "2026-12-24"],
+    ["/guides/kids-birthday-party-venue-cost", "2026-12-25"],
     ...METROS.map(([id, , slug]) => [
       `/metros/${slug}`,
       latestChecked(listingsByMetro.get(id) || [], TEMPLATE_LASTMOD.metro),

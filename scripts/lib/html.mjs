@@ -35,6 +35,7 @@ import {
   venueOverview,
 } from "./seo.mjs";
 import { venuePriceLines } from "./prices.mjs";
+import { filterRepeatedPriceLines, renderPackageSection } from "./birthday-packages.mjs";
 import {
   capacityLabel,
   chipLinks,
@@ -240,6 +241,7 @@ function spaceNote(space) {
 }
 
 export function renderVenuePage(listing, spaces, images, sources, context = {}) {
+  const packages = context.packages || [];
   spaces = publicSpaces(spaces);
   images = [...images].sort(
     (a, b) =>
@@ -282,7 +284,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
     .join("");
-  const priceLines = venuePriceLines(listing);
+  const priceLines = filterRepeatedPriceLines(venuePriceLines(listing), packages);
   const prices = priceLines.map((line) => `<li>${esc(line)}</li>`).join("");
   const tags = listing.occasion_tags
     .map((tag) => `<li>${esc(tag.replaceAll("_", " "))}</li>`)
@@ -354,8 +356,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     : `<div class="wrap"><div class="no-photos t-${kind}">${icon(kind)}<span>No photos on this listing yet.${
         safeUrl(listing.gallery_url) ? ` <a href="${esc(safeUrl(listing.gallery_url))}">See photos on the venue’s site</a>` : ""
       }</span></div></div>`;
-  const price = priceLabel(listing);
-  const overview = venueOverview(listing, spaces);
+  const price = priceLines.slice(0, 2).join(" · ");
+  const overview = venueOverview(listing, spaces, priceLines);
   const storedSummary = distinctListingSummary(listing.summary);
 
   const main = `<article class="venue-detail" data-listing="${esc(listing.id)}">
@@ -381,6 +383,7 @@ ${
     ? `<section class="card-sec"><h2>Pricing</h2><ul class="price-list">${prices}</ul><p class="note">Typed figures copied from pricing text published by the venue, checked ${esc(listing.date_checked)}. Not a quote.</p></section>`
     : ""
 }
+${renderPackageSection(packages)}
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
 ${
   spaceHtml

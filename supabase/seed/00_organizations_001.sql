@@ -3347,7 +3347,6 @@ insert into pvf.listing_organizations (
   ('org-lax-8634c9', 'los_angeles', 'Stella Coffee', 'https://stellacoffeela.com/', 'unclaimed'),
   ('org-lax-864214', 'los_angeles', 'Legacy Venues-Legacy Ballroom', 'https://legacy.la/venue/', 'unclaimed'),
   ('org-lax-86921c', 'los_angeles', 'Tacos Super Gallito', 'https://www.tacossupergallito.com', 'unclaimed'),
-  ('org-lax-86e091', 'los_angeles', 'questroom.com', 'https://questroom.com/', 'unclaimed'),
   ('org-lax-86e430', 'los_angeles', 'Don Quixote', 'https://www.salondonquixote.com/', 'unclaimed'),
   ('org-lax-870ff5', 'los_angeles', 'Michigan Ross Los Angeles Conference Center', 'https://www.acc-elandconferencecenter.com/la', 'unclaimed'),
   ('org-lax-87162e', 'los_angeles', 'Manpuku', 'https://manpuku.takefiveusa.com/locations/west-la', 'unclaimed'),
@@ -4130,7 +4129,8 @@ insert into pvf.listing_organizations (
   ('org-mco-fa8fa4', 'orlando', 'Fleming’s Prime Steakhouse & Wine Bar - Orlando/Sand Lake', 'https://www.flemingssteakhouse.com/locations/fl/orlando-sand-lake', 'unclaimed'),
   ('org-mco-fb293b', 'orlando', 'Del Frisco''s Double Eagle Steakhouse Orlando', 'https://www.delfriscos.com/location/del-friscos-double-eagle-steakhouse-orlando-fl/', 'unclaimed'),
   ('org-mco-fbb87c', 'orlando', 'Hideout Orlando', 'https://www.hideoutorl.com/', 'unclaimed'),
-  ('org-mco-fcaca8', 'orlando', 'Shula''s Steak House Lake Buena Vista', 'https://shulassteakhouse.com/', 'unclaimed')
+  ('org-mco-fcaca8', 'orlando', 'Shula''s Steak House Lake Buena Vista', 'https://shulassteakhouse.com/', 'unclaimed'),
+  ('org-mco-fe485b', 'orlando', 'Florida Hotel Orlando and Conference Center', 'https://www.thefloridahotelorlando.com/', 'unclaimed')
 on conflict (id) do update set
   metro = excluded.metro,
   name = excluded.name,

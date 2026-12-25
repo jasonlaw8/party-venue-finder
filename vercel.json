@@ -793,6 +793,26 @@
       "source": "/restaurant-private-rooms/winter-park",
       "destination": "/cities/winter-park",
       "permanent": true
+    },
+    {
+      "source": "/venues/lax-0404",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0405",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0721",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1253",
+      "destination": "/cities/redondo-beach",
+      "permanent": true
     }
   ],
   "rewrites": [
