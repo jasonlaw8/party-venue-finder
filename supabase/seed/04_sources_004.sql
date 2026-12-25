@@ -2,16 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-lax-03152', 'lax-0758', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Skyline+Suite+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-03153', 'lax-0759', 'venue_site', 'https://recreation.parks.lacity.gov/reccenter/slauson-multipurpose', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-03154', 'lax-0759', 'venue_site', 'https://recreation.parks.lacity.gov:443/banquet', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-03155', 'lax-0759', 'openstreetmap', 'https://www.openstreetmap.org/way/409363969', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
-  ('src-lax-03156', 'lax-0759', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Slauson+Senior+Multipurpose+Center+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-03157', 'lax-0760', 'venue_site', 'https://www.marvimon.com/smog-shoppe/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-03158', 'lax-0760', 'venue_site', 'https://marvimon.com/events-and-productions/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-03159', 'lax-0760', 'openstreetmap', 'https://www.openstreetmap.org/way/391245685', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
-  ('src-lax-03160', 'lax-0760', 'partyslate_listing', 'https://www.partyslate.com/venues/smogshoppe', 'discovery,address', date '2026-12-06'),
-  ('src-lax-03161', 'lax-0760', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=SmogShoppe+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-03162', 'lax-0761', 'venue_site', 'https://sofitel.accor.com/en/hotels/0937.html', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03163', 'lax-0761', 'venue_site', 'https://www.sofitel-los-angeles.com/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-03164', 'lax-0761', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/sofitel-los-angeles-at-beverly-hills-630443.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
@@ -1250,7 +1240,6 @@ insert into pvf.listing_sources (
   ('src-lax-04531', 'lax-1091', 'partyslate_listing', 'https://www.partyslate.com/venues/marina-del-rey-marriott', 'discovery,address', date '2026-12-06'),
   ('src-lax-04532', 'lax-1091', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Marina+del+Rey+Marriott+Marina+del+Rey', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-04533', 'lax-1092', 'venue_site', 'https://www.burgerlounge.com/locations/marina-del-rey', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-04534', 'lax-1092', 'venue_site', 'https://www.burgerlounge.com/fundraisers/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-04535', 'lax-1092', 'openstreetmap', 'https://www.openstreetmap.org/node/11001957403', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-04536', 'lax-1092', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Burger+Lounge+Marina+del+Rey', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-04537', 'lax-1093', 'venue_site', 'https://www.cabocantina.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -1819,7 +1808,6 @@ insert into pvf.listing_sources (
   ('src-lax-05173', 'lax-1246', 'eventective_listing', 'https://www.eventective.com/pasadena-ca/the-raymond-restaurant-392025.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05174', 'lax-1246', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Raymond+1886+Pasadena', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-05175', 'lax-1247', 'venue_site', 'https://www.thestand.com/location/pasadena/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-05176', 'lax-1247', 'venue_site', 'https://www.thestand.com/fundraising/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-05177', 'lax-1247', 'openstreetmap', 'https://www.openstreetmap.org/node/7455121086', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-05178', 'lax-1247', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Stand+Pasadena', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-05179', 'lax-1248', 'venue_site', 'https://tibetnepalrestaurant.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2487,7 +2475,18 @@ insert into pvf.listing_sources (
   ('src-lax-05914', 'lax-1422', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/boa-burger-west-hollywood-735638.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05915', 'lax-1422', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Boa+Burger+West+Hollywood+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-05916', 'lax-1423', 'venue_site', 'https://www.boasteak.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-05918', 'lax-1423', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/boa-steakhouse-west-hollywood-417762.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06')
+  ('src-lax-05918', 'lax-1423', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/boa-steakhouse-west-hollywood-417762.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-05919', 'lax-1423', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=BOA+Steakhouse+-+West+Hollywood+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05920', 'lax-1424', 'venue_site', 'https://www.labohemeweho.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05921', 'lax-1424', 'venue_site', 'https://www.labohemeweho.com/private-dining/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-05922', 'lax-1424', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/cafe-la-boheme-35603.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-05923', 'lax-1424', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Cafe+La+Boheme+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05924', 'lax-1425', 'venue_site', 'https://www.chamberlainwesthollywood.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05925', 'lax-1425', 'venue_site', 'https://www.chamberlainwesthollywood.com/group-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-05926', 'lax-1425', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/chamberlain-west-hollywood-1104.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-05927', 'lax-1425', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Chamberlain+West+Hollywood+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05928', 'lax-1426', 'venue_site', 'https://www.darling.la/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05929', 'lax-1426', 'venue_site', 'https://www.darling.la/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

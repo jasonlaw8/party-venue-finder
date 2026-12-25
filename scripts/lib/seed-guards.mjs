@@ -124,7 +124,45 @@ export const HIDDEN_LISTING_IDS = [
   "sfo-1382",
 ];
 
-export const DELETED_SOURCE_IDS = ["src-lax-00862", "src-sac-01267"];
+export const DELETED_SOURCE_IDS = [
+  "src-lax-00862",
+  "src-sac-01267",
+  "src-aus-00126",
+  "src-aus-00311",
+  "src-bna-00423",
+  "src-bos-00042",
+  "src-dca-00010",
+  "src-den-00131",
+  "src-iah-00119",
+  "src-iah-00294",
+  "src-lax-02330",
+  "src-lax-04534",
+  "src-lax-05176",
+  "src-mco-00111",
+  "src-mia-00211",
+  "src-nyc-00398",
+  "src-pdx-00076",
+  "src-phl-00054",
+  "src-phl-00281",
+  "src-phl-00396",
+  "src-phl-00425",
+  "src-sac-00194",
+  "src-sac-00413",
+  "src-sac-00417",
+  "src-san-01173",
+  "src-san-01174",
+  "src-san-01442",
+  "src-san-02481",
+  "src-san-02748",
+  "src-sea-02255",
+  "src-sea-03049",
+  "src-sfo-01014",
+  "src-sfo-03939",
+  "src-sfo-04678",
+  "src-sfo-04679",
+  "src-sfo-04749",
+  "src-sfo-04883",
+];
 
 // Shared images kept in production after the 24 December correction.
 // The Unsplash file is a stock photo on two unrelated sites. The Varsity

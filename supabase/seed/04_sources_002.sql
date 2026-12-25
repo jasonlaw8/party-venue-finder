@@ -2,12 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-dca-00081', 'dca-0044', 'venue_site', 'https://belgacafe.com/-party', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
-  ('src-dca-00082', 'dca-0045', 'venue_site', 'https://park14.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-dca-00083', 'dca-0045', 'venue_site', 'https://park14.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
-  ('src-dca-00084', 'dca-0046', 'venue_site', 'https://www.redrocksdc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-dca-00085', 'dca-0047', 'venue_site', 'https://www.fiolamaredc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-dca-00086', 'dca-0047', 'venue_site', 'https://www.fiolamaredc.com/private-events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-dca-00087', 'dca-0048', 'venue_site', 'https://www.station4dc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-dca-00088', 'dca-0048', 'venue_site', 'https://www.station4dc.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-dca-00089', 'dca-0049', 'venue_site', 'https://www.cometpingpong.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -562,7 +556,6 @@ insert into pvf.listing_sources (
   ('src-den-00128', 'den-0071', 'venue_site', 'https://www.catalystgalleryco.com/pages/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-den-00129', 'den-0072', 'venue_site', 'https://revitsport.com/en-us/pages/revit-denver', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-den-00130', 'den-0073', 'venue_site', 'https://www.mountaincrust.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
-  ('src-den-00131', 'den-0073', 'venue_site', 'https://www.mountaincrust.com/shop', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-den-00132', 'den-0074', 'venue_site', 'https://www.veniceristorante.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-den-00133', 'den-0074', 'venue_site', 'https://www.veniceristorante.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-den-00134', 'den-0075', 'venue_site', 'https://specialevents.livenation.com/venues/marquis-theater', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
@@ -1455,7 +1448,6 @@ insert into pvf.listing_sources (
   ('src-iah-00116', 'iah-0068', 'venue_site', 'https://laluchatx.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-iah-00117', 'iah-0068', 'venue_site', 'https://laluchatx.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00118', 'iah-0069', 'venue_site', 'https://www.communitycollectivehouston.org/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-iah-00119', 'iah-0069', 'venue_site', 'https://www.communitycollectivehouston.org/academics', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00120', 'iah-0070', 'venue_site', 'https://www.amf.com/location/amf-diamond-lanes', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-iah-00121', 'iah-0070', 'venue_site', 'https://www.amf.com/parties', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00122', 'iah-0071', 'venue_site', 'https://www.purnoirewines.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -1629,7 +1621,6 @@ insert into pvf.listing_sources (
   ('src-iah-00291', 'iah-0164', 'venue_site', 'https://www.shirleyacres.com/services/#catering', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00292', 'iah-0165', 'venue_site', 'https://reevesartgallery.com', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-iah-00293', 'iah-0166', 'venue_site', 'https://www.avantgardenhouston.com/weddings/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-iah-00294', 'iah-0166', 'venue_site', 'https://www.avantgardenhouston.com/accounts/login/?next=/private-parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00295', 'iah-0167', 'venue_site', 'https://www.sccathn.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-iah-00296', 'iah-0167', 'venue_site', 'https://www.sccathn.com/private-events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-iah-00297', 'iah-0168', 'venue_site', 'https://thenicholsvenue.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -2605,7 +2596,15 @@ insert into pvf.listing_sources (
   ('src-lax-00354', 'lax-0087', 'venue_site', 'https://www.twentyeightoc.com/menus/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-00355', 'lax-0087', 'venue_site', 'https://www.twentyeightoc.com/private-dining', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00356', 'lax-0087', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/twenty-eight-restaurant-and-lounge-702288.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-00357', 'lax-0087', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Twenty+Eight+Restaurant+and+Lounge+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06')
+  ('src-lax-00357', 'lax-0087', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Twenty+Eight+Restaurant+and+Lounge+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-00358', 'lax-0088', 'venue_site', 'https://www.viceroyhotelsandresorts.com/locations', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-00360', 'lax-0088', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/viceroy-l-ermitage-beverly-hills-1082.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-00361', 'lax-0088', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Viceroy+L%27Ermitage+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-00362', 'lax-0089', 'venue_site', 'https://waldorfastoriabeverlyhills.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-00363', 'lax-0089', 'venue_site', 'https://waldorfastoriabeverlyhills.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-00364', 'lax-0089', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/waldorf-astoria-beverly-hills-676807.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-00365', 'lax-0089', 'partyslate_listing', 'https://www.partyslate.com/venues/waldorf-astoria-beverly-hills', 'discovery,address', date '2026-12-06'),
+  ('src-lax-00366', 'lax-0089', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Waldorf+Astoria+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,
