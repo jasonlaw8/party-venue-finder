@@ -74,7 +74,6 @@ src-pdx-00072,pdx-0017,openstreetmap,https://www.openstreetmap.org/way/148510464
 src-pdx-00073,pdx-0017,web_search,web search result (see events_page_url),discovery,2026-12-05
 src-pdx-00074,pdx-0017,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Breakside+Winnebeergo+Beaverton,"neighborhood,city_fallback",2026-12-05
 src-pdx-00075,pdx-0018,venue_site,https://www.goldenvalleybrewery.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-pdx-00076,pdx-0018,venue_site,https://goldenvalleybrewery.com/catering/mcminnville-event-space/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-pdx-00077,pdx-0018,openstreetmap,https://www.openstreetmap.org/node/1749188608,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-pdx-00078,pdx-0018,eventective_listing,https://www.eventective.com/beaverton-or/golden-valley-brewery-659731.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-pdx-00079,pdx-0018,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Golden+Valley+Brewery+Beaverton,"neighborhood,city_fallback",2026-12-05
@@ -3714,7 +3713,6 @@ src-sfo-01006,sfo-0251,eventective_listing,https://www.eventective.com/los-gatos
 src-sfo-01007,sfo-0251,partyslate_listing,https://www.partyslate.com/venues/toll-house-hotel,"discovery,address",2026-12-05
 src-sfo-01008,sfo-0251,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Toll+House+Hotel+Los+Gatos,"neighborhood,city_fallback",2026-12-05
 src-sfo-01013,sfo-0253,venue_site,https://www.mooyah.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sfo-01014,sfo-0253,venue_site,https://www.mooyah.com/fundraising,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-01015,sfo-0253,openstreetmap,https://www.openstreetmap.org/node/3827875857,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-01016,sfo-0253,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Mooyah+Los+Gatos,"neighborhood,city_fallback",2026-12-05
 src-sfo-01017,sfo-0254,venue_site,https://oakandryepizza.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -6588,7 +6586,6 @@ src-sfo-03935,sfo-0978,venue_site,https://www.haziessf.com/private-events/,"even
 src-sfo-03936,sfo-0978,openstreetmap,https://www.openstreetmap.org/node/1298685614,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-03937,sfo-0978,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Hazie%27s+San+Francisco,"neighborhood,city_fallback",2026-12-05
 src-sfo-03938,sfo-0979,venue_site,https://hedverythai.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sfo-03939,sfo-0979,venue_site,https://www.sanfrancisco-hotels.net/en/type/hostels-11/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-03940,sfo-0979,openstreetmap,https://www.openstreetmap.org/node/4433282589,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-03941,sfo-0979,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=hed+verythai+San+Francisco,"neighborhood,city_fallback",2026-12-05
 src-sfo-03942,sfo-0980,venue_site,https://highhorsesf.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -7303,8 +7300,6 @@ src-sfo-04674,sfo-1156,venue_site,https://www.coyoteranch.com/companypicnicsande
 src-sfo-04675,sfo-1156,eventective_listing,https://www.eventective.com/san-jose-ca/coyote-ranch-436104.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-04676,sfo-1156,partyslate_listing,https://www.partyslate.com/venues/coyote-ranch,"discovery,address",2026-12-05
 src-sfo-04677,sfo-1156,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Coyote+Ranch+San+Jose,"neighborhood,city_fallback",2026-12-05
-src-sfo-04678,sfo-1157,venue_site,https://www.sjsu.edu/studentunion/student_union_bldg/eventservices/ballroom/index.html,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sfo-04679,sfo-1157,venue_site,https://www.sjsu.edu/safety/updates/?ref=merge-redirect-campus-climate,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-04680,sfo-1157,openstreetmap,https://www.openstreetmap.org/node/7121798605,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-04681,sfo-1157,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Diaz+Compean+Ballroom+San+Jose,"neighborhood,city_fallback",2026-12-05
 src-sfo-04682,sfo-1158,venue_site,https://echo.church/locations/north-san-jose,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -7370,7 +7365,6 @@ src-sfo-04745,sfo-1174,nominatim,https://nominatim.openstreetmap.org/ui/search.h
 src-sfo-04746,sfo-1175,venue_site,https://mexicolindosj.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
 src-sfo-04747,sfo-1175,eventective_listing,https://www.eventective.com/san-jose-ca/mexico-lindo-85400.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-04748,sfo-1175,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Mexico+Lindo+San+Jose,"neighborhood,city_fallback",2026-12-05
-src-sfo-04749,sfo-1176,venue_site,https://www.sanjose.org/attraction/monopoly-park,"website,phone,email,hours,og_image,booking_software",2026-12-05
 src-sfo-04750,sfo-1176,openstreetmap,https://www.openstreetmap.org/way/357951075,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-04751,sfo-1176,eventective_listing,https://www.eventective.com/san-jose-ca/san-jose-convention-center-163868.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-04752,sfo-1176,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Monopoly+in+the+Park+San+Jose,"neighborhood,city_fallback",2026-12-05
@@ -7504,7 +7498,6 @@ src-sfo-04879,sfo-1211,venue_site,https://www.vosj.org/,"website,phone,email,hou
 src-sfo-04880,sfo-1211,eventective_listing,https://www.eventective.com/san-jose-ca/victory-outreach-san-jose-763071.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-04881,sfo-1211,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Victory+Outreach+San+Jose+San+Jose,"neighborhood,city_fallback",2026-12-05
 src-sfo-04882,sfo-1212,venue_site,https://www.ccscc.org/washington-united-youth-center,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sfo-04883,sfo-1212,venue_site,https://www.ccscc.org/corporate-donations,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sfo-04884,sfo-1212,openstreetmap,https://www.openstreetmap.org/way/371622352,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-04885,sfo-1212,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Washington+United+Youth+Center+San+Jose,"neighborhood,city_fallback",2026-12-05
 src-sfo-04886,sfo-1213,venue_site,https://wheelhousewg.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -10413,7 +10406,6 @@ src-sea-02251,sea-0544,venue_site,https://www.duwamishtribe.org/venuerental,"eve
 src-sea-02252,sea-0544,openstreetmap,https://www.openstreetmap.org/way/228915487,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sea-02253,sea-0544,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Duwamish+Longhouse+and+Cultural+Center+Seattle,"neighborhood,city_fallback",2026-12-05
 src-sea-02254,sea-0545,venue_site,https://earthgenwa.org,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sea-02255,sea-0545,venue_site,https://earthgenwa.org/corporate-sponsorship/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sea-02256,sea-0545,openstreetmap,https://www.openstreetmap.org/node/11406437349,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sea-02257,sea-0545,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=EarthGen+Seattle,"neighborhood,city_fallback",2026-12-05
 src-sea-02258,sea-0546,venue_site,https://www.edererhall.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -11119,7 +11111,6 @@ src-sea-03045,sea-0730,openstreetmap,https://www.openstreetmap.org/node/51095257
 src-sea-03046,sea-0730,web_search,web search result (see events_page_url),discovery,2026-12-05
 src-sea-03047,sea-0730,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=13+Coins+Seattle,"neighborhood,city_fallback",2026-12-05
 src-sea-03048,sea-0731,venue_site,https://1928tapandgrill.com,"website,phone,email,hours,og_image,booking_software",2026-12-05
-src-sea-03049,sea-0731,venue_site,https://www.1928tapandgrill.com/%E5%89%AF%E6%9C%AC-jobs-1,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-05
 src-sea-03050,sea-0731,openstreetmap,https://www.openstreetmap.org/node/2404255444,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sea-03051,sea-0731,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=1928+Tap+and+Grill+Seattle,"neighborhood,city_fallback",2026-12-05
 src-sea-03052,sea-0732,venue_site,https://www.2120restaurant.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -14793,7 +14784,6 @@ src-lax-02326,lax-0559,venue_site,https://dragocentro.com/private-rooms,"events_
 src-lax-02327,lax-0559,eventective_listing,https://www.eventective.com/los-angeles-ca/drago-centro-516402.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-02328,lax-0559,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Drago+Centro+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-02329,lax-0560,venue_site,https://dragonflyshermanoaks.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-02330,lax-0560,venue_site,https://dragonflyshermanoaks.com/personal-training,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-02331,lax-0560,eventective_listing,https://www.eventective.com/sherman-oaks-ca/dragonfly-cycling-667468.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-02332,lax-0560,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Dragonfly+Cycling+Los+Angeles,"neighborhood,city_fallback",2026-12-06
 src-lax-02333,lax-0561,venue_site,https://dragonflyhollywood.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -16769,7 +16759,6 @@ src-lax-04530,lax-1091,eventective_listing,https://www.eventective.com/marina-de
 src-lax-04531,lax-1091,partyslate_listing,https://www.partyslate.com/venues/marina-del-rey-marriott,"discovery,address",2026-12-06
 src-lax-04532,lax-1091,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Marina+del+Rey+Marriott+Marina+del+Rey,"neighborhood,city_fallback",2026-12-06
 src-lax-04533,lax-1092,venue_site,https://www.burgerlounge.com/locations/marina-del-rey,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-04534,lax-1092,venue_site,https://www.burgerlounge.com/fundraisers/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-04535,lax-1092,openstreetmap,https://www.openstreetmap.org/node/11001957403,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-04536,lax-1092,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Burger+Lounge+Marina+del+Rey,"neighborhood,city_fallback",2026-12-06
 src-lax-04537,lax-1093,venue_site,https://www.cabocantina.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -17338,7 +17327,6 @@ src-lax-05172,lax-1246,openstreetmap,https://www.openstreetmap.org/node/74906600
 src-lax-05173,lax-1246,eventective_listing,https://www.eventective.com/pasadena-ca/the-raymond-restaurant-392025.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-lax-05174,lax-1246,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+Raymond+1886+Pasadena,"neighborhood,city_fallback",2026-12-06
 src-lax-05175,lax-1247,venue_site,https://www.thestand.com/location/pasadena/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-lax-05176,lax-1247,venue_site,https://www.thestand.com/fundraising/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-lax-05177,lax-1247,openstreetmap,https://www.openstreetmap.org/node/7455121086,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-lax-05178,lax-1247,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+Stand+Pasadena,"neighborhood,city_fallback",2026-12-06
 src-lax-05179,lax-1248,venue_site,https://tibetnepalrestaurant.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -19240,8 +19228,6 @@ src-san-01169,san-0282,venue_site,https://casadereyesrestaurant.com/,"website,ph
 src-san-01170,san-0282,venue_site,https://casadereyesrestaurant.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-01171,san-0282,eventective_listing,https://www.eventective.com/san-diego-ca/casa-de-reyes-633378.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-01172,san-0282,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Casa+de+Reyes+San+Diego,"neighborhood,city_fallback",2026-12-06
-src-san-01173,san-0283,venue_site,https://www.casafamiliar.org/rec2/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-01174,san-0283,venue_site,https://www.casafamiliar.org/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-01175,san-0283,openstreetmap,https://www.openstreetmap.org/way/940070116,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-01176,san-0283,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Casa+Familiar+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-01177,san-0284,venue_site,https://www.championballroom.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -19480,7 +19466,6 @@ src-san-01438,san-0344,eventective_listing,https://www.eventective.com/la-jolla-
 src-san-01439,san-0344,partyslate_listing,https://www.partyslate.com/venues/la-jolla-beach-tennis-club,"discovery,address",2026-12-06
 src-san-01440,san-0344,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=La+Jolla+Beach+%26+Tennis+Club+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-01441,san-0345,venue_site,https://www.ljcommunitycenter.org/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-01442,san-0345,venue_site,https://www.ljcommunitycenter.org/corporate-membership,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-01443,san-0345,openstreetmap,https://www.openstreetmap.org/node/5482911498,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-01444,san-0345,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=La+Jolla+Community+Center+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-01445,san-0346,venue_site,https://lajollacovebridgeclub.org/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -20423,7 +20408,6 @@ src-san-02477,san-0591,venue_site,https://www.ladonaob.com/private-events/,"even
 src-san-02478,san-0591,openstreetmap,https://www.openstreetmap.org/node/8148491343,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02479,san-0591,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=La+Do%C3%B1a+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02480,san-0592,venue_site,https://www.theoldglobe.org,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-02481,san-0592,venue_site,https://www.theoldglobe.org/support-us/Corporate-Partners/Corporate-Donor-Benefits/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-02482,san-0592,openstreetmap,https://www.openstreetmap.org/node/8680715942,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02483,san-0592,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Lady+Carolyn%E2%80%99s+Pub+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02484,san-0593,venue_site,https://lashadasgrillsd.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -20674,7 +20658,6 @@ src-san-02744,san-0658,openstreetmap,https://www.openstreetmap.org/way/151106880
 src-san-02745,san-0658,eventective_listing,https://www.eventective.com/san-diego-ca/the-rose-738123.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-02746,san-0658,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+Rose+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02747,san-0659,venue_site,https://www.thestand.com/location/carmelmtn/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-02748,san-0659,venue_site,https://www.thestand.com/fundraising/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-san-02749,san-0659,openstreetmap,https://www.openstreetmap.org/node/6758166096,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-san-02750,san-0659,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=The+Stand+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-02751,san-0660,venue_site,https://tigrisgrille.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -20999,7 +20982,6 @@ src-sac-00190,sac-0047,venue_site,https://www.altitudetrampolinepark.com/birthda
 src-sac-00191,sac-0047,openstreetmap,https://www.openstreetmap.org/way/220402421,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-sac-00192,sac-0047,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Altitude+Folsom,"neighborhood,city_fallback",2026-12-06
 src-sac-00193,sac-0048,venue_site,https://www.sparetimesportsclubs.com/clubs/broadstone/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-sac-00194,sac-0048,venue_site,https://www.sparetimesportsclubs.com/fitness/personal-training/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-sac-00195,sac-0048,openstreetmap,https://www.openstreetmap.org/way/1555179038,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-sac-00196,sac-0048,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Broadstone+Sports+Club+Folsom,"neighborhood,city_fallback",2026-12-06
 src-sac-00201,sac-0050,venue_site,https://www.marriott.com/en-us/hotels/sacfo-courtyard-sacramento-folsom/overview/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -21190,11 +21172,9 @@ src-sac-00408,sac-0099,venue_site,https://daysinnbywyndhamrocklinsacramento.rese
 src-sac-00410,sac-0099,eventective_listing,https://www.eventective.com/rocklin-ca/days-inn-by-wyndham-rocklin-sacramento-761062.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-sac-00411,sac-0099,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Days+Inn+by+Wyndham+Rocklin%2FSacramento+Rocklin,"neighborhood,city_fallback",2026-12-06
 src-sac-00412,sac-0100,venue_site,https://www.sparetimesportsclubs.com/clubs/johnson-ranch/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-sac-00413,sac-0100,venue_site,https://www.sparetimesportsclubs.com/fitness/personal-training/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-sac-00414,sac-0100,openstreetmap,https://www.openstreetmap.org/way/1487781368,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-sac-00415,sac-0100,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Johnson+Ranch+Sports+Club+North+Roseville,"neighborhood,city_fallback",2026-12-06
 src-sac-00416,sac-0101,venue_site,https://www.sparetimesportsclubs.com/clubs/johnson-ranch/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-sac-00417,sac-0101,venue_site,https://www.sparetimesportsclubs.com/fitness/personal-training/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
 src-sac-00418,sac-0101,openstreetmap,https://www.openstreetmap.org/way/120650292,"name,category,address,lat_lng,hours(osm)",2026-12-06
 src-sac-00419,sac-0101,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Johnson+Ranch+Sports+Club+South+Roseville,"neighborhood,city_fallback",2026-12-06
 src-sac-00420,sac-0102,venue_site,https://www.sierraviewcc.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -22355,7 +22335,6 @@ src-nyc-00394,nyc-0245,venue_site,https://www.thelonghallnyc.com/partyform,"even
 src-nyc-00395,nyc-0246,venue_site,https://hkhall.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00396,nyc-0246,venue_site,https://hkhall.com/event-types/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-nyc-00397,nyc-0247,venue_site,https://www.coexistgaming.com/events,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-nyc-00398,nyc-0247,venue_site,https://discord.com/invite/WSUHup9MYT,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-nyc-00399,nyc-0248,venue_site,https://arcocafe.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00400,nyc-0249,venue_site,http://www.aquavit.org/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-nyc-00401,nyc-0249,venue_site,http://www.aquavit.org/private-dining-1,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
@@ -23192,7 +23171,6 @@ src-aus-00122,aus-0072,venue_site,https://www.highlandlanes.com/,"website,phone,
 src-aus-00123,aus-0073,venue_site,https://theescapegame.com/austin/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-aus-00124,aus-0073,venue_site,https://theescapegame.com/austin/parties-and-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00125,aus-0074,venue_site,https://www.zachtheater.org/plan-your-visit/rentals/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-aus-00126,aus-0074,venue_site,https://www.zachtheater.org/support-us/donor-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00127,aus-0075,venue_site,https://oakhillsocial.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-aus-00128,aus-0075,venue_site,https://oakhillsocial.com/party,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00129,aus-0076,venue_site,https://busysignalatx.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -23377,7 +23355,6 @@ src-aus-00307,aus-0179,venue_site,https://eastaustinhotel.com/room-blocks-events
 src-aus-00308,aus-0180,venue_site,https://www.thelorenhotels.com/austin/events-meetings/overview,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-aus-00309,aus-0180,venue_site,https://www.thelorenhotels.com/austin/events-meetings/paggi-house,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00310,aus-0181,venue_site,https://sciencemuseum.utexas.edu/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-aus-00311,aus-0181,venue_site,https://sciencemuseum.utexas.edu/support/membership/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00312,aus-0182,venue_site,https://www.otxbc.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-aus-00313,aus-0182,venue_site,https://www.otxbc.com/events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-aus-00314,aus-0183,venue_site,https://casadobrasil.com/austin/private-events/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -23668,7 +23645,6 @@ src-mia-00207,mia-0128,venue_site,https://miamishorescountryclub.com/banquets-ev
 src-mia-00208,mia-0129,venue_site,https://www.meetinghousemiami.org/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00209,mia-0129,venue_site,https://www.meetinghousemiami.org/events--performaces.html,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00210,mia-0130,venue_site,https://www.elks.org/lodges/home.cfm?LodgeNumber=1676,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-mia-00211,mia-0130,venue_site,https://www.elks.org/secure/members/account/elksLogin.cfm,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00212,mia-0131,venue_site,https://www.trumphotels.com/miami,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-mia-00213,mia-0131,venue_site,https://www.trumphotels.com/miami/meetings/miami-event-space,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-mia-00214,mia-0132,venue_site,https://deeringestate.org/venue-rentals/miami-wedding-venues/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -24421,7 +24397,6 @@ src-den-00127,den-0071,venue_site,https://www.catalystgalleryco.com/,"website,ph
 src-den-00128,den-0071,venue_site,https://www.catalystgalleryco.com/pages/events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00129,den-0072,venue_site,https://revitsport.com/en-us/pages/revit-denver,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-den-00130,den-0073,venue_site,https://www.mountaincrust.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-den-00131,den-0073,venue_site,https://www.mountaincrust.com/shop,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00132,den-0074,venue_site,https://www.veniceristorante.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-den-00133,den-0074,venue_site,https://www.veniceristorante.com/private-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-den-00134,den-0075,venue_site,https://specialevents.livenation.com/venues/marquis-theater,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -25155,7 +25130,6 @@ src-bna-00419,bna-0253,venue_site,https://fivesensefarm.com/events/,"events_page
 src-bna-00420,bna-0254,venue_site,https://www.oaklandsmansion.org/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bna-00421,bna-0254,venue_site,https://www.oaklandsmansion.org/events-calendar/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bna-00422,bna-0255,venue_site,https://www.walnuthousemurfreesboro.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-bna-00423,bna-0255,venue_site,https://www.walnuthousemurfreesboro.com/blog/9-steps-to-starting-a-business,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bna-00424,bna-0256,venue_site,https://www.carriagelaneinnweddings.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bna-00425,bna-0257,venue_site,https://www.thestonegatefarmevents.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bna-00426,bna-0258,venue_site,https://www.sugarfoottn.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -25215,7 +25189,6 @@ src-bos-00038,bos-0025,venue_site,https://home.howlatthemoon.com/boston-private-
 src-bos-00039,bos-0026,venue_site,https://www.democracybrewing.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bos-00040,bos-0026,venue_site,https://www.democracybrewing.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bos-00041,bos-0027,venue_site,https://bostoneventguide.com/,"website,phone,email,og_image,booking_software,category",2026-12-20
-src-bos-00042,bos-0027,venue_site,https://bostoneventguide.com/component/users/login?return=aW5kZXgucGhwP0l0ZW1pZD0xMDM=&Itemid=2480,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bos-00043,bos-0028,venue_site,https://davios.com/bos,"website,phone,email,og_image,booking_software,category",2026-12-20
 src-bos-00044,bos-0028,venue_site,https://davios.com/private-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-20
 src-bos-00045,bos-0029,venue_site,https://www.playatkings.com/location/boston-seaport/,"website,phone,email,og_image,booking_software,category",2026-12-20
@@ -26446,7 +26419,6 @@ src-dca-00006,dca-0004,venue_site,https://www.puttery.com/group-events/,"events_
 src-dca-00007,dca-0005,venue_site,https://www.henleypark.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00008,dca-0005,venue_site,https://www.henleypark.com/events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00009,dca-0006,venue_site,https://www.press.org/host-your-event-national-press-club,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-dca-00010,dca-0006,venue_site,https://www.press.org/newsroom,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00011,dca-0007,venue_site,https://www.throwsocialdc.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-dca-00012,dca-0007,venue_site,https://www.throwsocialdc.com/activities/private-event,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-dca-00013,dca-0008,venue_site,https://vvfd.org/event-space/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -26999,7 +26971,6 @@ src-phl-00050,phl-0028,venue_site,http://www.strangelovesbeerbar.com/events,"eve
 src-phl-00051,phl-0029,venue_site,https://mcgillins.com/private-parties/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00052,phl-0029,venue_site,https://mcgillins.com/daily-specials-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00053,phl-0030,venue_site,https://www.bljcommunityrowing.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00054,phl-0030,venue_site,https://www.bljcommunityrowing.com/events-fundraisers/2026-year-end,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00055,phl-0031,venue_site,https://statesidelive.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00056,phl-0031,venue_site,https://statesidelive.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00057,phl-0032,venue_site,https://historicphiladelphia.org/betsy-ross-house/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27222,7 +27193,6 @@ src-phl-00277,phl-0150,venue_site,https://www.assemblyrooftop.com/private-events
 src-phl-00278,phl-0151,venue_site,https://www.woodlandsphila.org/rentals,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00279,phl-0151,venue_site,https://www.woodlandsphila.org/private-event-photos,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00280,phl-0152,venue_site,https://www.girardcollege.edu/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00281,phl-0152,venue_site,https://www.girardcollege.edu/admissions/admissions-events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00282,phl-0153,venue_site,https://weddings.cescaphe.com/pages/water-works,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00283,phl-0154,venue_site,https://www.philadelphiazoo.org/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00284,phl-0154,venue_site,https://www.philadelphiazoo.org/plan-an-event/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
@@ -27335,7 +27305,6 @@ src-phl-00392,phl-0214,venue_site,https://www.whitemarshvalleycc.com/weddings-ev
 src-phl-00393,phl-0215,venue_site,https://www.lalunabanquethall.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00394,phl-0215,venue_site,https://www.lalunabanquethall.com/special-occasion-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00395,phl-0216,venue_site,https://www.elks.org/lodges/contactus.cfm?LodgeNumber=814,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00396,phl-0216,venue_site,https://www.elks.org/secure/members/account/elksLogin.cfm,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00397,phl-0217,venue_site,https://www.jasnapolanaclub.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00398,phl-0217,venue_site,https://www.jasnapolanaclub.com/plan-an-event,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00399,phl-0218,venue_site,https://www.marriott.com/en-us/hotels/phlgb-courtyard-glassboro-rowan-university/events/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27364,7 +27333,6 @@ src-phl-00421,phl-0229,venue_site,https://www.germansociety.org/events,"events_p
 src-phl-00422,phl-0230,venue_site,https://striveworkspaces.com/marlton/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00423,phl-0230,venue_site,https://striveworkspaces.com/event-spaces/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00424,phl-0231,venue_site,https://www.arcadia.edu/about-arcadia/offices-facilities-services/events-space-relations/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-phl-00425,phl-0231,venue_site,https://www.arcadia.edu/admissions/visit/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00426,phl-0232,venue_site,https://thegreatamericanpub.com/conshohocken/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-phl-00427,phl-0232,venue_site,https://thegreatamericanpub.com/conshohocken/banquets/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-phl-00428,phl-0233,venue_site,https://www.conshohockenbrewing.com/events-spaces,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27566,7 +27534,6 @@ src-iah-00115,iah-0067,venue_site,https://www.potentehouston.com/events/,"events
 src-iah-00116,iah-0068,venue_site,https://laluchatx.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00117,iah-0068,venue_site,https://laluchatx.com/events/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00118,iah-0069,venue_site,https://www.communitycollectivehouston.org/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-iah-00119,iah-0069,venue_site,https://www.communitycollectivehouston.org/academics,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00120,iah-0070,venue_site,https://www.amf.com/location/amf-diamond-lanes,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00121,iah-0070,venue_site,https://www.amf.com/parties,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00122,iah-0071,venue_site,https://www.purnoirewines.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -27740,7 +27707,6 @@ src-iah-00290,iah-0164,venue_site,https://www.shirleyacres.com/,"website,phone,e
 src-iah-00291,iah-0164,venue_site,https://www.shirleyacres.com/services/#catering,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00292,iah-0165,venue_site,https://reevesartgallery.com,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00293,iah-0166,venue_site,https://www.avantgardenhouston.com/weddings/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-iah-00294,iah-0166,venue_site,https://www.avantgardenhouston.com/accounts/login/?next=/private-parties/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00295,iah-0167,venue_site,https://www.sccathn.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-iah-00296,iah-0167,venue_site,https://www.sccathn.com/private-events,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-iah-00297,iah-0168,venue_site,https://thenicholsvenue.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
@@ -30168,7 +30134,6 @@ src-mco-00107,mco-0063,venue_site,https://christinis.com/private-dining/,"events
 src-mco-00108,mco-0064,venue_site,https://www.flemingssteakhouse.com/locations/fl/orlando-sand-lake,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00109,mco-0064,venue_site,https://www.flemingssteakhouse.com/locations/fl/orlando-sand-lake/private-dining,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00110,mco-0065,venue_site,https://www.unitybanquethall.com/,"website,phone,email,og_image,booking_software,category",2026-12-21
-src-mco-00111,mco-0065,venue_site,https://www.unitybanquethall.com/membership,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00112,mco-0066,venue_site,https://www.playatkings.com/location/orlando/,"website,phone,email,og_image,booking_software,category",2026-12-21
 src-mco-00113,mco-0066,venue_site,https://www.playatkings.com/birthdays/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-21
 src-mco-00114,mco-0067,venue_site,https://ten10brewingcompany.com/,"website,phone,email,og_image,booking_software,category",2026-12-21

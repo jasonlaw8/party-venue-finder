@@ -7,6 +7,7 @@ import {
   cleanAccessibilityNotes,
   cleanPricingText,
   isCompetitorUrl,
+  isNonEventContactUrl,
   isFilteredRoomName,
   isLogoImage,
   isCateringCapacityEvidence,
@@ -132,7 +133,7 @@ check(
   ),
 );
 check("9578 organizations", seed.organizations.length === 9578);
-check("30788 sources", seed.sources.length === 30788);
+check("30753 sources", seed.sources.length === 30753);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
@@ -166,6 +167,45 @@ check(
 check(
   "no competitor inquiry pages",
   seed.listings.every((row) => !/eventective\.com|honeybook\.com/i.test(row.inquiry_url || "")),
+);
+check(
+  "non-event inquiry and events urls are dropped",
+  [
+    "https://www.thegarland.com/donation-request",
+    "https://orlandoshakes.org/visit-us/ticket-donation-requests/",
+    "https://www.cognitoforms.com/LandrysInc1/PRIVACYRIGHTSREQUEST",
+    "https://www.sofitel-los-angeles.com/data-subject-request-form/",
+    "https://example.com/prayer-request/",
+    "https://www.invitedclubs.com/clubs/the-hills-country-club/membership-inquiry/",
+    "https://thepershing.com/membership/",
+    "https://www.hammondshousemuseum.org/press-inquiry-2",
+    "https://example.com/media-inquiries",
+    "https://www.austintexas.gov/services/submit-public-information-request",
+    "https://www.maplevalleywa.gov/government/public_records_request/index.php",
+    "https://baysiderestaurant.com/receipt-request/",
+    "https://goldenvalleybrewery.com/keg-requests/",
+    "https://example.com/careers",
+    "https://example.com/contactemployment",
+    "https://example.com/jobs/contact-us/",
+    "https://example.com/newsletter",
+    "https://example.com/subscribe-3/",
+    "https://example.com/e-club",
+    "https://example.com/franchise-contact-form",
+    "https://example.com/cdn-cgi/l/email-protection",
+  ].every((url) => isNonEventContactUrl(url)) &&
+    [
+      "https://fiveirongolf.com/events-inquiry/?location_id=32435&franchise=3666",
+      "https://joinworkhorse.com/membership/conference-room-rental/",
+      "https://donatellotampa.com/banquet-room-and-menu/",
+      "https://studio250.net/press-event-space-nyc",
+      "https://www.spassoitaliangrill.com/media-banquet-menus",
+      "https://www.mccormickandschmicks.com/private-events/",
+      "https://keg.social/contact",
+      "https://www.mos.org/events/private-events?form=donate",
+    ].every((url) => !isNonEventContactUrl(url)) &&
+    seed.listings.every(
+      (row) => !isNonEventContactUrl(row.inquiry_url) && !isNonEventContactUrl(row.events_page_url),
+    ),
 );
 check(
   "no eventective in venue urls",
@@ -375,6 +415,41 @@ check("osm credit", page.includes("OpenStreetMap"));
 const noSite = seed.listings.find((row) => row.website_url == null);
 const noSitePage = renderVenuePage(noSite, [], [], []);
 check("no invented website", !noSitePage.includes("Official website"));
+const sameLinkListing = seed.listings.find(
+  (row) =>
+    row.inquiry_url &&
+    row.events_page_url &&
+    row.inquiry_url.replace(/\/+$/, "") === row.events_page_url.replace(/\/+$/, ""),
+);
+const sameLinkPage = sameLinkListing
+  ? renderVenuePage(sameLinkListing, [], [], [])
+  : "";
+check(
+  "matching inquiry and events urls render once",
+  Boolean(sameLinkListing) &&
+    sameLinkPage.includes("Inquiry form") &&
+    !sameLinkPage.includes("Events page") &&
+    sameLinkPage.split(sameLinkListing.inquiry_url).length === 2,
+);
+const noFormListing = seed.listings.find(
+  (row) => !row.inquiry_url && !row.events_page_url && row.website_url && row.phone,
+);
+const noFormPage = noFormListing ? renderVenuePage(noFormListing, [], [], []) : "";
+check(
+  "pages without inquiry or events still show website and phone",
+  Boolean(noFormListing) &&
+    noFormPage.includes("Official website") &&
+    noFormPage.includes(noFormListing.phone) &&
+    !noFormPage.includes("Inquiry form") &&
+    !noFormPage.includes("Events page"),
+);
+check(
+  "favicon files are present",
+  fs.existsSync(path.join(root, "public/favicon.ico")) &&
+    fs.existsSync(path.join(root, "public/apple-touch-icon.png")) &&
+    fs.readFileSync(path.join(root, "public/index.html"), "utf8").includes('href="/favicon.ico"') &&
+    fs.readFileSync(path.join(root, "public/index.html"), "utf8").includes('href="/apple-touch-icon.png"'),
+);
 const noFacts = seed.listings.find(
   (row) =>
     row.max_capacity_any == null &&

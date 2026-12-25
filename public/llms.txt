@@ -75,7 +75,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in San Francisco](https://partyvenuefinder.com/birthday-party-venues/san-francisco) — 166 venues
 - [Graduation party venues in San Francisco](https://partyvenuefinder.com/graduation-party-venues/san-francisco) — 37 venues
 - [Holiday party venues in San Francisco](https://partyvenuefinder.com/holiday-party-venues/san-francisco) — 98 venues
-- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 289 venues
+- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 288 venues
 - [Rehearsal dinner venues in San Francisco](https://partyvenuefinder.com/rehearsal-dinner-venues/san-francisco) — 42 venues
 - [Baby and bridal shower venues in San Francisco](https://partyvenuefinder.com/baby-bridal-shower-venues/san-francisco) — 27 venues
 - [Team offsite venues in San Francisco](https://partyvenuefinder.com/team-offsite-venues/san-francisco) — 248 venues
@@ -175,7 +175,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in New York](https://partyvenuefinder.com/birthday-party-venues/new-york) — 102 venues
 - [Graduation party venues in New York](https://partyvenuefinder.com/graduation-party-venues/new-york) — 19 venues
 - [Holiday party venues in New York](https://partyvenuefinder.com/holiday-party-venues/new-york) — 54 venues
-- [Private dining venues in New York](https://partyvenuefinder.com/private-dining-venues/new-york) — 114 venues
+- [Private dining venues in New York](https://partyvenuefinder.com/private-dining-venues/new-york) — 113 venues
 - [Rehearsal dinner venues in New York](https://partyvenuefinder.com/rehearsal-dinner-venues/new-york) — 21 venues
 - [Baby and bridal shower venues in New York](https://partyvenuefinder.com/baby-bridal-shower-venues/new-york) — 6 venues
 - [Team offsite venues in New York](https://partyvenuefinder.com/team-offsite-venues/new-york) — 76 venues
@@ -229,7 +229,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 269 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 53 venues
 - [Holiday party venues in San Diego](https://partyvenuefinder.com/holiday-party-venues/san-diego) — 108 venues
-- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 189 venues
+- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 188 venues
 - [Rehearsal dinner venues in San Diego](https://partyvenuefinder.com/rehearsal-dinner-venues/san-diego) — 77 venues
 - [Baby and bridal shower venues in San Diego](https://partyvenuefinder.com/baby-bridal-shower-venues/san-diego) — 48 venues
 - [Team offsite venues in San Diego](https://partyvenuefinder.com/team-offsite-venues/san-diego) — 240 venues
@@ -270,7 +270,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in San Francisco](https://partyvenuefinder.com/baby-bridal-shower-venues/san-francisco) — 27 venues
 - [Graduation party venues in San Francisco](https://partyvenuefinder.com/graduation-party-venues/san-francisco) — 37 venues
 - [Anniversary venues in San Francisco](https://partyvenuefinder.com/anniversary-party-venues/san-francisco) — 68 venues
-- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 289 venues
+- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 288 venues
 
 ### Oakland
 
@@ -550,7 +550,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in San Diego](https://partyvenuefinder.com/baby-bridal-shower-venues/san-diego) — 48 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 53 venues
 - [Anniversary venues in San Diego](https://partyvenuefinder.com/anniversary-party-venues/san-diego) — 79 venues
-- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 189 venues
+- [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 188 venues
 
 ### Carlsbad
 
@@ -767,7 +767,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in New York](https://partyvenuefinder.com/baby-bridal-shower-venues/new-york) — 6 venues
 - [Graduation party venues in New York](https://partyvenuefinder.com/graduation-party-venues/new-york) — 19 venues
 - [Anniversary venues in New York](https://partyvenuefinder.com/anniversary-party-venues/new-york) — 37 venues
-- [Private dining venues in New York](https://partyvenuefinder.com/private-dining-venues/new-york) — 114 venues
+- [Private dining venues in New York](https://partyvenuefinder.com/private-dining-venues/new-york) — 113 venues
 
 ### Astoria
 

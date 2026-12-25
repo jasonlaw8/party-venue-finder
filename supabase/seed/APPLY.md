@@ -72,11 +72,10 @@ A brand-new database still needs `supabase/migrations/20261206153000_public_list
 50. `supabase/seed/04_sources_010.sql`
 51. `supabase/seed/04_sources_011.sql`
 52. `supabase/seed/04_sources_012.sql`
-53. `supabase/seed/04_sources_013.sql`
-54. `supabase/seed/99_cleanup.sql`
-55. `supabase/seed/99_cleanup_images_001.sql`
-56. `supabase/seed/99_cleanup_images_002.sql`
-57. `supabase/seed/99_cleanup_images_003.sql`
+53. `supabase/seed/99_cleanup.sql`
+54. `supabase/seed/99_cleanup_images_001.sql`
+55. `supabase/seed/99_cleanup_images_002.sql`
+56. `supabase/seed/99_cleanup_images_003.sql`
 
 ```bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261206180000_listing_search.sql
@@ -107,7 +106,7 @@ Also expected:
 
 ```sql
 select count(*) from pvf.listing_organizations; -- 9578
-select count(*) from pvf.listing_sources; -- 30788
+select count(*) from pvf.listing_sources; -- 30753
 select count(*) from pvf.listings where claim_status = 'unclaimed'; -- 10830
 select count(*) from pvf.listings where website_url is null; -- 37
 select count(*) from pvf.listings where website_url like 'http://%'; -- 148

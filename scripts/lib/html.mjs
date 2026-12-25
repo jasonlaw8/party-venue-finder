@@ -187,7 +187,9 @@ ${size}
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(imageUrl)}">
 <meta name="robots" content="${esc(robots)}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
@@ -211,6 +213,12 @@ function externalLink(url, label) {
   const href = safeUrl(url);
   if (!href) return "";
   return `<a href="${esc(href)}">${esc(label)}</a>`;
+}
+
+function samePublicUrl(left, right) {
+  const a = safeUrl(left).replace(/\/+$/, "");
+  const b = safeUrl(right).replace(/\/+$/, "");
+  return Boolean(a) && a === b;
 }
 
 function publishedMaxText(listing) {
@@ -259,7 +267,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   if (listing.age_text && listing.age_text.length <= 180) add("Age note", esc(listing.age_text));
   addLink(externalLink(listing.website_url, "Official website"), "link");
   addLink(externalLink(listing.inquiry_url, "Inquiry form"), "link");
-  addLink(externalLink(listing.events_page_url, "Events page"), "link");
+  if (!samePublicUrl(listing.inquiry_url, listing.events_page_url))
+    addLink(externalLink(listing.events_page_url, "Events page"), "link");
   addLink(externalLink(listing.gallery_url, "Photo gallery"), "camera");
   if (listing.phone) {
     const tel = telHref(listing.phone);

@@ -2,14 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-lax-00358', 'lax-0088', 'venue_site', 'https://www.viceroyhotelsandresorts.com/locations', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-00360', 'lax-0088', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/viceroy-l-ermitage-beverly-hills-1082.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-00361', 'lax-0088', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Viceroy+L%27Ermitage+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-00362', 'lax-0089', 'venue_site', 'https://waldorfastoriabeverlyhills.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-00363', 'lax-0089', 'venue_site', 'https://waldorfastoriabeverlyhills.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-00364', 'lax-0089', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/waldorf-astoria-beverly-hills-676807.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-00365', 'lax-0089', 'partyslate_listing', 'https://www.partyslate.com/venues/waldorf-astoria-beverly-hills', 'discovery,address', date '2026-12-06'),
-  ('src-lax-00366', 'lax-0089', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Waldorf+Astoria+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-00367', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-00368', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00369', 'lax-0090', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/avalon-hotel-609203.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
@@ -1746,7 +1738,6 @@ insert into pvf.listing_sources (
   ('src-lax-02327', 'lax-0559', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/drago-centro-516402.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-02328', 'lax-0559', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Drago+Centro+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02329', 'lax-0560', 'venue_site', 'https://dragonflyshermanoaks.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-02330', 'lax-0560', 'venue_site', 'https://dragonflyshermanoaks.com/personal-training', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-02331', 'lax-0560', 'eventective_listing', 'https://www.eventective.com/sherman-oaks-ca/dragonfly-cycling-667468.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-02332', 'lax-0560', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Dragonfly+Cycling+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02333', 'lax-0561', 'venue_site', 'https://dragonflyhollywood.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2473,7 +2464,17 @@ insert into pvf.listing_sources (
   ('src-lax-03148', 'lax-0757', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Skyline+Loft+%2B+Rooftop+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-03149', 'lax-0758', 'venue_site', 'https://www.skylinepenthouse.com/studio/suite', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03150', 'lax-0758', 'venue_site', 'https://www.skylinepenthouse.com/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-03151', 'lax-0758', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/skyline-suite-707964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06')
+  ('src-lax-03151', 'lax-0758', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/skyline-suite-707964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-03152', 'lax-0758', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Skyline+Suite+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-03153', 'lax-0759', 'venue_site', 'https://recreation.parks.lacity.gov/reccenter/slauson-multipurpose', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-03154', 'lax-0759', 'venue_site', 'https://recreation.parks.lacity.gov:443/banquet', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-03155', 'lax-0759', 'openstreetmap', 'https://www.openstreetmap.org/way/409363969', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
+  ('src-lax-03156', 'lax-0759', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Slauson+Senior+Multipurpose+Center+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-03157', 'lax-0760', 'venue_site', 'https://www.marvimon.com/smog-shoppe/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-03158', 'lax-0760', 'venue_site', 'https://marvimon.com/events-and-productions/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-03159', 'lax-0760', 'openstreetmap', 'https://www.openstreetmap.org/way/391245685', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
+  ('src-lax-03160', 'lax-0760', 'partyslate_listing', 'https://www.partyslate.com/venues/smogshoppe', 'discovery,address', date '2026-12-06'),
+  ('src-lax-03161', 'lax-0760', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=SmogShoppe+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

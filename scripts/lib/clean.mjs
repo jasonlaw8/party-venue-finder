@@ -78,6 +78,165 @@ export function stripEventectiveTracking(url) {
   return next.endsWith("?") ? next.slice(0, -1) : next;
 }
 
+const EVENT_PATH_TOKENS = new Set([
+  "event",
+  "events",
+  "rental",
+  "rentals",
+  "rent",
+  "private",
+  "banquet",
+  "banquets",
+  "conference",
+  "party",
+  "parties",
+  "host",
+  "catering",
+  "wedding",
+  "weddings",
+  "meeting",
+  "meetings",
+  "venue",
+  "venues",
+]);
+
+function pathSegments(url) {
+  try {
+    return decodeURIComponent(new URL(url).pathname)
+      .split("/")
+      .filter(Boolean)
+      .map((segment) => segment.toLowerCase());
+  } catch {
+    return [];
+  }
+}
+
+function segmentTokens(segment) {
+  return String(segment || "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+function hasTokenSequence(tokens, sequence) {
+  if (!sequence.length || tokens.length < sequence.length) return false;
+  for (let i = 0; i <= tokens.length - sequence.length; i += 1) {
+    if (sequence.every((token, offset) => tokens[i + offset] === token)) return true;
+  }
+  return false;
+}
+
+function segmentHasEventToken(segment) {
+  return segmentTokens(segment).some((token) => EVENT_PATH_TOKENS.has(token));
+}
+
+function laterSegmentIsEventish(segments, index) {
+  return segments.slice(index + 1).some((segment) => segmentHasEventToken(segment));
+}
+
+// Drop inquiry and events URLs whose path is a donation, privacy, membership,
+// careers, or similar form. Match path segments and their hyphenated tokens,
+// not bare substrings, so banquet pages and events-inquiry URLs stay.
+export function isNonEventContactUrl(url) {
+  const value = String(url || "").trim();
+  if (!value) return false;
+  const segments = pathSegments(value);
+  if (!segments.length) return false;
+  for (let i = 0; i < segments.length - 2; i += 1) {
+    if (
+      segments[i] === "cdn-cgi" &&
+      segments[i + 1] === "l" &&
+      (segments[i + 2] === "email-protection" || segments[i + 2].startsWith("email-protection"))
+    )
+      return true;
+  }
+  for (let i = 0; i < segments.length; i += 1) {
+    const segment = segments[i];
+    const tokens = segmentTokens(segment);
+    const eventish = segmentHasEventToken(segment) || laterSegmentIsEventish(segments, i);
+    if (
+      tokens.includes("donation") ||
+      tokens.includes("donations") ||
+      hasTokenSequence(tokens, ["ticket", "donation"]) ||
+      hasTokenSequence(tokens, ["ticket", "donations"])
+    )
+      return true;
+    if (
+      tokens.includes("privacy") ||
+      segment === "privacyrightsrequest" ||
+      hasTokenSequence(tokens, ["data", "subject"]) ||
+      hasTokenSequence(tokens, ["data", "deletion"]) ||
+      hasTokenSequence(tokens, ["privacy", "rights"])
+    )
+      return true;
+    if (tokens.includes("prayer") || hasTokenSequence(tokens, ["prayer", "request"])) return true;
+    if (tokens.includes("membership") || tokens.includes("memberships")) {
+      if (
+        tokens.includes("inquiry") ||
+        tokens.includes("inquiries") ||
+        tokens.includes("signup") ||
+        hasTokenSequence(tokens, ["sign", "up"]) ||
+        tokens.includes("form") ||
+        !eventish
+      )
+        return true;
+    }
+    if (
+      hasTokenSequence(tokens, ["media", "inquiry"]) ||
+      hasTokenSequence(tokens, ["media", "inquiries"]) ||
+      hasTokenSequence(tokens, ["press", "inquiry"]) ||
+      hasTokenSequence(tokens, ["press", "inquiries"]) ||
+      ((tokens.includes("media") || tokens.includes("press")) &&
+        (tokens.includes("inquiry") || tokens.includes("inquiries")))
+    )
+      return true;
+    if (
+      (tokens.includes("media") || tokens.includes("press")) &&
+      i === segments.length - 1 &&
+      !eventish
+    )
+      return true;
+    if (
+      hasTokenSequence(tokens, ["public", "records"]) ||
+      hasTokenSequence(tokens, ["public", "record"]) ||
+      hasTokenSequence(tokens, ["public", "information"]) ||
+      hasTokenSequence(tokens, ["records", "request"]) ||
+      hasTokenSequence(tokens, ["record", "request"])
+    )
+      return true;
+    if (hasTokenSequence(tokens, ["receipt", "request"]) || hasTokenSequence(tokens, ["receipt", "requests"]))
+      return true;
+    if (hasTokenSequence(tokens, ["keg", "request"]) || hasTokenSequence(tokens, ["keg", "requests"]))
+      return true;
+    if (
+      tokens.includes("career") ||
+      tokens.includes("careers") ||
+      tokens.includes("employment") ||
+      tokens.includes("jobs") ||
+      segment === "contactemployment" ||
+      segment === "contact-careers"
+    )
+      return true;
+    if (
+      tokens.includes("newsletter") ||
+      tokens.includes("eclub") ||
+      hasTokenSequence(tokens, ["e", "club"]) ||
+      tokens.includes("subscribe")
+    )
+      return true;
+    if (
+      tokens.includes("franchise") &&
+      (tokens.includes("inquiry") ||
+        tokens.includes("inquiries") ||
+        tokens.includes("contact") ||
+        tokens.includes("form") ||
+        i === segments.length - 1)
+    )
+      return true;
+  }
+  return false;
+}
+
 export function cleanName(name, id = "") {
   if (NAME_OVERRIDES[id]) return NAME_OVERRIDES[id];
   let text = String(name || "").replace(/\s+/g, " ").trim();
@@ -239,6 +398,9 @@ export function cleanVenueRow(row) {
   next.website_url = website;
   for (const field of ["inquiry_url", "events_page_url", "gallery_url"]) {
     next[field] = cleanFacing(row[field], website);
+  }
+  for (const field of ["inquiry_url", "events_page_url"]) {
+    if (isNonEventContactUrl(next[field])) next[field] = "";
   }
   next.one_line_summary = rewriteProvenance(row.one_line_summary)
     .replace(/\s*A published listing shows(?: max)? capacity [\d,]+\.?/gi, "")
