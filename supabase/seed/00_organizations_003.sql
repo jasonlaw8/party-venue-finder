@@ -645,7 +645,7 @@ insert into pvf.listing_organizations (
   ('org-sfo-c88753', 'bay_area', 'Le Central', 'https://lecentralbistro.com/', 'unclaimed'),
   ('org-sfo-c8d462', 'bay_area', 'Palio D''Asti', 'https://www.paliosf.com/', 'unclaimed'),
   ('org-sfo-c8f401', 'bay_area', 'Casario Ostaria', 'https://www.casaroosteria.com/', 'unclaimed'),
-  ('org-sfo-c909b2', 'bay_area', 'Mansion on Sutter', 'https://www.suttermansion.com/', 'unclaimed'),
+  ('org-sfo-c909b2', 'bay_area', 'Outlier San Francisco', 'https://stay.outlier.house/', 'unclaimed'),
   ('org-sfo-c937d8', 'bay_area', 'One Love Cafe', 'https://1lovecafe.com/', 'unclaimed'),
   ('org-sfo-c9c9cc', 'bay_area', 'Prizefighter', 'https://prizefighterbar.com/', 'unclaimed'),
   ('org-sfo-c9d5be', 'bay_area', 'The Wine Room', 'https://thepawineroom.com/', 'unclaimed'),

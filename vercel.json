@@ -453,6 +453,346 @@
       "source": "/venues/pdx-0493",
       "destination": "/cities/portland",
       "permanent": true
+    },
+    {
+      "source": "/venues/lax-1447",
+      "destination": "/cities/west-hollywood",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1462",
+      "destination": "/cities/west-hollywood",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0677",
+      "destination": "/cities/tualatin",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sac-0292",
+      "destination": "/cities/sacramento",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1448",
+      "destination": "/cities/west-hollywood",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0755",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1017",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0433",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1243",
+      "destination": "/cities/pasadena",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0612",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0502",
+      "destination": "/cities/redwood-city",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0287",
+      "destination": "/cities/irvine",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0225",
+      "destination": "/cities/los-altos",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0201",
+      "destination": "/metros/bay-area",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0338",
+      "destination": "/cities/oakland",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0626",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0021",
+      "destination": "/cities/alameda",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0985",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0725",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1382",
+      "destination": "/cities/sunnyvale",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0320",
+      "destination": "/cities/mountain-view",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0212",
+      "destination": "/cities/emeryville",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0651",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0976",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1226",
+      "destination": "/cities/pasadena",
+      "permanent": true
+    },
+    {
+      "source": "/venues/atl-0081",
+      "destination": "/cities/atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1245",
+      "destination": "/cities/san-jose",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0003",
+      "destination": "/cities/carlsbad",
+      "permanent": true
+    },
+    {
+      "source": "/venues/mco-0209",
+      "destination": "/cities/winter-park",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0602",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/atl-0036",
+      "destination": "/cities/atlanta",
+      "permanent": true
+    },
+    {
+      "source": "/venues/chi-0091",
+      "destination": "/cities/chicago",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0035",
+      "destination": "/cities/beaverton",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dca-0227",
+      "destination": "/cities/washington",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0483",
+      "destination": "/cities/palo-alto",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0932",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/phl-0128",
+      "destination": "/cities/philadelphia",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-0449",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0531",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/clt-0106",
+      "destination": "/cities/charlotte",
+      "permanent": true
+    },
+    {
+      "source": "/venues/mco-0196",
+      "destination": "/cities/winter-park",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1011",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/phl-0102",
+      "destination": "/metros/philadelphia",
+      "permanent": true
+    },
+    {
+      "source": "/venues/clt-0070",
+      "destination": "/cities/charlotte",
+      "permanent": true
+    },
+    {
+      "source": "/venues/msp-0019",
+      "destination": "/cities/minneapolis",
+      "permanent": true
+    },
+    {
+      "source": "/venues/nyc-0151",
+      "destination": "/cities/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0320",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sac-0049",
+      "destination": "/cities/folsom",
+      "permanent": true
+    },
+    {
+      "source": "/venues/msy-0154",
+      "destination": "/cities/new-orleans",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0473",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/mco-0205",
+      "destination": "/cities/winter-park",
+      "permanent": true
+    },
+    {
+      "source": "/venues/dca-0036",
+      "destination": "/cities/washington",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1029",
+      "destination": "/cities/los-angeles",
+      "permanent": true
+    },
+    {
+      "source": "/venues/lax-1225",
+      "destination": "/cities/pasadena",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0902",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0984",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/msp-0060",
+      "destination": "/cities/minneapolis",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-1102",
+      "destination": "/cities/san-francisco",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bos-0227",
+      "destination": "/cities/boston",
+      "permanent": true
+    },
+    {
+      "source": "/venues/nyc-0202",
+      "destination": "/cities/new-york",
+      "permanent": true
+    },
+    {
+      "source": "/venues/bna-0038",
+      "destination": "/cities/nashville",
+      "permanent": true
+    },
+    {
+      "source": "/venues/las-0234",
+      "destination": "/cities/las-vegas",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sfo-0060",
+      "destination": "/cities/berkeley",
+      "permanent": true
+    },
+    {
+      "source": "/venues/pdx-0220",
+      "destination": "/cities/portland",
+      "permanent": true
+    },
+    {
+      "source": "/graduation-party-venues/sunnyvale",
+      "destination": "/cities/sunnyvale",
+      "permanent": true
+    },
+    {
+      "source": "/private-dining-venues/winter-park",
+      "destination": "/cities/winter-park",
+      "permanent": true
+    },
+    {
+      "source": "/private-rooms-20-40/san-jose",
+      "destination": "/cities/san-jose",
+      "permanent": true
+    },
+    {
+      "source": "/restaurant-private-rooms/winter-park",
+      "destination": "/cities/winter-park",
+      "permanent": true
     }
   ],
   "rewrites": [
