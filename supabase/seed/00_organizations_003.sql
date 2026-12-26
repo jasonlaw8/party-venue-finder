@@ -2,10 +2,6 @@
 insert into pvf.listing_organizations (
   id, metro, name, website_url, claim_status
 ) values
-  ('org-sfo-42f25e', 'bay_area', 'Ozumo', 'https://www.ozumosantanarow.com/', 'unclaimed'),
-  ('org-sfo-43148f', 'bay_area', 'Tarocco', 'https://mytarocco.com/', 'unclaimed'),
-  ('org-sfo-432ecd', 'bay_area', 'Fleming''s Prime Steakhouse & Wine Bar', 'https://www.flemingssteakhouse.com/locations/ca/palo-alto/', 'unclaimed'),
-  ('org-sfo-433ba3', 'bay_area', 'Luke’s Lobster', 'https://www.lukeslobster.com/location/lukes-lobster-soma/', 'unclaimed'),
   ('org-sfo-4364b1', 'bay_area', 'Pacific Catch | Seafood Restaurant in CA', 'https://pacificcatch.com/', 'unclaimed'),
   ('org-sfo-43b038', 'bay_area', 'Dryvebox', 'https://dryvebox.com/locations/san-francisco', 'unclaimed'),
   ('org-sfo-43cc85', 'bay_area', 'Daytrip Counter', 'https://www.daytripcounter.com/', 'unclaimed'),

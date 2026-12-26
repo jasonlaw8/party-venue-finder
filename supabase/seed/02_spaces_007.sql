@@ -3,8 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-sfo-00881', 'sfo-0619', 'Entire Venue', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-sfo-00882', 'sfo-0619', 'Main Bar', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00883', 'sfo-0619', 'Semi-Private Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00884', 'sfo-0619', 'The Chapel Music Venue', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00885', 'sfo-0619', 'The Mezzanine', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),

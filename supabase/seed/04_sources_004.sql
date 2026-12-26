@@ -2,14 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-lax-03175', 'lax-0764', 'venue_site', 'https://stevenssteakhouse.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-03177', 'lax-0764', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stevens-steak-seafood-house-97032.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-03178', 'lax-0764', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stevens+Steak+%26+Seafood+House+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-03179', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/location/los-angeles/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-03180', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/en-us/private-events/los-angeles/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-03181', 'lax-0765', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stk-los-angeles-670359.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-03182', 'lax-0765', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=STK+Los+Angeles+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-03183', 'lax-0766', 'venue_site', 'https://www.stradellacourtmansion.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03185', 'lax-0766', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stradella-court-mansion-613091.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-03186', 'lax-0766', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stradella+Court+Mansion+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-03187', 'lax-0767', 'venue_site', 'https://www.firecrackerworks.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2487,7 +2479,15 @@ insert into pvf.listing_sources (
   ('src-lax-05949', 'lax-1431', 'venue_site', 'https://www.montrosewesthollywood.com/group-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-05950', 'lax-1431', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/le-montrose-at-west-hollywood-565383.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05951', 'lax-1431', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Le+Montrose+at+West+Hollywood+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-05952', 'lax-1432', 'venue_site', 'https://www.leparcsuites.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
+  ('src-lax-05952', 'lax-1432', 'venue_site', 'https://www.leparcsuites.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05953', 'lax-1432', 'venue_site', 'https://www.leparcsuites.com/group-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-05954', 'lax-1432', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/le-parc-at-melrose-1105.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-05955', 'lax-1432', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Le+Parc+at+Melrose+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05956', 'lax-1433', 'venue_site', 'https://mxobywesavila.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05958', 'lax-1433', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/mxo-by-wes-avila-779964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-05959', 'lax-1433', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=MXO+by+Wes+Avila+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05960', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-05961', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/queer-history-at-work/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

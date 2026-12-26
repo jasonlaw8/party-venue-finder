@@ -319,7 +319,6 @@ insert into pvf.listing_spaces (
   ('sp-lax-00449', 'lax-0238', 'The Wine Cellar', true, null, null, 20, '(up to 20 guests).', 'high', 'venue_site', 'https://thebottleinnhermosa.com/group-dining', date '2026-12-06'),
   ('sp-lax-00450', 'lax-0238', 'Martha''s Patio', true, null, null, 75, '(up to 75 guests)', 'high', 'venue_site', 'https://thebottleinnhermosa.com/group-dining', date '2026-12-06'),
   ('sp-lax-00451', 'lax-0240', '(name not published)', false, null, null, 180, 'Our Venues Accommodate Up to 180 Guests', 'medium', 'venue_site', 'https://arcisgolf.com/clubs/meadowlark-golf-club/private-events', date '2026-12-06'),
-  ('sp-lax-00452', 'lax-0243', 'Showroom', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-00453', 'lax-0245', '(name not published)', false, null, null, 200, 'Host your large party or private event at BLK Earth Sea Spirits, where our stunning oceanfront venue can accommodate gatherings from 20 to 200 guests.', 'medium', 'venue_site', 'https://www.blkearthseaspiritshb.com/', date '2026-12-06'),
   ('sp-lax-00456', 'lax-0248', 'Dining Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
   ('sp-lax-00457', 'lax-0248', 'Huntington Beach Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-06'),
@@ -2409,7 +2408,8 @@ insert into pvf.listing_spaces (
   ('sp-mco-00362', 'mco-0232', 'CAP Village', true, null, null, null, null, 'medium', 'venue_site', 'https://caribbeanamericanpassport.com/', date '2026-12-21'),
   ('sp-mco-00363', 'mco-0234', 'Buena Vista I & II', true, null, null, 200, 'Up to 200 guests', 'high', 'venue_site', 'https://www.buenavistasuites.com/corporate-event-venues-orlando', date '2026-12-21'),
   ('sp-mco-00364', 'mco-0234', 'Executive Boardroom', true, null, null, 12, 'Up to 12 guests', 'high', 'venue_site', 'https://www.buenavistasuites.com/corporate-event-venues-orlando', date '2026-12-21'),
-  ('sp-mco-00365', 'mco-0235', 'The Blossom Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21')
+  ('sp-mco-00365', 'mco-0235', 'The Blossom Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21'),
+  ('sp-mco-00366', 'mco-0235', 'The Grove', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

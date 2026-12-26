@@ -2,7 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-dca-00087', 'dca-0048', 'venue_site', 'https://www.station4dc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-dca-00088', 'dca-0048', 'venue_site', 'https://www.station4dc.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-dca-00089', 'dca-0049', 'venue_site', 'https://www.cometpingpong.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-dca-00090', 'dca-0050', 'venue_site', 'https://themonocle.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -1015,7 +1014,6 @@ insert into pvf.listing_sources (
   ('src-dfw-00146', 'dfw-0089', 'venue_site', 'https://www.fairmont.com/en/hotels/dallas/fairmont-dallas/social-events.html', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-dfw-00147', 'dfw-0090', 'venue_site', 'https://www.ruthschris.com/locations/tx/dallas/dallas/7312?cmpid=br:rc_ag:ie_ch:loc_ca:RCGMB_sn:gmb_gt:dallas-tx-7312_pl:locurl_rd:1027', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-dfw-00148', 'dfw-0091', 'venue_site', 'https://yoga-art-music.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
-  ('src-dfw-00149', 'dfw-0091', 'venue_site', 'https://yoga-art-music.com/community-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-dfw-00150', 'dfw-0092', 'venue_site', 'https://virginhotels.com/dallas/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-dfw-00151', 'dfw-0092', 'venue_site', 'https://virginhotels.com/dallas/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-dfw-00152', 'dfw-0093', 'venue_site', 'https://www.ozonagrill.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
@@ -2122,7 +2120,6 @@ insert into pvf.listing_sources (
   ('src-las-00311', 'las-0180', 'venue_site', 'https://lasvegasnational.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-las-00312', 'las-0180', 'venue_site', 'https://lasvegasnational.com/fitting-event/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-las-00313', 'las-0181', 'venue_site', 'https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-las-00314', 'las-0181', 'venue_site', 'https://lasvegasmeetings.westgateresorts.com/order?v=ada2cea395b5429f74077348dba936ce&j=40a7bee26962d726f8f8905127d15f89', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-las-00315', 'las-0182', 'venue_site', 'https://fremontstreetexperience.com/casino-hotels/the-fremont-hotel-and-casino/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-las-00316', 'las-0183', 'venue_site', 'https://dlvec.com/sales/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-las-00317', 'las-0183', 'venue_site', 'https://dlvec.com/contact/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
@@ -2604,7 +2601,10 @@ insert into pvf.listing_sources (
   ('src-lax-00363', 'lax-0089', 'venue_site', 'https://waldorfastoriabeverlyhills.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00364', 'lax-0089', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/waldorf-astoria-beverly-hills-676807.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-00365', 'lax-0089', 'partyslate_listing', 'https://www.partyslate.com/venues/waldorf-astoria-beverly-hills', 'discovery,address', date '2026-12-06'),
-  ('src-lax-00366', 'lax-0089', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Waldorf+Astoria+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06')
+  ('src-lax-00366', 'lax-0089', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Waldorf+Astoria+Beverly+Hills+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-00367', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-00368', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-00369', 'lax-0090', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/avalon-hotel-609203.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

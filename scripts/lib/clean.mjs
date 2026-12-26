@@ -137,10 +137,17 @@ function laterSegmentIsEventish(segments, index) {
 // Drop inquiry and events URLs whose path is a donation, privacy, membership,
 // careers, or similar form. Match path segments and their hyphenated tokens,
 // not bare substrings, so banquet pages and events-inquiry URLs stay.
+// Also drop a few clearly wrong destinations: Eventbrite /e/ ticket pages,
+// Linktree /blog posts, tee-times pages, /cart, /404, and WordPress
+// /category/uncategorized. Generic /calendar, /events, /menu, and /blog URLs stay.
 export function isNonEventContactUrl(url) {
   const value = String(url || "").trim();
   if (!value) return false;
+  const host = hostname(value);
   const segments = pathSegments(value);
+  if ((host === "eventbrite.com" || host.endsWith(".eventbrite.com")) && segments[0] === "e")
+    return true;
+  if (host === "linktr.ee" && segments.includes("blog")) return true;
   if (!segments.length) return false;
   for (let i = 0; i < segments.length - 2; i += 1) {
     if (
@@ -233,6 +240,10 @@ export function isNonEventContactUrl(url) {
         i === segments.length - 1)
     )
       return true;
+    if (hasTokenSequence(tokens, ["tee", "time"]) || hasTokenSequence(tokens, ["tee", "times"]))
+      return true;
+    if (segment === "cart" || segment === "404") return true;
+    if (segment === "category" && segments[i + 1] === "uncategorized") return true;
   }
   return false;
 }

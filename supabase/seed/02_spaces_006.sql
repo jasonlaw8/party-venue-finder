@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-sat-00205', 'sat-0123', 'Plaza', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21'),
   ('sp-sat-00206', 'sat-0125', '(name not published)', false, null, null, 500, 'Up to 500 guests', 'high', 'venue_site', 'https://emporiumbyyarlen.com/banquet-rooms/', date '2026-12-21'),
   ('sp-sat-00207', 'sat-0126', '(name not published)', false, 225, null, 225, 'Seated up to 225', 'high', 'venue_site', 'https://www.harmonyhillscabanaclub.com/', date '2026-12-21'),
   ('sp-sat-00208', 'sat-0127', 'Northwoods Private Room (Northwoods)', true, null, null, 48, 'Up to 48 guests', 'high', 'venue_site', 'https://www.magnoliapancakehaus.com/private-events/', date '2026-12-21'),
@@ -2209,7 +2208,9 @@ insert into pvf.listing_spaces (
   ('sp-sfo-00874', 'sfo-0615', 'Ward Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00875', 'sfo-0618', 'mirus gallery', true, null, null, 350, 'Reception for up to 350 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
   ('sp-sfo-00876', 'sfo-0618', '(name not published)', false, null, null, 200, 'Reception for up to 200 people', 'medium', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
-  ('sp-sfo-00880', 'sfo-0618', 'Café & Art Bar', true, null, null, 200, 'Reception for up to 200 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05')
+  ('sp-sfo-00880', 'sfo-0618', 'Café & Art Bar', true, null, null, 200, 'Reception for up to 200 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
+  ('sp-sfo-00881', 'sfo-0619', 'Entire Venue', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-sfo-00882', 'sfo-0619', 'Main Bar', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

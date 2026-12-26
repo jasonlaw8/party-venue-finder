@@ -384,7 +384,6 @@ insert into pvf.listing_sources (
   ('src-aus-00007', 'aus-0005', 'venue_site', 'https://www.theeleanoratx.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-aus-00008', 'aus-0005', 'venue_site', 'https://www.theeleanoratx.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-aus-00009', 'aus-0006', 'venue_site', 'https://www.inncahoots.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
-  ('src-aus-00010', 'aus-0006', 'venue_site', 'https://www.inncahoots.com/event-spaces', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
   ('src-aus-00011', 'aus-0007', 'venue_site', 'https://cedardooraustin.com/austin-downtown-austin-cedar-door-patio-bar-and-grill-private-parties', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-aus-00012', 'aus-0008', 'venue_site', 'https://www.hotelviata.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-20'),
   ('src-aus-00013', 'aus-0008', 'venue_site', 'https://www.hotelviata.com/wine-and-dine/private-dining/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-20'),
@@ -2657,7 +2656,8 @@ insert into pvf.listing_sources (
   ('src-dca-00083', 'dca-0045', 'venue_site', 'https://park14.com/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-dca-00084', 'dca-0046', 'venue_site', 'https://www.redrocksdc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-dca-00085', 'dca-0047', 'venue_site', 'https://www.fiolamaredc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-dca-00086', 'dca-0047', 'venue_site', 'https://www.fiolamaredc.com/private-events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21')
+  ('src-dca-00086', 'dca-0047', 'venue_site', 'https://www.fiolamaredc.com/private-events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
+  ('src-dca-00087', 'dca-0048', 'venue_site', 'https://www.station4dc.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,
