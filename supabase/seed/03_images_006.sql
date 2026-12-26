@@ -2004,7 +2004,6 @@ insert into pvf.listing_images (
   ('san-0133', 'https://www.haciendacazadores.com/wp-content/uploads/2025/11/140A5935-1024x683.jpg', 'https://www.haciendacazadores.com/private-events/', 'events_page', date '2026-12-06'),
   ('san-0133', 'https://www.haciendacazadores.com/wp-content/uploads/2025/11/140A6032-scaled.jpg', 'https://www.haciendacazadores.com/private-events/', 'events_page', date '2026-12-06'),
   ('san-0133', 'https://www.haciendacazadores.com/wp-content/uploads/2025/11/inside_resize-1024x683.jpg', 'https://www.haciendacazadores.com/private-events/', 'events_page', date '2026-12-06'),
-  ('san-0135', 'https://stealandescape.com/wp-content/uploads/2020/03/pocket-watch-website-picture.jpg', 'https://stealandescape.com/', 'og_image', date '2026-12-06'),
   ('san-0136', 'https://www.wedgewoodevents.com/hs-fs/hubfs/WE22_Wedgewood_Events/images/Banquets%20and%20Galas/Banquets%20and%20Galas%20by%20Wedgewood%20Events%20(1).jpg?width=1920&name=Banquets%20and%20Galas%20by%20Wedgewood%20Events%20(1).jpg', 'https://www.wedgewoodevents.com/banquets-galas', 'events_page', date '2026-12-06'),
   ('san-0136', 'https://www.wedgewoodevents.com/hubfs/WE22_Wedgewood_Events/images/profit-guarantee/hacienda-de-las-flores.jpg', 'https://www.wedgewoodevents.com/banquets-galas', 'events_page', date '2026-12-06'),
   ('san-0139', 'https://pac333.wpengine.com/wp-content/uploads/2023/06/Event-Slider-2300.jpg', 'https://www.333pacific.com/private-events/', 'events_page', date '2026-12-06'),
@@ -2212,7 +2211,8 @@ insert into pvf.listing_images (
   ('san-0264', 'https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/22/4dee60f7b611e69be41f05b290f6c6/:original', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
   ('san-0264', 'https://static.spotapps.co/assets/admin/hybrid_approach/holiday_party/website_fine_dinning.jpg', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
   ('san-0264', 'https://static.spotapps.co/website_images/ab_websites/15295_website/title_decoration.png', 'https://astisandiego.com/san-diego-gaslamp-asti-ristorante-group-dining', 'events_page', date '2026-12-06'),
-  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/birthday-parties-for-kids/', 'events_page', date '2026-12-06')
+  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/birthday-parties-for-kids/', 'events_page', date '2026-12-06'),
+  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/music-parties/', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

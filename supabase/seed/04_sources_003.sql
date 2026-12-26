@@ -2,9 +2,6 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
-  ('src-lax-00367', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-00368', 'lax-0090', 'venue_site', 'https://www.avalon-hotel.com/beverly-hills/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-lax-00369', 'lax-0090', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/avalon-hotel-609203.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-00370', 'lax-0090', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Avalon+Hotel+Beverly+Hills', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-00371', 'lax-0091', 'venue_site', 'https://www.hilton.com/en/hotels/laxbhhh-the-beverly-hilton/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-00373', 'lax-0091', 'eventective_listing', 'https://www.eventective.com/beverly-hills-ca/the-beverly-hilton-1374.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
@@ -524,7 +521,6 @@ insert into pvf.listing_sources (
   ('src-lax-00956', 'lax-0229', 'openstreetmap', 'https://www.openstreetmap.org/node/6254896535', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-00957', 'lax-0229', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=All+India+Cafe+Glendale', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-00958', 'lax-0230', 'venue_site', 'https://www.backbonerestaurant.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-00959', 'lax-0230', 'venue_site', 'https://www.backbonerestaurant.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-00960', 'lax-0230', 'openstreetmap', 'https://www.openstreetmap.org/way/1329706822', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-00961', 'lax-0230', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Backbone+Glendale', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-00962', 'lax-0231', 'venue_site', 'https://locations.thecheesecakefactory.com/ca/glendale-141.html', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -573,10 +569,6 @@ insert into pvf.listing_sources (
   ('src-lax-01007', 'lax-0242', 'venue_site', 'https://bacirestauranthb.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-01009', 'lax-0242', 'eventective_listing', 'https://www.eventective.com/huntington-beach-ca/baci-restaurant-35591.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-01010', 'lax-0242', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Baci+Restaurant+Huntington+Beach', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-01011', 'lax-0243', 'venue_site', 'https://begoodrestaurants.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-01013', 'lax-0243', 'eventective_listing', 'https://www.eventective.com/huntington-beach-ca/be-good-restaurant-experience-764722.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-01014', 'lax-0243', 'partyslate_listing', 'https://www.partyslate.com/venues/be-good-restaurant-experience', 'discovery,address', date '2026-12-06'),
-  ('src-lax-01015', 'lax-0243', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Be+Good+Restaurant+%26+Experience+Huntington+Beach', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-01016', 'lax-0244', 'venue_site', 'https://www.beachcityprovisions.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-01018', 'lax-0244', 'eventective_listing', 'https://www.eventective.com/huntington-beach-ca/beach-city-provision-761887.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-01019', 'lax-0244', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Beach+City+Provision+Huntington+Beach', 'neighborhood,city_fallback', date '2026-12-06'),
@@ -2474,7 +2466,15 @@ insert into pvf.listing_sources (
   ('src-lax-03170', 'lax-0762', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=St.+Anne%27s+Conference+Center+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-03171', 'lax-0763', 'venue_site', 'https://stellacoffeela.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03173', 'lax-0763', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stella-coffee-760120.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-03174', 'lax-0763', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stella+Coffee+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06')
+  ('src-lax-03174', 'lax-0763', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stella+Coffee+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-03175', 'lax-0764', 'venue_site', 'https://stevenssteakhouse.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-03177', 'lax-0764', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stevens-steak-seafood-house-97032.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-03178', 'lax-0764', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stevens+Steak+%26+Seafood+House+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-03179', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/location/los-angeles/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-03180', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/en-us/private-events/los-angeles/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-03181', 'lax-0765', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stk-los-angeles-670359.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-lax-03182', 'lax-0765', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=STK+Los+Angeles+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-03183', 'lax-0766', 'venue_site', 'https://www.stradellacourtmansion.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

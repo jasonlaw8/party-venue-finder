@@ -2,10 +2,6 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
-  ('sfo-0924', 'https://static.spotapps.co/website_images/ab_websites/177496_website_v1/catering.jpg', 'https://blackwoodsf.com/', 'og_image', date '2026-12-05'),
-  ('sfo-0925', 'https://www.argonauthotel.com/wp-content/uploads/2019/11/Blue-Mermaid-hero.jpg', 'https://www.argonauthotel.com/fishermans-wharf-seafood-restaurants/', 'og_image', date '2026-12-05'),
-  ('sfo-0926', 'https://static.wixstatic.com/media/929983_5241f41ddd334ba99f68e4927e461bfd~mv2.png/v1/fill/w_192,h_51,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/929983_5241f41ddd334ba99f68e4927e461bfd~mv2.png', 'https://www.blueplatesf.com/events-too', 'events_page', date '2026-12-05'),
-  ('sfo-0926', 'https://static.wixstatic.com/media/929983_7ed69579575143d4989dc212ddd15c46~mv2.jpg/v1/fill/w_2500,h_1406,al_c/929983_7ed69579575143d4989dc212ddd15c46~mv2.jpg', 'https://www.blueplatesf.com/', 'og_image', date '2026-12-05'),
   ('sfo-0926', 'https://static.wixstatic.com/media/929983_f92905cde28b4e19b082c175ad545d37~mv2.png/v1/fill/w_600,h_110,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/929983_f92905cde28b4e19b082c175ad545d37~mv2.png', 'https://www.blueplatesf.com/events-too', 'events_page', date '2026-12-05'),
   ('sfo-0927', 'https://images.squarespace-cdn.com/content/v1/5b6a54629772ae3555c2a984/1588448831733-TPGH1K1WWL5U79OJ9304/IMG_0675.JPEG', 'https://www.bouchesf.com/private-events', 'events_page', date '2026-12-05'),
   ('sfo-0927', 'https://images.squarespace-cdn.com/content/v1/5b6a54629772ae3555c2a984/1588448844557-ZM07Z16UUEDSPVC2CQG2/IMG_1175.JPEG', 'https://www.bouchesf.com/private-events', 'events_page', date '2026-12-05'),

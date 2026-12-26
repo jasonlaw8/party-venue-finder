@@ -21,7 +21,6 @@ supabase/seed/01_listings_017.sql
 supabase/seed/01_listings_018.sql
 supabase/seed/01_listings_019.sql
 supabase/seed/01_listings_020.sql
-supabase/seed/01_listings_021.sql
 supabase/seed/02_spaces_001.sql
 supabase/seed/02_spaces_002.sql
 supabase/seed/02_spaces_003.sql

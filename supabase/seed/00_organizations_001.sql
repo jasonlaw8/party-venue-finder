@@ -3384,7 +3384,6 @@ insert into pvf.listing_organizations (
   ('org-lax-8e5d0d', 'los_angeles', 'Apotheke LA', 'https://www.apothekemixology.com/', 'unclaimed'),
   ('org-lax-8e74c3', 'los_angeles', 'Casa Vertigo', 'https://www.casavertigo.com/', 'unclaimed'),
   ('org-lax-8ec5c2', 'los_angeles', 'The Thalberg Estate', 'https://www.thalbergestate.com/', 'unclaimed'),
-  ('org-lax-8ed77c', 'los_angeles', 'Be Good Restaurant & Experience', 'https://begoodrestaurants.com/', 'unclaimed'),
   ('org-lax-8f10b3', 'los_angeles', 'Backbone', 'https://www.backbonerestaurant.com/', 'unclaimed'),
   ('org-lax-8fb2d6', 'los_angeles', 'Rumi''s Kitchen', 'https://www.rumiskitchen.com/los-angeles-home', 'unclaimed'),
   ('org-lax-8fd792', 'los_angeles', 'Banquet Hall Salon Oaxaca', 'https://www.salonoaxaca.com', 'unclaimed'),

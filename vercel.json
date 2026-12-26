@@ -813,6 +813,31 @@
       "source": "/venues/lax-1253",
       "destination": "/cities/redondo-beach",
       "permanent": true
+    },
+    {
+      "source": "/venues/lax-0243",
+      "destination": "/cities/huntington-beach",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0135",
+      "destination": "/metros/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/san-0269",
+      "destination": "/cities/san-diego",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0585",
+      "destination": "/cities/seattle",
+      "permanent": true
+    },
+    {
+      "source": "/venues/sea-0717",
+      "destination": "/cities/seattle",
+      "permanent": true
     }
   ],
   "rewrites": [

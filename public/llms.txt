@@ -1,6 +1,6 @@
 # Party Venue Finder
 
-> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,826 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
+> Public directory of restaurants, bars, and event spaces in 26 major US metros: Portland, the Bay Area, Seattle, Los Angeles, San Diego, Sacramento, New York City, Chicago, Austin, Miami, Dallas–Fort Worth, Denver, Nashville, Boston, Atlanta, Phoenix, Washington, DC, Philadelphia, Houston, Las Vegas, New Orleans, Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio. 10,821 venues are listed. Capacities and typed prices come from the venue’s own site when published. Some addresses, neighborhoods, and hours come from OpenStreetMap. Organizers post a party once. Venues are joining, so a reply is not guaranteed. Contact venues directly too. Party Venue Finder does not publish reviews, star ratings, or availability. Free for venues and organizers during launch. Contact: hello@partyvenuefinder.com.
 
 ## How posting works
 
@@ -26,9 +26,9 @@
 - [Kids' birthday party venue cost](https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost)
 - [Portland](https://partyvenuefinder.com/metros/portland) — 694 venues
 - [Bay Area](https://partyvenuefinder.com/metros/bay-area) — 1,393 venues
-- [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,125 venues
-- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles) — 1,438 venues
-- [San Diego](https://partyvenuefinder.com/metros/san-diego) — 693 venues
+- [Seattle](https://partyvenuefinder.com/metros/seattle) — 1,123 venues
+- [Los Angeles](https://partyvenuefinder.com/metros/los-angeles) — 1,437 venues
+- [San Diego](https://partyvenuefinder.com/metros/san-diego) — 691 venues
 - [Sacramento](https://partyvenuefinder.com/metros/sacramento) — 301 venues
 - [New York City](https://partyvenuefinder.com/metros/new-york) — 363 venues
 - [Chicago](https://partyvenuefinder.com/metros/chicago) — 297 venues
@@ -76,7 +76,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in San Francisco](https://partyvenuefinder.com/birthday-party-venues/san-francisco) — 166 venues
 - [Graduation party venues in San Francisco](https://partyvenuefinder.com/graduation-party-venues/san-francisco) — 37 venues
 - [Holiday party venues in San Francisco](https://partyvenuefinder.com/holiday-party-venues/san-francisco) — 98 venues
-- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 288 venues
+- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 287 venues
 - [Rehearsal dinner venues in San Francisco](https://partyvenuefinder.com/rehearsal-dinner-venues/san-francisco) — 42 venues
 - [Baby and bridal shower venues in San Francisco](https://partyvenuefinder.com/baby-bridal-shower-venues/san-francisco) — 27 venues
 - [Team offsite venues in San Francisco](https://partyvenuefinder.com/team-offsite-venues/san-francisco) — 248 venues
@@ -227,7 +227,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Baby and bridal shower venues in San Antonio](https://partyvenuefinder.com/baby-bridal-shower-venues/san-antonio) — 15 venues
 - [Team offsite venues in San Antonio](https://partyvenuefinder.com/team-offsite-venues/san-antonio) — 47 venues
 - [Anniversary venues in San Diego](https://partyvenuefinder.com/anniversary-party-venues/san-diego) — 79 venues
-- [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 269 venues
+- [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 268 venues
 - [Graduation party venues in San Diego](https://partyvenuefinder.com/graduation-party-venues/san-diego) — 53 venues
 - [Holiday party venues in San Diego](https://partyvenuefinder.com/holiday-party-venues/san-diego) — 108 venues
 - [Private dining venues in San Diego](https://partyvenuefinder.com/private-dining-venues/san-diego) — 188 venues
@@ -238,7 +238,7 @@ The largest published occasion guide in each metro, when at least six venues mat
 - [Birthday party venues in Seattle](https://partyvenuefinder.com/birthday-party-venues/seattle) — 307 venues
 - [Graduation party venues in Seattle](https://partyvenuefinder.com/graduation-party-venues/seattle) — 61 venues
 - [Holiday party venues in Seattle](https://partyvenuefinder.com/holiday-party-venues/seattle) — 137 venues
-- [Private dining venues in Seattle](https://partyvenuefinder.com/private-dining-venues/seattle) — 441 venues
+- [Private dining venues in Seattle](https://partyvenuefinder.com/private-dining-venues/seattle) — 440 venues
 - [Rehearsal dinner venues in Seattle](https://partyvenuefinder.com/rehearsal-dinner-venues/seattle) — 76 venues
 - [Baby and bridal shower venues in Seattle](https://partyvenuefinder.com/baby-bridal-shower-venues/seattle) — 36 venues
 - [Team offsite venues in Seattle](https://partyvenuefinder.com/team-offsite-venues/seattle) — 267 venues
@@ -271,7 +271,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in San Francisco](https://partyvenuefinder.com/baby-bridal-shower-venues/san-francisco) — 27 venues
 - [Graduation party venues in San Francisco](https://partyvenuefinder.com/graduation-party-venues/san-francisco) — 37 venues
 - [Anniversary venues in San Francisco](https://partyvenuefinder.com/anniversary-party-venues/san-francisco) — 68 venues
-- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 288 venues
+- [Private dining venues in San Francisco](https://partyvenuefinder.com/private-dining-venues/san-francisco) — 287 venues
 
 ### Oakland
 
@@ -544,7 +544,7 @@ A guide is published only when at least six venues match. Private dining pages a
 
 ### San Diego
 
-- [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 269 venues
+- [Birthday party venues in San Diego](https://partyvenuefinder.com/birthday-party-venues/san-diego) — 268 venues
 - [Team offsite venues in San Diego](https://partyvenuefinder.com/team-offsite-venues/san-diego) — 240 venues
 - [Holiday party venues in San Diego](https://partyvenuefinder.com/holiday-party-venues/san-diego) — 108 venues
 - [Rehearsal dinner venues in San Diego](https://partyvenuefinder.com/rehearsal-dinner-venues/san-diego) — 77 venues
@@ -649,7 +649,7 @@ A guide is published only when at least six venues match. Private dining pages a
 - [Baby and bridal shower venues in Seattle](https://partyvenuefinder.com/baby-bridal-shower-venues/seattle) — 36 venues
 - [Graduation party venues in Seattle](https://partyvenuefinder.com/graduation-party-venues/seattle) — 61 venues
 - [Anniversary venues in Seattle](https://partyvenuefinder.com/anniversary-party-venues/seattle) — 75 venues
-- [Private dining venues in Seattle](https://partyvenuefinder.com/private-dining-venues/seattle) — 441 venues
+- [Private dining venues in Seattle](https://partyvenuefinder.com/private-dining-venues/seattle) — 440 venues
 
 ### Auburn
 
@@ -671,7 +671,7 @@ A guide is published only when at least six venues match. Private dining pages a
 ### Edmonds
 
 - [Birthday party venues in Edmonds](https://partyvenuefinder.com/birthday-party-venues/edmonds) — 10 venues
-- [Private dining venues in Edmonds](https://partyvenuefinder.com/private-dining-venues/edmonds) — 14 venues
+- [Private dining venues in Edmonds](https://partyvenuefinder.com/private-dining-venues/edmonds) — 12 venues
 
 ### Everett
 
@@ -1213,7 +1213,7 @@ These pages exist only when at least six venues match.
 - [Event spaces in Costa Mesa](https://partyvenuefinder.com/event-spaces/costa-mesa) — 22 venues
 - [Event spaces in Culver City](https://partyvenuefinder.com/event-spaces/culver-city) — 16 venues
 - [Event spaces in Glendale](https://partyvenuefinder.com/event-spaces/glendale) — 23 venues
-- [Event spaces in Huntington Beach](https://partyvenuefinder.com/event-spaces/huntington-beach) — 20 venues
+- [Event spaces in Huntington Beach](https://partyvenuefinder.com/event-spaces/huntington-beach) — 19 venues
 - [Restaurant private rooms in Irvine](https://partyvenuefinder.com/restaurant-private-rooms/irvine) — 11 venues
 - [Event spaces in Irvine](https://partyvenuefinder.com/event-spaces/irvine) — 34 venues
 - [Restaurant private rooms in Long Beach](https://partyvenuefinder.com/restaurant-private-rooms/long-beach) — 12 venues
@@ -1308,7 +1308,7 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in San Diego](https://partyvenuefinder.com/restaurant-private-rooms/san-diego) — 122 venues
 - [Bars in San Diego](https://partyvenuefinder.com/bars/san-diego) — 34 venues
 - [Breweries and wineries in San Diego](https://partyvenuefinder.com/breweries-wineries/san-diego) — 31 venues
-- [Event spaces in San Diego](https://partyvenuefinder.com/event-spaces/san-diego) — 284 venues
+- [Event spaces in San Diego](https://partyvenuefinder.com/event-spaces/san-diego) — 283 venues
 - [Event spaces in San Marcos](https://partyvenuefinder.com/event-spaces/san-marcos) — 9 venues
 - [Event spaces in Solana Beach](https://partyvenuefinder.com/event-spaces/solana-beach) — 6 venues
 - [Restaurant private rooms in San Antonio](https://partyvenuefinder.com/restaurant-private-rooms/san-antonio) — 22 venues
@@ -1331,7 +1331,7 @@ These pages exist only when at least six venues match.
 - [Restaurant private rooms in Seattle](https://partyvenuefinder.com/restaurant-private-rooms/seattle) — 278 venues
 - [Bars in Seattle](https://partyvenuefinder.com/bars/seattle) — 114 venues
 - [Breweries and wineries in Seattle](https://partyvenuefinder.com/breweries-wineries/seattle) — 38 venues
-- [Event spaces in Seattle](https://partyvenuefinder.com/event-spaces/seattle) — 224 venues
+- [Event spaces in Seattle](https://partyvenuefinder.com/event-spaces/seattle) — 222 venues
 - [Restaurant private rooms in Tacoma](https://partyvenuefinder.com/restaurant-private-rooms/tacoma) — 15 venues
 - [Event spaces in Tacoma](https://partyvenuefinder.com/event-spaces/tacoma) — 46 venues
 - [Breweries and wineries in Woodinville](https://partyvenuefinder.com/breweries-wineries/woodinville) — 19 venues

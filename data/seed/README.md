@@ -4,15 +4,15 @@
 
 
 
-Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21; Wave 2D Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio appended 2026-12-22; duplicate, closed, and lapsed-domain listings removed 2026-12-24; four closed Los Angeles listings removed 2026-12-25). **10,826 venues and 17,062 space rows** across twenty-six metros:
+Compiled 2026-12-05 (Seattle, Los Angeles, San Diego, and Sacramento appended 2026-12-06; Wave 2A New York City, Chicago, Austin, Miami, and Dallas–Fort Worth appended 2026-12-20; Wave 2B Denver, Nashville, Boston, Atlanta, and Phoenix appended 2026-12-20; Wave 2C Washington, DC, Philadelphia, Houston, Las Vegas, and New Orleans appended 2026-12-21; Wave 2D Minneapolis–St. Paul, Charlotte, Tampa, Orlando, and San Antonio appended 2026-12-22; duplicate, closed, and lapsed-domain listings removed 2026-12-24; four closed Los Angeles listings removed 2026-12-25; five listings suppressed after the evening link review on 2026-12-25). **10,821 venues and 17,061 space rows** across twenty-six metros:
 
 | metro value | ID prefix | Venues | Spaces | Neighborhood filled |
 |---|---|---|---|---|
 | `portland` | `pdx-` | 694 | 744 | 649 (93.5%) |
 | `bay_area` | `sfo-` | 1,393 | 2,242 | 880 (63.2%) |
-| `seattle` | `sea-` | 1,125 | 1,411 | 826 (73.4%) |
-| `los_angeles` | `lax-` | 1,438 | 2,186 | 961 (66.8%) |
-| `san_diego` | `san-` | 693 | 1,075 | 624 (90.0%) |
+| `seattle` | `sea-` | 1,123 | 1,411 | 825 (73.5%) |
+| `los_angeles` | `lax-` | 1,437 | 2,185 | 961 (66.9%) |
+| `san_diego` | `san-` | 691 | 1,075 | 622 (90.0%) |
 | `sacramento` | `sac-` | 301 | 343 | 117 (38.9%) |
 | `new_york` | `nyc-` | 363 | 626 | 328 (90.4%) |
 | `chicago` | `chi-` | 297 | 615 | 195 (65.7%) |

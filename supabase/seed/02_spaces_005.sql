@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-phl-00097', 'phl-0055', 'The Grand Salle', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00098', 'phl-0055', 'Theater', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00099', 'phl-0055', 'Orchestra', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00100', 'phl-0055', 'The Stage', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
@@ -2421,7 +2420,8 @@ insert into pvf.listing_spaces (
   ('sp-sat-00201', 'sat-0119', 'La Gloria & Burgerteca', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21'),
   ('sp-sat-00202', 'sat-0120', '(name not published)', false, 220, null, 220, 'Seated up to 220', 'high', 'venue_site', 'https://arcisgolf.com/clubs/canyon-springs-golf-club/private-events', date '2026-12-21'),
   ('sp-sat-00203', 'sat-0123', 'Eyes Over Texas', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21'),
-  ('sp-sat-00204', 'sat-0123', 'Flags Over Texas', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21')
+  ('sp-sat-00204', 'sat-0123', 'Flags Over Texas', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21'),
+  ('sp-sat-00205', 'sat-0123', 'Plaza', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

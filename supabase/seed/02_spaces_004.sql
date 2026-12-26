@@ -3,7 +3,6 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
-  ('sp-mco-00366', 'mco-0235', 'The Grove', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21'),
   ('sp-mco-00367', 'mco-0236', 'Executive Board Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/wingate/orlando-florida/wingate-by-wyndham-convention-ctr-closest-universal-orlando', date '2026-12-21'),
   ('sp-mco-00368', 'mco-0236', 'Meeting Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/wingate/orlando-florida/wingate-by-wyndham-convention-ctr-closest-universal-orlando', date '2026-12-21'),
   ('sp-mco-00369', 'mco-0237', '(name not published)', false, null, null, 17, 'Up to 17 guests', 'high', 'venue_site', 'https://winterparkofficecenters.com/meeting-rooms/', date '2026-12-21'),
@@ -2496,7 +2495,8 @@ insert into pvf.listing_spaces (
   ('sp-phl-00091', 'phl-0044', 'Event Hall', true, null, null, null, null, 'medium', 'venue_site', 'https://ukrainianleague.com/events/', date '2026-12-21'),
   ('sp-phl-00092', 'phl-0045', 'Fruits De Mer', true, null, null, null, null, 'high', 'venue_site', 'https://parc-restaurant.com/', date '2026-12-21'),
   ('sp-phl-00093', 'phl-0047', '(name not published)', false, null, null, 130, 'Up to 130 guests', 'high', 'venue_site', 'https://www.dlrvenues.com/', date '2026-12-21'),
-  ('sp-phl-00095', 'phl-0052', '(name not published)', false, 50, null, 50, 'Seated up to 50', 'high', 'venue_site', 'https://jacksfirehouse.com/private-dining', date '2026-12-21')
+  ('sp-phl-00095', 'phl-0052', '(name not published)', false, 50, null, 50, 'Seated up to 50', 'high', 'venue_site', 'https://jacksfirehouse.com/private-dining', date '2026-12-21'),
+  ('sp-phl-00097', 'phl-0055', 'The Grand Salle', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

@@ -111,17 +111,17 @@ const packageLoad = loadBirthdayPackages(defaultPackagesPath(root), {
   listingIds: seed.listings.map((row) => row.id),
 });
 const packagesById = packagesByVenue(packageLoad.packages);
-check("10826 venues", seed.listings.length === 10826);
+check("10821 venues", seed.listings.length === 10821);
 check(
   "birthday packages load for known venues",
   packageLoad.packages.length === 457 &&
     packageLoad.dropped.length === 0 &&
     packageLoad.packages.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
 );
-check("16378 spaces", seed.spaces.length === 16378);
+check("16377 spaces", seed.spaces.length === 16377);
 check(
   "logo images removed",
-  seed.images.length === 19012 && seed.images.every((row) => !isLogoImage(row.image_url)),
+  seed.images.length === 19008 && seed.images.every((row) => !isLogoImage(row.image_url)),
 );
 check("images are https", seed.images.every((row) => row.image_url.startsWith("https://")));
 check(
@@ -148,8 +148,8 @@ check(
       !/X-Amz-Credential=/i.test(`${row.image_url} ${row.source_page_url}`),
   ),
 );
-check("9577 organizations", seed.organizations.length === 9577);
-check("30736 sources", seed.sources.length === 30736);
+check("9572 organizations", seed.organizations.length === 9572);
+check("30697 sources", seed.sources.length === 30697);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,
@@ -166,7 +166,7 @@ check(
       row.max_standing_capacity == null &&
       row.max_capacity_any == null &&
       row.listing_max_capacity == null,
-  ).length === 2132,
+  ).length === 2131,
 );
 const bigAls = seed.listings.find((row) => row.id === "pdx-0001");
 const hilo = seed.listings.find((row) => row.id === "pdx-0433");
@@ -208,6 +208,14 @@ check(
     "https://example.com/e-club",
     "https://example.com/franchise-contact-form",
     "https://example.com/cdn-cgi/l/email-protection",
+    "https://www.eventbrite.com/e/parent-cafe-all-caregivers-welcome-tickets-2001894043975",
+    "https://linktr.ee/blog/classy-strong-confident-woman-quotes",
+    "https://www.goldengateparkgolf.com/tee-times/",
+    "https://tildenparkgc.com/book-a-tee-time/",
+    "https://www.jcgolf.com/san-diego-tee-times/san-marcos-ca-golf-courses",
+    "https://www.sameday.tv/cart",
+    "https://www.playcrystalsprings.com/404",
+    "https://www.troonnorthgolf.com/category/uncategorized/",
   ].every((url) => isNonEventContactUrl(url)) &&
     [
       "https://fiveirongolf.com/events-inquiry/?location_id=32435&franchise=3666",
@@ -218,6 +226,15 @@ check(
       "https://www.mccormickandschmicks.com/private-events/",
       "https://keg.social/contact",
       "https://www.mos.org/events/private-events?form=donate",
+      "https://example.com/calendar",
+      "https://example.com/events",
+      "https://example.com/menu",
+      "https://example.com/blog",
+      "https://example.com/blog/private-dining",
+      "https://www.eventbrite.com/o/venue-org-123",
+      "https://linktr.ee/venuehandle",
+      "https://example.com/shopping-cart-policy",
+      "https://example.com/category/events",
     ].every((url) => !isNonEventContactUrl(url)) &&
     seed.listings.every(
       (row) => !isNonEventContactUrl(row.inquiry_url) && !isNonEventContactUrl(row.events_page_url),
@@ -501,7 +518,7 @@ check(
   llms.includes("rehearsal dinner") &&
     llms.includes("do not receive organizer briefs") &&
     llms.includes("hello@partyvenuefinder.com") &&
-    llms.includes("10,826") &&
+    llms.includes("10,821") &&
     llms.includes("/guides/kids-birthday-party-venue-cost") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
@@ -1471,7 +1488,7 @@ if (process.argv.includes("--sql")) {
           || ',' || (select count(*) from pvf.listing_spaces)
           || ',' || (select count(*) from pvf.listing_images);`,
       ).trim();
-      check("sql counts", counts === `10826,${seed.spaces.length},${seed.images.length}`);
+      check("sql counts", counts === `10821,${seed.spaces.length},${seed.images.length}`);
       const topicSearch = run(
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, 'bowling', 0, 5)->>'total')
@@ -1491,7 +1508,7 @@ if (process.argv.includes("--sql")) {
       const nullWebsites = seed.listings.filter((row) => !row.website_url).length;
       check(
         "sql null website, http, unclaimed, duplicate image",
-        extras === `${nullWebsites},148,10826,${(images.get("pdx-0002") || []).length}`,
+        extras === `${nullWebsites},148,10821,${(images.get("pdx-0002") || []).length}`,
       );
       run(
         [],
@@ -1519,7 +1536,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select (public.pvf_public_listings(null, null, null, 0, 1)->>'total');`,
       ).trim();
-      check("unapproved operator is hidden", before === "10826");
+      check("unapproved operator is hidden", before === "10821");
       run([], `update pvf.venues set state = 'approved' where id = '33333333-3333-3333-3333-333333333333';`);
       const after = run(
         ["-t", "-A"],
@@ -1533,7 +1550,7 @@ if (process.argv.includes("--sql")) {
         ["-t", "-A"],
         `select count(*) from pvf.listings where metro = 'portland';`,
       ).trim();
-      check("approved venue matches and is listed", after === `t|10827|${Number(portland) + 1}`);
+      check("approved venue matches and is listed", after === `t|10822|${Number(portland) + 1}`);
       run([], `update pvf.listings set claim_status = 'claimed', suppressed_at = now() where id = 'pdx-0001';`);
       const file = fs
         .readdirSync(seedDir)
@@ -2182,7 +2199,10 @@ check(
     classifiedPrices("Private events from $70 per guest").some((row) => row.type === "per_person") &&
     venuePriceLines(seed.listings.find((row) => row.id === "bos-0039")).length === 0 &&
     venuePriceLines(seed.listings.find((row) => row.id === "phx-0244")).length === 0 &&
-    venuePriceLines(seed.listings.find((row) => row.id === "atl-0096")).length === 0,
+    venuePriceLines(seed.listings.find((row) => row.id === "atl-0096")).length === 0 &&
+    !seed.listings.find((row) => row.id === "bos-0039")?.published_pricing_text &&
+    !seed.listings.find((row) => row.id === "phx-0244")?.published_pricing_text &&
+    !seed.listings.find((row) => row.id === "atl-0096")?.published_pricing_text,
 );
 
 const csvVenues = new Map(
@@ -2224,7 +2244,7 @@ if (syncMismatches.length) console.error("sync mismatches", syncMismatches.slice
 
 check(
   "hidden listings stay out of the seed",
-  HIDDEN_LISTING_IDS.length === 123 &&
+  HIDDEN_LISTING_IDS.length === 128 &&
     HIDDEN_LISTING_IDS.every((id) => !seed.listings.some((row) => row.id === id)),
 );
 const hiddenPublicHits = [];
