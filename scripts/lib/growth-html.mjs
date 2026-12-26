@@ -692,6 +692,11 @@ ${
     ? `<p class="hub-links"><a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a></p>`
     : ""
 }
+${
+  page.spec.slug === "event-spaces"
+    ? `<p class="hub-links"><a href="/guides/event-space-hourly-rental-cost">Event space hourly rental cost</a></p>`
+    : ""
+}
 ${aboutHtml(intro + roomNote, facts.planning)}
 ${faqHtml(faqs)}
 </div>
@@ -884,7 +889,7 @@ ${typedPriceTable(row.byCategory, "Category")}
 ${typeSections}
 <section class="about"><h2>How these numbers work</h2><p>${esc(methodology)}</p><p>Tax, service charge, and tip vary by venue. Ask what is included before you compare two published figures.</p></section>
 ${faqHtml(faqs)}
-<p class="hub-links">Free for venues and organizers during launch. <a href="/guides">Planning guides</a> · <a href="/guides/food-and-beverage-minimums-explained">Food and beverage minimums</a> · <a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a> · <a href="/guides/private-room-for-20-guests">Private room for 20 guests</a> · <a href="/guides/kids-birthday-party-venue-cost">Kids' birthday party venue cost</a> · <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
+<p class="hub-links">Free for venues and organizers during launch. <a href="/guides">Planning guides</a> · <a href="/guides/food-and-beverage-minimums-explained">Food and beverage minimums</a> · <a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a> · <a href="/guides/private-room-for-20-guests">Private room for 20 guests</a> · <a href="/guides/kids-birthday-party-venue-cost">Kids' birthday party venue cost</a> · <a href="/guides/event-space-hourly-rental-cost">Event space hourly rental cost</a> · <a href="/for-venues">For venues</a> · <a href="/cities">City guides</a></p>
 </div>
 <aside class="side">${renderPartyForm()}</aside>
 </div>`,
@@ -971,6 +976,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
     "- [Seated vs standing capacity](https://partyvenuefinder.com/guides/seated-vs-standing-capacity)",
     "- [Private room for 20 guests](https://partyvenuefinder.com/guides/private-room-for-20-guests)",
     "- [Kids' birthday party venue cost](https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost)",
+    "- [Event space hourly rental cost](https://partyvenuefinder.com/guides/event-space-hourly-rental-cost)",
     ...metroLines,
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",

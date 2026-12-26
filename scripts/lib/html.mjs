@@ -36,6 +36,7 @@ import {
 } from "./seo.mjs";
 import { venuePriceLines } from "./prices.mjs";
 import { filterRepeatedPriceLines, renderPackageSection } from "./birthday-packages.mjs";
+import { filterRepeatedHourlyPriceLines, renderHourlyRateSection } from "./hourly-rates.mjs";
 import {
   capacityLabel,
   chipLinks,
@@ -242,6 +243,7 @@ function spaceNote(space) {
 
 export function renderVenuePage(listing, spaces, images, sources, context = {}) {
   const packages = context.packages || [];
+  const hourlyRates = context.hourlyRates || [];
   spaces = publicSpaces(spaces);
   images = [...images].sort(
     (a, b) =>
@@ -284,7 +286,10 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
   const capacity = capacityParagraphs(listing)
     .map((line) => `<p>${esc(line)}</p>`)
     .join("");
-  const priceLines = filterRepeatedPriceLines(venuePriceLines(listing), packages);
+  const priceLines = filterRepeatedHourlyPriceLines(
+    filterRepeatedPriceLines(venuePriceLines(listing), packages),
+    hourlyRates,
+  );
   const prices = priceLines.map((line) => `<li>${esc(line)}</li>`).join("");
   const tags = listing.occasion_tags
     .map((tag) => `<li>${esc(tag.replaceAll("_", " "))}</li>`)
@@ -384,6 +389,7 @@ ${
     : ""
 }
 ${renderPackageSection(packages)}
+${renderHourlyRateSection(hourlyRates)}
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
 ${
   spaceHtml
