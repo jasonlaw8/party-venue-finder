@@ -1,0 +1,789 @@
+venue_id,space,rate_usd_per_hour,rate_note,days,audience,use,min_hours,seated,standing,max_guests,quote,source_url,date_checked
+atl-0025,,175,exact,,public,event,4,,,,Event rental rates $175 per hour · 4-hour minimum · $150 cleaning fee,https://www.parkstudios101.com/event-rentals,2026-12-26
+atl-0025,,225,exact,,public,event,,,,,Special dates and holidays: $225 per hour + $150 cleaning .,https://www.parkstudios101.com/event-rentals,2026-12-26
+atl-0037,Whole venue,950,exact,,public,event,2,,,,The published hourly rate is $950 with a two-hour minimum.,https://www.galleryandersonsmith.com/private-event-rentals-atlanta,2026-12-26
+atl-0082,Whole venue,2250,exact,,public,event,,,,25,"Up to 25 $2,250/hour $2,750/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0082,Whole venue,2750,exact,weekend,public,event,,,,25,"Up to 25 $2,250/hour $2,750/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0082,Whole venue,2650,exact,,public,event,,,,50,"26–50 $2,650/hour $3,350/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0082,Whole venue,3350,exact,weekend,public,event,,,,50,"26–50 $2,650/hour $3,350/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0082,Whole venue,3000,starting_at,,public,event,,,,,"51 or more Starting at $3,000/hour Starting at $4,000/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0082,Whole venue,4000,starting_at,weekend,public,event,,,,,"51 or more Starting at $3,000/hour Starting at $4,000/hour",https://itstimetoescape.com/escape-room-atlanta/arcade-bar/,2026-12-26
+atl-0100,,1500,exact,,public,event,,,,300,Hourly Rate: $1500 Full Day Rental: $7500,https://buckheadartcompany.com/events,2026-12-26
+atl-0113,,45,exact,weekday,public,event,,45,70,,"Rate: $45/hour Monday through Thursday, $65/hour Friday through Sunday.",https://kupcakerie.com/pages/east-point-event-space,2026-12-26
+atl-0113,,65,exact,weekend,public,event,4,45,70,,"Rate: $45/hour Monday through Thursday, $65/hour Friday through Sunday. 25% of total rental cost required as non-refundable deposit to hold your date. Four-hour minimum Friday-Sunday.",https://kupcakerie.com/pages/east-point-event-space,2026-12-26
+atl-0174,Corporate Buyout,450,starting_at,,public,event,,,,100,Corporate Events & Buyouts From $ 450 /Hour Corporate Buyout Hourly facility charge Up to 100 guests,https://www.atlantagolfandsocial.com/private-events,2026-12-26
+atl-0185,Sportshall,300,starting_at,,public,event,,,,600,Sportshall Bleachers 600 · Starting at $300/hour,https://riversideepicenter.com/events/corporate,2026-12-26
+atl-0192,,150,starting_at,,public,event,,,,,Promotions Board Rates as low as $150/hour,https://chbanquetandeventhalls.com/,2026-12-26
+aus-0013,Board Meeting Room,95,exact,,public,meeting,2,,,15,Hourly (*2 hour minimum) $95/ Hour,https://npcenteratx.com/board-meeting-room,2026-12-26
+aus-0037,Full space,125,exact,,public,event,2,,,,"Hourly rates are as follows: $125 full space, $100 1/2 space, $75 1/4 space.",https://ntrocks.com/event-center-rentals,2026-12-26
+aus-0037,1/2 space,100,exact,,public,event,2,,,,"Hourly rates are as follows: $125 full space, $100 1/2 space, $75 1/4 space.",https://ntrocks.com/event-center-rentals,2026-12-26
+aus-0037,1/4 space,75,exact,,public,event,2,,,,"Hourly rates are as follows: $125 full space, $100 1/2 space, $75 1/4 space.",https://ntrocks.com/event-center-rentals,2026-12-26
+aus-0048,Party-40 guests,150,exact,,public,event,,,,40,Tues - Thurs & Sun Party-40 guests (12pm-12am) $150 / hour,https://www.austinddk.co/,2026-12-26
+aus-0048,Party-40 guests,200,exact,,public,event,,,,40,Friday - Saturday Party-40 guests (12pm-2am) $200 / hour,https://www.austinddk.co/,2026-12-26
+aus-0113,Whole venue,110,exact,weekday,public,any,3,,,,"Daytime Mon to Thu 8 to 5, Fri 8 to 4 $110 an hour",https://uplevelcommunication.com/event-space,2026-12-26
+aus-0113,Whole venue,130,exact,weekday,public,any,3,,,,Weekday evenings Mon to Fri after daytime hours $130 an hour,https://uplevelcommunication.com/event-space,2026-12-26
+aus-0113,Whole venue,150,exact,weekend,public,any,3,,,,Weekends Saturday and Sunday $150 an hour,https://uplevelcommunication.com/event-space,2026-12-26
+aus-0117,Option #2: Upgraded DIY-chic,495,exact,,public,event,3,,,80,Option #2 ( $495/hr ) and Option #3 ( $395/hr ) can be booked hourly with a 3 hr. minimum up to 8 hr. maximum.,https://www.ramblingroseranch.com/pricing,2026-12-26
+aus-0117,Option #3: Personalize the Ranch,395,exact,,public,event,3,,,80,Option #2 ( $495/hr ) and Option #3 ( $395/hr ) can be booked hourly with a 3 hr. minimum up to 8 hr. maximum.,https://www.ramblingroseranch.com/pricing,2026-12-26
+aus-0168,Great Room,50,exact,,resident,event,,,,100,Capacity: 100 Resident Rate: $50.00/ hour,https://northaustinmud1.org/amenities-and-recreation/rentable-facilities/community-center/,2026-12-26
+aus-0168,Great Room + Kitchen,75,exact,,resident,event,,,,,Great Room + Kitchen: Resident Rate: $75.00/ hour,https://northaustinmud1.org/amenities-and-recreation/rentable-facilities/community-center/,2026-12-26
+bna-0018,The Grand Prix,250,exact,,public,event,,100,150,,The Grand Prix Up to 100 seated Up to 150 standing $250/hour,https://werkstatt360.com/event-space/,2026-12-26
+bna-0018,The Garage,175,exact,,public,event,,25,75,,The Garage Up to 25 seated Up to 75 standing $175/hour,https://werkstatt360.com/event-space/,2026-12-26
+bna-0037,,25,exact,,public,meeting,,,,,Non-Member Rate: $25 per hour Member Rate: Only $10 per hour,https://www.indonashville.com/studio-space-for-rent,2026-12-26
+bna-0037,,10,exact,,member,meeting,,,,,Non-Member Rate: $25 per hour Member Rate: Only $10 per hour,https://www.indonashville.com/studio-space-for-rent,2026-12-26
+bna-0037,Whole venue,200,exact,weekday,public,meeting,,,,,"Rental Rate: $1,200 for Full-Day, or $200 / Hour",https://www.indonashville.com/events-1,2026-12-26
+bna-0075,The Milling Room,275,starting_at,,public,event,4,100,150,,Event Rate: Starting at $275/hour (4-hour minimum),https://www.vuenashville.com/themillingroom,2026-12-26
+bna-0089,Meeting Rooms,65,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $65/hr.,https://venturex.com/locations/usa/tn/downtown-nashville/,2026-12-26
+bna-0089,Event Space,350,starting_at,,public,event,,,,,Event Space Starting At $350/hr.,https://venturex.com/locations/usa/tn/downtown-nashville/,2026-12-26
+bna-0100,Aquatics Multi-Purpose Room,50,exact,,resident,any,,,,,Davidson County Residents: $50/hour Non-Davidson County Residents: $55/hour,https://www.nashville.gov/departments/parks/centennial-sportsplex/event-space,2026-12-26
+bna-0100,Aquatics Multi-Purpose Room,55,exact,,nonresident,any,,,,,Davidson County Residents: $50/hour Non-Davidson County Residents: $55/hour,https://www.nashville.gov/departments/parks/centennial-sportsplex/event-space,2026-12-26
+bna-0100,Aquatics Lobby Area,50,exact,,public,any,,,,42,Capacity: 42 people Rental Fee $50/hour,https://www.nashville.gov/departments/parks/centennial-sportsplex/event-space,2026-12-26
+bna-0100,Dance Studio – Fitness Center,50,exact,,resident,any,,,,40,"The Dance Studio is available for approved fitness classes, practices, meetings, and other group activities. Capacity: 40 people Rental Fee Davidson County Residents: $50/hour Non-Davidson County Residents: $55/hour",https://www.nashville.gov/departments/parks/centennial-sportsplex/event-space,2026-12-26
+bna-0123,Meeting Rooms,30,starting_at,,public,meeting,,,,,professional meeting rooms starting at $30/hour,https://striveworkspaces.com/nashville/,2026-12-26
+bna-0123,Training Rooms,150,exact,,public,meeting,,,,,Training Rooms & Flexible Workspace $150/hour,https://striveworkspaces.com/nashville/,2026-12-26
+bna-0142,Meeting Room,100,exact,weekday,public,meeting,3,60,,60,Monday-Friday: $100 per hour (3-hour minimum),https://www.lanemotormuseum.org/facility-rental/meeting-room-rental/,2026-12-26
+bna-0197,Small Meeting Rooms,69,starting_at,,public,meeting,,,,7,Bookable by the Hour or Day From $69 / hour,https://serendipitylabs.com/us/tn/nashville-brentwood/meetings-events/,2026-12-26
+bna-0197,Boardrooms,109,starting_at,,public,meeting,,,,10,From $109 / hour,https://serendipitylabs.com/us/tn/nashville-brentwood/meetings-events/,2026-12-26
+bna-0197,Creekside Crossing Conference Room,216,starting_at,,public,meeting,,,,45,From $216 / hr,https://serendipitylabs.com/us/tn/nashville-brentwood/meetings-events/,2026-12-26
+bna-0232,,40,starting_at,,public,meeting,,,,40,From $40/hour,https://espaces.com/locations/franklin/franklin-east-main/,2026-12-26
+bos-0135,Standard Event Room,700,exact,,public,event,,,,197,Standard Event Room 1 hour – $700,https://www.warrioricearena.com/private-special-events/private-events/,2026-12-26
+bos-0135,Semi-Private Areas,325,exact,,public,event,,,,,Semi-Private Areas: $325/hour/area,https://www.warrioricearena.com/private-special-events/private-events/,2026-12-26
+bos-0139,Big Gym,200,exact,,public,event,,,,,"Big Gym 2,500 sq ft $200/hour",https://www.embassywaltham.com/private-rentals,2026-12-26
+bos-0139,Small Gym,75,exact,,public,event,,,,,Small Gym 600 sq ft $75/hour,https://www.embassywaltham.com/private-rentals,2026-12-26
+bos-0139,Theater,200,exact,,public,event,,,,,Theater $200/hour,https://www.embassywaltham.com/private-rentals,2026-12-26
+bos-0139,Lobby,200,exact,,public,event,,,,,Lobby $200/hour,https://www.embassywaltham.com/private-rentals,2026-12-26
+bos-0172,Bigelow Chapel,600,exact,,public,event,2,,,,Bigelow Chapel - $600 per hour,https://mountauburn.org/host-a-service/,2026-12-26
+bos-0172,Bigelow Lawn,800,exact,,public,event,2,,,120,Bigelow Lawn - $800 per hour Accommodates up to 120 guests,https://mountauburn.org/host-a-service/,2026-12-26
+bos-0172,Story Chapel,600,exact,,public,event,2,,,,Story Chapel - $600 per hour Seating Capacity up to 120 guests,https://mountauburn.org/host-a-service/,2026-12-26
+bos-0172,Hazel Dell,800,exact,,public,event,2,,,120,Hazel Dell - $800 per hour Accommodates up to 120 guests,https://mountauburn.org/host-a-service/,2026-12-26
+bos-0172,Asa Gray Garden,800,exact,,public,event,2,,,120,Asa Gray Garden - $800 per hour Accommodates up to 120 guests,https://mountauburn.org/host-a-service/,2026-12-26
+bos-0176,Galleries,220,exact,,public,meeting,2,,,,Plan A: Two hour business meeting rental – full amount due at signing of Agreement. Galleries for meeting: $220/hr.,https://griffinmuseum.org/function-rentals/,2026-12-26
+chi-0001,East Room,180,exact,,public,event,2,,,65,East Room Up to 65 guests · $180.00 per hour · 2-hour minimum,https://www.morganartscomplex.com/contact/,2026-12-26
+chi-0035,Whole venue,125,exact,,public,event,,,,60,should be able to comfortably accommodate up to 60 people at $125 an hour,https://www.urbanmoonlitcitymarketplace.store/product/urban-society-diy-event-space,2026-12-26
+chi-0046,Stage + Lounge,400,exact,weekday,public,event,4,,,,"Stage + Lounge The main hall and the glass corner lounge for talks, launches and receptions. Mon–Thu $400 /hr",https://foundryrooms.com/,2026-12-26
+chi-0046,Stage + Lounge,500,exact,weekend,public,event,4,,,,"Fri–Sun $500 /hr 4-hour minimum, from $1,600",https://foundryrooms.com/,2026-12-26
+chi-0046,Vault + Forge,300,exact,weekday,public,any,3,,,,"Vault + Forge The gallery room and the side room for social events, meetings and breakouts. Mon–Thu $300 /hr",https://foundryrooms.com/,2026-12-26
+chi-0046,Vault + Forge,375,exact,weekend,public,any,3,,,,"Fri–Sun $375 /hr 3-hour minimum, from $900",https://foundryrooms.com/,2026-12-26
+chi-0120,,165,starting_at,,public,event,,,,,Hourly events: from $165/hour,https://leloftchicago.com/,2026-12-26
+chi-0181,Whole venue,99,exact,weekday,public,event,4,,,,4 Hour Minimum Weekdays- $99/hr Weekends- $160/hr,https://www.gtstudioevents.com/rental,2026-12-26
+chi-0181,Whole venue,160,exact,weekend,public,event,4,,,,4 Hour Minimum Weekdays- $99/hr Weekends- $160/hr,https://www.gtstudioevents.com/rental,2026-12-26
+chi-0209,Full Venue Buyout,3000,starting_at,,public,event,,,,,"Full Venue Buyout - 24 Lanes - Private Bar - Ping Pong & Pool Tables - Shuffleboard Table - Assorted Seating - Private TV, A/V ready, DJ capability *Starting at $3,000/hour",https://www.10pinchicago.com/corporate-events/,2026-12-26
+chi-0209,Cosmopolitan Lounge,300,exact,,public,event,,,,,Cosmopolitan Lounge - Ping Pong Table - Pool Table - Foosball Table - Private TV with A/V Capability - $300/hour,https://www.10pinchicago.com/corporate-events/,2026-12-26
+chi-0209,Martini Lounge,200,exact,,public,event,,,,,Martini Lounge - Adjacent to the Main Bar - Semi-Private Raised Lounge - Private TV & A/V Capability - Table Shuffleboard - $200/hour,https://www.10pinchicago.com/corporate-events/,2026-12-26
+chi-0221,Adams Street Balcony,125,starting_at,,public,event,,,100,,Adams Street Balcony Capacity: 100 reception-style | Starting at $125/hr,https://chicagounionstation.com/private-events,2026-12-26
+chi-0221,The Barber Shop,260,exact,,public,event,,60,80,,"Pricing $260 per hour $1,500 for entire day",https://chicagounionstation.com/private-events/barber-shop,2026-12-26
+chi-0244,,300,exact,,public,event,,,,,"Event Rental Fees: $300, hourly rate",https://www.debililly.com/blank,2026-12-26
+chi-0245,Community Room,78,exact,weekday,resident,event,,,,100,MONDAY – THURSDAY 100 Cook County Resident $78/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Community Room,106,exact,weekday,nonresident,event,,,,100,MONDAY – THURSDAY 100 Non-resident $106/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Community Room,113,exact,weekend,resident,event,,,,100,FRIDAY – SUNDAY 100 Cook County Resident $113/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Community Room,140,exact,weekend,nonresident,event,,,,100,FRIDAY – SUNDAY 100 Non-resident $140/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Classroom,28,exact,weekday,resident,any,,,,40,MONDAY – THURSDAY 40 Cook County Resident $28/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Classroom,61,exact,weekday,nonresident,any,,,,40,MONDAY – THURSDAY 40 Non-resident $61/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Classroom,53,exact,weekend,resident,any,,,,40,FRIDAY – SUNDAY 40 Cook County Resident $53/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0245,Classroom,83,exact,weekend,nonresident,any,,,,40,FRIDAY – SUNDAY 40 Non-resident $83/hr,https://www.forestpreserveevents.com/rates-the-vrc/,2026-12-26
+chi-0296,Lecture Hall,300,exact,,public,any,3,,,,Lecture Hall Rentals Tuesday through Sunday during Museum Hours: $300/hour (3 hour minimum),https://lizzadromuseum.org/rental/,2026-12-26
+clt-0002,Whole venue,300,starting_at,,public,event,2,100,140,,"From $300/hr, 2-hour minimum.",https://www.tabbris.com/host-here,2026-12-26
+clt-0007,The Crossing,250,starting_at,,public,event,,,,115,The Crossing Up to 115 guests · Starting at $250/hr,https://stationwestunion.com/private-parties,2026-12-26
+clt-0007,Eastbound & Westbound,125,starting_at,,public,any,,,,50,"Eastbound & Westbound Ideal for meetings, overflow space for The Crossing, or corporate breakout sessions. Starting at $125/hr Up to 50 guests",https://stationwestunion.com/,2026-12-26
+clt-0007,Spur Line Studio,125,starting_at,,public,any,,,,75,"Spur Line Studio A flexible open studio with warm wood-slat walls, exposed ceilings and concrete floors — great for workshops, team sessions, and casual gatherings. Starting at $125/hr Up to 75 guests",https://stationwestunion.com/,2026-12-26
+clt-0007,Platform Coffee Conference Room,60,starting_at,,public,meeting,,,,12,"Platform Coffee Conference Room Private meeting room, great for productive discussions, brainstorming, and small business meetings. Starting at $60/hr Up to 12 guests",https://stationwestunion.com/,2026-12-26
+clt-0007,Blue Jay Conference Room,100,starting_at,,public,meeting,,,,12,"Blue Jay Conference Room A quiet, private meeting room with a large communal table and screen — ideal for focused discussions and small group sessions. Starting at $100/hr Up to 12 guests",https://stationwestunion.com/,2026-12-26
+clt-0028,Back Taproom Portion & Game Area,100,exact,weekday,public,event,,,,,Back Taproom Portion & Game Area Rental Pricing Weekdays (M-Th): $100/hr,https://hiwirebrewing.com/rent-our-space-charlotte/,2026-12-26
+clt-0028,Back Taproom Portion & Game Area,150,exact,weekend,public,event,,,,,Weekends (F-Su): $150/hr,https://hiwirebrewing.com/rent-our-space-charlotte/,2026-12-26
+clt-0062,Whole venue,300,exact,,public,event,5,,,,Hourly Rate $300 per hour,https://vibecafebar.com/events/,2026-12-26
+clt-0086,Whole venue,400,exact,,public,event,3,,,,Standard Venue Rental $400/hour · 3-hour minimum,https://www.revelroomclt.com/social-events-in-uptown-charlotte,2026-12-26
+clt-0086,Whole venue,500,exact,weekend,public,event,4,,,,Friday & Saturday Evenings — After 5 PM $500/hour · 4-hour minimum,https://www.revelroomclt.com/social-events-in-uptown-charlotte,2026-12-26
+clt-0086,Whole venue,350,exact,,public,event,8,,,,All-Day Venue Rental $350/hour · 8-hour minimum,https://www.revelroomclt.com/social-events-in-uptown-charlotte,2026-12-26
+clt-0099,Whole venue,100,exact,weekday,public,event,3,,,,Weekday: Monday through Thursday $100 per hr,https://www.thevenueatcentralave.com/,2026-12-26
+clt-0099,Whole venue,125,exact,weekend,public,event,3,,,,Weekend: Friday thru Sunday $125 per hr,https://www.thevenueatcentralave.com/,2026-12-26
+clt-0152,Meeting Rooms,69,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $69/hr.,https://venturex.com/locations/usa/nc/charlotte-refinery/,2026-12-26
+clt-0155,Meeting Rooms,65,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $65/hr.,https://venturex.com/locations/usa/nc/charlotte-toringdon/,2026-12-26
+clt-0155,Event Space,150,starting_at,,public,event,,,,,Event Space Starting At $150/hr.,https://venturex.com/locations/usa/nc/charlotte-toringdon/,2026-12-26
+clt-0163,The Vault,60,exact,,public,meeting,,14,,,The Vault Seats 14 Members $30 per hour Non-Members $60 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,The Vault,30,exact,,member,meeting,,14,,,The Vault Seats 14 Members $30 per hour Non-Members $60 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Vision Room,60,exact,,public,meeting,,12,,,Vision Room Seats 12 Members $30 per hour Non-Members $60 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Vision Room,30,exact,,member,meeting,,12,,,Vision Room Seats 12 Members $30 per hour Non-Members $60 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Community Room,175,exact,,public,event,,,,,Community Room Seats 40-70 Members $87.50 per hour Non-Members $175 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Community Room,87.5,exact,,member,event,,,,,Community Room Seats 40-70 Members $87.50 per hour Non-Members $175 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Social Commons,170,exact,,public,event,,,,,Social Commons 100/Reception LED Display Screens Beverage Bar Variety of Soft Seating Members $85 per hour Non-Members $170 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0163,Social Commons,85,exact,,member,event,,,,,Social Commons 100/Reception LED Display Screens Beverage Bar Variety of Soft Seating Members $85 per hour Non-Members $170 per hour,https://www.flywheelconcord.com/meeting-space/,2026-12-26
+clt-0191,The Overlook Lodge,250,exact,,public,event,4,,,,Minimum four hour rental at $250/hour.,https://www.carolinacountryweddings.com/other-events,2026-12-26
+clt-0215,Whole venue,225,exact,,public,event,2,,,50,PRICING: $225.00 PER HOUR (minimum 2 hour rental),https://www.thebarnatlevioaks.com/pricing,2026-12-26
+clt-0235,,125,starting_at,,public,event,,,,,We offer hourly rates starting at $125 / hour based on our availability.,https://qceventvenues.com/pricing/,2026-12-26
+dca-0010,Robin’s Chamber,150,exact,weekend,public,event,,,,60,Robin’s Chamber: Friday - Sunday Hourly Rates $150 Friday - Sunday hourly event 50 - 60 Guest,https://royaltyvenue.com/rates,2026-12-26
+dca-0015,Whole venue,1100,exact,weekend,public,event,6,80,110,,"Saturday and Sunday are $1,100 an hour with a six-hour minimum",https://skyline609.net/personal/,2026-12-26
+dca-0015,Whole venue,600,starting_at,weekday,public,event,,80,110,,Weekday rates start at $600 an hour.,https://skyline609.net/personal/,2026-12-26
+dca-0015,Whole venue,450,starting_at,weekday,nonprofit,event,4,80,150,,Nonprofit and government events start at $450 an hour,https://skyline609.net/corporate/,2026-12-26
+dca-0092,Grand Cathedral,650,exact,,public,event,,,,,Grand Cathedral - $650/hr,https://venuetovilla.com/venues/venueatsixth.org,2026-12-26
+dca-0092,Chapel,350,exact,,public,event,,,,,Chapel - $350/hr,https://venuetovilla.com/venues/venueatsixth.org,2026-12-26
+dca-0092,The Pink Room,350,exact,,public,event,,,,,The Pink Room - $350/hr,https://venuetovilla.com/venues/venueatsixth.org,2026-12-26
+dca-0102,,640,exact,,public,event,4,,,,Thursday thru Saturday - $640/hr Sunday thru Wednesday - $440/hr,https://www.pagehousedc.com/rates,2026-12-26
+dca-0102,,440,exact,,public,event,4,,,,Thursday thru Saturday - $640/hr Sunday thru Wednesday - $440/hr,https://www.pagehousedc.com/rates,2026-12-26
+dca-0134,Event Room,220,exact,,public,event,,,,,"Commercial/Corporate; Hourly Commercial/Corporate (8 hours) Nonprofit/Individual; Hourly Nonprofit/Individual (8 hours) $220/hr $1,500 $140/hr $950",https://www.roundhousetheatre.org/about/rentals/,2026-12-26
+dca-0134,Event Room,140,exact,,nonprofit,event,,,,,"Commercial/Corporate; Hourly Commercial/Corporate (8 hours) Nonprofit/Individual; Hourly Nonprofit/Individual (8 hours) $220/hr $1,500 $140/hr $950",https://www.roundhousetheatre.org/about/rentals/,2026-12-26
+dca-0137,Whole venue,200,exact,,public,event,,,,,The base rental fee is $200 per hour.,https://vfw3150.org/di/vfw/v2/default.asp?pid=119783,2026-12-26
+dca-0181,Event Space,400,starting_at,,public,event,,,,,Event Space Starting At $400/Hour,https://venturex.com/locations/usa/va/arlington-courthouse-metro/event-space,2026-12-26
+dca-0181,Meeting Rooms,55,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $55/hr.,https://venturex.com/locations/usa/va/arlington-courthouse-metro/,2026-12-26
+dca-0184,The Ballroom,500,exact,,public,event,3,,,350,Rate: $500/hour with a 3-hour minimum rental period Capacity: 350 people,https://nationalparkseminaryapts.com/ballroom/,2026-12-26
+dca-0187,Ballroom only,500,exact,,public,event,3,,,,"Ballroom only: $500 per hour, minimum of three hours",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-gadsbys-tavern-museum,2026-12-26
+dca-0187,Ballroom and Assembly Room,1000,exact,,public,event,3,112,160,,"Ballroom and Assembly Room: $1,000 per hour, same minimums apply.",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-gadsbys-tavern-museum,2026-12-26
+dca-0187,,200,exact,,public,meeting,2,,,,"Meeting, seminars, or workshops with food served in the museum space (min 2 hours): $200 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-gadsbys-tavern-museum,2026-12-26
+dca-0187,,150,exact,,public,meeting,2,,,,"Meetings, seminars, or workshops with no food served (min 2 hours): $150 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-gadsbys-tavern-museum,2026-12-26
+dca-0188,Whole venue,425,exact,weekday,public,event,4,,,,$ 425 / HOUR MON-THURS (MIN 4 HOURS),https://www.thegarden.net/pricing-and-packages,2026-12-26
+dca-0188,Whole venue,525,exact,weekend,public,event,4,,,,$ 525 / HOUR FRI-SUN (MIN 4 HOURS),https://www.thegarden.net/pricing-and-packages,2026-12-26
+dca-0188,Whole venue,600,exact,,public,event,,,,,$ 600 / hour LATE NIGHT 12:00a - 8:00a,https://www.thegarden.net/pricing-and-packages,2026-12-26
+dca-0190,,300,exact,,public,event,,,,50,"Parties, dinners, fundraisers, receptions, 0-50 attendees: $300 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-alexandria-history-museum-at-the-lyceum,2026-12-26
+dca-0190,,350,exact,,public,event,,,,125,"Parties, dinners, fundraisers, receptions, 51-125 attendees: $350 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-alexandria-history-museum-at-the-lyceum,2026-12-26
+dca-0190,,150,exact,,public,meeting,,,,,"Meetings, seminars, concerts, recitals, & workshops, no food or beverage served: $150 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-alexandria-history-museum-at-the-lyceum,2026-12-26
+dca-0190,,175,exact,,public,meeting,,,,,"Meetings, seminars, concerts, recitals, & workshops, with food or beverage served: $175 per hour",https://www.alexandriava.gov/historic-alexandria/rentals-and-private-events-at-alexandria-history-museum-at-the-lyceum,2026-12-26
+dca-0199,Whole venue,139,exact,weekday,public,event,4,,,,"Venue rental, Monday to Thursday Weekday rate, 4 hour minimum $139 per hour",https://savoyvenue.com/pricing,2026-12-26
+dca-0199,Whole venue,199,exact,weekend,public,event,4,,,,"Venue rental, Friday to Sunday 4 hour minimum, until midnight $199 per hour",https://savoyvenue.com/pricing,2026-12-26
+dca-0262,Hourly Meeting Rooms,50,starting_at,,public,meeting,,,,,Hourly Meeting Rooms Starting At $50/Hour,https://intelligentoffice.com/usa/dc/washington-dc/meeting-rooms/,2026-12-26
+dca-0262,Small Conference Room,65,starting_at,,public,meeting,,,,,Small Conference Room Starting At $65/Hour,https://intelligentoffice.com/usa/dc/washington-dc/meeting-rooms/,2026-12-26
+dca-0262,Medium Conference Room,75,starting_at,,public,meeting,,,,,Medium Conference Room Starting At $75/Hour,https://intelligentoffice.com/usa/dc/washington-dc/meeting-rooms/,2026-12-26
+dca-0262,Large Conference Room,110,starting_at,,public,meeting,,,,,Large Conference Room Starting At $110/Hour,https://intelligentoffice.com/usa/dc/washington-dc/meeting-rooms/,2026-12-26
+dca-0264,Event Space,200,starting_at,,public,event,,,,,Event Space Starting At $200/Hour,https://venturex.com/locations/usa/md/college-park/event-space,2026-12-26
+dca-0264,Meeting Rooms,40,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $40/hr.,https://venturex.com/locations/usa/md/college-park/,2026-12-26
+dca-0265,,275,starting_at,,public,event,2,,,,Rooms rent from $275 an hour with a 2-hour minimum.,https://www.cowocreche.com/host-an-event,2026-12-26
+dca-0265,Private Conference Room,85,exact,,public,meeting,,,,20,"One long table for 15 to 20 people, a whiteboard wall, a smart TV and fast Wi-Fi. Teams book it for workshops, board meetings and proposal reviews. $85 an hour, booked online.",https://www.cowocreche.com/host-an-event,2026-12-26
+dca-0267,Above Full Venue,475,starting_at,weekday,public,any,,,,80,"Above Full Venue 80 50 36 80 1,225 $475/hr $550/hr",https://alxcommunity.com/event-space-alexandria/conferences/,2026-12-26
+dca-0267,Above Full Venue,550,starting_at,weekend,public,any,,,,80,"Above Full Venue 80 50 36 80 1,225 $475/hr $550/hr",https://alxcommunity.com/event-space-alexandria/conferences/,2026-12-26
+dca-0275,Standard Classroom,135,exact,,public,any,,,,,Standard Classroom $135/hr $110/hr,https://www.roundhousetheatre.org/about/rentals/,2026-12-26
+dca-0275,Standard Classroom,110,exact,,nonprofit,any,,,,,Standard Classroom $135/hr $110/hr,https://www.roundhousetheatre.org/about/rentals/,2026-12-26
+den-0002,Whole venue,500,exact,weekday,public,any,2,,,72,Rent TD Event Space By the Hour $500/hr. 📌 Monday thru Friday only.,https://www.tdeventspacedenver.com/business-creative-experiences-rental-package,2026-12-26
+den-0033,Whole venue,250,exact,,public,event,,,,100,$250 per hour,https://tablepublichouse.com/meeting-event-rentals/,2026-12-26
+den-0053,Event Space,400,starting_at,,public,event,,,,,Event Space Starting At $400/Hour,https://venturex.com/locations/usa/co/denver-lodo/event-space,2026-12-26
+den-0053,Meeting Rooms,100,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $100/hr.,https://venturex.com/locations/usa/co/denver-lodo/,2026-12-26
+den-0056,Downtown Denver meeting room,60,exact,,public,meeting,2,,,8,"View the Downtown Denver meeting room and reserve online . It is $60/hour with a two-hour minimum ($120), for up to eight guests.",https://balconywest.com/venue-for-events/,2026-12-26
+den-0069,Whole venue,250,starting_at,,public,event,,,,,Showers + Celebrations $250/hr+,https://www.realmdenver.co/venue,2026-12-26
+den-0104,Meeting Rooms,40,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $40/hr.,https://venturex.com/locations/usa/co/denver-uptown/,2026-12-26
+den-0108,Flare,44,starting_at,,public,meeting,,,,8,"Shift Bannock · Meeting room Flare One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44 /hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Ignite,44,starting_at,,public,meeting,,,,8,"Shift Bannock · Meeting room Ignite One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44 /hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Bolt,44,starting_at,,public,meeting,,,,8,"Shift Bannock · Meeting room Bolt One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44 /hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Spark,44,starting_at,,public,meeting,,,,8,"Spark One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Small Boardroom,155,exact,,public,meeting,,,,16,Small Boardroom Two rooms opened into one boardroom for sixteen. $155/hr,https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Rooftop Bar,499,exact,,public,event,,,,,"Rooftop Bar A full bar under the sky, for a drinks reception that doesn't need a room around it. $499/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Medium Boardroom/Classroom/Theatre,225,starting_at,,public,meeting,,,,54,"Medium Boardroom/Classroom/Theatre Three rooms opened up, set as boardroom, classroom or theater. from $225/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0108,Rooftop Bar + Terrace + Meeting Rooms,699,exact,,public,event,,,,,"Rooftop Bar + Terrace + Meeting Rooms The whole top of the building, indoors and out. Our largest room anywhere. $699/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0123,Meeting Rooms,40,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $40/hr.,https://venturex.com/locations/usa/co/denver-north/,2026-12-26
+den-0135,Phillips Social Hall,200,exact,,public,event,,,,,"200 - 300 Perfect For: Weddings, Bar/Bat-Mitzvahs, Lectures $200/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Perlmutter Room,105,exact,,public,event,,,,70,"can hold up to 70 people. 70 Perfect For: Birthday parties, luncheons, and other events $105/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Mizel Reception Room,100,exact,,public,event,,,,50,50 Perfect For: Reception room prior to theatre events and smaller gatherings $100/hr,https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Shapiro Boardroom,90,exact,,public,meeting,,30,,,"Our boardroom has seating around the table for up to 30 people. 17 - 30 Perfect For: Board meetings, corporate outings, and lectures List Item $90/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Mizel Conference Room,85,exact,,public,meeting,,,,15,"15 Perfect For: Smaller meetings, focus groups, and book clubs $85/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Main Lobby,105,exact,,public,event,,,,,"50 - 100 Perfect For: Receptions, presentations, galleries, events $105/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0135,Room 201,65,exact,,public,meeting,,,,,"20 - 30 Perfect For: Support groups, breakout rooms $65/hr",https://www.jccdenver.org/rentals/,2026-12-26
+den-0136,Randall Room,152,exact,weekday,nonresident,any,,,,,Randall Room Res. $120 (non-res. $152) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0136,Randall Room,120,exact,weekday,resident,any,,,,,Randall Room Res. $120 (non-res. $152) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0136,Party Room,136,exact,weekday,nonresident,any,,,,,Party Room Res. $100 (non-res. $136) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0136,Party Room,100,exact,weekday,resident,any,,,,,Party Room Res. $100 (non-res. $136) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0136,Summit Room,105,exact,weekday,nonresident,any,,,,,Summit Room Res. $76 (non-res. $105) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0136,Summit Room,76,exact,weekday,resident,any,,,,,Summit Room Res. $76 (non-res. $105) per hour,https://apexprd.org/facilities/parties-room-rentals/,2026-12-26
+den-0149,,200,starting_at,,public,event,2,,,,Hourly Room Rentals starting at $200* * 2-hour minimum required,https://establishmentbradburn.com/venue-rental/,2026-12-26
+den-0151,Broadway Meeting Room,70,exact,,public,meeting,,9,,,Broadway Meeting Room  No. Of People: 9 Price - $70/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Champa Meeting Room,90,exact,,public,meeting,,10,,,Champa Meeting Room  No. Of People: 10 Price - $90/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Large Conference Room,70,exact,,public,meeting,,8,,,Large Conference Room  No. Of People: 8 Price - $70/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Training Room (Open Concept),200,exact,,public,meeting,,20,,,Training Room (Open Concept)  No. Of People: 20 Price - $200/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,"Urban Rooftop Terrace, Downtown Denver",200,exact,,public,meeting,,30,,,"Urban Rooftop Terrace, Downtown Denver  No. Of People: 30 Price - $200/hour",https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Welton Meeting Room,70,exact,,public,meeting,,9,,,Welton Meeting Room  No. Of People: 9 Price - $70/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Wewatta St. Meeting Room,80,exact,,public,meeting,,10,,,Wewatta St. Meeting Room  No. Of People: 10 Price - $80/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0151,Training Room,250,exact,,public,meeting,,48,,,Training Room  No. Of People: 48 Price - $250/hour,https://candyfactorycoworking.com/conference-room-rental-denver/,2026-12-26
+den-0153,Meeting Rooms,30,starting_at,,public,meeting,,,,,Meeting Rooms starting at $30/hr,https://striveworkspaces.com/denver/,2026-12-26
+den-0153,Training Rooms,150,starting_at,,public,meeting,,,,,Training Rooms starting at $150/hr,https://striveworkspaces.com/denver/,2026-12-26
+den-0154,Conference Room B,44,starting_at,,public,meeting,,,,8,"Shift Corona · Meeting room Conference Room B One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44 /hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Conference Room A,44,starting_at,,public,meeting,,,,8,"Conference Room A One table, eight seats, a screen and a whiteboard. Book it and walk in. from $44/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Lounge Area,199,exact,,public,event,,,,,Lounge Area Sofas and low light for something that should feel like a living room. $199/hr,https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Combined Large Conference Room,155,exact,,public,meeting,,,,,"Combined Large Conference Room Two rooms opened up. Boardroom, classroom or theater seating. $155/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Front Patio,299,exact,,public,event,,,,,"Front Patio Outdoors on Corona Street, shaded, and better in summer than anything indoors. $299/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Kitchen + 2 Meeting Rooms,299,starting_at,,public,event,,30,60,60,"Kitchen + 2 Meeting Rooms Open it up for sixty standing, or leave the furniture for thirty seated. from $299/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Kitchen + 2 Meeting Rooms + Patio,499,exact,,public,event,,,,,"Kitchen + 2 Meeting Rooms + Patio Indoors and out, so the crowd can spill through the doors. $499/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0154,Full Buyout - Kitchen + 2 Meeting Rooms + Patio + Lounge,599,exact,,public,event,,,,,"Full Buyout - Kitchen + 2 Meeting Rooms + Patio + Lounge Every room in the building, yours for the night. $599/hr",https://shiftworkspaces.com/event-space/,2026-12-26
+den-0166,,250,exact,,public,event,,,,,Private Event Rental : $250/hour (includes venue setup and support).,https://www.bonacquistiwine.com/pages/denver-wine-tasting-and-private-parties,2026-12-26
+den-0234,Chat Room,75,exact,,public,meeting,,,,8,Chat Room • Click to Book $75/hour • 8 person,https://www.thriveworkplace.com/ballpark/,2026-12-26
+den-0234,Vault,100,exact,,public,meeting,,,,14,Vault • Click to Book $100/hour • 14 person,https://www.thriveworkplace.com/ballpark/,2026-12-26
+den-0234,Think Tank,100,exact,,public,meeting,,,,10,Think Tank • Click to Book $100/hour • 10 person,https://www.thriveworkplace.com/ballpark/,2026-12-26
+den-0234,Training Room,125,exact,,public,any,,,,40,Training Room • Click to Book $125/hour • 40 person,https://www.thriveworkplace.com/ballpark/,2026-12-26
+den-0237,Boardrooms,109,starting_at,,public,meeting,,,,16,Boardrooms Up to 16 pp Professional and Private Conference Rooms Perfect for quarterly or monthly board meetings Executive and Client Presentations Customized Catering and Beverage Services Available From $109 / hour,https://serendipitylabs.com/us/co/denver-lodo/meetings-events/,2026-12-26
+den-0237,Small Meeting Rooms,79,starting_at,,public,meeting,,,,7,Bookable by the Hour or Day From $79 / hour,https://serendipitylabs.com/us/co/denver-lodo/meetings-events/,2026-12-26
+den-0254,Conference Room,75,exact,,public,meeting,,,,10,Up to 10 Conference Room $75/hr,https://thestudioboulder.com/events/corporate,2026-12-26
+den-0254,The Studio (Boulder),250,exact,,public,event,4,,,35,Up to 35 Team Events & Workshops $250/hr,https://thestudioboulder.com/events/corporate,2026-12-26
+dfw-0015,Meeting Rooms,75,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $75/hr.,https://venturex.com/locations/usa/tx/dallas-braniff-centre/,2026-12-26
+dfw-0054,meeting room,35,starting_at,,public,meeting,,,,12,Book a meeting room for up to 12 people or our training room for up to 40 people. Starting at $35/hr or buy a package at a discounted rate.,https://dallascoworkingneargalleria.venturex.com/meeting-event-space/,2026-12-26
+dfw-0081,The District Attorney's Office,50,exact,,public,meeting,,,,8,"Guest rate · $ 50 per hour, including applicable sales tax.",https://www.thewaxspace.com/meeting-rooms,2026-12-26
+dfw-0081,Factory Event Hall,199,starting_at,,public,event,,,,125,Starting at $199 / hour,https://www.thewaxspace.com/events,2026-12-26
+dfw-0128,Chapel of Thanks-Giving,600,exact,,public,event,3,75,,75,Capacity: 75 seated; Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0128,Chapel of Thanks-Giving,500,exact,,public,event,3,75,,75,Capacity: 75 seated; Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0128,Hall of Thanks-Giving,600,exact,,public,event,3,100,,100,Capacity: about 100 seated; Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0128,Hall of Thanks-Giving,500,exact,,public,event,3,100,,100,Capacity: about 100 seated; Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0128,Garden,600,exact,,public,event,3,,,,Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum* during public hours (non-exclusive use).,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0128,Garden,500,exact,,public,event,3,,,,Rate: $600/hour ($500/hour Sun thru Thurs) with 3 hour minimum* during public hours (non-exclusive use).,https://www.thanksgiving.org/venue-rental,2026-12-26
+dfw-0137,LAYD Spaces Northwest Dallas Essential,150,exact,,public,event,,,,50,LAYD Spaces Northwest Dallas Essential $150 per hour · up to 50 guests,https://laydspaces.com/pricing,2026-12-26
+dfw-0137,LAYD Spaces Northwest Dallas Signature,200,exact,,public,event,,,,100,Signature $200 per hour · up to 100 guests,https://laydspaces.com/pricing,2026-12-26
+dfw-0151,,125,exact,,public,meeting,4,,,25,"Hourly Meetings & Breakouts $125 /hr Book a floor for a working session, client presentation, or offsite breakout.",https://ellumhouse.com/meetings-retreats/,2026-12-26
+dfw-0168,Event Space,300,starting_at,,public,event,,,,,Event Space Starting At $300/Hour,https://venturex.com/locations/usa/tx/dallas-addison/event-space/,2026-12-26
+dfw-0169,Outdoor Deck,280,exact,weekday,public,event,4,,,,Outdoor Deck Mon-Thur $280.00/hour with 4 hour minimum,https://qresorts.com/event-spaces/,2026-12-26
+dfw-0169,Boardroom,100,exact,weekday,public,meeting,3,,,,Boardroom Mon-Thur $100.00/hour with 3 hour minimum,https://qresorts.com/event-spaces/,2026-12-26
+dfw-0200,Whole venue,120,exact,,public,event,5,,,,Sunday - Friday: $120 per hour with a 5-hour minimum,https://thecopperwall.com/,2026-12-26
+dfw-0229,Meeting Rooms,30,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $30/hr.,https://venturex.com/locations/usa/tx/plano-west-spring-creek/,2026-12-26
+dfw-0245,Outdoor Venue/Garden Patio Event Space,100,exact,,public,event,,,,,Rent our Outdoor Venue/Garden Patio Event Space in Frisco TX. for $100/hr.,https://friscopartyhall.com/index.html,2026-12-26
+dfw-0246,MEETING ROOMS,20,starting_at,,public,meeting,,,,20,"MEETING ROOMS Starting at $20/hour. Hourly meeting room rentals. Comfortable virtual office in Frisco, TX equipped with modern A/V equipment for meetings of 1–20 people.",https://25ncoworking.com/locations/frisco-tx,2026-12-26
+dfw-0248,"Room A, B, & C",400,exact,,public,event,3,,,,"Rental Fee $1,200 ($400/hr) $900 ($300/hr) $300 ($100/hr) $600 ($200/hr)",https://friscolibrary.com/room-rentals/,2026-12-26
+dfw-0248,A & B or B & C,300,exact,,public,event,3,,,,"Rental Fee $1,200 ($400/hr) $900 ($300/hr) $300 ($100/hr) $600 ($200/hr)",https://friscolibrary.com/room-rentals/,2026-12-26
+dfw-0248,A or C,100,exact,,public,event,3,,,,"Rental Fee $1,200 ($400/hr) $900 ($300/hr) $300 ($100/hr) $600 ($200/hr)",https://friscolibrary.com/room-rentals/,2026-12-26
+dfw-0248,B,200,exact,,public,event,3,,,,"Rental Fee $1,200 ($400/hr) $900 ($300/hr) $300 ($100/hr) $600 ($200/hr)",https://friscolibrary.com/room-rentals/,2026-12-26
+dfw-0248,Creativity Commons,125,exact,,public,event,3,,,,Creativity Commons Capacity determined by room layout; 3-hour minimum. Deposit $150 Rental Fee $375 ($125/hr),https://friscolibrary.com/room-rentals/,2026-12-26
+dfw-0255,Meeting Rooms,20,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $20/hr.,https://venturex.com/locations/usa/tx/grapevine-dfw-airport-north/,2026-12-26
+dfw-0256,Private Room,250,exact,,public,event,2,,,24,Private Room Up to 24 guests. Any group over 24 persons MUST book the Whole Winery. Sun – Thurs $250 / hour,https://www.grapevinespringswinery.com/venue-rental-1,2026-12-26
+dfw-0256,Private Room,350,exact,weekend,public,event,2,,,24,"Fri – Sat $350 / hour 2-hour minimum, $250 for each additional hour",https://www.grapevinespringswinery.com/venue-rental-1,2026-12-26
+dfw-0256,Whole Winery,450,exact,,public,event,2,68,80,,"Whole Winery 68 seated / 80 standing / 100 ""come & go"" Sun – Thurs $450 / hour",https://www.grapevinespringswinery.com/venue-rental-1,2026-12-26
+dfw-0256,Whole Winery,950,exact,weekend,public,event,2,68,80,,"Fri – Sat $950 / hour 2-hour minimum, $350 for each additional hour",https://www.grapevinespringswinery.com/venue-rental-1,2026-12-26
+dfw-0276,"Main Hall, Patio & The Yard",100,exact,weekday,public,event,,,,,"Main Hall, Patio & The Yard $100/hr",https://www.mosaicmomentsvenue.com/pricing,2026-12-26
+dfw-0276,"Main Hall, Patio & The Yard",250,exact,,public,event,,,,,"Friday & Sunday Evening 6:00pm - 10:00pm 10-11pm clean up Main Hall, Patio & The Yard $250/hr",https://www.mosaicmomentsvenue.com/pricing,2026-12-26
+dfw-0276,"Main Hall, Patio & The Yard",150,exact,weekend,public,event,,,,,Saturday & Sunday Morning 9:00am - 6:00pm $150/hr,https://www.mosaicmomentsvenue.com/pricing,2026-12-26
+dfw-0276,"Main Hall, Patio & The Yard",300,exact,weekend,public,event,,,,,"Saturday Evening 6:00pm to 11:00pm 10-11pm clean up Main Hall, Patio & The Yard $300/hr",https://www.mosaicmomentsvenue.com/pricing,2026-12-26
+dfw-0285,Whole venue,100,exact,weekday,public,event,4,,,,Hourly Rate M-Th $100 per hour 4 hr. min,https://www.dsgdesignz.com/,2026-12-26
+dfw-0285,Whole venue,150,exact,weekend,public,event,6,,,,Fri-Sun$150 per hour 6-hour min,https://www.dsgdesignz.com/,2026-12-26
+iah-0016,Whole venue,125,exact,,public,event,4,,,,Sun-Thur (4 hour minimum) $125/ hour (plus tax),https://swpartyandevents.com/venue-rental/,2026-12-26
+iah-0048,,130,exact,weekday,public,event,3,,,,"Basic Hourly Package Ideal for intimate gatherings and creative rentals. (Fitness Classes, Workshops, Photoshoots)(Minimum 3 Hours) $130 /hr MON-THURS",https://deliteoccasions.com/,2026-12-26
+iah-0057,gallery,150,exact,weekday,public,event,3,,,25,Monday – Thursday Discounted rate for events with less than 25 guests $150/hour ($100 cleaning fee and minimum 3 hours),https://bisonggallery.com/venue-rental/,2026-12-26
+iah-0106,,500,exact,,public,event,,,,,Rental rate $500/hour.,https://www.dancesportclub.com/en/venue-rental-reception-houston-sugar-land,2026-12-26
+iah-0134,Event Space,80,exact,,public,event,,,40,,Event Space Pricing $80 per hour.,https://thevillagesuites.com/event-space-houston/,2026-12-26
+iah-0137,Westheimer Room,75,exact,,public,meeting,,,,10,Max Occupancy: 10 Hourly Rate: $75,https://www.kefispaces.com/meeting-rooms,2026-12-26
+iah-0137,Galleria Room,100,exact,,public,meeting,,,,30,Max Occupancy: 30 Hourly Rate: $100,https://www.kefispaces.com/meeting-rooms,2026-12-26
+iah-0175,Whole venue,350,exact,,public,event,4,,,,The normal rate for our event space is $350 an hour for a minimum of 4 hours.,https://eventspacehtx.com/event-space-rental-quote/,2026-12-26
+iah-0192,,125,starting_at,weekday,public,event,2,80,,,Starting Prices: Monday to Thursday: $125 per hr (Min. 2hrs),https://christazplace.com/rates/,2026-12-26
+iah-0194,,175,starting_at,,public,event,,,,,Start at $175 AN HOUR BEFORE 5PM - INCLUDES TABLES AND CHAIRS,https://cypressvenue.com/pricing-specials,2026-12-26
+iah-0194,,250,starting_at,,public,event,,,,,Start at $250 AN HOUR AFTER 5PM - INCLUDES TABLES AND CHAIRS,https://cypressvenue.com/pricing-specials,2026-12-26
+iah-0222,Whole venue,120,exact,,public,event,,,,,Standard Hourly Flexible booking for shorter events and weekday gatherings. $120 /hr,https://thesimpleeventz.com/,2026-12-26
+iah-0232,Whole venue,300,exact,weekday,public,event,,,,,Weekday Rate (Mon–Thurs): $300/hr,https://theivoryvenue.com/pricing-%26-packages,2026-12-26
+iah-0232,Whole venue,350,exact,weekend,public,event,,,,,Weekend Rate (Fri–Sun): $350/hr,https://theivoryvenue.com/pricing-%26-packages,2026-12-26
+iah-0251,,150,exact,,public,event,6,,,,OUR PRICES $150 / Hour for the first 6 hours $80 / Hour for any additional hour Note: The venue must be booked for a minimum of 6 hours.,https://www.bougieeventals.com/pages/venue,2026-12-26
+iah-0253,Facility Rental,100,exact,,public,event,2,,,,Facility Rental $100.00 per hour Includes set-up and clean-up time Minimum rental: 2 hours,https://www.williamevanssportscenter.com/event-rental,2026-12-26
+iah-0259,Meeting Rooms,40,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $40/Hour,https://www.officeevolution.com/locations/usa/texas/cypress-cy-fair/,2026-12-26
+iah-0267,Whole venue,80,exact,,public,event,2,16,,,$80/hour | 2-hour minimum Up to 16 seated guests,https://huedarlingcandleco.com/pages/private-events,2026-12-26
+las-0003,Bloom Room,99,exact,weekday,public,event,5,70,,,"Bloom Room Up to 70 seated $99/hr, 5-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0003,Bloom Room,220,exact,weekend,public,event,5,70,,,"$220/hr, 5-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0003,Bloom Room,140,exact,weekend,public,event,4,70,,,"$140/hr, 4-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0003,Ice Room,89,exact,weekday,public,event,5,60,,,"Ice Room Up to 60 seated $89/hr, 5-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0003,Ice Room,180,exact,weekend,public,event,5,60,,,"$180/hr, 5-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0003,Ice Room,130,exact,weekend,public,event,4,60,,,"$130/hr, 4-hour minimum",https://iceboxlv.com/banquet-halls-las-vegas/,2026-12-26
+las-0054,Event space,600,starting_at,,public,event,4,,,,"Event space rental starts at $600 per hour, with a 4 hour minimum.",https://thehiddencrave.com/bookevents/,2026-12-26
+las-0120,EVENT SPACE,250,exact,weekday,public,event,,,,,weekday rate: $250/hour,https://bottegaexchange.com/events/,2026-12-26
+las-0120,EVENT SPACE,300,exact,weekend,public,event,,,,,weekend rate: $300/hour,https://bottegaexchange.com/events/,2026-12-26
+las-0133,Whole venue,100,exact,,public,event,2,,,50,Booking Price Hourly (2-hour minimum) $100/hr,https://focus180centerlv.com/privateevents-221604-1438,2026-12-26
+las-0253,Seminar Room,125,exact,,public,meeting,,,,,Hourly Rate $ 125 Hour Book Now,https://lasvegasseminarroom.com/seminar-room/,2026-12-26
+lax-0153,Boardrooms,129,starting_at,,public,meeting,,,,14,From $129 / hour,https://serendipitylabs.com/us/ca/costa-mesa-pacific-arts-plaza/meetings-events/,2026-12-26
+lax-0153,Small Meeting Rooms,69,starting_at,,public,meeting,,,,7,Bookable by the Hour or Day From $69 / hour,https://serendipitylabs.com/us/ca/costa-mesa-pacific-arts-plaza/meetings-events/,2026-12-26
+lax-0153,Venue Event Center,309,starting_at,,public,event,,,,100,From $309 / hour,https://serendipitylabs.com/us/ca/costa-mesa-pacific-arts-plaza/meetings-events/,2026-12-26
+lax-0175,,200,exact,weekday,public,event,,50,75,,accommodates about 75 guests cocktail-style and 50 guests for a seated dinner. $200/hr (Weekdays) $250/hr (Friday-Sunday),https://kk-gallery.com/event-venue,2026-12-26
+lax-0175,,250,exact,weekend,public,event,,50,75,,$200/hr (Weekdays) $250/hr (Friday-Sunday),https://kk-gallery.com/event-venue,2026-12-26
+lax-0198,Whole venue,350,exact,weekend,public,event,6,,,,"$350 per hour · 6-hour minimum Friday, Saturday & Sunday",https://weddingvenueorangecounty.com/,2026-12-26
+lax-0223,main room,200,exact,,public,event,,,,,Private events $200/hour,https://vwdadsclub.org/rentals,2026-12-26
+lax-0223,main room,100,exact,,nonprofit,event,,,,,Non-profit events $100/hour,https://vwdadsclub.org/rentals,2026-12-26
+lax-0326,Private Room,400,exact,,public,event,,,,14,"Reserving the Private Room typically costs $400 per hour, per group.",https://www.sakesecret.com/driver,2026-12-26
+lax-0326,Private Room (Western-style seating),200,starting_at,,public,event,,,,12,"the typical cost would be a minimum $200 per hour, per group.",https://www.sakesecret.com/driver,2026-12-26
+lax-0345,,95,exact,weekday,public,event,2,,,,"Weekday Rate (Wednesday – Thursday) $95 per hour, 2 hour minimum",https://www.dreamcometruepartyroom.com/parties/room-rental/,2026-12-26
+lax-0345,,185,exact,weekend,public,event,3,,,,"Weekend Rate (Friday – Sunday) $185 per hour, 3 hour minimum",https://www.dreamcometruepartyroom.com/parties/room-rental/,2026-12-26
+lax-0368,Whole venue,250,exact,,public,event,2,50,,50,Theater rental is $250 per hour (2 hour minimum),https://www.theauroratheater.com/,2026-12-26
+lax-0444,green room,100,starting_at,,public,event,4,,,35,Rates start around $100/hr (4 hr minimum),https://themintla.com/green-room-rentals/,2026-12-26
+lax-0514,Boardrooms,149,starting_at,,public,meeting,,,,12,From $149 / hour,https://serendipitylabs.com/us/ca/los-angeles-downtown/meetings-events/,2026-12-26
+lax-0514,Small Meeting Rooms,69,starting_at,,public,meeting,,,,8,Bookable by the Hour or Day From $69 / hour,https://serendipitylabs.com/us/ca/los-angeles-downtown/meetings-events/,2026-12-26
+lax-0514,Outdoor Events,470,starting_at,,public,event,,,,35,From $470 / hour,https://serendipitylabs.com/us/ca/los-angeles-downtown/meetings-events/,2026-12-26
+lax-0614,Event Space,125,exact,,public,event,,95,,,"Event Space 95 seats 95-seat event space. Two projection screens, flexible tables, and room to host panels, screenings, and offsites. Public $125.00 /hr Member · 40% off $75.00 /hr",https://www.indiedesk.com/events,2026-12-26
+lax-0614,Event Space,75,exact,,member,event,,95,,,Public $125.00 /hr Member · 40% off $75.00 /hr,https://www.indiedesk.com/events,2026-12-26
+lax-0614,Eastside,75,exact,,public,meeting,,20,,,Eastside 20 seats 20-seat conference room with a larger footprint for board-style sessions. Public $75.00 /hr Member · 40% off $45.00 /hr,https://www.indiedesk.com/events,2026-12-26
+lax-0614,Eastside,45,exact,,member,meeting,,20,,,Public $75.00 /hr Member · 40% off $45.00 /hr,https://www.indiedesk.com/events,2026-12-26
+lax-0614,Westside,50,exact,,public,meeting,,8,,,"Westside 8 seats 8-seat conference room for meetings, depositions, and small team sessions. Public $50.00 /hr Member · 40% off $30.00 /hr",https://www.indiedesk.com/events,2026-12-26
+lax-0614,Westside,30,exact,,member,meeting,,8,,,Public $50.00 /hr Member · 40% off $30.00 /hr,https://www.indiedesk.com/events,2026-12-26
+lax-0614,Southside,50,exact,,public,meeting,,5,,,Southside 5 seats 5-seat conference room for smaller client meetings and focused work sessions. Public $50.00 /hr M,https://www.indiedesk.com/events,2026-12-26
+lax-0614,Southside,30,exact,,member,meeting,,5,,,Southside 5 seats 5-seat conference room for smaller client meetings and focused work sessions. Public $50.00 /hr Member · 40% off $30.00 /hr,https://www.indiedesk.com/events,2026-12-26
+lax-0687,Hollywood Stage Only,30,starting_at,,public,event,,,,30,Up to 30 From $30/hr View Details,https://nivessa.com/venues,2026-12-26
+lax-0687,Hollywood Record Store & Event Stage,99,starting_at,,public,event,,,,150,Up to 150 From $99/hr View Details,https://nivessa.com/venues,2026-12-26
+lax-0781,GYMNASIUM,480,exact,,public,event,3,800,,,$480 hourly for non-sport use (3 hr min),https://www.terasakibudokan.org/rentals,2026-12-26
+lax-0781,OUTDOOR PLAZA + STAGE,325,exact,,public,event,3,,,384,OUTDOOR PLAZA + STAGE $325 hourly (3 hr min) 384 max capacity,https://www.terasakibudokan.org/rentals,2026-12-26
+lax-0781,TERRACE,190,exact,,public,event,1,,,377,TERRACE $190 hourly (full) (1 hr min) 377 max capacity,https://www.terasakibudokan.org/rentals,2026-12-26
+lax-0781,COURTYARD,100,exact,,public,event,1,,,100,COURTYARD $100 hourly (1 hr min) 100 max capacity,https://www.terasakibudokan.org/rentals,2026-12-26
+lax-0781,COMMUNITY ROOM,100,exact,,public,event,1,,,56,COMMUNITY ROOM $100 hourly (1 hr min) 56 max capacity,https://www.terasakibudokan.org/rentals,2026-12-26
+lax-0783,Basic Event Rental,240,exact,,public,event,,,,,Basic Event Rental $240 per hour,https://theactivistkitchen.com/pages/venue-rentals,2026-12-26
+lax-0783,Large Event / Performance Event,295,exact,,public,event,,,,50,Large Event / Performance Event $295 per hour,https://theactivistkitchen.com/pages/venue-rentals,2026-12-26
+lax-0790,Studio B,199,exact,,public,event,,100,,100,Seated Events: $199 / hour capacity limit: 100,https://www.skiptownplayhouse.com/thecatscrawlrates,2026-12-26
+lax-0790,Studio B,299,exact,,public,event,,,250,250,Standing Events: $299 / hour capacity limit: 250,https://www.skiptownplayhouse.com/thecatscrawlrates,2026-12-26
+lax-0826,Theatre,75,exact,,public,meeting,3,,,,REHEARSAL OR MEETING Theatre: $75/hour – minimum 3 hours,https://roadtheatre.org/rentals/,2026-12-26
+lax-1162,Team Room,85,exact,,public,event,,14,,25,Team Room Rental – $85 per hour Table seating for 14 and 1 food table (maximum 25 people),https://www.skatepasadena.com/parties-groups/,2026-12-26
+lax-1162,Party Room,125,exact,,public,event,,40,,,Party Room Rental – $125 per hour Maximum table seating for 40 and 2 food tables,https://www.skatepasadena.com/parties-groups/,2026-12-26
+lax-1188,Library,100,exact,,public,meeting,,,,10,Library $100/hr (6-10 people),https://www.maxwellhousepasadena.com/meetings,2026-12-26
+lax-1188,Dining Room,175,exact,,public,meeting,,,,80,Dining Room $175/hr (up to 80 people),https://www.maxwellhousepasadena.com/meetings,2026-12-26
+lax-1188,Living Room,250,exact,,public,meeting,,,,100,Living Room $250/hr (up to 100 people),https://www.maxwellhousepasadena.com/meetings,2026-12-26
+lax-1188,2nd Floor Conference Room,100,exact,,public,meeting,,,,20,2nd Floor Conference Room $100/hr (up to 20 people),https://www.maxwellhousepasadena.com/meetings,2026-12-26
+lax-1188,Entire 1st Floor & Garden Patios,600,exact,,public,meeting,4,,,,Entire 1st Floor & Garden Patios $600/hr (4 hr minimum per space),https://www.maxwellhousepasadena.com/meetings,2026-12-26
+lax-1254,,475,exact,,public,event,4,,,200,Sun - Thurs: $475/hr (Public Rate) $425/hr (Member Rate),https://mnmlgolf.club/pages/book-your-event-today,2026-12-26
+lax-1254,,425,exact,,member,event,4,,,200,Sun - Thurs: $475/hr (Public Rate) $425/hr (Member Rate),https://mnmlgolf.club/pages/book-your-event-today,2026-12-26
+lax-1254,,575,exact,weekend,public,event,4,,,200,Fri & Sat: $575/hr (Public Rate) $525/hr (Member Rate),https://mnmlgolf.club/pages/book-your-event-today,2026-12-26
+lax-1254,,525,exact,weekend,member,event,4,,,200,Fri & Sat: $575/hr (Public Rate) $525/hr (Member Rate),https://mnmlgolf.club/pages/book-your-event-today,2026-12-26
+lax-1276,Fluor Gallery,275,exact,,public,event,2,50,,50,Fluor Gallery (No food or drink) Min 2 hours* 50 (50 seated) $275/hour,https://www.bowers.org/index.php/facility-rental,2026-12-26
+lax-1276,Historic Balcony,275,exact,,public,event,2,50,,70,Historic Balcony Min 2 hours* 70 (50 seated) $275/hour,https://www.bowers.org/index.php/facility-rental,2026-12-26
+lax-1337,Whole venue,500,exact,,public,event,,,,,For any off-business hour rentals we charge $500 per hour.,https://www.solidarityla.com/events,2026-12-26
+mco-0018,ROTARY CLUB ROOM & BAR,200,exact,weekend,public,event,2,32,,,"SATURDAY Hourly: $200 per hour | Eight Hours: $1,400",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ROTARY CLUB ROOM & BAR,175,exact,,public,event,2,32,,,"FRIDAY & SUNDAY Hourly: $175 per hour | Eight Hours: $1,225",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ROTARY CLUB ROOM & BAR,100,exact,weekday,public,event,2,32,,,MONDAY – THURSDAY 9AM to 5PM: $100 per hour,https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ROTARY CLUB ROOM & BAR,175,exact,weekday,public,event,2,32,,,After 5PM: $175 per hour ROTARY CLUB ROOM & BAR WITH LAKESIDE PATIO,https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ENTIRE BUILDING INCLUDING ROTARY CLUB ROOM & BAR WITH LAKESIDE PATIO,1000,exact,weekend,public,event,4,,,,"SATURDAY Hourly: $1000 per hour | Eight Hours: $7,000",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ENTIRE BUILDING INCLUDING ROTARY CLUB ROOM & BAR WITH LAKESIDE PATIO,800,exact,,public,event,4,,,,"FRIDAY & SUNDAY Hourly: $800 per hour | Eight Hours: $5,600",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ENTIRE BUILDING INCLUDING ROTARY CLUB ROOM & BAR WITH LAKESIDE PATIO,600,exact,weekday,public,event,4,,,,"MONDAY – THURSDAY 9AM to 5PM: $600 per hour | Eight Hours: $4,200",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0018,ENTIRE BUILDING INCLUDING ROTARY CLUB ROOM & BAR WITH LAKESIDE PATIO,800,exact,weekday,public,event,4,,,,"After 5PM: $800 per hour | Eight Hours: $5,600",https://venueonlakelily.com/floorplans-pricing/,2026-12-26
+mco-0050,Karaoke Lounges Gold,75,exact,,public,event,,,,10,Karaoke Lounges Gold $75 per hour Up to 10 guests,https://keg.social/book-a-party,2026-12-26
+mco-0077,Whole venue,125,starting_at,,public,event,2,,,,Hourly Rental $125/hr starting price,https://urbansuiteevents.com/,2026-12-26
+mco-0142,Meeting Rooms,50,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $50/hr.,https://venturex.com/locations/usa/fl/downtown-orlando/,2026-12-26
+mco-0142,Event Space,300,starting_at,,public,event,,,,,Event Space Starting At $300/hr.,https://venturex.com/locations/usa/fl/downtown-orlando/,2026-12-26
+mco-0225,Main Social Room,110,exact,weekday,public,event,2,,,,Monday – Thursday (non-prime time) $110.00/hour,https://www.longwoodfl.org/FormCenter/Leisure-Services-6/Longwood-Community-Building-Rental-Contr-105,2026-12-26
+mco-0225,Main Social Room,230,exact,weekend,public,event,6,,,,"Friday, Saturday and Sunday & Holidays (prime time) $230.00/hour",https://www.longwoodfl.org/FormCenter/Leisure-Services-6/Longwood-Community-Building-Rental-Contr-105,2026-12-26
+mco-0231,Small Meeting Rooms,69,starting_at,,public,meeting,,,,7,Bookable by the Hour or Day From $69 / hour,https://serendipitylabs.com/us/fl/orlando-downtown/meetings-events/,2026-12-26
+mco-0231,Boardrooms,99,starting_at,,public,meeting,,,,10,From $99 / hour,https://serendipitylabs.com/us/fl/orlando-downtown/meetings-events/,2026-12-26
+mia-0003,,500,starting_at,,public,event,,,,,Venue rental starts at $500/hour .,https://collectorsclub.com/hub/venue,2026-12-26
+mia-0142,Private Space,50,exact,,public,meeting,2,10,,,$50 per hour + tax 2 hrs. minimum,https://www.amg-atlantic.com/meeting-room-for-rent,2026-12-26
+mia-0152,Meeting Rooms,43,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $43/hr.,https://venturex.com/locations/usa/fl/palmetto-bay/,2026-12-26
+mia-0170,Meeting Rooms,49,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $49/hr.,https://venturex.com/locations/usa/fl/doral/,2026-12-26
+msp-0003,Lower Level,200,exact,,public,event,4,,,,The Luxe Harmon by BBE - Lower Level Space $200/hr 4 hr minimum,https://blackbusinessenterprises.org/rent-a-space/,2026-12-26
+msp-0003,Marble Room,250,exact,,public,event,4,,,,The Luxe Harmon by BBE - Marble Room $250/hr 4 hr minimum,https://blackbusinessenterprises.org/rent-a-space/,2026-12-26
+msp-0008,Whole venue,300,exact,weekday,public,event,4,120,150,,Monday-Thursday: $300/hr Four-hour minimum,https://www.watsonblock.com/pricing/,2026-12-26
+msp-0036,Central Court & Stage,200,exact,,public,event,2,,,,Pricing $200 /hour with 2-hour minimum + $75 admin fee.,https://midtownglobalmarket.org/meeting-space,2026-12-26
+msp-0036,The East Court,100,exact,,public,event,2,,,,Pricing $100 /hour with 2-hour minimum. $75 Admin fee,https://midtownglobalmarket.org/meeting-space,2026-12-26
+msp-0058,Whole venue,225,exact,weekday,public,event,4,,,,Monday-Thursday $225 per hour with a four-hour minimum,https://www.fiveeventcenter.com/pricing/,2026-12-26
+msp-0135,,39,exact,,resident,any,,,,,Residents $39 per hour $41 per hour,https://www.maplegrovemn.gov/355/MeetingParty-room-rentals,2026-12-26
+msp-0135,,50,exact,,nonresident,any,,,,,Non-residents $50 per hour $53 per hour,https://www.maplegrovemn.gov/355/MeetingParty-room-rentals,2026-12-26
+msp-0135,,67,exact,,resident,event,,,,,1 to 7 hours (Monday through Sunday) $67 per hour resident $78 per hour non-resident,https://www.maplegrovemn.gov/356/Senior-center-room-rentals,2026-12-26
+msp-0135,,78,exact,,nonresident,event,,,,,1 to 7 hours (Monday through Sunday) $67 per hour resident $78 per hour non-resident,https://www.maplegrovemn.gov/356/Senior-center-room-rentals,2026-12-26
+msp-0174,Cooper Conference Room,50,exact,,public,meeting,,18,,,"seats up to 18 guests. In addition to a large whiteboard, the AV amenities include a big projection screen and a projector. Rental Fee: $50 per hour",https://braemargolf.com/meeting-rooms/,2026-12-26
+msp-0174,Hoyt and Blanchard Meeting Room,75,exact,,public,meeting,,48,,,This space is typically set up classroom style and seats a maximum of 48 guests. The tables and chairs are on casters allowing for some set-up flexibility. Rental Fee: $75 per hour,https://braemargolf.com/meeting-rooms/,2026-12-26
+msp-0225,Banquet Room,105,exact,weekday,public,event,4,120,,,Monday-Thursday Available between 8am and 10pm $105/HR | 4HR MIN,https://www.champlinmn.gov/460/Banquet-Room,2026-12-26
+msp-0225,Banquet Room,155,exact,,public,event,4,120,,,Fridays Available between 8a m and 11pm $155/HR | 4HR MIN,https://www.champlinmn.gov/460/Banquet-Room,2026-12-26
+msp-0225,Banquet Room,185,exact,weekend,public,event,4,120,,,Saturdays Available between 8am and 11pm $185/HR | 4HR MIN,https://www.champlinmn.gov/460/Banquet-Room,2026-12-26
+msp-0233,Anna Heilmaier Meeting Room,80,exact,,public,any,,,,75,Room: 212 Capacity: 75 guests Rate: $80 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0233,West Side Room 272,125,exact,,public,any,,,,200,Room: 272 Capacity: 200 guests Rate: $125 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0233,Robie Training Room 271,75,exact,,public,meeting,,,,60,Room: 271 Capacity: 60 guests Rate: $75 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0233,Ecolab Fireside Meeting Room 107,60,exact,,public,meeting,,,,20,Room: 107 Capacity: 20 guests Rate: $60 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0233,Elaine Saline Meeting Room 210,30,exact,,public,meeting,,,,12,Room: 210 Capacity: 12 guests Rate: $30 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0233,Winifred Meeting Room 245,50,exact,,public,meeting,,,,14,Room: 245 Capacity: 14 guests Rate: $50 per hour,https://neighborhoodhousemn.org/space-rentals/rental-spaces/,2026-12-26
+msp-0248,Banquet & Meeting Room,120,exact,weekday,resident,any,2,,,,Monday – 4pm Friday (2 hour minimum): $120/hr (Woodbury Res.) & $150/hr (Non-Resident),https://www.eaglevalleygc.com/banquet-meeting-room/,2026-12-26
+msp-0248,Banquet & Meeting Room,150,exact,weekday,nonresident,any,2,,,,Monday – 4pm Friday (2 hour minimum): $120/hr (Woodbury Res.) & $150/hr (Non-Resident),https://www.eaglevalleygc.com/banquet-meeting-room/,2026-12-26
+msp-0248,Banquet & Meeting Room,140,exact,weekend,resident,any,3,,,,Saturday & Sunday 8am – 4pm (3 hour minimum): $140/hr (Woodbury Res.) & $170/hr (Non-Resident),https://www.eaglevalleygc.com/banquet-meeting-room/,2026-12-26
+msp-0248,Banquet & Meeting Room,170,exact,weekend,nonresident,any,3,,,,Saturday & Sunday 8am – 4pm (3 hour minimum): $140/hr (Woodbury Res.) & $170/hr (Non-Resident),https://www.eaglevalleygc.com/banquet-meeting-room/,2026-12-26
+msp-0263,Nordic Center,60,exact,,public,event,,,,,Day Time Hours (9 a.m. - 4 p.m.): $60/hour.,https://www.washingtoncountymn.gov/2048/Nordic-Center,2026-12-26
+msp-0263,Nordic Center,130,exact,,public,event,,,,,After Hours (4 - 10 p.m.): $130/hour.,https://www.washingtoncountymn.gov/2048/Nordic-Center,2026-12-26
+msy-0027,Section rentals,250,starting_at,,public,event,,,,,Section rentals start at $250 per hour,https://www.batture.com/event-inquiry,2026-12-26
+msy-0083,,550,exact,,public,event,,,,20,Up to 20 guests $550 per hour,https://www.lemuseedefpc.com/reserve,2026-12-26
+msy-0083,,625,exact,,public,event,,,,50,20- 50 guests $625 per hour,https://www.lemuseedefpc.com/reserve,2026-12-26
+msy-0083,,700,exact,,public,event,,,,100,50- 100 guests $700 per hour,https://www.lemuseedefpc.com/reserve,2026-12-26
+msy-0083,,775,exact,,public,event,,,,150,100- 150 guests $775 per hour,https://www.lemuseedefpc.com/reserve,2026-12-26
+msy-0169,Small Conference Room,40,exact,,public,meeting,,12,,,$ 40 /hour,https://gopropeller.org/event-space-rentals/,2026-12-26
+msy-0169,Large Conference Room,50,exact,,public,meeting,,30,,40,$ 50 /hour,https://gopropeller.org/event-space-rentals/,2026-12-26
+msy-0169,The Atrium,200,exact,,public,event,,,,200,"The Atrium This 1,110-square-foot space features natural light, full windows, and an upper balcony, perfect for large conferences, training, retreats, and gatherings. Accommodates up to 200 people. $ 200 /hour",https://gopropeller.org/event-space-rentals/,2026-12-26
+nyc-0029,Sanctuary,500,exact,,public,event,,,,235,Sanctuary Max Occupancy: 235 | $500/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0029,Social Hall,225,exact,,public,event,,,,65,Social Hall Max Occupancy: 65 | $225/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0029,The Studio on 3,200,exact,,public,event,,,,84,The Studio on 3 Max Occupancy: 84 | $200/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0029,Studio on 4,200,exact,,public,event,,,,84,Studio on 4 Max Occupancy: 84 | $200/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0029,Classroom,85,exact,,public,event,,,,17,Classroom Max Occupancy: 17 | $85/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0029,Parlor,75,exact,,public,event,,,,17,Parlor Max Occupancy: 17 | $75/hour,https://www.middlechurch.org/rentals/,2026-12-26
+nyc-0055,Whole venue,170,exact,,public,event,,,,,Book G-Gallery for $170 per hour,https://ggallery.nyc/events/,2026-12-26
+nyc-0083,,500,exact,,public,event,5,,,,By the Hour $500 / HOUR | 5 HOUR MINIMUM,https://www.chefsdinnertablenyc.com/team-building-fun/,2026-12-26
+nyc-0109,Performance Space,250,exact,,public,event,,,,,Normal Price: Performance Space: $250 per hour Lounge Space: $200 per hour,https://jazzgallery.org/price-list,2026-12-26
+nyc-0109,Lounge Space,200,exact,,public,event,,,,,Normal Price: Performance Space: $250 per hour Lounge Space: $200 per hour,https://jazzgallery.org/price-list,2026-12-26
+nyc-0111,2ND FLOOR KITCHEN & LOFT,400,exact,,public,event,,,,,Daytime (Ends by 4PM) $400/hr Weekday Evening $500/hr Weekend Evening $600/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,2ND FLOOR KITCHEN & LOFT,600,exact,weekend,public,event,,,,,Daytime (Ends by 4PM) $400/hr Weekday Evening $500/hr Weekend Evening $600/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,3RD FLOOR SPEAKEASY,500,exact,,public,event,,,,,Daytime (Ends by 4PM) $500/hr Weekday Evening $600/hr Weekend Evening $700/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,3RD FLOOR SPEAKEASY,700,exact,weekend,public,event,,,,,Daytime (Ends by 4PM) $500/hr Weekday Evening $600/hr Weekend Evening $700/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,4TH FLOOR WAREHOUSE GALLERY,300,exact,,public,event,,,,,Daytime (Ends by 4PM) $300/hr Weekday Evening $400/hr Weekend Evening $500/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,4TH FLOOR WAREHOUSE GALLERY,500,exact,weekend,public,event,,,,,Daytime (Ends by 4PM) $300/hr Weekday Evening $400/hr Weekend Evening $500/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,5TH FLOOR PENTHOUSE & ROOFTOP,500,exact,,public,event,,,,,Daytime (Ends by 4PM) $500/hr Weekday Evening $600/hr Weekend Evening $700/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0111,5TH FLOOR PENTHOUSE & ROOFTOP,700,exact,weekend,public,event,,,,,Daytime (Ends by 4PM) $500/hr Weekday Evening $600/hr Weekend Evening $700/hr,https://loft39.nyc/private-dining/,2026-12-26
+nyc-0142,Large Room Room 2,300,exact,,public,event,,,,16,Large Room Room 2 Reservation for parties 1 to 16. $300 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,VIP Room Room 3,400,exact,,public,event,,,,22,VIP Room Room 3 Reservation for parties 1 to 22. $400 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,Small Room Room 4 to 6,120,exact,,public,event,,,,8,Small Room Room 4 to 6 Reservation for parties 1 to 8. $120 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,Medium Room Room 7,200,exact,,public,event,,,,12,Medium Room Room 7 Reservation for parties 1 to 12. $200 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,Large Room Room 8,300,exact,,public,event,,,,16,Large Room Room 8 Reservation for parties 1 to 16. $300 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,Large Room Room 9,300,exact,,public,event,,,,16,Large Room Room 9 Reservation for parties 1 to 16. $300 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0142,VIP Room Room 10,400,exact,,public,event,,,,22,VIP Room Room 10 Reservation for parties 1 to 22. $400 per hour.,https://www.mskims.co/private-karaoke,2026-12-26
+nyc-0295,,250,exact,,public,event,,,,,Hourly Rate for Events $250/hr,https://arozevenue.com/venue-rates,2026-12-26
+nyc-0295,,150,exact,,public,meeting,,,,,Meetings & Other Services $150/hr,https://arozevenue.com/venue-rates,2026-12-26
+nyc-0303,Whole venue,75,exact,weekday,public,event,1,,,,"Weekdays, 10 AM to 5 PM: $75/hour",https://qedastoria.com/pages/rental-rate-card,2026-12-26
+nyc-0303,Whole venue,250,exact,,public,event,1,,,,"Sun-Thur, 5 PM to midnight: $250/hour.",https://qedastoria.com/pages/rental-rate-card,2026-12-26
+nyc-0303,Whole venue,180,exact,weekend,public,event,1,,,,"Saturdays & Sundays, 10 AM to 5 PM: $180/hour",https://qedastoria.com/pages/rental-rate-card,2026-12-26
+nyc-0303,Whole venue,280,exact,weekend,public,event,1,,,,"Fridays & Saturdays, 5 PM to midnight: $280/hour",https://qedastoria.com/pages/rental-rate-card,2026-12-26
+nyc-0330,Main Hall,2000,exact,,public,event,,450,600,,Main Hall Hall Rental $2000 per hour,https://www.5starbanquethall.com/events,2026-12-26
+nyc-0330,Rooftop,1200,exact,,public,event,,,,,Rooftop Rental Only: $1200 per hour,https://www.5starbanquethall.com/events,2026-12-26
+nyc-0330,Marigold Room,1200,exact,,public,event,,,,,Marigold Room Hall Rental $1200 per hour,https://www.5starbanquethall.com/events,2026-12-26
+pdx-0053,Downtown space,175,exact,,public,event,,,,,Downtown rental details: $175/hour during off hours,https://dauntlesswine.co/pages/event-rentals,2026-12-26
+pdx-0053,Downtown space,225,exact,,public,event,,,,,$225/hour if we need to close the tasting room to accommodate your event,https://dauntlesswine.co/pages/event-rentals,2026-12-26
+pdx-0053,Downtown space,125,exact,,nonprofit,event,,,,,The discounted rate for nonprofit organizations is $125/hr,https://dauntlesswine.co/pages/event-rentals,2026-12-26
+pdx-0080,Meeting Rooms,24,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $24/Hour,https://www.officeevolution.com/locations/usa/oregon/hillsboro-tanasbourne/,2026-12-26
+pdx-0080,Training Rooms,60,starting_at,,public,meeting,,,,,Training Rooms Starting At $60/Hour,https://www.officeevolution.com/locations/usa/oregon/hillsboro-tanasbourne/,2026-12-26
+pdx-0083,Ballroom,100,exact,,public,event,3,,,,"Ballroom – 2,545 square feet $100 per hour without alcohol $200 per hour with alcohol",https://hillsborofreemasons.org/rent-the-lodge/rental-price-list/,2026-12-26
+pdx-0083,Ballroom,200,exact,,public,event,3,,,,"Ballroom – 2,545 square feet $100 per hour without alcohol $200 per hour with alcohol",https://hillsborofreemasons.org/rent-the-lodge/rental-price-list/,2026-12-26
+pdx-0113,Warner Hall,75,starting_at,,public,any,,,,,Warner Hall rates begin at $75 an hour*,https://lakewood-center.org/rent-facilities/,2026-12-26
+pdx-0140,BLUE SIDE,350,exact,weekday,public,event,2,,,60,"BLUE SIDE (maximum capacity: 60 guests) Daytime Rates Monday-Thursday, Noon-5pm $350 per hour",https://groundkontrol.com/rentals/,2026-12-26
+pdx-0140,BLUE SIDE,500,exact,,public,event,2,,,60,"Friday, Noon-5pm $500 per hour",https://groundkontrol.com/rentals/,2026-12-26
+pdx-0140,BLUE SIDE,750,exact,,public,event,2,,,60,Sunday-Thursday 9pm-2:30am $750 per hour,https://groundkontrol.com/rentals/,2026-12-26
+pdx-0140,RED SIDE,500,exact,weekday,public,event,2,,,100,"RED SIDE (maximum capacity: 100 guests) Daytime Rates Monday-Thursday, Noon-5pm $500 per hour",https://groundkontrol.com/rentals/,2026-12-26
+pdx-0140,RED SIDE,750,exact,,public,event,2,,,100,"Friday, Noon-5pm $750 per hour",https://groundkontrol.com/rentals/,2026-12-26
+pdx-0140,RED SIDE,1000,exact,,public,event,2,,,100,"Thursday, 5pm-9pm Sunday-Wednesday 9pm-2:30am $1,000 per hour",https://groundkontrol.com/rentals/,2026-12-26
+pdx-0223,The Castle,20,exact,,public,event,,,,,Tues - Thurs: $20 per hour,https://www.thepaladinsleague.com/book-rooms-tables-1,2026-12-26
+pdx-0223,The Castle,30,exact,,public,event,,,,,Fri - Sun: $30 per hour,https://www.thepaladinsleague.com/book-rooms-tables-1,2026-12-26
+pdx-0262,Tea House,200,exact,weekday,public,event,,22,35,,"Capacity: 22 seated, 35 standing Price: $200/hr M-Th, $300/hr F-Su",https://cornellfarms.com/pages/venue,2026-12-26
+pdx-0262,Tea House,300,exact,weekend,public,event,,22,35,,"Capacity: 22 seated, 35 standing Price: $200/hr M-Th, $300/hr F-Su",https://cornellfarms.com/pages/venue,2026-12-26
+pdx-0272,,150,exact,,public,event,2,,,100,Available 9am - 10pm 7 days a week $150/hr (you keep proceeds from ticket/booth/alcohol sales) 2 hour minimum,https://artdesignxchange.com/event-rental-portland,2026-12-26
+pdx-0294,Whole venue,350,exact,weekday,public,event,4,,,50,WEEKDAY VENUE RENTAL | MON-THURS $350/HOUR,https://www.driversclubpdx.com/,2026-12-26
+pdx-0294,Whole venue,450,exact,weekend,public,event,4,,,50,WEEKEND VENUE RENTAL | FRI-SUN $450/HOUR *50 person maximum. 4 hour minimum rental.,https://www.driversclubpdx.com/,2026-12-26
+pdx-0314,Gym (General Use),170,exact,,public,event,,,,,Gym (General Use) $170 / Hour Reserve the entire facility for your event.,https://irco.org/locations/sokhom-tauch-community-center/,2026-12-26
+pdx-0322,Covered Arbor,300,exact,,public,event,,,,25,Peak Season Up to 25 guests - $300/hr,https://www.leachgarden.org/rent/event-rental-options,2026-12-26
+pdx-0322,Covered Arbor,600,exact,,public,event,,,,60,Up to 60 guests - $600/hr Low Season,https://www.leachgarden.org/rent/event-rental-options,2026-12-26
+pdx-0322,Covered Arbor,200,exact,,public,event,,,,25,Low Season Up to 25 guests - $200/hr,https://www.leachgarden.org/rent/event-rental-options,2026-12-26
+pdx-0322,Covered Arbor,400,exact,,public,event,,,,60,Up to 60 guests - $400/hr After-Hours,https://www.leachgarden.org/rent/event-rental-options,2026-12-26
+pdx-0323,MAIN HALL & DINING HALL TOGETHER,85,exact,,public,event,,,,,MAIN HALL & DINING HALL TOGETHER $85 per hour,https://www.grange.org/leedyor339/rental-information/rental-rates/,2026-12-26
+pdx-0323,DINING HALL ONLY,50,exact,,public,event,,,,,DINING HALL ONLY $50 per hour,https://www.grange.org/leedyor339/rental-information/rental-rates/,2026-12-26
+pdx-0363,Whole venue,171,exact,weekday,public,event,4,,,49,For 1 - 49 Guests: $171 per hour Monday - Thursday; $189 per hour Friday & Sunday $200 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,189,exact,,public,event,6,,,49,For 1 - 49 Guests: $171 per hour Monday - Thursday; $189 per hour Friday & Sunday $200 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,200,exact,weekend,public,event,6,,,49,For 1 - 49 Guests: $171 per hour Monday - Thursday; $189 per hour Friday & Sunday $200 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,189,exact,weekday,public,event,4,,,99,For 50 - 99 Guests: $189 per hour Monday - Thursday $210 per hour Friday & Sunday $225 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,210,exact,,public,event,6,,,99,For 50 - 99 Guests: $189 per hour Monday - Thursday $210 per hour Friday & Sunday $225 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,225,exact,weekend,public,event,6,,,99,For 50 - 99 Guests: $189 per hour Monday - Thursday $210 per hour Friday & Sunday $225 per hour Saturday,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,142,exact,weekday,nonprofit,event,4,,,,Nonprofit Rates Proof of 501c3 required. Monday - Thursday: $142/hr Friday & Sunday: $169/hr Nonprofit Saturday: $189/hr,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0363,Whole venue,169,exact,,nonprofit,event,6,,,,Nonprofit Rates Proof of 501c3 required. Monday - Thursday: $142/hr Friday & Sunday: $169/hr Nonprofit Saturday: $189/hr,https://www.raeloftpdx.com/pricing,2026-12-26
+pdx-0370,Whole venue,300,exact,weekday,public,event,,,,50,Small Events (0-50 guests) Fridays/Saturdays: $400 per hour Sundays: $350 per hour Mondays-Thursdays: $300 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,400,exact,,public,event,,,,50,Small Events (0-50 guests) Fridays/Saturdays: $400 per hour Sundays: $350 per hour Mondays-Thursdays: $300 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,350,exact,weekend,public,event,,,,50,Small Events (0-50 guests) Fridays/Saturdays: $400 per hour Sundays: $350 per hour Mondays-Thursdays: $300 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,400,exact,weekday,public,event,,,,100,Medium Events (50-100 guests) Fridays/Saturdays: $500 per hour Sundays: $450 per hour Mondays - Thursdays: $400 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,500,exact,,public,event,,,,100,Medium Events (50-100 guests) Fridays/Saturdays: $500 per hour Sundays: $450 per hour Mondays - Thursdays: $400 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,450,exact,weekend,public,event,,,,100,Medium Events (50-100 guests) Fridays/Saturdays: $500 per hour Sundays: $450 per hour Mondays - Thursdays: $400 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,450,exact,weekday,public,event,,,,150,Large Events (100-150 guests) Fridays/Saturdays: $650 per hour Sundays: $550 per hour Mondays - Thursdays: $450 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0370,Whole venue,650,exact,weekend,public,event,,,,150,Large Events (100-150 guests) Fridays/Saturdays: $650 per hour Sundays: $550 per hour Mondays - Thursdays: $450 per hour,https://www.rossifarms.com/events,2026-12-26
+pdx-0381,Whole venue,75,exact,weekday,public,event,,,,,Weekday rental (Monday through Thursday): $75/hour,https://somaspace.us/rental/,2026-12-26
+pdx-0381,Whole venue,90,exact,weekend,public,event,,,,,Weekend rental (Friday through Sunday): $90/hour,https://somaspace.us/rental/,2026-12-26
+pdx-0386,Whole venue,125,exact,weekday,public,event,1,48,,,Weekday Bookings (7am to 11pm) • $125/hour (1 hour minimum),https://www.tendue.co/overview,2026-12-26
+pdx-0386,Whole venue,200,exact,weekend,public,event,4,,,,Weekend Bookings (7am to 11pm) • $200/hour (4 hour minimum),https://www.tendue.co/overview,2026-12-26
+pdx-0412,Whole venue,295,exact,,public,event,3,,,,Evening and weekend events run $295 an hour with a 3-hour minimum,https://urportland.com/private-event-space-portland-oregon/,2026-12-26
+pdx-0412,Whole venue,175,exact,,public,meeting,,,,,corporate daytime bookings run $175 an hour,https://urportland.com/private-event-space-portland-oregon/,2026-12-26
+pdx-0563,The Reading Room,40,exact,,public,any,,9,,,"Rates: $40/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun) $30/hour at off-peak times (Mon–Fri, 11am–5pm)",https://www.moxboardinghouse.com/pages/portland,2026-12-26
+pdx-0563,The Reading Room,30,exact,weekday,public,any,,9,,,"$30/hour at off-peak times (Mon–Fri, 11am–5pm)",https://www.moxboardinghouse.com/pages/portland,2026-12-26
+pdx-0563,The Rose & Clover Rooms Combined,80,exact,,public,any,,20,,,"Rates: $80/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun) $60/hour at off-peak times (Mon–Fri, 11am–5pm)",https://www.moxboardinghouse.com/pages/portland,2026-12-26
+pdx-0563,The Rose & Clover Rooms Combined,60,exact,weekday,public,any,,,,,"$60/hour at off-peak times (Mon–Fri, 11am–5pm)",https://www.moxboardinghouse.com/pages/portland,2026-12-26
+pdx-0634,The Barrel Room,200,exact,,public,event,,40,60,,"The Barrel Room Your event among the barrels. $200 / hour Your own inviting room, lined with oak barrels. Capacity 60 standing · 40 seated",https://www.ensowinery.com/book-your-experience/,2026-12-26
+pdx-0667,Whole venue,150,starting_at,,public,event,2,,,,Venue rentals start at $150/hour (two-hour minimum).,https://uieventcenter.com/venue-bookings,2026-12-26
+pdx-0689,Whole venue,20,starting_at,,resident,any,,,,,"For West Linn residents and nonprofits, there is a minimum rental fee of $20/hr.",https://www.robinwoodstation.org/rent-the-station/rental-policies,2026-12-26
+pdx-0689,Whole venue,20,starting_at,,nonprofit,any,,,,,"For West Linn residents and nonprofits, there is a minimum rental fee of $20/hr.",https://www.robinwoodstation.org/rent-the-station/rental-policies,2026-12-26
+pdx-0689,Whole venue,40,starting_at,,nonresident,any,,,,,"For private businesses and parties residing outside of West Linn, there is a minimum rental fee of $40/hr.",https://www.robinwoodstation.org/rent-the-station/rental-policies,2026-12-26
+pdx-0701,Patio,75,exact,,public,event,,,,35,$75 per hour (1-2 hrs) / $250 for 4 hrs,https://kohlcreek.com/parties-events/,2026-12-26
+phl-0097,Whole venue,250,exact,,public,event,,,,80,Private Event Rental: $250/hour.,https://www.snapcitystudio.com/private-events,2026-12-26
+phl-0101,Whole venue,95,exact,weekday,public,event,2,,,,Weekday Monday - Thursday $95/hour (2/hour minimum),https://thetimelessvenue.com/Pricing.html,2026-12-26
+phl-0101,Whole venue,100,exact,,public,event,3,,,,Friday $100/hour (3/hour minimum),https://thetimelessvenue.com/Pricing.html,2026-12-26
+phl-0101,Whole venue,120,exact,weekend,public,event,4,,,,Or Hourly: $120/hour (4/hour minimum),https://thetimelessvenue.com/Pricing.html,2026-12-26
+phl-0109,Petite Suite,40,exact,,public,event,,,,4,Petite Suite (up to 4 singers): $40 per hour,https://songbirdkaraoke.com/suite-time/pricing/,2026-12-26
+phl-0109,Small Suite,65,exact,,public,event,,,,7,Small Suite (up to 7 singers): $65 per hour,https://songbirdkaraoke.com/suite-time/pricing/,2026-12-26
+phl-0109,Midsize Suite,120,exact,,public,event,,,,16,Midsize Suite (up to 16 singers): $120 per hour,https://songbirdkaraoke.com/suite-time/pricing/,2026-12-26
+phl-0109,Grand Suite,175,exact,,public,event,,,,25,Grand Suite (up to 25 singers): $175 per hour,https://songbirdkaraoke.com/suite-time/pricing/,2026-12-26
+phl-0109,Large Suite,260,exact,,public,event,,,,50,Large Suite (up to 50 singers): $260 per hour,https://songbirdkaraoke.com/suite-time/pricing/,2026-12-26
+phl-0227,,125,exact,,public,event,3,,,65,The room rental rate is $125 per hour (3 hr min).,https://cardinalhollowwinery.com/private-events,2026-12-26
+phl-0230,Meeting Rooms,30,starting_at,,public,meeting,,,,,Meeting Rooms starting at $30/hr,https://striveworkspaces.com/marlton/,2026-12-26
+phl-0230,Training Rooms,150,starting_at,,public,meeting,,,,,Training Rooms starting at $150/hr,https://striveworkspaces.com/marlton/,2026-12-26
+phl-0263,studio,225,exact,weekday,public,event,2,,,45,available weekdays Monday-Thursday 10am-8pm $225 an hour (2 hour minimum),https://www.bask-collective.com/events,2026-12-26
+phl-0263,studio,225,exact,weekend,public,event,3,,,45,available weekends Friday 4pm-Sunday 10pm $225 an hour (3 hour minimum),https://www.bask-collective.com/events,2026-12-26
+phx-0080,The Theater,135,starting_at,,public,any,,148,,,The Theater Up to 148 guests From $135/hr,https://www.perimeter83.com/,2026-12-26
+phx-0080,The Study,135,starting_at,,public,any,,55,,,The Study 50–55 seated From $135/hr,https://www.perimeter83.com/,2026-12-26
+phx-0080,Classroom Spaces,60,starting_at,,public,any,,,,30,Classroom Spaces 25–30 guests From $60/hr,https://www.perimeter83.com/,2026-12-26
+phx-0080,Corner Boardroom,135,starting_at,,public,meeting,,,,18,Corner Boardroom 18 guests From $135/hr,https://www.perimeter83.com/,2026-12-26
+phx-0080,Study Boardroom,90,starting_at,,public,meeting,,,,12,Study Boardroom 12 guests From $90/hr,https://www.perimeter83.com/,2026-12-26
+phx-0098,Whole venue,500,exact,,public,event,3,,,,First 3 Hours: $500.00 per hour* *There is a 3 hour minimum.,https://eventcenter4rent.com/,2026-12-26
+phx-0126,,40,starting_at,,public,meeting,,,,25,STARTING AT $40 A HOUR request now See Rooms • 8 conference rooms sized for 2 to 25 people,https://departmentphx.com/meetings,2026-12-26
+phx-0171,,200,exact,,public,event,,,,,"Room rental: $200/hour (non-member), $100/hour (member)",https://azpost44.org/rentals/,2026-12-26
+phx-0171,,100,exact,,member,event,,,,,"Room rental: $200/hour (non-member), $100/hour (member)",https://azpost44.org/rentals/,2026-12-26
+phx-0216,Private Room,79,starting_at,,public,meeting,,,,4,Private Room 2–4 guests From $79 / hr,https://www.nextspaceaz.com/events,2026-12-26
+phx-0216,Mid-Size Room,119,starting_at,,public,meeting,,,,8,Mid-Size Room 6–8 guests From $119 / hr,https://www.nextspaceaz.com/events,2026-12-26
+phx-0216,Large Room,179,starting_at,,public,meeting,,,,20,Large Room 12–20 guests From $179 / hr,https://www.nextspaceaz.com/events,2026-12-26
+phx-0216,Training Room,309,starting_at,,public,meeting,,,,100,Training Room 30–100 guests From $309 / hr,https://www.nextspaceaz.com/events,2026-12-26
+phx-0216,Event Space / Lounge,819,starting_at,,public,event,,,,250,Event Space / Lounge Up to 250 guests From $819 / hr,https://www.nextspaceaz.com/events,2026-12-26
+sac-0012,,250,starting_at,,public,event,,,,,Private Parties *based off of 150 guests Packages Starting at $250 an hour,https://www.lonewulffranch.com/our-prices,2026-12-26
+sac-0037,Main Hall and Kitchen,175,starting_at,,public,event,,,,,Off-Peak Days: $175 - $205 per hour,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0037,Individual Room Rentals,120,starting_at,,public,event,,,,,Individual Room Rentals $120 - $150 per hour,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0037,Conference Room,75,starting_at,,public,meeting,,,,,Conference Room $75 - $105 per hour,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0037,Veterans Hall,100,starting_at,,public,event,,,,,Veterans Hall $100 - $150 per hour,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0037,The Avenue,200,starting_at,,public,event,,,,,The Avenue Peak Days: $200 - $245 per hour,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0037,The Avenue,160,starting_at,,public,event,,,,,Off-Peak Days: $160 - $190,https://district56elkgrove.com/thecenter/,2026-12-26
+sac-0055,Town Hall,41,exact,,public,meeting,,15,,,Town Hall Seats 15 $41/hr · $295/day,https://granitecity.io/pricing/,2026-12-26
+sac-0055,The Loft,59,exact,,public,meeting,,15,,,The Loft Seats 15 $59/hr · $395/day,https://granitecity.io/pricing/,2026-12-26
+sac-0055,The Nook,85,exact,,public,meeting,,15,,,The Nook Seats 15 $85/hr · $695/day,https://granitecity.io/pricing/,2026-12-26
+sac-0093,Nexus Lounge,120,starting_at,,public,event,2,,,50,Nexus Lounge Space-only Rental — starting at $120 / hour,https://nexusloungevr.com/team-building,2026-12-26
+sac-0108,Entire Facility - All Galleries,240,exact,,public,event,,,,250,Rate: Non-member = $240/hour Member = $200/hour,https://www.bluelinearts.org/host-your-event,2026-12-26
+sac-0108,Entire Facility - All Galleries,200,exact,,member,event,,,,250,Rate: Non-member = $240/hour Member = $200/hour,https://www.bluelinearts.org/host-your-event,2026-12-26
+sac-0108,Broad Education Gallery,125,exact,,public,event,,,,65,"Broad Education Gallery (Up to 65 people*) Includes: Access to Patio, full list of what is included noted below Rates: Non-member: $125/hour Member: $100/hour",https://www.bluelinearts.org/host-your-event,2026-12-26
+sac-0108,Broad Education Gallery,100,exact,,member,event,,,,65,Rates: Non-member: $125/hour Member: $100/hour,https://www.bluelinearts.org/host-your-event,2026-12-26
+sac-0120,Whole venue,100,exact,,public,any,,,,,Hourly $100/hour,https://www.roseville.ca.gov/departments/economic_development/small_business_support/roseville_venture_lab/index.php,2026-12-26
+sac-0237,Whole venue,695,exact,,public,event,4,,,,Weddings - Private Parties - Private Receptions - Private Gatherings: $695 per-hour * 4-hour minimum charge,https://www.thealtarroom.com/venuerental,2026-12-26
+sac-0296,"The ""Secret Garden""",100,exact,weekend,public,event,,12,,,"The ""Secret Garden"" Seats up to 12pp. $100/hr Fri-Sun, $75/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,"The ""Secret Garden""",75,exact,weekday,public,event,,12,,,"The ""Secret Garden"" Seats up to 12pp. $100/hr Fri-Sun, $75/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,The Library,200,exact,weekend,public,event,,38,,,"The ""The Library"" Seats up to 38pp. $200/hr Fri-Sun, $175/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,The Library,175,exact,weekday,public,event,,38,,,"The ""The Library"" Seats up to 38pp. $200/hr Fri-Sun, $175/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,"""Secret Garden"" + ""The Library.""",250,exact,weekend,public,event,,49,,,"""Secret Garden"" + ""The Library."" Seats up to 49pp. $250/hr Fri-Sun, $200/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,"""Secret Garden"" + ""The Library.""",200,exact,weekday,public,event,,49,,,"""Secret Garden"" + ""The Library."" Seats up to 49pp. $250/hr Fri-Sun, $200/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,Full Winery Buyout,1000,exact,weekend,public,event,,,,,"Full Winery Buyout $1,000/hr Fri-Sun, $750/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+sac-0296,Full Winery Buyout,750,exact,weekday,public,event,,,,,"Full Winery Buyout $1,000/hr Fri-Sun, $750/hr M-TH",https://lucidwinery.com/pages/sacramento-event-venue,2026-12-26
+san-0006,Entire Discovery Campus Facility,369.89,exact,,public,event,,,,,Entire Discovery Campus Facility (Non-Member Rate): Per Hour: $369.89,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,Great Room,106.04,exact,,public,any,,,,,Great Room: $106.04 per hour 8am – 5pm,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,Live the Past Room,53.02,exact,,public,any,,,,,Live the Past Room: $53.02 per hour 8 am – 5 pm,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,Maples Place,53.02,exact,,public,any,,,,,Maples Place $53.02 per hour 8am – 5pm,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,Mayor Matt Hall Hill,79.66,exact,,public,any,,,,,Mayor Matt Hall Hill: $79.66 per hour 8am – 5pm,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,Nature Node #1,79.66,exact,,public,any,,,,,Nature Node #1: $79.66 per hour 8am – 5pm,https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0006,"Nature Nodes #2, #3 and #4",53.02,exact,,public,any,,,,,"Nature Nodes #2, #3 and #4: $53.02 per hour 8am – 5pm",https://www.aguahedionda.org/venue-rentals,2026-12-26
+san-0018,Conference Room (up to 6),25,exact,,public,meeting,1,,,6,"Conference Room Rental At the great price of only $25/hour – $180/day for up to 6 people or $35/hour, or $265/day for up to 12 people.",https://primeexecutiveoffices.com/conference-room-rentals/,2026-12-26
+san-0018,Conference Room (up to 12),35,exact,,public,meeting,1,,,12,"Conference Room Rental At the great price of only $25/hour – $180/day for up to 6 people or $35/hour, or $265/day for up to 12 people.",https://primeexecutiveoffices.com/conference-room-rentals/,2026-12-26
+san-0039,Whole venue,500,starting_at,,public,event,,,,,Host Your Event for Less! Starting at $500/hour,https://21fstreet.com/,2026-12-26
+san-0059,Lecture Hall,75,exact,weekday,public,any,,,90,,Tuesday-Friday Excluding Holidays 10:00 am - 4:00 pm $50/hour $75/hour,https://coronadohistory.org/about/facility-rentals/,2026-12-26
+san-0059,Lecture Hall,50,exact,weekday,nonprofit,any,,,90,,Tuesday-Friday Excluding Holidays 10:00 am - 4:00 pm $50/hour $75/hour,https://coronadohistory.org/about/facility-rentals/,2026-12-26
+san-0059,Lecture Hall,100,exact,weekday,public,any,,,90,,Tuesday-Friday Excluding Holidays Before & After Hours $75/hour $100/hour,https://coronadohistory.org/about/facility-rentals/,2026-12-26
+san-0059,Lecture Hall,75,exact,weekday,nonprofit,any,,,90,,Tuesday-Friday Excluding Holidays Before & After Hours $75/hour $100/hour,https://coronadohistory.org/about/facility-rentals/,2026-12-26
+san-0125,Conference Room,50,exact,,public,meeting,2,,,25,Business Hours $50 per hour,https://www.cityoflamesa.gov/554/Facility-Rentals,2026-12-26
+san-0125,Conference Room,80,exact,,public,meeting,2,,,25,Non-Business Hours $80 per hour,https://www.cityoflamesa.gov/554/Facility-Rentals,2026-12-26
+san-0126,,100,exact,,public,any,3,,,,"Our current rental rate is $100 per hour with a three-hour minimum, which must include your setup and cleanup time.",https://kindredcommunitycenter.com/services%2Frentals,2026-12-26
+san-0129,Whole venue,150,exact,,public,event,3,,,100,How much does it cost? $150 an hour with a 3-hour minimum,https://www.thewellsd.org/event-venue-rental,2026-12-26
+san-0313,Whole venue,150,starting_at,,public,event,,,,,Pricing: $150-$300/hour,https://glampisphere.space/,2026-12-26
+san-0387,Whole venue,1000,starting_at,weekday,public,event,3,,,,"Weekdays (Mon–Fri, events ending before 4 PM) Starting at $1,000 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0387,Whole venue,1500,starting_at,weekday,public,event,3,,,,"Weeknights (Mon–Thu, after 4 PM) Starting at $1,500 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0387,Whole venue,2000,starting_at,weekend,public,event,3,,,,"Weekends (Fri after 4 PM and all day Saturday & Sunday) Starting at $2,000 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0388,Whole venue,1000,starting_at,weekday,public,event,2,,,,"Weekdays (Mon–Fri, events ending before 4 PM) Starting at $1,000 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0388,Whole venue,1500,starting_at,weekday,public,event,2,,,,"Weeknights (Mon–Thu, after 4 PM) Starting at $1,500 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0388,Whole venue,2000,starting_at,weekend,public,event,2,,,,"Weekends (Fri after 4 PM and all day Saturday & Sunday) Starting at $2,000 per hour",https://www.ringersrollerrink.com/private-facility-rental/,2026-12-26
+san-0399,Downstairs Event Space,150,starting_at,,public,event,,,,200,Rates start at $150 per hour,https://www.sandiegomade.org/factory-event-space,2026-12-26
+san-0399,Upstairs Event Space,150,starting_at,,public,event,,,,75,Rates start at $150 per hour,https://www.sandiegomade.org/factory-event-space,2026-12-26
+san-0444,GROUP ROOM 1,80,exact,,public,any,1,,,,For-Profit/Public Rate: $80/hour JOE MAYER GROUP ROOM 2,https://thecentersd.org/room-rentals/,2026-12-26
+san-0444,JOE MAYER GROUP ROOM 2,80,exact,,public,any,1,,,,For-Profit/Public Rate: $80/hour DAVID BIRNBAUM GROUP ROOM 3,https://thecentersd.org/room-rentals/,2026-12-26
+san-0444,DAVID BIRNBAUM GROUP ROOM 3,80,exact,,public,any,1,,,,For-Profit/Public Rate: $80/hour AUDITORIUM,https://thecentersd.org/room-rentals/,2026-12-26
+san-0444,AUDITORIUM,450,exact,,public,any,2,200,400,,For-Profit/Public Rate: $450/hour,https://thecentersd.org/room-rentals/,2026-12-26
+san-0463,Meeting Rooms,20,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $20/hr.,https://venturex.com/locations/usa/ca/san-diego-scripps-ranch/,2026-12-26
+sat-0009,,150,exact,weekday,public,event,4,,,100,Business weekday rental rate with less than 100 guests is $1000/Day (eight-hour day) OR $150/hr. with a four-hour minimum.,https://christopherhall.org/rental-rates/,2026-12-26
+sat-0015,Event Space,299,starting_at,,public,event,,,,,Event Space Starting At $299/Hour,https://venturex.com/locations/usa/tx/san-antonio-northwest/event-space,2026-12-26
+sat-0015,Event Space - After Hours,399,exact,,public,event,,,,100,Event Space - After Hours $399/Hour,https://venturex.com/locations/usa/tx/san-antonio-northwest/event-space,2026-12-26
+sat-0015,Meeting Rooms,49,starting_at,,public,meeting,,,,,Meeting Rooms Starting At $49/hr.,https://venturex.com/locations/usa/tx/san-antonio-northwest/,2026-12-26
+sat-0017,Dining Room,500,exact,,public,event,,,,,"Hourly Dining Room Rental for Bridal Showers, Birthday Parties, Company Meetings, & Baby Showers - $500.00/Hour from 12-4pm",https://www.innontheriverwalk.com/events,2026-12-26
+sat-0017,Dining Room,1200,exact,,public,event,,,,,"after 4pm $1,200/hour",https://www.innontheriverwalk.com/events,2026-12-26
+sat-0068,Whole venue,125,starting_at,weekday,public,event,2,34,,,Weekday Rentals $125.00/hour Rentals starting at $125/hour 2 Hour minimum,https://www.gatheratleighs.com/pricing-info,2026-12-26
+sat-0073,Greenside Grill,200,exact,,public,event,4,80,,,Greenside Grill- 2126 sq ft. $200 per hour 4-hour minimum,https://countryclubevent.com/venues/willow-springs/,2026-12-26
+sat-0078,Borglum Studio,250,exact,weekday,public,event,4,100,,,Borglum Studio ~ 1824 sq ft. $250 per hour Weekdays ~ $350 per hour Weekends 4-hour minimum,https://countryclubevent.com/venues/brackenridge-park/,2026-12-26
+sat-0078,Borglum Studio,350,exact,weekend,public,event,4,100,,,Borglum Studio ~ 1824 sq ft. $250 per hour Weekdays ~ $350 per hour Weekends 4-hour minimum,https://countryclubevent.com/venues/brackenridge-park/,2026-12-26
+sat-0078,The Pavilion,200,exact,,public,event,4,,,,The Pavilion ~ 2224 sq ft. $200 per hour 4-hour minimum,https://countryclubevent.com/venues/brackenridge-park/,2026-12-26
+sat-0087,Clubhouse,175,starting_at,,public,event,3,,,,Clubhouse rentals start at $175 per hour with a 3-hour minimum,https://theclubatgardenridge.com/events/,2026-12-26
+sat-0113,Whole venue,495,exact,,public,event,4,,,40,$495 An Hour Up to 40 guests 4-hour minimum,https://www.thevenue88.com/pricing,2026-12-26
+sea-0055,The Apothecary,40,exact,,public,any,,10,,,"The Apothecary seats 10 people comfortably, complete with a 70” HDTV for AV use. Rates: $40/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun)",https://www.moxboardinghouse.com/pages/bellevue,2026-12-26
+sea-0055,The Library,40,exact,,public,any,,10,,,"The Library seats 10 people comfortably, complete with a 70” HDTV for AV use. Rates: $40/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun)",https://www.moxboardinghouse.com/pages/bellevue,2026-12-26
+sea-0055,The Apothecary + The Library,80,exact,,public,any,,,,20,The Apothecary can be combined with the Library for $80/hour (peak time) or $60/hour (off-peak time) to seat up to 20 guests.,https://www.moxboardinghouse.com/pages/bellevue,2026-12-26
+sea-0055,The Apothecary + The Library,60,exact,,public,any,,,,20,The Apothecary can be combined with the Library for $80/hour (peak time) or $60/hour (off-peak time) to seat up to 20 guests.,https://www.moxboardinghouse.com/pages/bellevue,2026-12-26
+sea-0055,The Speakeasy,100,exact,,public,event,,18,,,"The Speakeasy seats up 18 people comfortably and is not adjacent to our other private rooms for combined seating. For larger groups, consider our Group Event Spaces . Rates: $100/hour",https://www.moxboardinghouse.com/pages/bellevue,2026-12-26
+sea-0055,The Event Hall,300,exact,weekday,public,event,,,,100,"Rates: $300/hour at non-peak times (Mon–Fri before 5pm) $350/hour Mon-Fri after 5pm, or during the weekend.",https://www.moxboardinghouse.com/pages/bellevue-private-events,2026-12-26
+sea-0055,The Event Hall,350,exact,,public,event,,,,100,"$350/hour Mon-Fri after 5pm, or during the weekend.",https://www.moxboardinghouse.com/pages/bellevue-private-events,2026-12-26
+sea-0055,The Patio,200,exact,,public,event,,,,30,"Rates: $150/hour at non-peak times (Mon–Fri before 5pm) $200/hour Mon-Fri after 5pm, or during the weekend.",https://www.moxboardinghouse.com/pages/bellevue-private-events,2026-12-26
+sea-0081,Learning Gallery,100,exact,,public,any,,35,50,,Capacity: 50 standing adults. 35 seated for lecture. 20 with tables for dining. Cost: $100 an hour.,https://www.cascadiaartmuseum.org/rentals/,2026-12-26
+sea-0081,"All galleries, Learning Gallery, and Kitchenette space",100,exact,,public,event,1,30,50,,"Length of Rental: Starts at 1 hour and may go up to 6 hours. Cost: $100 an hour, plus $5 per guest for museum access.",https://www.cascadiaartmuseum.org/rentals/,2026-12-26
+sea-0086,Meeting rooms,25,starting_at,,public,meeting,,,,,Seats 4–12 UHD screen + whiteboard from $ 25 / hr,https://joinworkhorse.com/,2026-12-26
+sea-0086,The venue,125,starting_at,,public,event,,,,120,Up to 120 people Kitchen + projector You decide the layout from $ 125 / hr,https://joinworkhorse.com/,2026-12-26
+sea-0099,Whole venue,350,exact,,public,event,4,,,,Sunday-Thursday: $350 Hourly rate - 4 hour minimum,https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0099,Whole venue,450,exact,weekend,public,event,4,,,,Saturday: $450 hourly rate - 4 hour minimum,https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0099,Party Room,125,exact,,public,event,3,,,25,Party Room Rental (up to 25 people) - 425.324.0039 or info@atlargebrewing.com Sunday-Thursday - $125 Hourly rate - 3 hour minimum,https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0099,Party Room,150,exact,,public,event,3,,,25,Friday-Saturday - $150 Hourly rate - 3 hour minimum,https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0099,Semi-Private Rental,225,exact,,public,event,3,,,100,"Semi-Private Rental (party room, patio, and back half of brewery - up to 100 people) - 425.324.0039 Sunday-Thursday - $225 Hourly rate - 3 hour minimum",https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0099,Semi-Private Rental,325,exact,,public,event,3,,,100,Friday-Saturday - $325 Hourly rate - 3 hour minimum,https://atlargebrewing.com/private-event%2Freservation,2026-12-26
+sea-0106,Whole venue,2000,starting_at,,public,event,3,,,40,"Our current minimum hourly rate is $2,000 per hour and our current maximum rate is $3,500 per hour. There is a 3 hour minimum.",https://www.hightrekeverett.com/groups/private-venue-rentals,2026-12-26
+sea-0120,Aviator Lounge,25,exact,,public,event,,,,25,Private Events Space – $25/hr,https://flyingpigeverett.com/reserve-event-space/,2026-12-26
+sea-0177,,80,exact,weekday,public,event,2,,,,"Monday-Thursday rates: $80/hour, Friday-Sunday & holiday rates: $100/hour",https://www.kirklandwomansclub.org/rental-info,2026-12-26
+sea-0177,,100,exact,weekend,public,event,2,,,,"Monday-Thursday rates: $80/hour, Friday-Sunday & holiday rates: $100/hour",https://www.kirklandwomansclub.org/rental-info,2026-12-26
+sea-0198,,200,exact,,public,event,4,,,,Cost is $200 per hour with a four-hour minimum plus a 50% refundable deposit and $200 custodial fee.,https://cityoflakewood.us/parkrentals/#pavilion,2026-12-26
+sea-0227,the Koop,50,exact,,public,event,2,,,,The rental fee of the Koop is $50 per hour with a minimum of 2 hours .,https://uptownkoffeeandkafe.com/507-2/,2026-12-26
+sea-0231,Vancouver,34,exact,weekday,public,event,,,,40,Rental Rates Vancouver Frost Fowler Christiansen Mon-Fri $34/hr $34/hr $34/hr $40/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Frost,34,exact,weekday,public,event,,,,40,Rental Rates Vancouver Frost Fowler Christiansen Mon-Fri $34/hr $34/hr $34/hr $40/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Fowler,34,exact,weekday,public,event,,,,40,Rental Rates Vancouver Frost Fowler Christiansen Mon-Fri $34/hr $34/hr $34/hr $40/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Christiansen,40,exact,weekday,public,event,,,,40,Rental Rates Vancouver Frost Fowler Christiansen Mon-Fri $34/hr $34/hr $34/hr $40/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Vancouver,64,exact,weekend,public,event,,,,40,Weekend (Sat & Sun) $64/hr $64/hr $64/hr $76/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Christiansen,76,exact,weekend,public,event,,,,40,Weekend (Sat & Sun) $64/hr $64/hr $64/hr $76/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Point Elliott Room (Room Bundle),275,exact,weekday,public,event,5,,,216,Rental Rates Minimum Rental Room Bundle Room & Kitchen Mon-Thu 5-hour minimum $275/hr $200/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0231,Point Elliott Room (Room Bundle),500,exact,weekend,public,event,10,,,216,Sat 10-hour minimum $500/hr,https://mukilteowa.gov/287/Rosehill-Community-Center,2026-12-26
+sea-0339,Studio Space,200,exact,,public,event,3,,,,Events $200/hour per Studio Space 3-hour Minimum,https://www.salsacontodo.com/studio-room-rentals,2026-12-26
+sea-0399,The Red Room,30,exact,,public,any,,10,,,"The Red Room seats 10 people comfortably, complete with a 65” TV for AV use. Rates: $30/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun)",https://www.moxboardinghouse.com/pages/seattle,2026-12-26
+sea-0399,The Green Room,30,exact,,public,any,,8,,,"The Green Room seats 8 people comfortably. Rates: $30/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun)",https://www.moxboardinghouse.com/pages/seattle,2026-12-26
+sea-0399,The Red & Green Room Combined,60,exact,,public,any,,18,,,"The Red & Green Rooms combined seat 18 people comfortably, complete with a 70” TV for AV use. Rates: $60/hour at peak times (Mon–Fri, 5pm–close; all day Sat/Sun)",https://www.moxboardinghouse.com/pages/seattle,2026-12-26
+sea-0399,The Event Hall,150,exact,weekday,public,event,,,,40,Rates: $150/hour (Fri before 5pm) $200/hour (Mon–Thu after 5pm) $250/hour (Fri after 5pm & weekends),https://www.moxboardinghouse.com/pages/seattle-private-events,2026-12-26
+sea-0399,The Event Hall,200,exact,weekday,public,event,,,,40,Rates: $150/hour (Fri before 5pm) $200/hour (Mon–Thu after 5pm) $250/hour (Fri after 5pm & weekends),https://www.moxboardinghouse.com/pages/seattle-private-events,2026-12-26
+sea-0399,The Event Hall,250,exact,,public,event,,,,40,$250/hour (Fri after 5pm & weekends),https://www.moxboardinghouse.com/pages/seattle-private-events,2026-12-26
+sea-0399,The Patio,150,exact,weekday,public,event,,,,18,Rates: $75/hour (Fri before 5pm) $150/hour (Mon–Thu after 5pm) $200/hour (Fri after 5pm & weekends),https://www.moxboardinghouse.com/pages/seattle-private-events,2026-12-26
+sea-0399,The Patio,200,exact,,public,event,,,,18,$200/hour (Fri after 5pm & weekends),https://www.moxboardinghouse.com/pages/seattle-private-events,2026-12-26
+sea-0503,,350,exact,,public,event,3,,,,Events By The Hour / Pop Up Shops / Markets / Healing + Yoga Classes $350hr with a 3 hour minimum,https://www.210studioseattle.com/rentals,2026-12-26
+sea-0533,,120,exact,,public,any,,,,,"For uses where no money is accepted (student recitals, rehearsals, etc.), rent is $60 per hour for not-for-profits, $120 per hour for others.",https://chapelspace.blogspot.com/p/rental-info.html,2026-12-26
+sea-0533,,60,exact,,nonprofit,any,,,,,"For uses where no money is accepted (student recitals, rehearsals, etc.), rent is $60 per hour for not-for-profits, $120 per hour for others.",https://chapelspace.blogspot.com/p/rental-info.html,2026-12-26
+sea-0546,Whole venue,175,exact,weekday,public,event,4,,,,Monday - Thursday Peak $175 per hour 4 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,150,exact,weekday,public,event,4,,,,Off Peak $150 4 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,400,exact,,public,event,6,,,,Friday Peak $400 per hour 6 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,320,exact,,public,event,5,,,,Off Peak $320 5 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,580,exact,weekend,public,event,8,,,,Saturday Peak $580 per hour 8 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,480,exact,weekend,public,event,5,,,,Off Peak $480 5 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,350,exact,weekend,public,event,5,,,,Sunday Peak $350 per hour 5 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0546,Whole venue,300,exact,weekend,public,event,5,,,,Off Peak $300 5 hour minimum,https://www.edererhall.com/,2026-12-26
+sea-0563,West Room,35,exact,,public,meeting,,20,,,West Room West Room West Room West Room Capacity: Up to 20 people seated Meeting/Class Rate: $35/hr,https://www.phinneycenter.org/room-rentals/,2026-12-26
+sea-0579,Radiator Room,550,exact,,public,event,6,150,250,,Radiator Room 150 Seated 250 standing $550 /HR,https://www.labourtemple.com/events,2026-12-26
+sea-0579,Reading Room,450,exact,,public,event,4,50,100,,Reading Room 50 Seated 100 standing $450 /hR,https://www.labourtemple.com/events,2026-12-26
+sea-0579,Card Room,250,exact,,public,event,4,30,50,,Card Room 30 Seated 50 standing $250 /Hour,https://www.labourtemple.com/events,2026-12-26
+sea-0593,Main Hall,220,exact,,public,event,5,,,,"Rental – Main Hall – Includes Kitchen and A/V: 8 hours x $220/hour = $1,760",https://bakerboathouse.com/pricing,2026-12-26
+sea-0593,Main Hall,140,exact,,public,event,2,,,,Rental – Main Hall – Includes Kitchen and A/V: 3 hours x $140/hour = $420,https://bakerboathouse.com/pricing,2026-12-26
+sea-0593,outdoor space,120,exact,,public,event,2,,,,The use of outdoor space is $120 per hour with a 2-hour minimum.,https://bakerboathouse.com/rental-policies,2026-12-26
+sea-0602,Cinema 1,250,exact,weekday,public,event,,110,,,WEEKDAY RATES Commercial : $250/hr Non-profit : $200/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 1,200,exact,weekday,nonprofit,event,,110,,,WEEKDAY RATES Commercial : $250/hr Non-profit : $200/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 1,300,exact,weekend,public,event,,110,,,WEEKEND RATES Commercial : $300/hr Non-profit : $250/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 1,250,exact,weekend,nonprofit,event,,110,,,WEEKEND RATES Commercial : $300/hr Non-profit : $250/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 2,175,exact,weekday,public,event,,46,,,WEEKDAY RATES Commercial : $175/hr Non-profit : $100/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 2,100,exact,weekday,nonprofit,event,,46,,,WEEKDAY RATES Commercial : $175/hr Non-profit : $100/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 2,200,exact,weekend,public,event,,46,,,WEEKEND RATES Commercial : $200/hr Non-profit : $125/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0602,Cinema 2,125,exact,weekend,nonprofit,event,,46,,,WEEKEND RATES Commercial : $200/hr Non-profit : $125/hr,https://nwfilmforum.org/venue-rentals-seattle,2026-12-26
+sea-0614,"Rooms 1, 2, 5 & 6",45,exact,,public,meeting,,,,35,"Rooms 1, 2, 5 & 6 Capacity: Up to 35 people Meeting/Class Rate: $45/hr",https://www.phinneycenter.org/room-rentals/,2026-12-26
+sea-0614,Room 3,40,exact,,public,meeting,,,,30,Room 3 Room 3 Capacity: Up to 30 people Meeting/Class Rate: $40/hr,https://www.phinneycenter.org/room-rentals/,2026-12-26
+sea-0614,"Rooms 31, 35 & 36",45,exact,,public,meeting,,,,35,"Rooms 31, 35 & 36 Capacity: Up to 35 people Meeting/Class Rate: $45/hr",https://www.phinneycenter.org/room-rentals/,2026-12-26
+sea-0646,Upper Hall,125,exact,weekday,public,event,,,,,Upper Hall Rates Private Event Rentals Weekdays: $125/hour,https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Upper Hall,200,exact,weekend,public,event,5,,,,Weekends and Holidays: $200/hour (five-hour minimum),https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Lower Hall,100,exact,weekday,public,event,,,,,Lower Hall Rates Private Event Rentals Weekdays: $100/hour,https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Lower Hall,125,exact,weekend,public,event,5,,,,Lower Hall Rates Private Event Rentals Weekdays: $100/hour Weekends and Holidays: $125/hour (five-hour minimum),https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Upper Hall,50,exact,weekday,public,meeting,,,,,"Classes, Meetings, Rehearsals, Workshops, Readings, Film Weekdays: $50/hour Weekends: $75/hour Lower Hall Rates",https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Upper Hall,75,exact,weekend,public,meeting,,,,,"Classes, Meetings, Rehearsals, Workshops, Readings, Film Weekdays: $50/hour Weekends: $75/hour Lower Hall Rates",https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Lower Hall,35,exact,weekday,public,meeting,,,,,"Lower Hall Rates Private Event Rentals Weekdays: $100/hour Weekends and Holidays: $125/hour (five-hour minimum) Classes, Meetings, Rehearsals, Workshops, Readings, Film Weekdays: $35/hour Weekends: $50/hour",https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0646,Lower Hall,50,exact,weekend,public,meeting,,,,,"Classes, Meetings, Rehearsals, Workshops, Readings, Film Weekdays: $35/hour Weekends: $50/hour",https://sunsethillcommunity.org/rental-rates-inquiries/,2026-12-26
+sea-0658,Shilshole Room,72,starting_at,,public,meeting,,,,14,Shilshole Room Up to 14 guests Starting at $72/hour,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,2026-12-26
+sea-0658,Colvos Room,81,starting_at,,public,meeting,,,,16,Colvos Room Up to 16 guests Starting at $81/hour,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,2026-12-26
+sea-0658,Rosario Room,50,starting_at,,public,meeting,,,,6,Rosario Room Up to 6 guests Starting at $50/hour,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,2026-12-26
+sea-0658,Samish Room,36,starting_at,,public,meeting,,,,4,Samish Room Up to 4 guests Starting at $36/hour,https://www.thepioneercollective.com/meeting-rooms-seattle-ballard,2026-12-26
+sea-0669,Upstairs Main Hall (Includes Green Room),180,exact,,public,event,3,160,200,,Upstairs Main Hall (Includes Green Room) 160/200 $180/$150 3,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Upstairs Main Hall (Includes Green Room),150,exact,,nonprofit,event,3,160,200,,Upstairs Main Hall (Includes Green Room) 160/200 $180/$150 3,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Downstairs Theatre (Includes Lobby & Green Room),200,exact,,public,event,4,140,,140,Downstairs Theatre (Includes Lobby & Green Room) 140 $200/$150 4,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Downstairs Theatre (Includes Lobby & Green Room),150,exact,,nonprofit,event,4,140,,140,Downstairs Theatre (Includes Lobby & Green Room) 140 $200/$150 4,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Upstairs & Downstairs Full Buyout,375,exact,,public,event,4,389,479,,Upstairs & Downstairs Full Buyout 389/479 $375/$275 4,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Upstairs & Downstairs Full Buyout,275,exact,,nonprofit,event,4,389,479,,Upstairs & Downstairs Full Buyout 389/479 $375/$275 4,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Upstairs Gallery,60,exact,,public,event,2,15,,15,Upstairs Gallery 15 $60/$45 2,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0669,Upstairs Gallery,45,exact,,nonprofit,event,2,15,,15,Upstairs Gallery 15 $60/$45 2,https://theatreoffjackson.org/rentals/,2026-12-26
+sea-0672,Room 209,45,exact,weekday,public,any,,,,,"Daytime (M-F, 9 AM to 6 PM) $ 45 / hr FOR PROFIT",https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 209,40,exact,weekday,nonprofit,any,,,,,$ 40 / hr NONPROFIT 501(c)3 required,https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 209,80,exact,,public,any,,,,,"Evening (M-F, 6 PM to 10 PM) & Weekend $ 80 / hr FOR PROFIT",https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 209,60,exact,,nonprofit,any,,,,,$ 60 / hr NONPROFIT 501(c)3 required,https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 104,38,exact,weekday,public,any,,,,,"Daytime (M-F, 9AM to 6 PM) $ 38 / hr FOR PROFIT",https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 104,33,exact,weekday,nonprofit,any,,,,,$ 33 / hr NONPROFIT 501(c)3 required,https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 104,55,exact,,public,any,,,,,"Evening (M-F, 6 PM to 10 PM) & Weekend $ 55 / hr FOR PROFIT",https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0672,Room 104,50,exact,,nonprofit,any,,,,,$ 50 / hr NONPROFIT 501(c)3 required,https://www.uheightscenter.org/rental-rates,2026-12-26
+sea-0683,Individual Lab,70,exact,,public,any,,,,,Individual Lab: $70/hr,https://www.whitecenterhub.org/rental-spaces,2026-12-26
+sea-0683,Combined Learning Labs (all 3 labs),160,exact,,public,any,,,,,Combined Learning Labs (all 3 labs): $160/hr,https://www.whitecenterhub.org/rental-spaces,2026-12-26
+sea-0683,Conference Room,60,exact,,public,meeting,,14,,,One Conference Room: $60/hr,https://www.whitecenterhub.org/rental-spaces,2026-12-26
+sea-1045,Whole venue,200,exact,weekday,public,event,5,,,,Monday – Thursday 7 am – 5 pm: $ 200 /hr,https://www.historic1625tacomaplace.com/events/,2026-12-26
+sea-1045,Whole venue,300,exact,weekday,public,event,5,,,,5 pm – 1 am: $ 300 /hr,https://www.historic1625tacomaplace.com/events/,2026-12-26
+sea-1058,Whole venue,75,starting_at,,public,event,,,,,Starting at $75/hour with everything included,https://studio6ballroom.com/hall-rental/,2026-12-26
+sea-1059,,250,starting_at,weekday,public,event,,,,,Rental Rates Start at $250/hr Daytime/Weekday Rate,https://superfunnycomedyclub.com/privateevents/,2026-12-26
+sea-1061,Whole venue,70,exact,weekday,public,event,4,,,,Monday - Thursday $70 per hour*,https://www.tacomaeventcenter.org/,2026-12-26
+sea-1061,Whole venue,90,exact,,public,event,4,,,,Friday $90 per hour*,https://www.tacomaeventcenter.org/,2026-12-26
+sea-1061,Whole venue,120,exact,weekend,public,event,4,,,,"Saturday, Sunday, & Holiday's $120 per hour*",https://www.tacomaeventcenter.org/,2026-12-26
+sea-1073,Whole venue,150,exact,weekday,public,event,,,,,Weekday Rental $150 /hour,https://vfw969.org/di/vfw/v2/default.asp?pid=152918,2026-12-26
+sea-1073,Whole venue,200,exact,weekend,public,event,,,,,Weekend Rental $200 /hour,https://vfw969.org/di/vfw/v2/default.asp?pid=152918,2026-12-26
+sfo-0013,Main & Signature galleries,100,exact,,member,event,2,,,,Event space renters must be FBCA Members. Rates Space Rental Main & Signature galleries are rented together as a single space $100 per hour; 2-hour minimum,https://www.frankbettecenter.org/event-space-rental,2026-12-26
+sfo-0061,,350,starting_at,,public,event,,,,100,Maximum Capacity: 100 people Pricing: Starting at $350/hour.,https://www.cafenated.co/event-spaces,2026-12-26
+sfo-0162,Orchard City Banquet Hall,141,exact,,public,event,,,,,Base Hourly Rate Non-Profit Rate Non-Peak M-Th 8am-10pm Friday 8am-5pm $141/hr $121/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0162,Orchard City Banquet Hall,121,exact,,nonprofit,event,,,,,Base Hourly Rate Non-Profit Rate Non-Peak M-Th 8am-10pm Friday 8am-5pm $141/hr $121/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0162,Orchard City Banquet Hall,262,exact,,public,event,,,,,Peak Fri. 5pm-Midnight Sat. 8am-Midnight Sun. 8am-10pm $262/hr $212/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0162,Orchard City Banquet Hall,212,exact,,nonprofit,event,,,,,Peak Fri. 5pm-Midnight Sat. 8am-Midnight Sun. 8am-10pm $262/hr $212/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0162,Half of Orchard City Banquet Hall (North or South),99,exact,,public,event,,,,,Non-Peak M-TH 8am-10pm Fridays 8am-5pm $99/hr $79/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0162,Half of Orchard City Banquet Hall (North or South),79,exact,,nonprofit,event,,,,,Non-Peak M-TH 8am-10pm Fridays 8am-5pm $99/hr $79/hr,https://www.campbellca.gov/397/Orchard-City-Banquet-Hall,2026-12-26
+sfo-0165,Venue,180,exact,,nonprofit,any,6,142,,142,Community/Non-Profit Rental Rates VENUE RENTAL 6 hrs minimum Venue $180 per hour,https://www.starbrighttheater.com/rental-rates,2026-12-26
+sfo-0271,Laurel,100,exact,,public,meeting,,,,3,$100 /hr Laurel Comfortable seating for up to 3 people,https://willowworkplace.com/event-space-meeting-rooms/,2026-12-26
+sfo-0271,Redwood,100,exact,,public,meeting,,,,3,$100 /hr Redwood Comfortable seating for up to 3 people,https://willowworkplace.com/event-space-meeting-rooms/,2026-12-26
+sfo-0271,Elderberry,200,exact,,public,meeting,,,,10,$200 /hr Elderberry Comfortable seating for up to 10 people,https://willowworkplace.com/event-space-meeting-rooms/,2026-12-26
+sfo-0271,Cottonwood,300,exact,,public,meeting,,,,14,$300 /hr Cottonwood Comfortable seating for up to 14 people,https://willowworkplace.com/event-space-meeting-rooms/,2026-12-26
+sfo-0291,Milpitas Studio A (#469),75,exact,,public,any,,,,20,Milpitas Studio A (#469) 1200 Sft. Maximum Occupancy – 20 Hourly Rental Rate : $75,https://www.monakhancompany.com/studio-rental/,2026-12-26
+sfo-0291,Studio B (#473),55,exact,,public,any,,,,18,Studio B (#473) 1100 Sft. Maximum Occupancy – 18 Hourly Rental Rate: $55,https://www.monakhancompany.com/studio-rental/,2026-12-26
+sfo-0348,Living Room Lounge,100,exact,,public,event,2,,,25,"$100/hr, with a two-hour minimum.",https://www.twopitchers.com/oakland,2026-12-26
+sfo-0348,THE Garage,300,starting_at,,public,event,2,,,,"$300+/hr, with a two hour minimum.",https://www.twopitchers.com/oakland,2026-12-26
+sfo-0387,Whole venue,300,exact,,public,event,4,75,125,,RATE + $300/hr. Contact us for more information 4-hour rental minimum Includes main hall and breakout areas CAPACITY 75 seated; 125 standing,https://temescalworks.com/event-space/,2026-12-26
+sfo-0392,LOFT SPACE,400,exact,,public,event,,,,25,Base Cost: $400 per hour,https://themade.org/en/space-rentals/,2026-12-26
+sfo-0392,CLASSROOM SPACE,600,exact,,public,event,,,,50,Base Cost : $600 per hour,https://themade.org/en/space-rentals/,2026-12-26
+sfo-0392,FULL MUSEUM,1200,starting_at,,public,event,,,,180,Base Cost: $1200 to $2000 per hour,https://themade.org/en/space-rentals/,2026-12-26
+sfo-0433,Karaoke Room Private Hidden Dining Room,50,exact,,public,event,,,,8,PRIVATE HIDDEN DINING ROOM (Parties of 2-8 people) Holds parties of 2-8 people $50/hr rental fee,https://www.ramenshop.com/,2026-12-26
+sfo-0465,Whole venue,340,exact,,public,event,6,150,200,,Sunday through Friday ( 9am to 11pm ): $340/hour. 6 hours minimum,https://www.womansclubofpaloalto.org/venue/,2026-12-26
+sfo-0496,,225,exact,,public,event,2,,,35,"PRICING: OFF HOURS $225/hr, 2 hr minimum up to 35 people",https://www.littlegreenaplantbar.com/event-space,2026-12-26
+sfo-0496,,275,exact,,public,event,2,,,50,"$275/hr, 2 hr minimum 36-50 people",https://www.littlegreenaplantbar.com/event-space,2026-12-26
+sfo-0496,,300,exact,,public,event,2,,,75,"$300/hr, 2hr minimum 51-75 people",https://www.littlegreenaplantbar.com/event-space,2026-12-26
+sfo-0496,Oak Table Area,100,exact,,public,event,,,,15,"PRICING: DURING OPEN HOURS FOR OAK TABLE AREA ONLY $100/hr, maximum of 15 people",https://www.littlegreenaplantbar.com/event-space,2026-12-26
+sfo-0613,VIP Private Karaoke Room,90,exact,,public,event,,,,12,VIP Private Karaoke Room $90 per hour for up to 12 guests,https://www.soolsf.com/private-events,2026-12-26
+sfo-0679,Portside Room,200,starting_at,,public,event,,,,,available 7 days a week from 10:00 am to 10:00 pm; prices starting from $200 per hour.,https://blueheronboathouse.com/events/,2026-12-26
+sfo-0708,Whole venue,175,exact,weekday,public,event,3,,,,Monday – Thursday: $175 per hour,https://www.itwasalladreamsf.com/,2026-12-26
+sfo-0708,Whole venue,250,exact,weekend,public,event,3,,,,Friday – Sunday: $250 per hour A Required minimum booking of 3 hours for all events.,https://www.itwasalladreamsf.com/,2026-12-26
+sfo-0731,Whole venue,350,exact,,public,event,3,60,100,,Minimum 3 hours 3 to 7 hours $350 per hour,https://homelandloft.com/,2026-12-26
+sfo-0751,Small Space,350,exact,,public,event,2,,,,Small Space $ 350 hr 2 hr min,https://mindthebridge.com/innovation-center/,2026-12-26
+sfo-0751,Large Space,450,exact,,public,event,2,,,,Large Space $ 450 hr 2 hr min,https://mindthebridge.com/innovation-center/,2026-12-26
+sfo-0751,Whole Space,800,exact,,public,event,2,,,,Whole Space $ 800 hr 2 hr min,https://mindthebridge.com/innovation-center/,2026-12-26
+sfo-0775,,1000,starting_at,,public,event,,,,,"Our rates begin at $1,000/hr.",https://paulmahdergallery.com/rent-the-gallery-2,2026-12-26
+sfo-0784,Theater,200,exact,,public,any,,,,150,Standard Rate: $200/hr,https://randallmuseum.org/space-rentals/,2026-12-26
+sfo-0784,Buckley-Redwood Room,95,exact,,public,any,,,,50,Standard Rate: $95/hr,https://randallmuseum.org/space-rentals/,2026-12-26
+sfo-0784,Art Room,95,exact,,public,any,,,,50,Standard Rate: $95/hr,https://randallmuseum.org/space-rentals/,2026-12-26
+sfo-0784,Randall Room,80,exact,,public,any,,,,45,Standard Rate: $80/hr,https://randallmuseum.org/space-rentals/,2026-12-26
+sfo-0784,East Deck,120,exact,,public,event,,,,50,Standard Rate: $120/hr,https://randallmuseum.org/space-rentals/,2026-12-26
+sfo-0843,Auditorium,279,exact,weekday,public,event,3,200,230,,Monday to Friday reservations only between 9 am and 5 pm. $279 per hour. Audre Lorde,https://www.womensbuilding.org/our-building/rent-a-space,2026-12-26
+sfo-0843,Audre Lorde,165,exact,weekday,public,event,,60,80,,Monday to Friday reservations only between 9 am and 5 pm. $165 per hour. Room A,https://www.womensbuilding.org/our-building/rent-a-space,2026-12-26
+sfo-0843,Room A,50,exact,weekday,public,any,,24,40,,$50 per hour.,https://www.womensbuilding.org/our-building/rent-a-space,2026-12-26
+sfo-0914,The Garden Patio,750,exact,weekday,public,event,3,,,35,The Garden Patio $750 /hr Mon to Thu $850 /hr Fri to Sun Three-hour minimum. Up to 35 guests.,https://www.bstarbar.com/private-dining,2026-12-26
+sfo-0914,The Garden Patio,850,exact,weekend,public,event,3,,,35,The Garden Patio $750 /hr Mon to Thu $850 /hr Fri to Sun Three-hour minimum. Up to 35 guests.,https://www.bstarbar.com/private-dining,2026-12-26
+sfo-1137,Partitioned Area,100,starting_at,weekday,public,event,,,,80,"Partitioned Area Standard Pricing Ranging from $100/hour - $200/hour Tuesday, Wednesday, Thursday",https://www.guildhouse.gg/rentals,2026-12-26
+sfo-1137,Partitioned Area,150,starting_at,weekend,public,event,,,,80,"Standard Pricing Ranging from $150/hour - $350/hour Friday, Saturday, Sunday",https://www.guildhouse.gg/rentals,2026-12-26
+sfo-1137,Backroom,150,exact,weekday,public,event,,,80,,"Backroom Rental Tuesday, Wednesday, Thursday $150/hour",https://www.guildhouse.gg/rentals,2026-12-26
+sfo-1137,Backroom,250,exact,weekend,public,event,,,80,,"Friday, Saturday, Sunday $250/hour Can accommodate parties with 50 or less guests with lounge and table seating, or up to 80 standing only.",https://www.guildhouse.gg/rentals,2026-12-26
+sfo-1161,Room 127,119,exact,weekday,public,event,2,,,,"Seats Mon–Fri, 9am–6pm Evenings & weekends 40–70 $ 119 /hr $143/hr",https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 127,143,exact,,public,event,2,,,,40–70 $ 119 /hr $143/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 206,32,exact,weekday,public,any,2,,,,30–40 $ 32 /hr $38/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 206,38,exact,,public,any,2,,,,30–40 $ 32 /hr $38/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 123,42,exact,weekday,public,meeting,2,,,,19–25 $ 42 /hr $50/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 123,50,exact,,public,meeting,2,,,,19–25 $ 42 /hr $50/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 124,42,exact,weekday,public,meeting,2,,,,"Room 124 Meeting room A private room with a whiteboard and a screen, sized for team meetings, interviews and small trainings. Seats Mon–Fri, 9am–6pm Evenings & weekends 13–15 $ 42 /hr $50/hr",https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1161,Room 124,50,exact,,public,meeting,2,,,,13–15 $ 42 /hr $50/hr,https://gosvea.com/gosvea-space/,2026-12-26
+sfo-1185,Whole venue,200,exact,,public,event,5,,,,Saturdays and Holidays: (5 hr. minimum) $200 an hour,https://www.sanjoseclubhouse.com/rates-renting,2026-12-26
+sfo-1185,Whole venue,180,exact,,public,event,5,,,,Sunday-Friday: (5 hr. minimum) $180 an hour,https://www.sanjoseclubhouse.com/rates-renting,2026-12-26
+sfo-1188,single gallery,500,exact,,public,event,,,,,Our regular rate is $500/hour for a single gallery.,https://sj-mqt.org/facility-rental,2026-12-26
+sfo-1203,Whole venue,150,exact,,public,event,,,,,We regularly host groups of 30-50 for fun outdoor events and get-togethers for $150/hour.,https://www.ssitf.org/facility-rentals/,2026-12-26
+sfo-1366,meeting rooms,40,starting_at,,public,meeting,,,,,Professional meeting spaces designed for focused team discussions and offsite calls starting at $40/hr,https://starspace.global/meeting-room/,2026-12-26
+sfo-1405,Whole venue,120,exact,weekday,public,event,,,,49,Monday – Thursday $120 /hr $600 minimum on total,https://www.gatherwc.com/rates,2026-12-26
+sfo-1405,Whole venue,180,exact,,public,event,,,,49,"Friday $180 /hr $1,650 minimum on total",https://www.gatherwc.com/rates,2026-12-26
+sfo-1405,Whole venue,300,exact,weekend,public,event,,,,49,"Saturday $300 /hr $2,250 minimum on total",https://www.gatherwc.com/rates,2026-12-26
+sfo-1405,Whole venue,240,exact,weekend,public,event,,,,49,"Sunday $240 /hr $1,650 minimum on total",https://www.gatherwc.com/rates,2026-12-26
+tpa-0007,Whole venue,125,exact,weekday,public,event,6,,,100,Weekdays: $125 per hour Weekends: $200 per hour 6 hour minimum Capacity: Up to 100 guests,https://www.spinningcanvas.com/eventvenue,2026-12-26
+tpa-0007,Whole venue,200,exact,weekend,public,event,6,,,100,Weekdays: $125 per hour Weekends: $200 per hour 6 hour minimum Capacity: Up to 100 guests,https://www.spinningcanvas.com/eventvenue,2026-12-26
+tpa-0012,Whole venue,125,exact,weekday,public,event,3,,,,Rental-Only MONDAY-FRIDAY $125/hr + tax (3-hour minimum),https://www.elevateeventsvenue.com/pricing,2026-12-26
+tpa-0012,Whole venue,150,exact,weekend,public,event,3,,,,SUNDAY $150/hr + tax (3-hour minimum),https://www.elevateeventsvenue.com/pricing,2026-12-26
+tpa-0013,Event space,125,exact,,public,event,2,,,60,"Event space: $125 per hour, 2-hour minimum",https://secondsolstudios.com/events,2026-12-26
+tpa-0019,Carrollwood Village Room,75,exact,,public,any,,16,,,Rental Fee (due 14 days prior to the meeting and/or event): $65 per hour for members $75 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,Carrollwood Village Room,65,exact,,member,any,,16,,,Rental Fee (due 14 days prior to the meeting and/or event): $65 per hour for members $75 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,Meeting Room II,75,exact,,public,any,,,,40,Rental Fee (due 14 days prior to the meeting and/or event): $65 per hour for members $75 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,Meeting Room II,65,exact,,member,any,,,,40,Rental Fee (due 14 days prior to the meeting and/or event): $65 per hour for members $75 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,Community Room,85,exact,,public,any,,50,,,Rental Fee (due 14 days prior to the meeting and/or event): $75 per hour for members $85 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,Community Room,75,exact,,member,any,,50,,,Rental Fee (due 14 days prior to the meeting and/or event): $75 per hour for members $85 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,The Studio,250,exact,,public,any,,150,,,Rental Fee (due 14 days prior to the event): $200 per hour for members $250 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0019,The Studio,200,exact,,member,any,,150,,,Rental Fee (due 14 days prior to the event): $200 per hour for members $250 per hour for non-members,https://carrollwoodcenter.org/room-rental/,2026-12-26
+tpa-0022,Business Conference Room,75,exact,,public,meeting,,,,,Business Conference Room (17'x30'=410 Sq. Ft.) - $75/hour,https://www.thjcaevents.com/rates,2026-12-26
+tpa-0022,Lamar Outside Bistro,50,exact,,public,event,,,,,Lamar Outside Bistro (10'x30'=300 Sq. Ft.) - $50/hour,https://www.thjcaevents.com/rates,2026-12-26
+tpa-0022,Lamar Lounge Back Stage,30,exact,,public,event,,,,,Lamar Lounge Back Stage (8'x25'=200 Sq. Ft.)- $30/hour,https://www.thjcaevents.com/rates,2026-12-26
+tpa-0030,Hall rental,125,exact,,public,event,,,,50,Hall rental — hourly rates 1–50 guests $50 / hr $125 / hr,https://www.tampaelks.com/rentals,2026-12-26
+tpa-0030,Hall rental,50,exact,,member,event,,,,50,Hall rental — hourly rates 1–50 guests $50 / hr $125 / hr,https://www.tampaelks.com/rentals,2026-12-26
+tpa-0030,Hall rental,175,exact,,public,event,,,,100,51–100 guests $75 / hr $175 / hr,https://www.tampaelks.com/rentals,2026-12-26
+tpa-0030,Hall rental,75,exact,,member,event,,,,100,51–100 guests $75 / hr $175 / hr,https://www.tampaelks.com/rentals,2026-12-26
+tpa-0030,Hall rental,100,exact,,member,event,,,,,101 or more guests $100 / hr,https://www.tampaelks.com/rentals,2026-12-26
+tpa-0033,,75,exact,,public,event,,,,,We can host your event for only $75 per hour!,https://www.juniorchefsofamerica.com/popup-creations/rent-our-venue/,2026-12-26
+tpa-0145,Training Room,100,exact,,public,meeting,,60,,,$100/Hr | $750/day,https://demisarworkspace.com/training-room/,2026-12-26
+tpa-0148,,175,exact,weekday,public,event,3,,,,Weekday Rate $175 per hour (Monday through Thursday),https://www.pawbeer.com/special-event-space/,2026-12-26
+tpa-0148,,225,exact,weekend,public,event,3,,,,Weekend Rate $225 per hour (Friday through Sunday),https://www.pawbeer.com/special-event-space/,2026-12-26
+tpa-0203,Whole venue,200,exact,weekday,public,event,5,,,,Monday-Thursday hourly rate (min. 5 hours) $ 200/hr.,https://shahnasarianhall.com/,2026-12-26
+tpa-0217,Whole venue,100,exact,weekday,public,event,3,,,,"Weekdays - Monday through Friday morning $100 / hour, 3 hours minimum",https://thegatheringplace-fl.com/our-pricing/,2026-12-26
+tpa-0217,Whole venue,140,exact,weekend,public,event,4,,,,"Weekends - Friday night through Sunday and holidays $140 / hour, 4 hours minimum",https://thegatheringplace-fl.com/our-pricing/,2026-12-26
+tpa-0217,Whole venue,90,exact,weekday,public,event,,,,,Weekdays $90 / hour or $400 / 5 hours (Simply Gathering Package),https://thegatheringplace-fl.com/our-pricing/,2026-12-26
+tpa-0217,Whole venue,125,exact,weekend,public,event,,,,,Weekends & Holidays $125 / hour or $550 / 5 hours (Simply Gathering Package),https://thegatheringplace-fl.com/our-pricing/,2026-12-26
+tpa-0217,Whole venue,65,exact,weekday,public,meeting,,,,,Weekdays - Monday through Friday Meeting - $65/hour or $250 / 4 hours,https://thegatheringplace-fl.com/our-pricing/,2026-12-26
+tpa-0224,Whole venue,100,exact,weekday,public,event,3,,,,Weekday $100 / hr 3-hour minimum rental Monday – Thursday,https://wileyhouseconcerts.org/book-your-event,2026-12-26
+tpa-0224,Whole venue,150,exact,weekend,public,event,4,,,,Weekend $150 / hr 4-hour minimum rental Friday – Sunday,https://wileyhouseconcerts.org/book-your-event,2026-12-26
+tpa-0252,Whole venue,200,exact,,public,meeting,2,,,,Meetings & Small Gatherings $200 per hour,https://www.fredastaire.com/palm-harbor/dance-studio-event-space-rental-in-palm-harbor/,2026-12-26
+tpa-0252,Whole venue,225,exact,,public,event,2,,,,Private Events & Celebrations $225 per hour,https://www.fredastaire.com/palm-harbor/dance-studio-event-space-rental-in-palm-harbor/,2026-12-26
+tpa-0252,Whole venue,150,exact,,member,event,2,,,,Member Exclusive Rate $150 per hour Available for Fred Astaire Dance Studio members.,https://www.fredastaire.com/palm-harbor/dance-studio-event-space-rental-in-palm-harbor/,2026-12-26
+tpa-0264,Whole venue,175,exact,,public,event,,,,50,Venue only $175 per hour,https://thefarmhouselithia.com/events,2026-12-26
+tpa-0265,The Osprey View,400,starting_at,,public,event,,,,,The Osprey View Starting at $400/ hour + tax,https://www.theospreyview.com/hourly-rentals,2026-12-26
+tpa-0265,The Osprey Cove,200,starting_at,,public,event,,,,30,The Osprey Cove Starting at $200/ hour + tax,https://www.theospreyview.com/hourly-rentals,2026-12-26
+tpa-0267,Whole venue,240,exact,weekday,public,event,3,,,,(MONDAY - THURSDAY) $240 per Hour (3 Hour Minimum),https://thesparrowbarn.com/events,2026-12-26

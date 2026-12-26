@@ -1867,3 +1867,9 @@ thead th {
     gap: 10px;
   }
 }
+@media (max-width: 375px) {
+  .hourly-rates .pkg-card dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

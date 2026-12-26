@@ -96,6 +96,12 @@ import {
   loadBirthdayPackages,
   packagesByVenue,
 } from "./lib/birthday-packages.mjs";
+import {
+  defaultHourlyRatesPath,
+  hourlyCostStats,
+  loadHourlyRates,
+  ratesByVenue,
+} from "./lib/hourly-rates.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -111,12 +117,22 @@ const packageLoad = loadBirthdayPackages(defaultPackagesPath(root), {
   listingIds: seed.listings.map((row) => row.id),
 });
 const packagesById = packagesByVenue(packageLoad.packages);
+const rateLoad = loadHourlyRates(defaultHourlyRatesPath(root), {
+  listingIds: seed.listings.map((row) => row.id),
+});
+const ratesById = ratesByVenue(rateLoad.rates);
 check("10821 venues", seed.listings.length === 10821);
 check(
   "birthday packages load for known venues",
   packageLoad.packages.length === 457 &&
     packageLoad.dropped.length === 0 &&
     packageLoad.packages.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
+);
+check(
+  "hourly rates load for known venues",
+  rateLoad.rates.length === 788 &&
+    rateLoad.dropped.length === 0 &&
+    rateLoad.rates.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
 );
 check("16377 spaces", seed.spaces.length === 16377);
 check(
@@ -520,6 +536,7 @@ check(
     llms.includes("hello@partyvenuefinder.com") &&
     llms.includes("10,821") &&
     llms.includes("/guides/kids-birthday-party-venue-cost") &&
+    llms.includes("/guides/event-space-hourly-rental-cost") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
     llms.includes("/metros/minneapolis") &&
@@ -738,6 +755,7 @@ check(
     sitemapText.includes("https://partyvenuefinder.com/guides/seated-vs-standing-capacity") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/private-room-for-20-guests") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/event-space-hourly-rental-cost") &&
     sitemapText.includes("https://partyvenuefinder.com/occasions") &&
     sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
@@ -1082,6 +1100,7 @@ for (const guide of EDITORIAL_GUIDES)
       spaces: seed.spaces,
       thin: venueContext.thin,
       packages: packageLoad.packages,
+      hourlyRates: rateLoad.rates,
     }),
     guide.path,
   );
@@ -2265,13 +2284,15 @@ walkHidden(path.join(root, "public"));
 check("removed venue ids stay out of generated pages", hiddenPublicHits.length === 0);
 if (hiddenPublicHits.length) console.error(hiddenPublicHits.slice(0, 20).join("\n"));
 check(
-  "homepage links all six planning guides",
+  "homepage links all planning guides",
   home.includes('href="/guides/seated-vs-standing-capacity"') &&
     home.includes('href="/guides/private-room-for-20-guests"') &&
     home.includes('href="/guides/private-dining-cost-for-20-guests"') &&
     home.includes('href="/guides/private-room-vs-restaurant-buyout"') &&
     home.includes('href="/guides/questions-to-ask-before-booking-a-party-venue"') &&
-    home.includes('href="/guides/food-and-beverage-minimums-explained"'),
+    home.includes('href="/guides/food-and-beverage-minimums-explained"') &&
+    home.includes('href="/guides/kids-birthday-party-venue-cost"') &&
+    home.includes('href="/guides/event-space-hourly-rental-cost"'),
 );
 const sharedImageProblems = findSharedImageProblems(seed.listings, seed.images);
 check("shared images stay within 300 m or on the allowlist", sharedImageProblems.length === 0);
@@ -2363,6 +2384,53 @@ check(
     packageVenueHtml.includes("https://www.10pinchicago.com/birthday-parties/") &&
     !packageVenueHtml.includes("Turkey - $32 Per Child") &&
     packageVenueHtml.includes("Spare"),
+);
+
+const hourlyGuide = renderEditorialGuide("event-space-hourly-rental-cost", seed.listings, {
+  hourlyRates: rateLoad.rates,
+});
+const hourlyStats = hourlyCostStats(rateLoad.rates, seed.listings);
+const hourlyLd = JSON.parse(hourlyGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const hourlyGraph = hourlyLd["@graph"] || [];
+const hourlyFaq = hourlyGraph.find((node) => node["@type"] === "FAQPage");
+const hourlyArticle = hourlyGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+const hourlyVisible = hourlyArticle
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+check(
+  "hourly rental cost guide uses computed first-party figures",
+  hourlyStats.overall.n === 247 &&
+    hourlyStats.overall.median === 150 &&
+    hourlyStats.overall.q1 === 100 &&
+    hourlyStats.overall.q3 === 275 &&
+    hourlyStats.booking.median === 550 &&
+    hourlyGuide.includes("<h1>How much does it cost to rent an event space per hour?</h1>") &&
+    hourlyGuide.includes("often a weekday price or a small room") &&
+    hourlyGuide.includes("not a random sample") &&
+    hourlyGuide.includes("/venues/sfo-0843") &&
+    hourlyGuide.includes("Room A") &&
+    hourlyGuide.includes('"dateModified":"2026-12-26"') &&
+    hourlyGraph.some((node) => node["@type"] === "Article") &&
+    hourlyGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (hourlyFaq?.mainEntity?.length || 0) >= 4 &&
+    !hourlyGuide.includes("aggregateRating") &&
+    !hourlyGuide.includes('"@type":"Offer"') &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(hourlyVisible),
+);
+const hourlyVenueHtml = fs.existsSync(path.join(root, "public/venues/sfo-0843/index.html"))
+  ? fs.readFileSync(path.join(root, "public/venues/sfo-0843/index.html"), "utf8")
+  : "";
+check(
+  "venue pages with hourly rates show the rate table and omit quotes",
+  hourlyVenueHtml.includes("Hourly rental rates") &&
+    hourlyVenueHtml.includes("Confirm the current price with the venue") &&
+    hourlyVenueHtml.includes("Room A") &&
+    hourlyVenueHtml.includes("$50 per hour") &&
+    !hourlyVenueHtml.includes("Monday to Friday reservations only") &&
+    !hourlyVenueHtml.includes("$50–$279 per hour"),
 );
 
 check(

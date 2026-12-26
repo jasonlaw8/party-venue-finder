@@ -767,6 +767,7 @@ export function collectSitemapEntries({
     ["/guides/seated-vs-standing-capacity", "2026-12-23"],
     ["/guides/private-room-for-20-guests", "2026-12-24"],
     ["/guides/kids-birthday-party-venue-cost", "2026-12-25"],
+    ["/guides/event-space-hourly-rental-cost", "2026-12-26"],
     ...METROS.map(([id, , slug]) => [
       `/metros/${slug}`,
       latestChecked(listingsByMetro.get(id) || [], TEMPLATE_LASTMOD.metro),

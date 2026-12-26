@@ -11,6 +11,13 @@ import {
   packageMoney,
   tenGuestCost,
 } from "./birthday-packages.mjs";
+import {
+  findRate,
+  hourlyCostStats,
+  rateMoney,
+  statedGuestCount,
+  WORKED_EXAMPLE,
+} from "./hourly-rates.mjs";
 
 export const EDITORIAL_GUIDES = [
   {
@@ -60,6 +67,14 @@ export const EDITORIAL_GUIDES = [
     h1: "How much does a kids' birthday party venue cost?",
     dateModified: "2026-12-25",
     note: "By Party Venue Finder. Figures below are computed from birthday party packages published on venue or operator websites.",
+  },
+  {
+    slug: "event-space-hourly-rental-cost",
+    path: "/guides/event-space-hourly-rental-cost",
+    title: "Event space hourly rental cost",
+    h1: "How much does it cost to rent an event space per hour?",
+    dateModified: "2026-12-26",
+    note: "By Party Venue Finder. Figures below are computed from hourly rental rates published on venue or operator websites.",
   },
 ];
 
@@ -207,7 +222,210 @@ export function renderEditorialGuide(slug, listings, extras = {}) {
   if (slug === "seated-vs-standing-capacity") return capacityGuide(guide, listings, extras);
   if (slug === "private-room-for-20-guests") return twentyGuestRoomGuide(guide, listings, extras);
   if (slug === "kids-birthday-party-venue-cost") return birthdayCostGuide(guide, listings, extras);
+  if (slug === "event-space-hourly-rental-cost") return hourlyCostGuide(guide, listings, extras);
   return minimumGuide(guide, listings, stats);
+}
+
+function rateRound(value) {
+  return rateMoney(value);
+}
+
+function ratioText(value) {
+  if (value == null || !Number.isFinite(value)) return "";
+  const rounded = Math.round(value * 100) / 100;
+  return String(rounded);
+}
+
+function hourlyCostGuide(guide, listings, extras = {}) {
+  const rates = extras.hourlyRates || [];
+  const stats = hourlyCostStats(rates, listings);
+  const overall = stats.overall;
+  const publishedBands = stats.bands.filter((row) => row.published);
+  const skippedBands = stats.bands.filter((row) => !row.published && row.n > 0);
+  const exampleListing = listings.find((row) => row.id === WORKED_EXAMPLE.venue_id);
+  const exampleRate = findRate(rates, WORKED_EXAMPLE.venue_id, WORKED_EXAMPLE.space);
+  const exampleGuests = exampleRate ? statedGuestCount(exampleRate) : null;
+  const exampleHours =
+    exampleRate?.min_hours != null ? Math.max(WORKED_EXAMPLE.hours, exampleRate.min_hours) : WORKED_EXAMPLE.hours;
+  const exampleTotal =
+    exampleRate && exampleGuests != null && exampleGuests >= WORKED_EXAMPLE.guests
+      ? exampleRate.rate_usd_per_hour * exampleHours
+      : null;
+  const examples = [
+    "sfo-0843",
+    "sea-0231",
+    "pdx-0701",
+    "nyc-0111",
+    "den-0002",
+    "atl-0113",
+    "lax-0687",
+    "tpa-0019",
+  ]
+    .map((id) => listings.find((row) => row.id === id))
+    .filter(Boolean);
+  const description = overall.n
+    ? `Median hourly event-space rate is ${rateRound(overall.median)} per hour. The middle half runs from ${rateRound(overall.q1)} to ${rateRound(overall.q3)} across ${fmt(overall.n)} operators.`
+    : "Hourly event-space rental rates copied from venue websites, with the method and limits.";
+  const faqs = [
+    {
+      q: "What does the median hourly rate measure?",
+      a: `It is the median of each operator's lowest public or nonresident hourly rate for event use or any use. In this set that median is ${rateRound(overall.median)} per hour (n=${fmt(overall.n)} operators). It is not a quote.`,
+    },
+    {
+      q: "Why can a booking cost more than the median hourly rate?",
+      a: "Each operator contributes its lowest qualifying rate. That rate is often a weekday price or a small room, so a weekend booking or a larger room can cost more.",
+    },
+    {
+      q: "What is the typical minimum booking?",
+      a: stats.booking.n
+        ? `Where an operator publishes a minimum hour count, the median of rate times minimum hours is ${rateRound(stats.booking.median)} (n=${fmt(stats.booking.n)} operators). The middle half runs from ${rateRound(stats.booking.q1)} to ${rateRound(stats.booking.q3)}.`
+        : "Too few operators publish a minimum hour count to report a typical minimum booking.",
+    },
+    {
+      q: "Does every venue in the directory publish an hourly rate?",
+      a: `No. This guide uses ${fmt(stats.rateCount)} published rates from ${fmt(stats.venueCount)} venues in ${fmt(stats.metroCount)} metros. Venues that do not publish an hourly rate are left out.`,
+    },
+  ];
+  const bandRows = publishedBands
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${rateRound(row.q1)}</td><td>${rateRound(row.median)}</td><td>${rateRound(row.q3)}</td></tr>`,
+    )
+    .join("");
+  const metroRows = stats.publishedMetros
+    .slice()
+    .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label))
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${rateRound(row.q1)}</td><td>${rateRound(row.median)}</td><td>${rateRound(row.q3)}</td></tr>`,
+    )
+    .join("");
+  const exampleHtml = examples
+    .map((venue) => {
+      const rows = rates.filter((row) => row.venue_id === venue.id && isPublicHourlyExample(row));
+      const cheapest = rows.slice().sort((a, b) => a.rate_usd_per_hour - b.rate_usd_per_hour)[0];
+      const bit = cheapest
+        ? ` ${esc(cheapest.space || "an unnamed space")} at ${
+            cheapest.rate_note === "starting_at" ? "from " : ""
+          }${rateRound(cheapest.rate_usd_per_hour)} per hour`
+        : " published hourly rates";
+      return `<li><a href="/venues/${esc(venue.id)}">${esc(venue.name)}</a> in ${esc(venue.city)} lists${bit}.</li>`;
+    })
+    .join("");
+  const weekday = stats.weekdayWeekend;
+  const nonprofit = stats.nonprofit;
+  const resident = stats.resident;
+  const body = `<p>An event space in this directory typically lists about ${rateRound(overall.median)} per hour, the median of ${fmt(overall.n)} operators' lowest public or nonresident rates; the middle half runs from ${rateRound(overall.q1)} to ${rateRound(overall.q3)}. Where those operators also publish a minimum hour count, the typical minimum booking is ${rateRound(stats.booking.median)} (n=${fmt(stats.booking.n)}), from ${rateRound(stats.booking.q1)} to ${rateRound(stats.booking.q3)} in the middle half.</p>
+<p>Each operator counts once, using its lowest qualifying rate. That lowest rate is often a weekday price or a small room, so many bookings cost more. Confirm the price with the venue.</p>
+<section class="card-sec"><h2>Rate by room size</h2>
+<p>A room-size band uses rows that state a guest count. The guest count is the largest of seated, standing, and max guests on that row. Each operator contributes its lowest qualifying rate in the band. A band is listed only when at least 8 operators contribute.</p>
+<p class="note table-hint">On a narrow screen, scroll the table sideways to see the median and 75th percentile.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Room size</th><th scope="col">Operators (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${bandRows}</tbody></table></div>
+${
+  skippedBands.length
+    ? `<p class="note">${skippedBands
+        .map((row) => `${esc(row.label)}: ${fmt(row.n)} operators, below the 8-operator minimum`)
+        .join(". ")}.</p>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>Weekday and weekend rates</h2>
+<p>${
+    weekday.n
+      ? `Where the same venue publishes both a weekday rate and a weekend rate for the same space, audience, and use, the weekend rate is compared with the weekday rate. Each operator contributes the median of those ratios. The median weekend-to-weekday ratio is ${ratioText(weekday.median)} (n=${fmt(weekday.n)} operators). The middle half runs from ${ratioText(weekday.q1)} to ${ratioText(weekday.q3)}.`
+      : "Too few venues publish both a weekday rate and a weekend rate for the same space to compare the two."
+  }</p>
+</section>
+${
+  resident.published || nonprofit.published
+    ? `<section class="card-sec"><h2>Resident and nonprofit rates</h2>
+${
+  resident.published
+    ? `<p>Where the same venue publishes both a public rate and a resident rate for the same space, days, and use, the median resident-to-public ratio is ${ratioText(resident.median)} (n=${fmt(resident.n)} operators).</p>`
+    : ""
+}
+${
+  nonprofit.published
+    ? `<p>Where the same venue publishes both a public rate and a nonprofit rate for the same space, days, and use, the median nonprofit-to-public ratio is ${ratioText(nonprofit.median)} (n=${fmt(nonprofit.n)} operators). The middle half runs from ${ratioText(nonprofit.q1)} to ${ratioText(nonprofit.q3)}.</p>`
+    : ""
+}
+</section>`
+    : ""
+}
+<section class="card-sec"><h2>Meeting-only rooms</h2>
+<p>${
+    stats.meeting.n
+      ? `Meeting-only rates are counted separately from event rates. Among operators that publish a public or nonresident meeting rate, the median of each operator's lowest meeting rate is ${rateRound(stats.meeting.median)} per hour (n=${fmt(stats.meeting.n)}). The middle half runs from ${rateRound(stats.meeting.q1)} to ${rateRound(stats.meeting.q3)}.`
+      : "Too few operators publish a meeting-only hourly rate to report a median."
+  }</p>
+</section>
+<section class="card-sec"><h2>Rate by metro</h2>
+<p>A metro is listed only when at least 8 operators contribute a qualifying rate for a venue in that metro. Small samples move easily: one high or low rate can shift the median.</p>
+<p class="note table-hint">On a narrow screen, scroll the table sideways to see the median and 75th percentile.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Operators (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${metroRows}</tbody></table></div>
+</section>
+<section class="card-sec"><h2>Worked example for a 4-hour party for 30 guests</h2>
+<p>Example only. This uses one listed room with a stated capacity that fits 30 guests. Tax, fees, and extras are left out.</p>
+${
+  exampleListing && exampleRate && exampleTotal != null
+    ? `<p><a href="/venues/${esc(exampleListing.id)}">${esc(exampleListing.name)}</a> in ${esc(exampleListing.city)} lists ${esc(exampleRate.space)} at ${
+        exampleRate.rate_note === "starting_at" ? "from " : ""
+      }${rateRound(exampleRate.rate_usd_per_hour)} per hour${
+        exampleRate.days === "weekday" ? " on weekdays" : exampleRate.days === "weekend" ? " on weekends" : ""
+      }. The row states ${
+        [
+          exampleRate.seated != null ? `${fmt(exampleRate.seated)} seated` : "",
+          exampleRate.standing != null ? `${fmt(exampleRate.standing)} standing` : "",
+          exampleRate.max_guests != null ? `${fmt(exampleRate.max_guests)} guests` : "",
+        ]
+          .filter(Boolean)
+          .join(" and ")
+      }, so 30 guests fit the largest stated count of ${fmt(exampleGuests)}. ${
+        exampleRate.min_hours != null
+          ? `The published minimum is ${fmt(exampleRate.min_hours)} hours, so a 4-hour party uses ${fmt(exampleHours)} hours.`
+          : "The page does not state a minimum hour count, so the example uses 4 hours."
+      } ${fmt(exampleHours)} × ${rateRound(exampleRate.rate_usd_per_hour)} = ${rateRound(exampleTotal)}.</p>`
+    : "<p>No listed room in this set has a stated capacity that fits 30 guests for this example.</p>"
+}
+</section>
+<section class="card-sec"><h2>What an hourly rate may leave out</h2>
+<p>A published hourly rate is the amount printed next to the hour. Ask the venue about charges that may sit outside that rate:</p>
+<ul>
+<li>Does the hourly rate include setup and cleanup time, or are those hours billed separately?</li>
+<li>Is there a cleaning fee?</li>
+<li>What deposit is due, and does it count toward the rental?</li>
+<li>Is staff required, and is staff billed on top of the hourly rate?</li>
+<li>Is there a food and drink minimum?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Published examples</h2>
+<p>These venue pages list first-party hourly rates. Open the page, then confirm the price with the venue.</p>
+<ul>${exampleHtml}</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Rates were read from venue or operator websites on 26 December 2026. The headline figures use public and nonresident rows with use event or any. Operators are grouped by the source URL domain, so a chain counts once. Each operator contributes its lowest qualifying rate. The minimum-hours figures use, per operator, the lowest-rate qualifying row that states a minimum. Only venues that publish an hourly rate are included. This is not a random sample of US venues. ${fmt(stats.startingAt)} rates are marked as starting prices and are shown as "from" on venue pages; the math uses the printed amount.</p>
+</section>
+<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/pricing", label: "Published prices" },
+    { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
+}
+
+function isPublicHourlyExample(row) {
+  return (row.audience === "public" || row.audience === "nonresident") && (row.use === "event" || row.use === "any");
 }
 
 function roundMoney(value) {
@@ -375,6 +593,7 @@ ${
     .join("")}</section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/pricing", label: "Published prices" },
@@ -436,6 +655,7 @@ function costGuide(guide, listings, stats) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
+    { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
@@ -480,6 +700,7 @@ function roomGuide(guide, listings, stats) {
 </section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
@@ -582,6 +803,7 @@ function minimumGuide(guide, listings, stats) {
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
+    { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/cities/seattle", label: "Seattle venues" },
@@ -946,7 +1168,7 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(priceStats.minimum.median)} (n=${fmt(priceStats.minimum.n)}${priceStats.minimum.n < 20 ? ", a small sample" : ""}). A row is reported only when at least ${MIN_VENUES_FOR_RANGE} brands contribute.`
     : `Too few venue brands publish a classified food and beverage minimum to report a starting-price median. A row needs at least ${MIN_VENUES_FOR_RANGE} brands.`;
   const body = `<p>This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a capacity of 20 to 40 (figures as of ${esc(stats.dataDate)}). Those rooms are the first place to look for a party of about 20. A venue-level maximum is not enough: the private room can be smaller than the building.</p>
-<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a> and <a href="/guides/kids-birthday-party-venue-cost">kids' birthday party venue cost</a>.</p>
+<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>, <a href="/guides/kids-birthday-party-venue-cost">kids' birthday party venue cost</a>, and <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>
 <section class="card-sec"><h2>Rooms that publish 20 to 40 by metro</h2>
 <p>A metro appears only when it has at least 10 qualifying rooms. The median is the middle published capacity of those rooms, using seated capacity when the venue printed one and otherwise the room maximum.</p>
 <div class="table-scroll"><table>
