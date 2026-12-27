@@ -18,6 +18,11 @@ import {
   statedGuestCount,
   WORKED_EXAMPLE,
 } from "./hourly-rates.mjs";
+import {
+  outsideFoodStats,
+  ruleMoney,
+  venueGuideItem,
+} from "./outside-food-rules.mjs";
 
 export const EDITORIAL_GUIDES = [
   {
@@ -75,6 +80,14 @@ export const EDITORIAL_GUIDES = [
     h1: "How much does it cost to rent an event space per hour?",
     dateModified: "2026-12-26",
     note: "By Party Venue Finder. Figures below are computed from hourly rental rates published on venue or operator websites.",
+  },
+  {
+    slug: "party-venues-that-allow-outside-food",
+    path: "/guides/party-venues-that-allow-outside-food",
+    title: "Party venues that allow outside food",
+    h1: "Which party venues let you bring your own food?",
+    dateModified: "2026-12-26",
+    note: "By Party Venue Finder. Figures below are computed from outside food, alcohol, and cake rules published on venue or operator websites.",
   },
 ];
 
@@ -223,6 +236,7 @@ export function renderEditorialGuide(slug, listings, extras = {}) {
   if (slug === "private-room-for-20-guests") return twentyGuestRoomGuide(guide, listings, extras);
   if (slug === "kids-birthday-party-venue-cost") return birthdayCostGuide(guide, listings, extras);
   if (slug === "event-space-hourly-rental-cost") return hourlyCostGuide(guide, listings, extras);
+  if (slug === "party-venues-that-allow-outside-food") return outsideFoodGuide(guide, listings, extras);
   return minimumGuide(guide, listings, stats);
 }
 
@@ -419,6 +433,7 @@ ${
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/pricing", label: "Published prices" },
     { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
@@ -426,6 +441,152 @@ ${
 
 function isPublicHourlyExample(row) {
   return (row.audience === "public" || row.audience === "nonresident") && (row.use === "event" || row.use === "any");
+}
+
+function countText(counts, key) {
+  return fmt(counts[key] || 0);
+}
+
+function feeQuartileText(stats) {
+  if (!stats.n) return "";
+  return `n=${fmt(stats.n)}, 25th percentile ${ruleMoney(stats.q1)}, median ${ruleMoney(stats.median)}, 75th percentile ${ruleMoney(stats.q3)}`;
+}
+
+function outsideFoodGuide(guide, listings, extras = {}) {
+  const rules = extras.outsideFoodRules || [];
+  const stats = outsideFoodStats(rules, listings);
+  const food = stats.food;
+  const alcohol = stats.alcohol;
+  const cake = stats.cake;
+  const description = food.n
+    ? `Of ${fmt(food.n)} operators that publish an event food rule, ${fmt(food.counts.own_food || 0)} let guests bring their own food. Shares cover only venues that publish a rule.`
+    : "Outside food, alcohol, and cake rules copied from venue websites, with the method and limits.";
+  const faqs = [
+    {
+      q: "How many operators let guests bring their own food?",
+      a: `Among operators with an event-scope food rule, ${fmt(food.counts.own_food || 0)} of ${fmt(food.n)} have own food as their most common rule. This covers only operators that publish a rule.`,
+    },
+    {
+      q: "Does own caterer mean homemade food is allowed?",
+      a: "No. Own caterer means the page says the host may hire an outside caterer. It does not say that home-made food is allowed.",
+    },
+    {
+      q: "What does a missing fee mean?",
+      a: "A blank fee was not recorded. It does not mean the venue allows the item for free.",
+    },
+    {
+      q: "Do these shares describe every venue in the directory?",
+      a: `No. This guide uses ${fmt(stats.ruleCount)} published rules from ${fmt(stats.venueCount)} venues. Venues that do not publish a rule are left out. Rules change, so confirm the current rule in writing.`,
+    },
+  ];
+  const typeRows = stats.publishedTypes
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${countText(row.counts, "own_food")}</td><td>${countText(row.counts, "own_caterer")}</td><td>${countText(row.counts, "list_only")}</td><td>${countText(row.counts, "not_allowed")}</td></tr>`,
+    )
+    .join("");
+  const skippedTypeNote = stats.skippedTypes.length
+    ? `<p class="note">${stats.skippedTypes
+        .map((row) => `${esc(row.label)}: ${fmt(row.n)} operators, below the 20-operator minimum`)
+        .join(". ")}.</p>`
+    : "";
+  const ownFoodLists = stats.ownFoodByMetro
+    .map((metro) => {
+      const items = metro.venues.map((row) => venueGuideItem(row)).join("");
+      return `<h3><a href="/metros/${esc(metro.slug)}">${esc(metro.label)}</a></h3>
+<p>${fmt(metro.venues.length)} ${metro.venues.length === 1 ? "venue" : "venues"}.</p>
+<ul>${items}</ul>`;
+    })
+    .join("");
+  const catererLists = stats.readableCatererMetros
+    .map((metro) => {
+      const items = metro.venues.map((row) => venueGuideItem(row)).join("");
+      return `<h3><a href="/metros/${esc(metro.slug)}">${esc(metro.label)}</a></h3>
+<ul>${items}</ul>`;
+    })
+    .join("");
+  const skippedCatererNote = stats.skippedCatererMetros.length
+    ? `<p class="note">${stats.skippedCatererMetros
+        .map((row) => `${esc(row.label)} has ${fmt(row.venues.length)} such venues`)
+        .join(". ")}. Those metros are omitted here so the list stays readable. Open a venue page for that metro to see its rule.</p>`
+    : "";
+  const body = `<p>Among ${fmt(food.n)} operators that publish an event-scope food rule, ${fmt(food.counts.own_food || 0)} most often let guests bring their own food. Another ${fmt(food.counts.own_caterer || 0)} most often let the host hire an outside caterer, ${fmt(food.counts.list_only || 0)} require an approved caterer list, and ${fmt(food.counts.not_allowed || 0)} do not allow outside food.</p>
+<p>These shares cover only venues that publish a rule, so they do not describe all venues. Rules change. Confirm the current rule in writing with the venue.</p>
+<section class="card-sec"><h2>Food rules by venue type</h2>
+<p>A type is listed only when at least 20 operators contribute an event-scope food rule for a venue of that type. Each operator counts once in a type. The operator’s rule is its most common event-scope food rule at venues of that type. Ties are broken alphabetically by the rule name.</p>
+<p class="note table-hint">On a narrow screen, scroll the table sideways to see every rule count.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Venue type</th><th scope="col">Operators (n)</th><th scope="col">Own food</th><th scope="col">Own caterer</th><th scope="col">List only</th><th scope="col">Not allowed</th></tr></thead>
+<tbody>${typeRows}</tbody></table></div>
+${skippedTypeNote}
+</section>
+<section class="card-sec"><h2>Bringing your own alcohol</h2>
+<p>Among ${fmt(alcohol.n)} operators with an event-scope alcohol rule, ${fmt(alcohol.counts.not_allowed || 0)} most often do not allow outside alcohol, ${fmt(alcohol.counts.allowed || 0)} most often let hosts supply their own alcohol, and ${fmt(alcohol.counts.wine_corkage || 0)} most often allow only the host’s own wine or champagne. A wine-or-champagne row may record a corkage fee. A missing fee was not recorded.</p>
+</section>
+<section class="card-sec"><h2>Bringing a cake and what it costs</h2>
+<p>Among ${fmt(cake.n)} operators with an event-scope cake rule, ${fmt(cake.counts.allowed || 0)} most often allow an outside cake, ${fmt(cake.counts.allowed_fee || 0)} most often allow a cake with a fee, and ${fmt(cake.counts.not_allowed || 0)} most often do not allow an outside cake.</p>
+<p>${
+    stats.cakePerson.n
+      ? `Where a cake fee is recorded per person, the lowest fee per operator is ${feeQuartileText(stats.cakePerson)}.`
+      : "Too few operators record a per-person cake fee to report a range."
+  } ${
+    stats.cakeFlat.n
+      ? `Where a cake fee is recorded as a flat amount, the median of the lowest fee per operator is ${ruleMoney(stats.cakeFlat.median)} (n=${fmt(stats.cakeFlat.n)}).`
+      : "Too few operators record a flat cake fee to report a median."
+  } Cake fees use every recorded fee, including rules whose page does not say whether private events differ.</p>
+</section>
+<section class="card-sec"><h2>Corkage and outside-caterer fees</h2>
+<p>${
+    stats.corkageBottle.n
+      ? `Where a per-bottle fee is recorded for outside wine, champagne, or alcohol, the lowest fee per operator is ${feeQuartileText(stats.corkageBottle)}. This count uses every recorded per-bottle fee, including pages that do not say whether private events differ.`
+      : "Too few operators record a per-bottle fee to report a range."
+  }</p>
+<p>${
+    stats.catererFlatEvent.n
+      ? `Where an event-scope outside-caterer rule records a flat fee, the median of the lowest fee per operator is ${ruleMoney(stats.catererFlatEvent.median)} (n=${fmt(stats.catererFlatEvent.n)}). The middle half runs from ${ruleMoney(stats.catererFlatEvent.q1)} to ${ruleMoney(stats.catererFlatEvent.q3)}.`
+      : "Too few operators record an event-scope outside-caterer flat fee to report a median."
+  } ${
+    stats.foodFlatEvent.n
+      ? `Event-scope flat fees for any outside-food rule, including bringing your own food, have a median of ${ruleMoney(stats.foodFlatEvent.median)} (n=${fmt(stats.foodFlatEvent.n)}).`
+      : ""
+  } A missing fee was not recorded and is not treated as free.</p>
+</section>
+<section class="card-sec"><h2>Venues by metro whose event rules allow your own food</h2>
+<p>${fmt(stats.ownFoodVenues.length)} venues publish an event-scope rule that guests may bring their own food. Each venue links to its page. The city is the listing city. Maximum guests is shown only when the venue publishes a capacity. Each metro name links to its metro hub.</p>
+${ownFoodLists}
+</section>
+<section class="card-sec"><h2>Venues that let you hire any caterer</h2>
+<p>${fmt(stats.catererVenues.length)} venues publish an event-scope rule that the host may hire an outside caterer. That rule does not say home-made food is allowed. The list below includes only metros with ${fmt(8)} or fewer such venues, so it stays readable.</p>
+${catererLists}
+${skippedCatererNote}
+</section>
+<section class="card-sec"><h2>Questions to ask the venue</h2>
+<p>Ask these questions and get the answers in writing. They are questions, not findings from the published rules.</p>
+<ul>
+<li>Does the venue require insurance for an outside caterer?</li>
+<li>Does an outside caterer need to be licensed?</li>
+<li>Can the host or caterer use the kitchen?</li>
+<li>Who handles cleanup?</li>
+<li>Who serves alcohol?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Rules were read from venue or operator websites on 26 December 2026 and checked by a second reader. Headline counts use event-scope rows only. Each operator counts once, using its most common rule for that topic. Ties are broken alphabetically by the rule name. Operators are grouped by the operator name in the source file, so a chain counts once. Fee figures use the lowest recorded fee per operator. Quartiles use linear interpolation. Only venues that publish a rule are included. This is not a random sample of US venues. A general-scope row is a rule for ordinary visits, or a page that does not say the rule applies to private events.</p>
+</section>
+<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
+    { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
+    { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/birthday-party-venues/oakland", label: "Oakland birthday venues" },
+    { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
 }
 
 function roundMoney(value) {
@@ -600,6 +761,7 @@ ${
     { href: "/birthday-party-venues/chicago", label: "Chicago birthday venues" },
     { href: "/birthday-party-venues/portland", label: "Portland birthday venues" },
     { href: "/birthday-party-venues/seattle", label: "Seattle birthday venues" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
@@ -663,6 +825,7 @@ function costGuide(guide, listings, stats) {
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/cities/chicago", label: "Chicago venues" },
     { href: "/occasions", label: "Occasion guides" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
 }
@@ -707,6 +870,7 @@ function roomGuide(guide, listings, stats) {
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/cities/new-york", label: "New York venues" },
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
   return articleShell({ guide, description, body });
 }
@@ -764,6 +928,7 @@ function questionsGuide(guide, listings, stats) {
     { href: "/baby-bridal-shower-venues/san-jose", label: "San Jose shower venues" },
     { href: "/cities/portland", label: "Portland venues" },
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
 }
@@ -809,6 +974,7 @@ function minimumGuide(guide, listings, stats) {
     { href: "/cities/seattle", label: "Seattle venues" },
     { href: "/cities/portland", label: "Portland venues" },
     { href: "/occasions", label: "Occasion guides" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
   return articleShell({ guide, description, body });
 }
@@ -1037,6 +1203,7 @@ function capacityGuide(guide, listings, extras = {}) {
     { href: "/private-rooms-10-20/portland", label: "Portland rooms for 10–20 guests" },
     { href: "/private-rooms-20-40/chicago", label: "Chicago rooms for 20–40 guests" },
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
@@ -1216,6 +1383,7 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     ...hubLinks,
     ...cityLinks.slice(0, 4),
+    { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });

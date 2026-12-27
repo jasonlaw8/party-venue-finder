@@ -49,6 +49,11 @@ import {
   loadHourlyRates,
   ratesByVenue,
 } from "./lib/hourly-rates.mjs";
+import {
+  defaultOutsideFoodRulesPath,
+  loadOutsideFoodRules,
+  rulesByVenue,
+} from "./lib/outside-food-rules.mjs";
 import { findDuplicateListingWarnings, findSharedImageProblems, HIDDEN_LISTING_IDS } from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
@@ -63,6 +68,10 @@ const rateLoad = loadHourlyRates(defaultHourlyRatesPath(root), {
   listingIds: seed.listings.map((row) => row.id),
 });
 const ratesById = ratesByVenue(rateLoad.rates);
+const ruleLoad = loadOutsideFoodRules(defaultOutsideFoodRulesPath(root), {
+  listingIds: seed.listings.map((row) => row.id),
+});
+const rulesById = rulesByVenue(ruleLoad.rules);
 const hiddenInSeed = HIDDEN_LISTING_IDS.filter((id) => seed.listings.some((row) => row.id === id));
 if (hiddenInSeed.length) {
   throw new Error(`Removed venue ids reappeared in data/seed: ${hiddenInSeed.join(", ")}`);
@@ -158,6 +167,7 @@ for (const listing of seed.listings) {
       ...venueContext.contextFor(listing),
       packages: packagesById.get(listing.id) || [],
       hourlyRates: ratesById.get(listing.id) || [],
+      outsideFoodRules: rulesById.get(listing.id) || [],
     },
   );
   const dir = path.join(venueRoot, listing.id);
@@ -214,6 +224,7 @@ for (const guide of EDITORIAL_GUIDES) {
       imageCounts,
       packages: packageLoad.packages,
       hourlyRates: rateLoad.rates,
+      outsideFoodRules: ruleLoad.rules,
     }),
   );
 }

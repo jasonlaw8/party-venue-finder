@@ -37,6 +37,7 @@ import {
 import { venuePriceLines } from "./prices.mjs";
 import { filterRepeatedPriceLines, renderPackageSection } from "./birthday-packages.mjs";
 import { filterRepeatedHourlyPriceLines, renderHourlyRateSection } from "./hourly-rates.mjs";
+import { renderOutsideFoodSection } from "./outside-food-rules.mjs";
 import {
   capacityLabel,
   chipLinks,
@@ -244,6 +245,7 @@ function spaceNote(space) {
 export function renderVenuePage(listing, spaces, images, sources, context = {}) {
   const packages = context.packages || [];
   const hourlyRates = context.hourlyRates || [];
+  const outsideFoodRules = context.outsideFoodRules || [];
   spaces = publicSpaces(spaces);
   images = [...images].sort(
     (a, b) =>
@@ -390,6 +392,7 @@ ${
 }
 ${renderPackageSection(packages)}
 ${renderHourlyRateSection(hourlyRates)}
+${renderOutsideFoodSection(outsideFoodRules)}
 ${tags ? `<section><h2>Occasions named by the venue</h2><ul class="tags">${tags}</ul></section>` : ""}
 ${
   spaceHtml

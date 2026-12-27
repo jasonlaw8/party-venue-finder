@@ -1867,6 +1867,20 @@ thead th {
     gap: 10px;
   }
 }
+.outside-food-rules .rule-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.outside-food-rules .rule-list li {
+  margin: 0 0 10px;
+}
+.outside-food-rules .rule-list a,
+.outside-food-rules .note a {
+  overflow-wrap: anywhere;
+}
+.guide-article .card-sec h3 {
+  margin: 18px 0 6px;
+}
 @media (max-width: 375px) {
   .hourly-rates .pkg-card dl div {
     grid-template-columns: 1fr;
