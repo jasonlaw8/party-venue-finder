@@ -1,4 +1,5 @@
 import { isCompetitorUrl, publicSpaces } from "./clean.mjs";
+import { renderMetroHubChips, renderPlanningGuidesBlock } from "./discovery-links.mjs";
 import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import { defaultPartyOption, venueFacts } from "./landings.mjs";
 import {
@@ -352,9 +353,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
     { href: "/", label: "Home" },
     { href: "/venues", label: "Venues" },
   ];
-  if (metroLabel(listing.metro) !== listing.city) {
-    crumbItems.push({ href: `/metros/${metroSlug(listing.metro)}`, label: metroLabel(listing.metro) });
-  }
+  crumbItems.push({ href: `/metros/${metroSlug(listing.metro)}`, label: metroLabel(listing.metro) });
   if (cityHub) crumbItems.push({ href: cityHub.href, label: listing.city });
   else if (listing.city) crumbItems.push({ label: listing.city });
   crumbItems.push({ label: listing.name });
@@ -690,6 +689,8 @@ ${
 }
 ${metroRelatedHtml(`Occasion guides in ${label}`, occasionLinks)}
 ${metroRelatedHtml(`Category and group-size guides`, categoryLinks)}
+${renderPlanningGuidesBlock()}
+${renderMetroHubChips(related.listings || listings, { excludeId: metroId })}
 ${metroFaqHtml(faqs)}
 <section><h2>${esc(fmt(listed.length))} ${listed.length === 1 ? "venue" : "venues"} with event details in ${esc(label)}</h2><ul class="metro-list cols">${items}</ul></section>
 ${

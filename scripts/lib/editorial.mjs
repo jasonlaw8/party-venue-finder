@@ -1,4 +1,10 @@
 import { publicSpaces } from "./clean.mjs";
+import {
+  renderMetroHubChips,
+  renderPlanningGuidesBlock,
+  stripDuplicateGuideLinks,
+} from "./discovery-links.mjs";
+import { EDITORIAL_GUIDES } from "./guide-index.mjs";
 import { esc, fmt, METROS, SITE } from "./format.mjs";
 import { renderDocument } from "./html.mjs";
 import { citySlug, brandTitle, clampDescription, isThinListing, selectCapacityHubs } from "./seo.mjs";
@@ -24,72 +30,7 @@ import {
   venueGuideItem,
 } from "./outside-food-rules.mjs";
 
-export const EDITORIAL_GUIDES = [
-  {
-    slug: "private-dining-cost-for-20-guests",
-    path: "/guides/private-dining-cost-for-20-guests",
-    title: "Private dining cost for 20 guests",
-    h1: "What does private dining cost for 20 guests?",
-  },
-  {
-    slug: "private-room-vs-restaurant-buyout",
-    path: "/guides/private-room-vs-restaurant-buyout",
-    title: "Private room vs restaurant buyout",
-    h1: "Should you book a private room or a restaurant buyout?",
-  },
-  {
-    slug: "questions-to-ask-before-booking-a-party-venue",
-    path: "/guides/questions-to-ask-before-booking-a-party-venue",
-    title: "Questions to ask before booking a party venue",
-    h1: "What should you ask before booking a party venue?",
-  },
-  {
-    slug: "food-and-beverage-minimums-explained",
-    path: "/guides/food-and-beverage-minimums-explained",
-    title: "Food and beverage minimums explained",
-    h1: "What is a food and beverage minimum?",
-  },
-  {
-    slug: "seated-vs-standing-capacity",
-    path: "/guides/seated-vs-standing-capacity",
-    title: "Seated vs standing capacity: how big a room do you need?",
-    h1: "How many guests fit seated vs standing?",
-    dateModified: "2026-12-23",
-    note: "By Party Venue Finder. Figures below are computed from venue-published seated and standing capacities in this directory.",
-  },
-  {
-    slug: "private-room-for-20-guests",
-    path: "/guides/private-room-for-20-guests",
-    title: "Private room for 20 guests",
-    h1: "How do you book a private room for about 20 guests?",
-    dateModified: "2026-12-24",
-    note: "By Party Venue Finder. Figures below are computed from named rooms whose venue website publishes a capacity.",
-  },
-  {
-    slug: "kids-birthday-party-venue-cost",
-    path: "/guides/kids-birthday-party-venue-cost",
-    title: "Kids' birthday party venue cost",
-    h1: "How much does a kids' birthday party venue cost?",
-    dateModified: "2026-12-25",
-    note: "By Party Venue Finder. Figures below are computed from birthday party packages published on venue or operator websites.",
-  },
-  {
-    slug: "event-space-hourly-rental-cost",
-    path: "/guides/event-space-hourly-rental-cost",
-    title: "Event space hourly rental cost",
-    h1: "How much does it cost to rent an event space per hour?",
-    dateModified: "2026-12-26",
-    note: "By Party Venue Finder. Figures below are computed from hourly rental rates published on venue or operator websites.",
-  },
-  {
-    slug: "party-venues-that-allow-outside-food",
-    path: "/guides/party-venues-that-allow-outside-food",
-    title: "Party venues that allow outside food",
-    h1: "Which party venues let you bring your own food?",
-    dateModified: "2026-12-26",
-    note: "By Party Venue Finder. Figures below are computed from outside food, alcohol, and cake rules published on venue or operator websites.",
-  },
-];
+export { EDITORIAL_GUIDES };
 
 function json(data) {
   return JSON.stringify(data).replaceAll("<", "\\u003c");
@@ -109,6 +50,8 @@ function hubList(links) {
     .map((link) => `<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`)
     .join("")}</ul>`;
 }
+
+let editorialListings = [];
 
 function articleShell({ guide, description, body, faqs = [] }) {
   const canonical = `${SITE}${guide.path}`;
@@ -157,7 +100,9 @@ ${crumbs([{ href: "/", label: "Home" }, { href: "/guides", label: "Guides" }, { 
 <p class="note">${esc(guide.note || "By Party Venue Finder. Figures below are computed from venue-published prices in this directory.")}</p>
 </div></section>
 <div class="wrap layout"><div class="main-col">
-${body}
+${stripDuplicateGuideLinks(body)}
+${renderPlanningGuidesBlock({ excludeSlug: guide.slug, heading: "Other planning guides" })}
+${renderMetroHubChips(editorialListings, { heading: "Metro areas" })}
 </div></div>
 </article>`,
   });
@@ -220,12 +165,14 @@ ${crumbs([{ href: "/", label: "Home" }, { label: "Guides" }])}
 </div></section>
 <div class="wrap">
 <ul class="guide-index">${cards}</ul>
+${renderMetroHubChips(listings, { heading: "Metro areas" })}
 <p class="hub-links"><a href="/pricing">Published prices</a> · <a href="/occasions">Occasion guides</a> · <a href="/cities">City guides</a></p>
 </div>`,
   });
 }
 
 export function renderEditorialGuide(slug, listings, extras = {}) {
+  editorialListings = listings;
   const guide = EDITORIAL_GUIDES.find((item) => item.slug === slug);
   if (!guide) throw new Error(`Unknown guide ${slug}`);
   const stats = statsBlock(listings);

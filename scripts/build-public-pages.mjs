@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { renderAnalyticsJs, posthogConfig } from "./lib/analytics.mjs";
+import { renderHomeGuideLinks, renderHomeMetroSection } from "./lib/discovery-links.mjs";
 import { METROS, SITE } from "./lib/format.mjs";
 import {
   metroCityLinks,
@@ -154,6 +155,7 @@ const relatedHubs = {
   categoryHubs,
   factHubs: [...capacityHubs, ...categoryHubs],
   thin: venueContext.thin,
+  listings: seed.listings,
 };
 const catalog = [];
 for (const listing of seed.listings) {
@@ -187,6 +189,7 @@ for (const [id] of METROS) {
       capacityHubs,
       categoryHubs,
       thin: venueContext.thin,
+      listings: seed.listings,
     }),
   );
 }
@@ -256,6 +259,20 @@ for (const [file, active] of [
       () => `<!--shell:header-->\n${shellHeader({ active })}\n<!--/shell:header-->`,
     )
     .replace(/<!--shell:footer-->[\s\S]*?<!--\/shell:footer-->/, () => `<!--shell:footer-->\n${shellFooter()}\n<!--/shell:footer-->`);
+  fs.writeFileSync(target, html);
+}
+{
+  const target = path.join(publicDir, "index.html");
+  const html = fs
+    .readFileSync(target, "utf8")
+    .replace(
+      /<!--shell:guides-->[\s\S]*?<!--\/shell:guides-->/,
+      () => `<!--shell:guides-->\n        ${renderHomeGuideLinks()}\n        <!--/shell:guides-->`,
+    )
+    .replace(
+      /<!--shell:metros-->[\s\S]*?<!--\/shell:metros-->/,
+      () => `<!--shell:metros-->\n      ${renderHomeMetroSection(seed.listings)}\n      <!--/shell:metros-->`,
+    );
   fs.writeFileSync(target, html);
 }
 const collected = collectSitemapEntries({

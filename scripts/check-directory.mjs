@@ -1061,7 +1061,7 @@ for (const [id, label] of METROS) {
     id,
     seed.listings.filter((row) => row.metro === id),
     metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs]),
-    { pages, capacityHubs, categoryHubs, thin: venueContext.thin },
+    { pages, capacityHubs, categoryHubs, thin: venueContext.thin, listings: seed.listings },
   );
   recordHead(html, `metro ${label}`);
   note(label, html);
@@ -2029,6 +2029,8 @@ const capacityGraph = capacityLd["@graph"] || [];
 const capacityFaq = capacityGraph.find((node) => node["@type"] === "FAQPage");
 const articleHtml = capacityGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
 const visibleGuide = articleHtml
+  .replace(/<section class="plan-guides"[\s\S]*?<\/section>/gi, " ")
+  .replace(/<section aria-labelledby="metro-hubs-h"[\s\S]*?<\/section>/gi, " ")
   .replace(/<script[\s\S]*?<\/script>/gi, " ")
   .replace(/<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, " ")
@@ -2333,6 +2335,8 @@ const twentyGraph = twentyLd["@graph"] || [];
 const twentyFaq = twentyGraph.find((node) => node["@type"] === "FAQPage");
 const twentyArticle = twentyGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
 const twentyVisible = twentyArticle
+  .replace(/<section class="plan-guides"[\s\S]*?<\/section>/gi, " ")
+  .replace(/<section aria-labelledby="metro-hubs-h"[\s\S]*?<\/section>/gi, " ")
   .replace(/<script[\s\S]*?<\/script>/gi, " ")
   .replace(/<style[\s\S]*?<\/style>/gi, " ")
   .replace(/<[^>]+>/g, " ")
@@ -2508,6 +2512,111 @@ check(
       return Boolean(lastmodState.pages[urlPath]?.hash);
     }),
 );
+
+const sitemapMetroPaths = METROS.map(([, , slug]) => `/metros/${slug}`);
+const sitemapGuidePaths = EDITORIAL_GUIDES.map((guide) => guide.path);
+function pageHtml(urlPath) {
+  if (urlPath === "/") return fs.readFileSync(path.join(root, "public/index.html"), "utf8");
+  return fs.readFileSync(path.join(root, "public", urlPath.slice(1), "index.html"), "utf8");
+}
+function hrefsOn(html) {
+  return new Set([...html.matchAll(/href="(\/[^"#?]*)"/g)].map((match) => match[1]));
+}
+const discoveryProblems = [];
+const homeHrefs = hrefsOn(home);
+for (const metroPath of sitemapMetroPaths) {
+  if (!homeHrefs.has(metroPath)) discoveryProblems.push(`home missing ${metroPath}`);
+}
+for (const guidePath of sitemapGuidePaths) {
+  if (!homeHrefs.has(guidePath)) discoveryProblems.push(`home missing ${guidePath}`);
+}
+if (!home.includes("Browse by metro")) discoveryProblems.push("home missing Browse by metro");
+for (const [id, , slug] of METROS) {
+  const html = pageHtml(`/metros/${slug}`);
+  const hrefs = hrefsOn(html);
+  for (const metroPath of sitemapMetroPaths) {
+    if (metroPath !== `/metros/${slug}` && !hrefs.has(metroPath))
+      discoveryProblems.push(`/metros/${slug} missing ${metroPath}`);
+  }
+  for (const guidePath of sitemapGuidePaths) {
+    if (!hrefs.has(guidePath)) discoveryProblems.push(`/metros/${slug} missing ${guidePath}`);
+  }
+  if (!html.includes("Other metro areas") || !html.includes("Planning guides"))
+    discoveryProblems.push(`/metros/${slug} missing discovery headings`);
+}
+const hubPaths = [
+  ...pages.map((page) => page.path),
+  ...capacityHubs.map((hub) => hub.path),
+  ...categoryHubs.map((hub) => hub.path),
+  ...hubs.map((hub) => `/cities/${hub.slug}`),
+];
+for (const hubPath of hubPaths) {
+  const html = pageHtml(hubPath);
+  const hrefs = hrefsOn(html);
+  const metroId =
+    pages.find((page) => page.path === hubPath)?.city?.metro ||
+    [...capacityHubs, ...categoryHubs].find((hub) => hub.path === hubPath)?.city?.metro ||
+    hubs.find((hub) => `/cities/${hub.slug}` === hubPath)?.metro;
+  const metroHref = `/metros/${METROS.find(([metro]) => metro === metroId)?.[2] || ""}`;
+  if (!metroId || !hrefs.has(metroHref)) discoveryProblems.push(`${hubPath} missing parent metro`);
+  for (const guidePath of sitemapGuidePaths) {
+    if (!hrefs.has(guidePath)) discoveryProblems.push(`${hubPath} missing ${guidePath}`);
+  }
+}
+const guidesIndexHrefs = hrefsOn(pageHtml("/guides"));
+for (const metroPath of sitemapMetroPaths) {
+  if (!guidesIndexHrefs.has(metroPath)) discoveryProblems.push(`/guides missing ${metroPath}`);
+}
+for (const guide of EDITORIAL_GUIDES) {
+  const hrefs = hrefsOn(pageHtml(guide.path));
+  for (const other of sitemapGuidePaths) {
+    if (other !== guide.path && !hrefs.has(other)) discoveryProblems.push(`${guide.path} missing ${other}`);
+  }
+  for (const metroPath of sitemapMetroPaths) {
+    if (!hrefs.has(metroPath)) discoveryProblems.push(`${guide.path} missing ${metroPath}`);
+  }
+}
+check("discovery links cover metros, guides, and parent hubs", discoveryProblems.length === 0);
+if (discoveryProblems.length) console.error(discoveryProblems.slice(0, 20).join("\n"));
+
+const unresolvedLinks = [];
+function walkAllPublic(dir) {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkAllPublic(full);
+    else if (entry.name.endsWith(".html")) {
+      const html = fs.readFileSync(full, "utf8");
+      for (const match of html.matchAll(/href="(\/[^"]*)"/g)) {
+        if (!resolvePublicHref(match[1]) && unresolvedLinks.length < 20)
+          unresolvedLinks.push(`${path.relative(root, full)} -> ${match[1]}`);
+      }
+    }
+  }
+}
+walkAllPublic(path.join(root, "public"));
+check("every internal href resolves", unresolvedLinks.length === 0);
+if (unresolvedLinks.length) console.error(unresolvedLinks.join("\n"));
+
+const sitemapIndexProblems = [];
+for (const loc of sitemapLocs) {
+  if (!loc.startsWith("https://partyvenuefinder.com")) continue;
+  const urlPath = loc.replace("https://partyvenuefinder.com", "") || "/";
+  if (urlPath.startsWith("/sitemap")) continue;
+  if (redirectSources.has(urlPath)) sitemapIndexProblems.push(`redirected sitemap url ${urlPath}`);
+  const file =
+    urlPath === "/"
+      ? path.join(root, "public/index.html")
+      : path.join(root, "public", urlPath.slice(1), "index.html");
+  if (!fs.existsSync(file)) {
+    sitemapIndexProblems.push(`missing sitemap file ${urlPath}`);
+    continue;
+  }
+  const robots = fs.readFileSync(file, "utf8").match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
+  if (robots.includes("noindex")) sitemapIndexProblems.push(`noindex sitemap url ${urlPath}`);
+}
+check("sitemap urls are indexable and not redirected", sitemapIndexProblems.length === 0);
+if (sitemapIndexProblems.length) console.error(sitemapIndexProblems.slice(0, 20).join("\n"));
 
 if (failed.length) {
   console.error(failed.join("\n"));
