@@ -102,6 +102,12 @@ import {
   loadHourlyRates,
   ratesByVenue,
 } from "./lib/hourly-rates.mjs";
+import {
+  defaultOutsideFoodRulesPath,
+  loadOutsideFoodRules,
+  outsideFoodStats,
+  rulesByVenue,
+} from "./lib/outside-food-rules.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -121,6 +127,10 @@ const rateLoad = loadHourlyRates(defaultHourlyRatesPath(root), {
   listingIds: seed.listings.map((row) => row.id),
 });
 const ratesById = ratesByVenue(rateLoad.rates);
+const ruleLoad = loadOutsideFoodRules(defaultOutsideFoodRulesPath(root), {
+  listingIds: seed.listings.map((row) => row.id),
+});
+const rulesById = rulesByVenue(ruleLoad.rules);
 check("10821 venues", seed.listings.length === 10821);
 check(
   "birthday packages load for known venues",
@@ -133,6 +143,12 @@ check(
   rateLoad.rates.length === 788 &&
     rateLoad.dropped.length === 0 &&
     rateLoad.rates.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
+);
+check(
+  "outside food rules load for known venues",
+  ruleLoad.rules.length === 2192 &&
+    ruleLoad.dropped.length === 0 &&
+    ruleLoad.rules.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
 );
 check("16377 spaces", seed.spaces.length === 16377);
 check(
@@ -537,6 +553,7 @@ check(
     llms.includes("10,821") &&
     llms.includes("/guides/kids-birthday-party-venue-cost") &&
     llms.includes("/guides/event-space-hourly-rental-cost") &&
+    llms.includes("/guides/party-venues-that-allow-outside-food") &&
     llms.includes("/metros/washington-dc") &&
     llms.includes("/metros/new-orleans") &&
     llms.includes("/metros/minneapolis") &&
@@ -756,6 +773,7 @@ check(
     sitemapText.includes("https://partyvenuefinder.com/guides/private-room-for-20-guests") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/event-space-hourly-rental-cost") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/party-venues-that-allow-outside-food") &&
     sitemapText.includes("https://partyvenuefinder.com/occasions") &&
     sitemapText.includes("https://partyvenuefinder.com/cities") &&
     sitemapText.includes("<lastmod>") &&
@@ -1101,6 +1119,7 @@ for (const guide of EDITORIAL_GUIDES)
       thin: venueContext.thin,
       packages: packageLoad.packages,
       hourlyRates: rateLoad.rates,
+      outsideFoodRules: ruleLoad.rules,
     }),
     guide.path,
   );
@@ -2292,7 +2311,8 @@ check(
     home.includes('href="/guides/questions-to-ask-before-booking-a-party-venue"') &&
     home.includes('href="/guides/food-and-beverage-minimums-explained"') &&
     home.includes('href="/guides/kids-birthday-party-venue-cost"') &&
-    home.includes('href="/guides/event-space-hourly-rental-cost"'),
+    home.includes('href="/guides/event-space-hourly-rental-cost"') &&
+    home.includes('href="/guides/party-venues-that-allow-outside-food"'),
 );
 const sharedImageProblems = findSharedImageProblems(seed.listings, seed.images);
 check("shared images stay within 300 m or on the allowlist", sharedImageProblems.length === 0);
@@ -2431,6 +2451,53 @@ check(
     hourlyVenueHtml.includes("$50 per hour") &&
     !hourlyVenueHtml.includes("Monday to Friday reservations only") &&
     !hourlyVenueHtml.includes("$50–$279 per hour"),
+);
+
+const outsideFoodGuide = renderEditorialGuide("party-venues-that-allow-outside-food", seed.listings, {
+  outsideFoodRules: ruleLoad.rules,
+});
+const outsideFoodGuideStats = outsideFoodStats(ruleLoad.rules, seed.listings);
+const outsideFoodLd = JSON.parse(
+  outsideFoodGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
+);
+const outsideFoodGraph = outsideFoodLd["@graph"] || [];
+const outsideFoodFaq = outsideFoodGraph.find((node) => node["@type"] === "FAQPage");
+const outsideFoodArticle =
+  outsideFoodGuide.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+const outsideFoodVisible = outsideFoodArticle
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+check(
+  "outside food guide uses computed first-party figures",
+  outsideFoodGuideStats.food.n === 607 &&
+    outsideFoodGuideStats.food.counts.own_food === 187 &&
+    outsideFoodGuideStats.ownFoodVenues.length === 193 &&
+    outsideFoodGuide.includes("<h1>Which party venues let you bring your own food?</h1>") &&
+    outsideFoodGuide.includes("do not describe all venues") &&
+    outsideFoodGuide.includes("Confirm the current rule in writing") &&
+    outsideFoodGuide.includes("/venues/") &&
+    outsideFoodGuide.includes('"dateModified":"2026-12-26"') &&
+    outsideFoodGraph.some((node) => node["@type"] === "Article") &&
+    outsideFoodGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (outsideFoodFaq?.mainEntity?.length || 0) >= 4 &&
+    !outsideFoodGuide.includes("aggregateRating") &&
+    !outsideFoodGuide.includes('"@type":"Offer"') &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(outsideFoodVisible),
+);
+const outsideFoodVenueHtml = fs.existsSync(path.join(root, "public/venues/atl-0005/index.html"))
+  ? fs.readFileSync(path.join(root, "public/venues/atl-0005/index.html"), "utf8")
+  : "";
+check(
+  "venue pages with outside food rules show the rules block and omit quotes",
+  outsideFoodVenueHtml.includes("Outside food and drink rules") &&
+    outsideFoodVenueHtml.includes("Confirm the current rule in writing with the venue") &&
+    outsideFoodVenueHtml.includes("Outside food is not allowed") &&
+    outsideFoodVenueHtml.includes("https://bigplayatl.com/parties") &&
+    !outsideFoodVenueHtml.includes("No outside food or drink other than cake.") &&
+    !outsideFoodVenueHtml.includes("Yes — cake is the one outside food item allowed."),
 );
 
 check(
