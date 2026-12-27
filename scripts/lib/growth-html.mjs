@@ -1,4 +1,5 @@
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from "./contact.mjs";
+import { renderPlanningGuidesBlock } from "./discovery-links.mjs";
 import { categoryLabel, esc, fmt, metroLabel, metroSlug, SITE } from "./format.mjs";
 import {
   cityGuide,
@@ -231,6 +232,7 @@ export function renderLandingPage(page, index, related = {}) {
   }).filter((link) => link.href !== `/cities/${page.city.slug}`);
   const crumbs = [
     { name: "Home", item: `${SITE}/` },
+    { name: metroName(page.city.metro), item: `${SITE}/metros/${metroSlug(page.city.metro)}` },
     { name: "Occasions", item: `${SITE}/occasions` },
     { name: page.occasion.label, item: `${SITE}/occasions#${page.occasion.id}` },
     { name: page.city.name, item: canonical },
@@ -268,6 +270,7 @@ export function renderLandingPage(page, index, related = {}) {
   const main = `${hero({
     crumbItems: [
       { href: "/", label: "Home" },
+      { href: `/metros/${metroSlug(page.city.metro)}`, label: metroName(page.city.metro) },
       { href: "/occasions", label: "Occasions" },
       { href: `/occasions#${page.occasion.id}`, label: page.occasion.label },
       { label: page.city.name },
@@ -298,11 +301,8 @@ ${relatedHtml(
   })),
 )}
 ${relatedHtml(`Nearby city guides`, nearbyCityLinks(page))}
-<p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a> · <a href="/guides">Planning guides</a>${
-    page.occasion.id === "birthday"
-      ? ` · <a href="/guides/kids-birthday-party-venue-cost">Kids' birthday party venue cost</a> · <a href="/guides/party-venues-that-allow-outside-food">Party venues that allow outside food</a>`
-      : ""
-  }</p>
+<p class="hub-links"><a href="/cities/${esc(page.city.slug)}">${esc(page.city.name)} venue guides</a> · <a href="/metros/${esc(metroSlug(page.city.metro))}">${esc(metroName(page.city.metro))}</a> · <a href="/venues?metro=${esc(page.city.metro)}&amp;city=${esc(page.city.name)}">All ${esc(page.city.name)} listings</a></p>
+${renderPlanningGuidesBlock()}
 ${aboutHtml(copy.intro, copy.planning)}
 ${faqHtml(faqs)}
 </div>
@@ -509,7 +509,12 @@ export function renderCityHub(hub, listings, related = {}) {
     )
     .join("");
   const main = `${hero({
-    crumbItems: [{ href: "/", label: "Home" }, { href: "/cities", label: "Cities" }, { label: hub.name }],
+    crumbItems: [
+      { href: "/", label: "Home" },
+      { href: `/metros/${metroSlug(hub.metro)}`, label: metroName(hub.metro) },
+      { href: "/cities", label: "Cities" },
+      { label: hub.name },
+    ],
     h1: `Event venues in ${hub.name}`,
     lede: `${faqs[0].a} ${metroName(hub.metro)} metro. Built for parties of 8–40 guests. Compare quotes from local venues — free.`,
     image: "/venue-room.webp",
@@ -554,6 +559,7 @@ ${guideExtras(facts, hub.name)}
 ${planningHtml(hub.name, cityGuide(hub)?.planning || [])}
 ${relatedHtml("Nearby city guides", cityGuide(hub)?.nearby || [])}
 <p class="hub-links"><a href="/metros/${esc(metroSlug(hub.metro))}">All ${esc(metroName(hub.metro))} listings</a> · <a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">Filter ${esc(hub.name)}</a> · <a href="/occasions">Occasion guides</a></p>
+${renderPlanningGuidesBlock()}
 ${facts.planning?.length ? aboutHtml(occasionLine, facts.planning) : ""}
 ${faqHtml(faqs)}
 </div>
@@ -572,8 +578,9 @@ ${faqHtml(faqs)}
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: "Cities", item: `${SITE}/cities` },
-          { "@type": "ListItem", position: 3, name: hub.name, item: canonical },
+          { "@type": "ListItem", position: 2, name: metroName(hub.metro), item: `${SITE}/metros/${metroSlug(hub.metro)}` },
+          { "@type": "ListItem", position: 3, name: "Cities", item: `${SITE}/cities` },
+          { "@type": "ListItem", position: 4, name: hub.name, item: canonical },
         ],
       },
       {
@@ -663,6 +670,7 @@ export function renderFactHub(page, related = {}) {
   const main = `${hero({
     crumbItems: [
       { href: "/", label: "Home" },
+      { href: `/metros/${metroSlug(page.city.metro)}`, label: metroName(page.city.metro) },
       { href: `/cities/${page.city.slug}`, label: page.city.name },
       { label: page.spec.label },
     ],
@@ -687,16 +695,7 @@ ${relatedHtml(
   })),
 )}
 ${relatedHtml("Nearby city guides", nearbyCityLinks(page))}
-${
-  page.spec.slug.startsWith("private-rooms-")
-    ? `<p class="hub-links"><a href="/guides/seated-vs-standing-capacity">Seated vs standing capacity</a></p>`
-    : ""
-}
-${
-  page.spec.slug === "event-spaces"
-    ? `<p class="hub-links"><a href="/guides/event-space-hourly-rental-cost">Event space hourly rental cost</a> · <a href="/guides/party-venues-that-allow-outside-food">Party venues that allow outside food</a></p>`
-    : ""
-}
+${renderPlanningGuidesBlock()}
 ${aboutHtml(intro + roomNote, facts.planning)}
 ${faqHtml(faqs)}
 </div>
@@ -711,8 +710,9 @@ ${faqHtml(faqs)}
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-          { "@type": "ListItem", position: 2, name: page.city.name, item: `${SITE}/cities/${page.city.slug}` },
-          { "@type": "ListItem", position: 3, name: page.spec.label, item: canonical },
+          { "@type": "ListItem", position: 2, name: metroName(page.city.metro), item: `${SITE}/metros/${metroSlug(page.city.metro)}` },
+          { "@type": "ListItem", position: 3, name: page.city.name, item: `${SITE}/cities/${page.city.slug}` },
+          { "@type": "ListItem", position: 4, name: page.spec.label, item: canonical },
         ],
       },
       {
