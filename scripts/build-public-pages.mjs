@@ -57,6 +57,12 @@ import {
 } from "./lib/outside-food-rules.mjs";
 import { findDuplicateListingWarnings, findSharedImageProblems, HIDDEN_LISTING_IDS } from "./lib/seed-guards.mjs";
 import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
+import {
+  defaultAllowlistPath,
+  loadImpressionAllowlist,
+  orderIndexableFirst,
+  richVenueIdSet,
+} from "./lib/rich-venue.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -118,11 +124,49 @@ const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
 const capacityHubs = selectCapacityHubs(seed.listings);
 const categoryHubs = selectCategoryHubs(seed.listings);
-const noindexHubs = classifyHubs(pages, capacityHubs, categoryHubs);
-for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
-  page.indexable = !noindexHubs.has(page.path);
+const spaces = groupBy(seed.spaces, "listing_id");
+const images = groupBy(seed.images, "listing_id");
+const sources = groupBy(seed.sources, "listing_id");
+const allowlist = loadImpressionAllowlist(defaultAllowlistPath(root));
+const richIds = richVenueIdSet(seed.listings, (id) => ({
+  spaces: spaces.get(id) || [],
+  images: images.get(id) || [],
+  packages: packagesById.get(id) || [],
+  hourlyRates: ratesById.get(id) || [],
+  outsideFoodRules: rulesById.get(id) || [],
+}));
+const spaceCounts = new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length]));
+const imageCounts = new Map([...images].map(([id, rows]) => [id, rows.length]));
+const venueIndex = prepareVenueContext(
+  seed.listings,
+  spaceCounts,
+  imageCounts,
+  [],
+  new Set(),
+  spaces,
+  { richIds, allowlistVenueIds: allowlist.venueIds },
+);
+for (const listing of seed.listings) {
+  listing.indexable = venueIndex.indexableIds.has(listing.id);
 }
 const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
+const redirectDestinations = (JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")).redirects || [])
+  .map((row) => row.destination)
+  .filter((dest) => dest && !/^\/venues\/[a-z]{3}-\d{4}$/.test(dest));
+const noindexHubs = classifyHubs(pages, capacityHubs, categoryHubs, {
+  indexableVenueIds: venueIndex.indexableIds,
+  allowlistPaths: allowlist.pathSet,
+  keepIndexablePaths: redirectDestinations,
+  cityHubs: hubs,
+  listings: seed.listings,
+});
+for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
+  page.indexable = !noindexHubs.has(page.path);
+  page.venues = orderIndexableFirst(page.venues, (venue) => venueIndex.indexableIds.has(venue.id));
+}
+for (const hub of hubs) {
+  hub.indexable = !noindexHubs.has(`/cities/${hub.slug}`);
+}
 fs.rmSync(metroRoot, { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "cities"), { recursive: true, force: true });
 fs.rmSync(path.join(publicDir, "occasions"), { recursive: true, force: true });
@@ -136,18 +180,14 @@ for (const name of fs.readdirSync(publicDir)) {
 for (const entry of fs.readdirSync(venueRoot, { withFileTypes: true })) {
   if (entry.isDirectory()) fs.rmSync(path.join(venueRoot, entry.name), { recursive: true });
 }
-const spaces = groupBy(seed.spaces, "listing_id");
-const images = groupBy(seed.images, "listing_id");
-const sources = groupBy(seed.sources, "listing_id");
-const spaceCounts = new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length]));
-const imageCounts = new Map([...images].map(([id, rows]) => [id, rows.length]));
 const venueContext = prepareVenueContext(
   seed.listings,
   spaceCounts,
   imageCounts,
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
-  new Set(hubs.map((hub) => hub.slug)),
+  new Set(hubs.filter((hub) => hub.indexable !== false).map((hub) => hub.slug)),
   spaces,
+  { richIds, allowlistVenueIds: allowlist.venueIds },
 );
 const relatedHubs = {
   pages,
@@ -157,6 +197,9 @@ const relatedHubs = {
   thin: venueContext.thin,
   listings: seed.listings,
 };
+for (const listing of seed.listings) {
+  listing.indexable = venueContext.indexableIds.has(listing.id);
+}
 const catalog = [];
 for (const listing of seed.listings) {
   const listingImages = images.get(listing.id) || [];
@@ -188,7 +231,7 @@ for (const [id] of METROS) {
       pages,
       capacityHubs,
       categoryHubs,
-      thin: venueContext.thin,
+      thin: venueContext.noindex,
       listings: seed.listings,
     }),
   );
@@ -281,7 +324,7 @@ const collected = collectSitemapEntries({
   hubs,
   capacityHubs,
   categoryHubs,
-  thin: venueContext.thin,
+  thin: venueContext.noindex,
   noindexHubs,
 });
 const lastmodState = loadLastmodState(path.join(root, "data/lastmod.json"));
@@ -321,15 +364,20 @@ for (const page of pages) {
   byOccasion.set(page.occasion.slug, (byOccasion.get(page.occasion.slug) || 0) + 1);
   byCity.set(page.city.name, (byCity.get(page.city.name) || 0) + 1);
 }
-const indexableVenues = seed.listings.length - venueContext.thin.size;
+const indexableVenues = venueContext.indexableIds.size;
 const sitemapUrls =
   staticEntries.length + [...metroEntries.values()].reduce((sum, rows) => sum + rows.length, 0);
+const indexableHubs =
+  [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false).length +
+  hubs.filter((hub) => hub.indexable !== false).length;
 console.log(`Built ${catalog.length} venue pages and ${pages.length} occasion guides.`);
 console.log(`Indexable venue pages: ${indexableVenues}`);
+console.log(`Noindexed venue pages: ${venueContext.noindex.size}`);
 console.log(`Noindexed thin venue pages: ${venueContext.thin.size}`);
 console.log(`Capacity hubs: ${capacityHubs.length}`);
 console.log(`Category hubs: ${categoryHubs.length}`);
-console.log(`Noindexed thin or overlapping hubs: ${noindexHubs.size}`);
+console.log(`Noindexed hubs: ${noindexHubs.size}`);
+console.log(`Indexable child hubs: ${indexableHubs}`);
 console.log(`City hubs: ${hubs.length}`);
 console.log(`Sitemap URLs: ${sitemapUrls}`);
 for (const [slug, count] of byOccasion) console.log(`  ${slug}: ${count} cities`);

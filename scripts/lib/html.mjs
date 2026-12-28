@@ -524,9 +524,11 @@ function metroCategoryLinks(metroId, hubs = []) {
 function metroCityHubSlugs(metroId, related = {}) {
   const slugs = new Set();
   for (const page of related.pages || []) {
+    if (page.indexable === false) continue;
     if (page.city?.metro === metroId && page.city.slug) slugs.add(page.city.slug);
   }
   for (const hub of [...(related.capacityHubs || []), ...(related.categoryHubs || [])]) {
+    if (hub.indexable === false) continue;
     if (hub.city?.metro === metroId && hub.city.slug) slugs.add(hub.city.slug);
   }
   return slugs;

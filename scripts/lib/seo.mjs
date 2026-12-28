@@ -709,7 +709,7 @@ export function isThinHub(page) {
   return false;
 }
 
-export function classifyHubs(pages, capacityHubs, categoryHubs) {
+export function classifyHubs(pages, capacityHubs, categoryHubs, options = {}) {
   const all = [...pages, ...capacityHubs, ...categoryHubs];
   const noindex = new Set();
   for (const page of all) {
@@ -733,6 +733,30 @@ export function classifyHubs(pages, capacityHubs, categoryHubs) {
         const weaker = leftScore > rightScore ? left : right;
         if (!KEEP_HUB_PATHS.has(weaker.path)) noindex.add(weaker.path);
       }
+    }
+  }
+  const baselineNoindex = new Set(noindex);
+  const indexableVenueIds = options.indexableVenueIds;
+  const allowlistPaths = options.allowlistPaths || new Set();
+  if (indexableVenueIds) {
+    const indexableCount = (venues) =>
+      (venues || []).filter((venue) => indexableVenueIds.has(venue.id)).length;
+    for (const page of all) {
+      if (indexableCount(page.venues) < 3) noindex.add(page.path);
+    }
+    for (const hub of options.cityHubs || []) {
+      const hubPath = `/cities/${hub.slug}`;
+      const cityVenues = (options.listings || []).filter(
+        (listing) => listing.metro === hub.metro && citySlug(listing.city) === hub.slug,
+      );
+      if (indexableCount(cityVenues) < 3) noindex.add(hubPath);
+    }
+    const keepIndexable = new Set([
+      ...allowlistPaths,
+      ...(options.keepIndexablePaths || []),
+    ]);
+    for (const urlPath of keepIndexable) {
+      if (!baselineNoindex.has(urlPath)) noindex.delete(urlPath);
     }
   }
   return noindex;
@@ -777,10 +801,12 @@ export function collectSitemapEntries({
     ...pages
       .filter((page) => !noindexHubs.has(page.path))
       .map((page) => [page.path, latestChecked(page.venues, TEMPLATE_LASTMOD.guide)]),
-    ...hubs.map((hub) => {
-      const cityListings = listings.filter((listing) => citySlug(listing.city) === hub.slug);
-      return [`/cities/${hub.slug}`, latestChecked(cityListings, TEMPLATE_LASTMOD.guide)];
-    }),
+    ...hubs
+      .filter((hub) => !noindexHubs.has(`/cities/${hub.slug}`))
+      .map((hub) => {
+        const cityListings = listings.filter((listing) => citySlug(listing.city) === hub.slug);
+        return [`/cities/${hub.slug}`, latestChecked(cityListings, TEMPLATE_LASTMOD.guide)];
+      }),
     ...capacityHubs
       .filter((hub) => !noindexHubs.has(hub.path))
       .map((hub) => [hub.path, latestChecked(hub.venues, TEMPLATE_LASTMOD.guide)]),
@@ -854,6 +880,7 @@ export function prepareVenueContext(
   guidePages,
   cityHubSlugs,
   spacesById = new Map(),
+  indexPolicy = {},
 ) {
   const thin = new Set();
   for (const listing of listings) {
@@ -865,12 +892,24 @@ export function prepareVenueContext(
     )
       thin.add(listing.id);
   }
+  const richIds = indexPolicy.richIds;
+  const allowlistVenueIds = indexPolicy.allowlistVenueIds || new Set();
+  const noindex = new Set();
+  const indexableIds = new Set();
+  for (const listing of listings) {
+    const currentlyIndexable = !thin.has(listing.id);
+    const keep =
+      currentlyIndexable &&
+      (!richIds || richIds.has(listing.id) || allowlistVenueIds.has(listing.id));
+    if (keep) indexableIds.add(listing.id);
+    else noindex.add(listing.id);
+  }
   const titles = assignVenueTitles(listings, spacesById);
   const descriptions = assignVenueDescriptions(listings, spacesById);
   const byCity = new Map();
   const byMetro = new Map();
   for (const listing of listings) {
-    const annotated = { ...listing, indexable: !thin.has(listing.id) };
+    const annotated = { ...listing, indexable: indexableIds.has(listing.id) };
     const key = `${listing.metro}\0${listing.city}`;
     if (!byCity.has(key)) byCity.set(key, []);
     byCity.get(key).push(annotated);
@@ -914,10 +953,10 @@ export function prepareVenueContext(
       description: descriptions.get(listing.id),
       related: relatedVenues(listing, pool),
       guides,
-      indexable: !thin.has(listing.id),
+      indexable: indexableIds.has(listing.id),
     };
   }
-  return { thin, titles, descriptions, contextFor };
+  return { thin, noindex, indexableIds, titles, descriptions, contextFor };
 }
 
 export function cityPath(city) {

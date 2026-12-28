@@ -67,7 +67,12 @@ function rankVenues(venues) {
   const score = (venue) => (publishedMax(venue) != null ? 2 : 0) + (priceLabel(venue) ? 1 : 0);
   return venues
     .map((venue, index) => ({ venue, index }))
-    .sort((a, b) => score(b.venue) - score(a.venue) || a.index - b.index)
+    .sort(
+      (a, b) =>
+        Number(b.venue.indexable !== false) - Number(a.venue.indexable !== false) ||
+        score(b.venue) - score(a.venue) ||
+        a.index - b.index,
+    )
     .map((row) => row.venue);
 }
 
@@ -499,6 +504,11 @@ export function renderCityHub(hub, listings, related = {}) {
   const featured = rankVenues(
     inCity.slice().sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1)),
   ).slice(0, 8);
+  const listedCityVenues = inCity.slice().sort((a, b) => {
+    const left = a.indexable === false ? 1 : 0;
+    const right = b.indexable === false ? 1 : 0;
+    return left - right || a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1);
+  });
   const caps = inCity.map(publishedMax).filter((n) => n != null);
   const occasionCards = hub.pages
     .slice()
@@ -540,9 +550,7 @@ ${
 }
 ${
   inCity.length
-    ? `<section><h2>All ${esc(fmt(inCity.length))} ${esc(hub.name)} listings</h2><ul class="metro-list cols">${inCity
-        .slice()
-        .sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
+    ? `<section><h2>All ${esc(fmt(inCity.length))} ${esc(hub.name)} listings</h2><ul class="metro-list cols">${listedCityVenues
         .map((listing) => {
           const hood = String(listing.neighborhood || "").trim();
           const place =
@@ -604,6 +612,7 @@ ${faqHtml(faqs)}
       },
     ]),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
+    robots: hub.indexable === false ? "noindex,follow" : "index,follow",
     main,
   });
 }
