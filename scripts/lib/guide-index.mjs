@@ -4,24 +4,28 @@ export const EDITORIAL_GUIDES = [
     path: "/guides/private-dining-cost-for-20-guests",
     title: "Private dining cost for 20 guests",
     h1: "What does private dining cost for 20 guests?",
+    dateModified: "2026-12-27",
   },
   {
     slug: "private-room-vs-restaurant-buyout",
     path: "/guides/private-room-vs-restaurant-buyout",
     title: "Private room vs restaurant buyout",
     h1: "Should you book a private room or a restaurant buyout?",
+    dateModified: "2026-12-27",
   },
   {
     slug: "questions-to-ask-before-booking-a-party-venue",
     path: "/guides/questions-to-ask-before-booking-a-party-venue",
     title: "Questions to ask before booking a party venue",
     h1: "What should you ask before booking a party venue?",
+    dateModified: "2026-12-27",
   },
   {
     slug: "food-and-beverage-minimums-explained",
     path: "/guides/food-and-beverage-minimums-explained",
     title: "Food and beverage minimums explained",
     h1: "What is a food and beverage minimum?",
+    dateModified: "2026-12-27",
   },
   {
     slug: "seated-vs-standing-capacity",
@@ -38,6 +42,14 @@ export const EDITORIAL_GUIDES = [
     h1: "How do you book a private room for about 20 guests?",
     dateModified: "2026-12-24",
     note: "By Party Venue Finder. Figures below are computed from named rooms whose venue website publishes a capacity.",
+  },
+  {
+    slug: "private-dining-room-for-20-guests",
+    path: "/guides/private-dining-room-for-20-guests",
+    title: "Private dining room for 20 guests",
+    h1: "What does a private dining room for about 20 guests look like by metro?",
+    dateModified: "2026-12-27",
+    note: "By Party Venue Finder. Figures below are computed from named rooms whose venue website publishes a capacity of 16 to 30.",
   },
   {
     slug: "kids-birthday-party-venue-cost",

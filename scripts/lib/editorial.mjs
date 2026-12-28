@@ -5,11 +5,11 @@ import {
   stripDuplicateGuideLinks,
 } from "./discovery-links.mjs";
 import { EDITORIAL_GUIDES } from "./guide-index.mjs";
-import { esc, fmt, METROS, SITE } from "./format.mjs";
+import { categoryLabel, esc, fmt, METROS, SITE } from "./format.mjs";
 import { renderDocument } from "./html.mjs";
 import { citySlug, brandTitle, clampDescription, isThinListing, selectCapacityHubs } from "./seo.mjs";
 import { crumbs, stickyCta } from "./ui.mjs";
-import { MIN_VENUES_FOR_RANGE, money, summarizeTyped, venuePriceLines } from "./prices.mjs";
+import { MIN_VENUES_FOR_RANGE, money, nationalPriceReport, summarizeTyped, venuePriceLines } from "./prices.mjs";
 import { exampleBlockedSpaceIds } from "./wrong-city.mjs";
 import {
   birthdayCostStats,
@@ -29,6 +29,10 @@ import {
   ruleMoney,
   venueGuideItem,
 } from "./outside-food-rules.mjs";
+import {
+  formatCapacity,
+  roomsForTwentyStats,
+} from "./rooms-for-twenty.mjs";
 
 export { EDITORIAL_GUIDES };
 
@@ -116,6 +120,48 @@ function statsBlock(listings) {
   return { perPerson, minimum, hourly, room };
 }
 
+function typedPriceReport(listings) {
+  return nationalPriceReport(listings, {
+    metroLabel: (id) => METROS.find((row) => row[0] === id)?.[1] || id,
+    categoryLabel,
+  });
+}
+
+function typedRow(report, type) {
+  return report.find((row) => row.type === type) || { national: { n: 0, range: false }, byMetro: [], byCategory: [] };
+}
+
+function metroPriceRows(rows) {
+  return rows
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${money(row.q1)}</td><td>${money(row.median)}</td><td>${money(row.q3)}</td></tr>`,
+    )
+    .join("");
+}
+
+function categoryPriceRows(rows) {
+  return rows
+    .map(
+      (row) =>
+        `<tr><th scope="row">${esc(row.label)}</th><td>${fmt(row.n)}</td><td>${money(row.median)}</td></tr>`,
+    )
+    .join("");
+}
+
+function faqSection(faqs) {
+  return `<section class="faq"><h2>Questions</h2>${faqs
+    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
+    .join("")}</section>`;
+}
+
+function typedSummarySentence(summary, noun) {
+  if (!summary?.range) {
+    return `Too few venue brands or independent venues publish a classified ${noun} to report a starting-price median. A figure needs at least ${MIN_VENUES_FOR_RANGE} brands.`;
+  }
+  return `Among venue brands or independent venues that publish a classified ${noun}, the median starting price is ${money(summary.median)} (n=${fmt(summary.n)}). The middle half runs from ${money(summary.q1)} to ${money(summary.q3)}.`;
+}
+
 export function renderGuidesIndex(listings) {
   const stats = statsBlock(listings);
   const description =
@@ -176,15 +222,16 @@ export function renderEditorialGuide(slug, listings, extras = {}) {
   const guide = EDITORIAL_GUIDES.find((item) => item.slug === slug);
   if (!guide) throw new Error(`Unknown guide ${slug}`);
   const stats = statsBlock(listings);
-  if (slug === "private-dining-cost-for-20-guests") return costGuide(guide, listings, stats);
-  if (slug === "private-room-vs-restaurant-buyout") return roomGuide(guide, listings, stats);
-  if (slug === "questions-to-ask-before-booking-a-party-venue") return questionsGuide(guide, listings, stats);
+  if (slug === "private-dining-cost-for-20-guests") return costGuide(guide, listings, stats, extras);
+  if (slug === "private-room-vs-restaurant-buyout") return roomGuide(guide, listings, stats, extras);
+  if (slug === "questions-to-ask-before-booking-a-party-venue") return questionsGuide(guide, listings, stats, extras);
   if (slug === "seated-vs-standing-capacity") return capacityGuide(guide, listings, extras);
   if (slug === "private-room-for-20-guests") return twentyGuestRoomGuide(guide, listings, extras);
+  if (slug === "private-dining-room-for-20-guests") return roomsForTwentyGuide(guide, listings, extras);
   if (slug === "kids-birthday-party-venue-cost") return birthdayCostGuide(guide, listings, extras);
   if (slug === "event-space-hourly-rental-cost") return hourlyCostGuide(guide, listings, extras);
   if (slug === "party-venues-that-allow-outside-food") return outsideFoodGuide(guide, listings, extras);
-  return minimumGuide(guide, listings, stats);
+  return minimumGuide(guide, listings, stats, extras);
 }
 
 function rateRound(value) {
@@ -718,56 +765,165 @@ function tenGuestOrNull(row) {
   return tenGuestCost(row);
 }
 
-function costGuide(guide, listings, stats) {
+function costGuide(guide, listings, stats, extras = {}) {
   const perPerson = stats.perPerson;
+  const report = typedPriceReport(listings);
+  const perPersonRow = typedRow(report, "per_person");
+  const minimumRow = typedRow(report, "food_beverage_minimum");
+  const hourlyRow = typedRow(report, "per_hour");
+  const roomRow = typedRow(report, "room_rental_flat");
+  const hourlyPublished = extras.hourlyRates?.length
+    ? hourlyCostStats(extras.hourlyRates, listings)
+    : null;
+  const rooms = extras.spaces ? roomsForTwentyStats(listings, extras.spaces, extras) : null;
   const assumedRate = 55;
   const food = assumedRate * 20;
   const assumedService = 0.2;
+  const assumedMin = 1500;
   const description =
-    "A 20-guest private dinner is usually a per-person menu, a food minimum, or both. See a labelled example and the published medians with venue counts.";
+    "Private dining for 20 is usually a per-person menu, a food minimum, or both. Figures below are venue-published starting prices, not quotes.";
+  const startLow = perPerson.range ? perPerson.q1 * 20 : null;
+  const startMid = perPerson.range ? perPerson.median * 20 : null;
+  const startHigh = perPerson.range ? perPerson.q3 * 20 : null;
   const faqs = [
+    {
+      q: "How much does private dining for 20 guests cost from published per-person prices?",
+      a: perPerson.range
+        ? `Multiplying the published per-person starting prices by 20 gives ${money(startLow)} at the 25th percentile, ${money(startMid)} at the median, and ${money(startHigh)} at the 75th percentile (n=${fmt(perPerson.n)} venue brands or independent venues). That multiplication leaves out drinks, tax, service, tip, room fees, and any food and beverage minimum.`
+        : "There are not enough published per-person starting prices to multiply by 20.",
+    },
     {
       q: "Is a per-person menu the full bill?",
       a: "No. Tax, service charge, and tip vary by venue. Ask what is included before you treat a published per-person figure as the total.",
     },
     {
       q: "What if the venue only publishes a minimum?",
-      a: "A food and beverage minimum is a spending floor, not a per-person menu. Ask whether the minimum is before or after tax and service.",
+      a: stats.minimum.range
+        ? `A food and beverage minimum is a spending floor, not a per-person menu. In this directory the median classified minimum starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}). Ask whether the minimum is before or after tax and service.`
+        : "A food and beverage minimum is a spending floor, not a per-person menu. Ask whether the minimum is before or after tax and service.",
+    },
+    {
+      q: "Does a room that fits 20 guests tell me the dinner cost?",
+      a: rooms
+        ? `No. This directory has ${fmt(rooms.rooms)} named rooms whose venue site publishes a capacity of ${rooms.roomMin} to ${rooms.roomMax}. Capacity answers whether the group fits. Cost still depends on the menu, minimum, room fee, and extras.`
+        : "No. Capacity answers whether the group fits. Cost still depends on the menu, minimum, room fee, and extras.",
+    },
+    {
+      q: "Why can two venues with the same per-person price produce different bills?",
+      a: "One venue may add a room fee, a higher minimum, a weekend menu, or a service charge. Compare the same guest count, date, and inclusions in writing.",
     },
   ];
-  const startLow = perPerson.range ? perPerson.q1 * 20 : null;
-  const startMid = perPerson.range ? perPerson.median * 20 : null;
-  const small = perPerson.range && perPerson.n < 20 ? ` That n is small.` : "";
+  const perPersonMetros = metroPriceRows(perPersonRow.byMetro);
+  const minimumMetros = metroPriceRows(minimumRow.byMetro);
   const body = `<p>${
     perPerson.range
-      ? `Using the lowest published per-person starting prices, 20 guests comes to ${money(startLow)} at the 25th percentile and ${money(startMid)} at the median (n=${fmt(perPerson.n)} venue brands or independent venues).${small} That multiplication is not a quote. It leaves out drinks, tax, service charge, tip, room fees, and any food and beverage minimum.`
+      ? `Using the lowest published per-person starting prices, 20 guests comes to ${money(startLow)} at the 25th percentile, ${money(startMid)} at the median, and ${money(startHigh)} at the 75th percentile (n=${fmt(perPerson.n)} venue brands or independent venues). That multiplication is not a quote. It leaves out drinks, tax, service charge, tip, room fees, and any food and beverage minimum.`
       : "There are not enough published per-person starting prices to multiply by 20. Ask each venue for a quote for that guest count."
   }</p>
-<p>Private dining for 20 guests usually costs a per-person menu, a food and beverage minimum, or both. Among brands that publish a classified food and beverage minimum starting price, the median is ${
-    stats.minimum.range ? `${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}${stats.minimum.n < 20 ? ", a small sample" : ""})` : "not reported because the sample is too small"
-  }.</p>
+<p>Private dining for 20 guests usually costs a per-person menu, a food and beverage minimum, or both. ${typedSummarySentence(stats.minimum, "food and beverage minimum")} A starting price is the lowest classified figure on the venue site, often a weekday or smaller-room number.</p>
+<section class="card-sec"><h2>How to read a published private-dining price</h2>
+<p>A venue page may print several amounts. Sort them by type before you compare two restaurants. A per-person menu times 20 is not the same figure as a room minimum, and neither figure is a room rental.</p>
+<ul>
+<li>Per person: multiply by the guest count, then ask what the menu includes.</li>
+<li>Food and beverage minimum: treat it as a floor. If 20 × the menu is below the floor, ask who pays the shortfall.</li>
+<li>Room rental or hourly rate: a space charge that may sit on top of food, or may be waived if the minimum is met.</li>
+<li>Unlabelled amounts: leave them out of a comparison until the venue names the unit.</li>
+</ul>
+<p>${typedSummarySentence(stats.hourly, "hourly rate")} ${typedSummarySentence(stats.room, "room rental")}</p>
+</section>
+<section class="card-sec"><h2>Published per-person prices by metro</h2>
+<p>A metro row appears only when at least ${MIN_VENUES_FOR_RANGE} venue brands or independent venues in that metro publish a classified per-person starting price. Each brand counts once, using its lowest classified per-person amount. Small samples move easily.</p>
+${
+  perPersonMetros
+    ? `<p class="note table-hint">On a narrow screen, scroll the table sideways to see the median and 75th percentile.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Brands (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${perPersonMetros}</tbody></table></div>`
+    : "<p>No metro currently has enough classified per-person starting prices to publish a metro median.</p>"
+}
+${
+  perPersonRow.byCategory.length
+    ? `<p>By venue type, where at least ${MIN_VENUES_FOR_RANGE} brands contribute:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Venue type</th><th scope="col">Brands (n)</th><th scope="col">Median starting price</th></tr></thead>
+<tbody>${categoryPriceRows(perPersonRow.byCategory)}</tbody></table></div>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>Published food and beverage minimums</h2>
+<p>${typedSummarySentence(stats.minimum, "food and beverage minimum")} For 20 guests, divide a minimum by 20 only as a planning check. A ${
+    stats.minimum.range ? money(stats.minimum.median) : "$1,500"
+  } minimum is ${
+    stats.minimum.range ? money(stats.minimum.median / 20) : "$75"
+  } per guest if the whole amount is spent on food and drink. That division is arithmetic, not a menu price.</p>
+${
+  minimumMetros
+    ? `<p>Metro minimums are listed only when at least ${MIN_VENUES_FOR_RANGE} brands contribute. These rows cover all venues in the metro that publish a classified minimum, not only venues with a room for 20.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Brands (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${minimumMetros}</tbody></table></div>`
+    : "<p>No metro currently has enough classified minimums to publish a metro median.</p>"
+}
+<p>Details on how a minimum works are in <a href="/guides/food-and-beverage-minimums-explained">food and beverage minimums explained</a>.</p>
+</section>
+<section class="card-sec"><h2>What changes the number</h2>
+<ul>
+<li>Day and season. A weekday starting price is not a Saturday or holiday price. Ask for the date you want.</li>
+<li>Guest count. A per-person menu scales with headcount. A minimum may stay flat until a higher tier. A room fee usually does not fall when one guest cancels.</li>
+<li>Room versus buyout. A private room can leave a room fee or minimum. A buyout prices the whole venue. See <a href="/guides/private-room-vs-restaurant-buyout">private room vs restaurant buyout</a>.</li>
+<li>Tax, service, and tip. Published starting prices in this directory are the amounts printed next to a unit. Ask what is added.</li>
+<li>Drinks and extras. A food-only menu can sit under a minimum that expects beverage spend. Cake, AV, and late hours can add separate lines.</li>
+</ul>
+${
+  hourlyPublished?.overall?.n
+    ? `<p>Where venues publish a dedicated hourly event-space rate, the median of each operator's lowest public or nonresident rate is ${rateMoney(hourlyPublished.overall.median)} per hour (n=${fmt(hourlyPublished.overall.n)} operators). That series is a rental rate, not a dinner menu. See <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>`
+    : ""
+}
+</section>
 <section class="card-sec"><h2>Worked example, with stated assumptions</h2>
-<p>Example only. Assume a set menu of $55 per person, 20 guests, and a labelled 20% service charge. Those rates are assumptions for the arithmetic, not typical percentages.</p>
+<p>Example only. Assume a set menu of $55 per person, 20 guests, and a labelled 20% service charge. Those rates are assumptions for the arithmetic, not typical percentages and not figures from a venue page.</p>
 <ul>
 <li>Food: 20 × $55 = ${money(food)}</li>
 <li>Assumed service: 20% of ${money(food)} = ${money(food * assumedService)}</li>
 <li>Subtotal before tax and tip: ${money(food + food * assumedService)}</li>
 </ul>
-<p>If the same venue also published a $1,500 food and beverage minimum, the food line would still be ${money(food)}, and the host would need to ask whether the minimum is already met. Tax, service charge, and tip vary by venue and must be asked about.</p>
+<p>Second assumption set, also labelled as an example: keep the same $55 menu and 20 guests, and assume the venue published a ${money(assumedMin)} food and beverage minimum. Food is still ${money(food)}, which is below ${money(assumedMin)}, so the host would ask whether a ${money(assumedMin - food)} shortfall applies and whether the assumed service is charged on the menu or on the minimum. Tax and tip still need to be asked about.</p>
+<p>If the published median per-person starting price is used instead of the assumed $55, 20 × ${
+    perPerson.range ? money(perPerson.median) : "the median"
+  } = ${perPerson.range ? money(startMid) : "not reported"}. That product still leaves out drinks, tax, service, tip, and any minimum.</p>
+</section>
+<section class="card-sec"><h2>Room size is a separate check</h2>
+<p>${
+    rooms
+      ? `This directory has ${fmt(rooms.rooms)} named rooms at ${fmt(rooms.venues)} venues whose own website publishes a seated capacity of ${rooms.roomMin} to ${rooms.roomMax}, or a room maximum in that range when seated capacity is blank. Of those rooms, ${fmt(rooms.seatedRooms)} use a seated count and ${fmt(rooms.maxRooms)} use an unlabeled room maximum. The national median seated capacity among rooms that publish a seated count is ${formatCapacity(rooms.medianSeated)}. See <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a> for the metro table, and <a href="/guides/private-room-for-20-guests">private room for 20 guests</a> for the national 20–40 room list.`
+      : `Confirm that a named room seats 20 before you treat a price as usable. See <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a>.`
+  }</p>
+</section>
+<section class="card-sec"><h2>Questions to ask before you treat a price as the bill</h2>
+<ul>
+<li>Is the published figure per person, a minimum, a room fee, or an hourly rate?</li>
+<li>Does the per-person menu include drinks, tax, service, or tip?</li>
+<li>Is the minimum for this room, this day, and 20 guests?</li>
+<li>Does a room fee count toward the minimum?</li>
+<li>Does the price change on the date we want?</li>
+<li>What deposit is due, and does it count toward the bill?</li>
+</ul>
 </section>
 <section class="card-sec"><h2>Published examples</h2>
 <p>${venueLink(listings, "sfo-0926")}. ${venueLink(listings, "chi-0063")}. ${venueLink(listings, "bna-0203")}.</p>
 </section>
-<section class="faq"><h2>Questions</h2>${faqs
-    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
-    .join("")}</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Prices are classified from venue-published pricing text. Each brand or independent venue contributes its lowest classified starting price of that type. Brands are grouped by website domain, so a chain counts once. A median is reported only when at least ${MIN_VENUES_FOR_RANGE} brands contribute. Only venues that publish a typed price are included. This is not a random sample of US venues, and a starting price is not a quote.</p>
+</section>
+${faqSection(faqs)}
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
+    { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
-    { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/cities/chicago", label: "Chicago venues" },
@@ -777,11 +933,46 @@ function costGuide(guide, listings, stats) {
   return articleShell({ guide, description, body, faqs });
 }
 
-function roomGuide(guide, listings, stats) {
+function roomGuide(guide, listings, stats, extras = {}) {
+  const report = typedPriceReport(listings);
+  const roomRow = typedRow(report, "room_rental_flat");
+  const hourlyRow = typedRow(report, "per_hour");
+  const minimumRow = typedRow(report, "food_beverage_minimum");
+  const hourlyPublished = extras.hourlyRates?.length
+    ? hourlyCostStats(extras.hourlyRates, listings)
+    : null;
+  const rooms = extras.spaces ? roomsForTwentyStats(listings, extras.spaces, extras) : null;
+  const standing = extras.spaces ? seatedStandingStats(listings, extras.spaces, extras) : null;
   const description =
-    "A private room keeps the restaurant open. A buyout reserves the venue. Compare published room fees, hourly rates, and minimums first.";
+    "A private room keeps the restaurant open. A buyout reserves the venue. Compare published room fees, hourly rates, and minimums from venue sites.";
+  const faqs = [
+    {
+      q: "When is a private room the better first search?",
+      a: "Start with a private room when the group needs a separate space and the rest of the restaurant can stay open. Confirm that the named room is exclusive and that the seated count fits the guest list.",
+    },
+    {
+      q: "When does a buyout make more sense than a room?",
+      a: "A buyout is the usual search when the group needs the whole venue, a later end time, or a setup the dining room cannot give. Ask what the buyout includes before you compare it with a room fee.",
+    },
+    {
+      q: "What is the median published room-rental starting price?",
+      a: stats.room.range
+        ? `Among venue brands or independent venues that publish a classified room-rental starting price, the median is ${money(stats.room.median)} (n=${fmt(stats.room.n)}). The middle half runs from ${money(stats.room.q1)} to ${money(stats.room.q3)}. That figure is a starting price, not a buyout quote.`
+        : "Too few venue brands publish a classified room-rental starting price to report a median.",
+    },
+    {
+      q: "Can I compare a room fee with a buyout price as printed?",
+      a: "Not until each venue says whether food, tax, service, hours, and exclusivity are included. A $300 room fee and a $4,000 buyout answer different questions.",
+    },
+    {
+      q: "Does a room that seats 20 replace a buyout for 20 guests?",
+      a: rooms
+        ? `Not always. This directory has ${fmt(rooms.rooms)} named rooms with a published capacity of ${rooms.roomMin} to ${rooms.roomMax}. A room can fit 20 and still leave the main dining room open. A buyout is about exclusivity and hours, not only seat count.`
+        : "Not always. A room can fit 20 and still leave the main dining room open. A buyout is about exclusivity and hours, not only seat count.",
+    },
+  ];
   const body = `<p>Book a private room when the group needs a separate space and the rest of the restaurant can stay open. Book a buyout when the group needs the whole venue, a later end time, or a setup the dining room cannot give.</p>
-<p>The choice is about privacy and control, not a universal price rule. Compare the published room fee, hourly rate, or minimum for the same guest count.</p>
+<p>The choice is about privacy and control. Compare the published room fee, hourly rate, or minimum for the same guest count, and ask what each figure includes. ${typedSummarySentence(stats.room, "room rental")} ${typedSummarySentence(stats.hourly, "hourly rate")}</p>
 <section class="card-sec"><h2>Side-by-side comparison</h2>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Question</th><th scope="col">Private room</th><th scope="col">Restaurant buyout</th></tr></thead>
@@ -790,28 +981,91 @@ function roomGuide(guide, listings, stats) {
 <tr><th scope="row">Other guests</th><td>The main dining room may stay open</td><td>The public is usually excluded</td></tr>
 <tr><th scope="row">Common published figures</th><td>Room fee, hourly rate, or food minimum</td><td>A flat buyout, sometimes plus a minimum</td></tr>
 <tr><th scope="row">Best first check</th><td>Seated capacity and whether the room is exclusive</td><td>Hours, guest count, and what the buyout includes</td></tr>
+<tr><th scope="row">What often changes the price</th><td>Day, room size, and whether the fee counts toward a minimum</td><td>Day, hours, guest count, and whether food is included</td></tr>
 </tbody></table></div>
 </section>
+<section class="card-sec"><h2>How to read the published figures</h2>
+<p>Venues do not use one price type. A restaurant may publish a room minimum and no room fee. An event space may publish an hourly rate and no dinner menu. A buyout line may be a flat rental, a minimum, or both. Put each amount next to its unit before you rank two venues.</p>
+<ul>
+<li>${typedSummarySentence(stats.minimum, "food and beverage minimum")}</li>
+<li>${
+    hourlyRow.byCategory.length
+      ? `Hourly starting prices by venue type, where at least ${MIN_VENUES_FOR_RANGE} brands contribute: ${hourlyRow.byCategory
+          .map((row) => `${row.label} median ${money(row.median)} (n=${fmt(row.n)})`)
+          .join("; ")}.`
+      : "Too few venue types publish classified hourly starting prices to split the hourly median by type."
+  }</li>
+<li>${
+    roomRow.byCategory.length
+      ? `Room-rental starting prices by venue type, where at least ${MIN_VENUES_FOR_RANGE} brands contribute: ${roomRow.byCategory
+          .map((row) => `${row.label} median ${money(row.median)} (n=${fmt(row.n)})`)
+          .join("; ")}.`
+      : "Too few venue types publish classified room-rental starting prices to split that median by type."
+  }</li>
+</ul>
+${
+  hourlyPublished?.overall?.n
+    ? `<p>A separate set of hourly event-space rates, taken from venue rate pages rather than mixed pricing text, has a median lowest public or nonresident rate of ${rateMoney(hourlyPublished.overall.median)} per hour (n=${fmt(hourlyPublished.overall.n)} operators). The middle half runs from ${rateMoney(hourlyPublished.overall.q1)} to ${rateMoney(hourlyPublished.overall.q3)}. Where those operators also publish a minimum hour count, the median minimum booking is ${rateMoney(hourlyPublished.booking.median)} (n=${fmt(hourlyPublished.booking.n)}). See <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>Capacity for a room versus the whole venue</h2>
+<p>${
+    rooms
+      ? `For a party of about 20, this directory has ${fmt(rooms.rooms)} named rooms at ${fmt(rooms.venues)} venues with a published capacity of ${rooms.roomMin} to ${rooms.roomMax}. ${fmt(rooms.seatedRooms)} of those rooms publish a seated count; the median seated capacity is ${formatCapacity(rooms.medianSeated)}. A buyout uses the venue's whole-building capacity, which can be much larger than any one room.`
+      : "Ask for the named room's seated count, and separately for the venue capacity if you are pricing a buyout."
+  } ${
+    standing?.median != null
+      ? `Among named rooms that publish both a seated and a standing count, the median standing-to-seated ratio is ${formatStat(standing.median)} (n=${fmt(standing.rooms)} rooms). Use the seated number for a meal.`
+      : ""
+  } Metro room counts are in <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a>.</p>
+</section>
+<section class="card-sec"><h2>What changes the comparison</h2>
+<ul>
+<li>Day and season. Weekend buyouts and Saturday room minimums are often higher than a weekday starting price.</li>
+<li>Guest count. A room that seats 20 may be enough for dinner. A buyout for 20 can still price the unused dining room.</li>
+<li>Hours. A buyout may include exclusive hours the restaurant would otherwise stay open. Ask for the start, the end, and the overtime rate.</li>
+<li>Food. A room minimum assumes the group will spend on the menu. A buyout may include a food package, a minimum, or neither.</li>
+<li>Tax and service. Ask whether service is charged on the rental, the minimum, or the food spend.</li>
+</ul>
+</section>
 <section class="card-sec"><h2>Worked example, with stated assumptions</h2>
-<p>Example only. Assume a Saturday dinner for 24. Venue A publishes a $300 room fee. Venue B publishes a $4,000 buyout. Those two figures are not comparable until each venue says whether food, tax, service, and hours are included.</p>
-<p>If Venue A also publishes a $1,500 food and beverage minimum, the room fee and the minimum are separate questions. Ask whether the room fee counts toward the minimum.</p>
+<p>Example only. Assume a Saturday dinner for 24. Venue A publishes a $300 room fee. Venue B publishes a $4,000 buyout. Those two figures are assumptions for the comparison, not typical prices. They are not comparable until each venue says whether food, tax, service, and hours are included.</p>
+<p>If Venue A also publishes a $1,500 food and beverage minimum, the room fee and the minimum are separate questions. Ask whether the room fee counts toward the minimum. If the assumed menu is $50 per person, 24 × $50 = $1,200, which is below the assumed $1,500 minimum, so the host would ask about a $300 shortfall. Those menu and minimum amounts are also assumptions.</p>
+<p>A second labelled assumption: if Venue B's $4,000 buyout includes four hours and a set menu, compare it with Venue A's room fee plus food, not with the room fee alone. If the buyout is rental only, add the food quote before you decide.</p>
+</section>
+<section class="card-sec"><h2>Questions to ask</h2>
+<ul>
+<li>Is the space exclusive, semi-private, or a reserved table in the main dining room?</li>
+<li>If this is a buyout, does the public stay out for the whole booking?</li>
+<li>Is the published figure a room fee, an hourly rate, a minimum, or a flat buyout?</li>
+<li>Does the room fee or buyout count toward a food and beverage minimum?</li>
+<li>What hours are included, and what does extra time cost?</li>
+<li>What happens to the price if the guest count moves by four people?</li>
+</ul>
 </section>
 <section class="card-sec"><h2>Published examples</h2>
 <p>${venueLink(listings, "nyc-0277")}. ${venueLink(listings, "sfo-0914")}. ${venueLink(listings, "nyc-0111")}.</p>
 <p>${
     stats.room.range
-      ? `The median room-rental starting price is ${money(stats.room.median)} (n=${fmt(stats.room.n)} venue brands or independent venues${stats.room.n < 20 ? ", a small sample" : ""}).`
+      ? `The median room-rental starting price is ${money(stats.room.median)} (n=${fmt(stats.room.n)} venue brands or independent venues).`
       : ""
   } ${
     stats.hourly.range
-      ? `The median hourly starting price is ${money(stats.hourly.median)} (n=${fmt(stats.hourly.n)} venue brands or independent venues${stats.hourly.n < 20 ? ", a small sample" : ""}).`
+      ? `The median hourly starting price is ${money(stats.hourly.median)} (n=${fmt(stats.hourly.n)} venue brands or independent venues).`
       : ""
   }</p>
 </section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Typed prices are classified from venue-published pricing text. Each brand counts once, using its lowest classified starting price. A median needs at least ${MIN_VENUES_FOR_RANGE} brands. Hourly event-space rates from venue rate pages are summarized separately and are not mixed into the typed hourly median. Room counts use named rooms from the venue's own site. None of these figures is a quote.</p>
+</section>
+${faqSection(faqs)}
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
     { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
+    { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/restaurant-private-rooms/los-altos", label: "Los Altos restaurant rooms" },
     { href: "/event-spaces/manhattan-beach", label: "Manhattan Beach event spaces" },
     { href: "/private-dining-venues/san-francisco", label: "Private dining in San Francisco" },
@@ -819,12 +1073,20 @@ function roomGuide(guide, listings, stats) {
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
-  return articleShell({ guide, description, body });
+  return articleShell({ guide, description, body, faqs });
 }
 
-function questionsGuide(guide, listings, stats) {
+function questionsGuide(guide, listings, stats, extras = {}) {
+  const rooms = extras.spaces ? roomsForTwentyStats(listings, extras.spaces, extras) : null;
+  const standing = extras.spaces ? seatedStandingStats(listings, extras.spaces, extras) : null;
+  const foodRules = extras.outsideFoodRules?.length
+    ? outsideFoodStats(extras.outsideFoodRules, listings)
+    : null;
+  const hourlyPublished = extras.hourlyRates?.length
+    ? hourlyCostStats(extras.hourlyRates, listings)
+    : null;
   const description =
-    "Ask about capacity, privacy, minimums, fees, tax, service, and cancellation before you book. A published figure is not a quote.";
+    "Ask about capacity, privacy, minimums, fees, tax, service, and cancellation before you book. Published figures come from venue sites and are not quotes.";
   const faqs = [
     {
       q: "Should I ask about tax and service charge?",
@@ -832,7 +1094,25 @@ function questionsGuide(guide, listings, stats) {
     },
     {
       q: "Is a published minimum the amount I will pay?",
-      a: "Not always. A minimum is a spending floor. Ask what counts toward it and what happens if the group spends less.",
+      a: stats.minimum.range
+        ? `Not always. A minimum is a spending floor. In this directory the median classified minimum starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}). Ask what counts toward it and what happens if the group spends less.`
+        : "Not always. A minimum is a spending floor. Ask what counts toward it and what happens if the group spends less.",
+    },
+    {
+      q: "Which capacity number should I ask the venue to confirm?",
+      a: standing?.median != null
+        ? `Ask for the seated count for a meal. Among named rooms that publish both numbers, the median standing-to-seated ratio is ${formatStat(standing.median)} (n=${fmt(standing.rooms)} rooms), so a standing maximum is the wrong dinner count.`
+        : "Ask for the seated count for a meal. A standing maximum is the wrong dinner count.",
+    },
+    {
+      q: "Should I ask about outside food and cake?",
+      a: foodRules
+        ? `Yes. Among operators with an event-scope food rule, ${fmt(foodRules.food.counts.own_food || 0)} allow guests to bring their own food and ${fmt(foodRules.food.counts.not_allowed || 0)} do not. Cake and caterer rules can differ from the general food rule.`
+        : "Yes. Cake, corkage, and caterer rules vary by venue and can change the bill.",
+    },
+    {
+      q: "Why write the answers next to the guest count and date?",
+      a: "Two venues can answer with different price types. A written grid for the same date and headcount is the only way to compare a per-person menu, a minimum, and a room fee.",
     },
   ];
   const items = [
@@ -845,29 +1125,80 @@ function questionsGuide(guide, listings, stats) {
     ["Outside food and cake", "Ask about cake cutting, corkage, and vendor rules. Those fees vary by venue."],
     ["Tax, service, and tip", "Ask for each one separately. Do not assume a standard percentage."],
   ];
-  const body = `<p>Ask the venue to confirm capacity, privacy, the price type, and the extra charges before you treat a listing as booked. A published amount is copied from the venue’s site and is not a quote.</p>
-<p>The useful questions are the ones that change the bill or the room. Write the answers next to the guest count and date so two venues can be compared on the same terms.</p>
+  const body = `<p>Ask the venue to confirm capacity, privacy, the price type, and the extra charges before you treat a listing as booked. A published amount is copied from the venue's site and is not a quote.</p>
+<p>The useful questions are the ones that change the bill or the room. Write the answers next to the guest count and date so two venues can be compared on the same terms. ${typedSummarySentence(stats.perPerson, "per-person price")} ${typedSummarySentence(stats.minimum, "food and beverage minimum")}</p>
 <section class="card-sec"><h2>Checklist</h2>
 <ol class="steps">${items
     .map(([title, text]) => `<li><strong>${esc(title)}</strong><span>${esc(text)}</span></li>`)
     .join("")}</ol>
 </section>
+<section class="card-sec"><h2>How to read the answers</h2>
+<p>Write each answer in the venue's own units. If one venue says "$50 per person" and another says "$1,500 minimum," do not rank them until both have answered the same follow-up questions. Convert a per-person menu to a 20-guest food line only after you know drinks, tax, and service. Convert a minimum to a per-guest floor only as a check, not as a menu.</p>
+<p>${
+    rooms
+      ? `For a party of about 20, ask whether the named room is one of the spaces that publish a capacity of ${rooms.roomMin} to ${rooms.roomMax}. This directory currently has ${fmt(rooms.rooms)} such rooms at ${fmt(rooms.venues)} venues. ${fmt(rooms.seatedRooms)} publish a seated count. A room maximum without the word seated is not a dinner count.`
+      : "Ask for the named room and the seated count printed next to that room."
+  } See <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a>.</p>
+</section>
+<section class="card-sec"><h2>Questions that change with the day and the room</h2>
+<ul>
+<li>Is the published price for the date we want, or a weekday starting price?</li>
+<li>Does the minimum change for Friday, Saturday, or a holiday?</li>
+<li>If we add four guests, does the room still fit, and does the minimum change?</li>
+<li>Is this a private room or a buyout, and does the rest of the venue stay open?</li>
+<li>Are setup and cleanup inside the booked hours?</li>
+<li>What tax, service charge, and tip are added, and do any of them count toward a minimum?</li>
+</ul>
+${
+  hourlyPublished?.overall?.n
+    ? `<p>If the venue rents by the hour, ask for the hourly rate, the minimum hours, and whether the rate is public or resident. The median lowest public or nonresident hourly rate in the separate hourly-rate set is ${rateMoney(hourlyPublished.overall.median)} (n=${fmt(hourlyPublished.overall.n)} operators). See <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>Outside food, cake, and vendors</h2>
+<p>${
+    foodRules
+      ? `This directory records outside-food rules from venue or operator websites. Headline counts use event-scope rows. Operators are grouped so a chain counts once. Of ${fmt(foodRules.food.n)} operators with an event food rule, ${fmt(foodRules.food.counts.own_food || 0)} allow guests' own food, ${fmt(foodRules.food.counts.own_caterer || 0)} allow an outside caterer, and ${fmt(foodRules.food.counts.not_allowed || 0)} do not allow outside food. Cake rules are counted separately: ${fmt(foodRules.cake.n)} operators publish an event cake rule. See <a href="/guides/party-venues-that-allow-outside-food">party venues that allow outside food</a>.`
+      : "Ask about cake cutting, corkage, and vendor rules even if the venue allows outside food in general."
+  }</p>
+<ul>
+<li>May we bring a cake, and is there a cake-cutting fee?</li>
+<li>May we bring wine, and what is the corkage?</li>
+<li>If outside food is not allowed, may we hire a caterer?</li>
+<li>Who serves alcohol?</li>
+</ul>
+</section>
 <section class="card-sec"><h2>Worked example, with stated assumptions</h2>
-<p>Example only. A host asks two venues to price dinner for 20. Venue A answers “$50 per person.” Venue B answers “$1,500 food and beverage minimum.” Those answers are not comparable until both venues say whether drinks, tax, service, and the room are included.</p>
+<p>Example only. A host asks two venues to price dinner for 20. Venue A answers "$50 per person." Venue B answers "$1,500 food and beverage minimum." Those answers are assumptions for the comparison, not quotes from the directory. They are not comparable until both venues say whether drinks, tax, service, and the room are included.</p>
+<p>If the assumed $50 menu excludes drinks, 20 × $50 = $1,000 of food. Against the assumed $1,500 minimum, the host would ask about a $500 shortfall. If Venue A's $50 already includes a family-style menu and Venue B's minimum expects beverage spend, the cheaper-looking answer can still produce the higher bill.</p>
 <p>${
     stats.perPerson.range
-      ? `In this directory, ${fmt(stats.perPerson.n)} venue brands or independent venues publish a classified per-person starting price, with a median of ${money(stats.perPerson.median)}${stats.perPerson.n < 20 ? ". That n is small" : ""}.`
+      ? `In this directory, ${fmt(stats.perPerson.n)} venue brands or independent venues publish a classified per-person starting price, with a median of ${money(stats.perPerson.median)}. Multiplying that median by 20 gives ${money(stats.perPerson.median * 20)} before drinks, tax, service, tip, and any minimum.`
       : ""
   }</p>
+</section>
+<section class="card-sec"><h2>A one-page comparison grid</h2>
+<p>Copy the same rows for every venue you call. Leave a cell blank when the venue has not answered. A blank is not a zero.</p>
+<ul>
+<li>Named room and seated count for our layout</li>
+<li>Exclusive, semi-private, or shared dining room</li>
+<li>Price type and the amount for our date</li>
+<li>Minimum, and what counts toward it</li>
+<li>Hours included and overtime</li>
+<li>Deposit, cancellation, tax, service, and tip</li>
+<li>Cake, corkage, and outside-food rules</li>
+</ul>
 </section>
 <section class="card-sec"><h2>Published examples to open while you ask</h2>
 <p>${venueLink(listings, "pdx-0301")}. ${venueLink(listings, "sea-0407")}. ${venueLink(listings, "mco-0143")}.</p>
 </section>
-<section class="faq"><h2>Questions</h2>${faqs
-    .map((item) => `<details><summary>${esc(item.q)}</summary><p>${esc(item.a)}</p></details>`)
-    .join("")}</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Price medians use classified starting prices from venue sites. Each brand counts once. Capacity figures use named rooms from the venue's own site. Outside-food counts use published event-scope rules. None of these figures replaces a written answer from the venue you plan to book.</p>
+</section>
+${faqSection(faqs)}
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
@@ -880,15 +1211,50 @@ function questionsGuide(guide, listings, stats) {
   return articleShell({ guide, description, body, faqs });
 }
 
-function minimumGuide(guide, listings, stats) {
+function minimumGuide(guide, listings, stats, extras = {}) {
+  const report = typedPriceReport(listings);
+  const minimumRow = typedRow(report, "food_beverage_minimum");
+  const rooms = extras.spaces ? roomsForTwentyStats(listings, extras.spaces, extras) : null;
+  const assumedMin = 1000;
+  const assumedSpend = 820;
+  const assumedService = 0.2;
   const description =
-    "A food and beverage minimum is a spending floor for the room, not a per-person menu. See how published minimums work and a labelled shortfall example.";
+    "A food and beverage minimum is a spending floor for the room, not a per-person menu. Medians below are venue-published starting prices, not quotes.";
+  const faqs = [
+    {
+      q: "What is a food and beverage minimum?",
+      a: "It is the amount the venue asks the group to spend on food and drink. If the group spends less, the venue may charge the shortfall. It is not the same as a room fee or a per-person menu.",
+    },
+    {
+      q: "What is the median published food and beverage minimum?",
+      a: stats.minimum.range
+        ? `Among venue brands or independent venues that publish a classified minimum, the median starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}). The middle half runs from ${money(stats.minimum.q1)} to ${money(stats.minimum.q3)}. It is not a quote.`
+        : "Too few venue brands publish a classified food and beverage minimum to report a starting-price median.",
+    },
+    {
+      q: "Do tax and service count toward the minimum?",
+      a: "That varies by venue. Ask whether tax, service charge, tip, room fee, and cake fees count. Do not assume a standard rule.",
+    },
+    {
+      q: "Is a three-hour minimum the same as a spending minimum?",
+      a: "No. A three-hour minimum is a time rule. A guest minimum is a headcount rule. A food and beverage minimum is a spending floor.",
+    },
+    {
+      q: "Which metros publish enough minimums to report a median?",
+      a: minimumRow.byMetro.length
+        ? `A metro median is shown only when at least ${MIN_VENUES_FOR_RANGE} brands contribute. In this directory those metros are ${minimumRow.byMetro
+            .map((row) => `${row.label} (${money(row.median)}, n=${fmt(row.n)})`)
+            .join("; ")}.`
+        : "No metro currently has enough classified minimums to report a metro median.",
+    },
+  ];
+  const minimumMetros = metroPriceRows(minimumRow.byMetro);
   const body = `<p>A food and beverage minimum is the amount the venue asks the group to spend on food and drink. If the group spends less, the venue may charge the shortfall. It is not the same as a room fee or a per-person menu.</p>
 <p>${
     stats.minimum.range
-      ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}${stats.minimum.n < 20 ? ", a small sample" : ""}). The middle half of those starting prices runs from ${money(stats.minimum.q1)} to ${money(stats.minimum.q3)}.`
+      ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(stats.minimum.median)} (n=${fmt(stats.minimum.n)}). The middle half of those starting prices runs from ${money(stats.minimum.q1)} to ${money(stats.minimum.q3)}.`
       : "Too few venue brands publish a classified food and beverage minimum to report a starting-price median."
-  }</p>
+  } Each brand counts once, using its lowest classified minimum. A starting price is often a weekday or smaller-room figure.</p>
 <section class="card-sec"><h2>How a minimum usually works</h2>
 <ol>
 <li>The venue states a minimum for a room, day, or guest count.</li>
@@ -897,8 +1263,53 @@ function minimumGuide(guide, listings, stats) {
 <li>Tax, service charge, and tip vary by venue. Ask whether they count toward the minimum.</li>
 </ol>
 </section>
+<section class="card-sec"><h2>How to read a published minimum</h2>
+<p>Look for the words that name the unit: food and beverage minimum, F&amp;B minimum, or minimum spend. An amount with no unit stays unclassified in this directory. A range is stored as a low and a high; the starting price used in the median is the low end.</p>
+<p>Compare a minimum with the food line for your guest count. For 20 guests, a ${
+    stats.minimum.range ? money(stats.minimum.median) : "$1,500"
+  } minimum is ${
+    stats.minimum.range ? money(stats.minimum.median / 20) : "$75"
+  } per guest if the group spends the whole minimum on food and drink. That division does not tell you the menu price. See <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>.</p>
+</section>
+<section class="card-sec"><h2>Published minimums by metro and venue type</h2>
+<p>A metro or venue-type row appears only when at least ${MIN_VENUES_FOR_RANGE} brands contribute. These rows cover venues that publish a classified minimum, not every venue in the metro.</p>
+${
+  minimumMetros
+    ? `<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Brands (n)</th><th scope="col">25th percentile</th><th scope="col">Median</th><th scope="col">75th percentile</th></tr></thead>
+<tbody>${minimumMetros}</tbody></table></div>`
+    : "<p>No metro currently has enough classified minimums to publish a metro median.</p>"
+}
+${
+  minimumRow.byCategory.length
+    ? `<p>By venue type:</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Venue type</th><th scope="col">Brands (n)</th><th scope="col">Median starting price</th></tr></thead>
+<tbody>${categoryPriceRows(minimumRow.byCategory)}</tbody></table></div>`
+    : ""
+}
+</section>
+<section class="card-sec"><h2>What changes the minimum</h2>
+<ul>
+<li>Day and season. Saturday and holiday minimums are often higher than a weekday starting price.</li>
+<li>Guest count. Some venues raise the minimum at a stated headcount. Ask for the tier that matches your group.</li>
+<li>Room versus buyout. A small room and a full buyout can carry different minimums. See <a href="/guides/private-room-vs-restaurant-buyout">private room vs restaurant buyout</a>.</li>
+<li>Room fee. Ask whether a room fee counts toward the minimum or sits on top of it.</li>
+<li>Tax and service. Ask whether they count toward the minimum and whether service is charged on the minimum or on actual spend.</li>
+</ul>
+${
+  rooms
+    ? `<p>A minimum does not tell you whether a room fits the group. This directory has ${fmt(rooms.rooms)} named rooms with a published capacity of ${rooms.roomMin} to ${rooms.roomMax}. Among venues that have such a room, ${fmt(rooms.qualifyingMinimum.n)} brands publish a classified minimum${
+        rooms.qualifyingMinimum.range
+          ? `, with a median starting price of ${money(rooms.qualifyingMinimum.median)}`
+          : ""
+      }. Metro room counts are in <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a>.</p>`
+    : ""
+}
+</section>
 <section class="card-sec"><h2>Worked example, with stated assumptions</h2>
-<p>Example only. Assume a $1,000 food and beverage minimum and $820 of eligible spend. The shortfall is $180. Assume a labelled 20% service charge on the minimum, which is an assumption for the arithmetic, not a typical rate. Service on $1,000 would be $200. Tax and tip still need to be asked about.</p>
+<p>Example only. Assume a ${money(assumedMin)} food and beverage minimum and ${money(assumedSpend)} of eligible spend. Those two amounts are assumptions for the arithmetic, not typical figures. The shortfall is ${money(assumedMin - assumedSpend)}. Assume a labelled 20% service charge on the minimum, which is an assumption for the arithmetic, not a typical rate. Service on ${money(assumedMin)} would be ${money(assumedMin * assumedService)}. Tax and tip still need to be asked about.</p>
+<p>Second labelled assumption: keep the ${money(assumedMin)} minimum and assume 20 guests spend $45 per person on food, with drinks extra. Food is 20 × $45 = $900. If drinks are eligible and the group spends $100 on drinks, eligible spend is ${money(assumedMin)} and the shortfall is $0. If drinks are not eligible, the shortfall is $100. Ask which rule the venue uses.</p>
 </section>
 <section class="card-sec"><h2>What a minimum is not</h2>
 <ul>
@@ -906,14 +1317,30 @@ function minimumGuide(guide, listings, stats) {
 <li>A guest minimum is a headcount rule.</li>
 <li>A deposit holds the date and may or may not count toward the bill.</li>
 <li>A delivery minimum is for catering orders, not a private-room booking.</li>
+<li>A per-person menu is a price for food, not a spending floor.</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Questions to ask</h2>
+<ul>
+<li>Is the minimum for this room, this date, and our guest count?</li>
+<li>What spend counts: food only, or food and beverage?</li>
+<li>Do tax, service, tip, room fee, or cake fees count toward the minimum?</li>
+<li>Is service charged on the minimum or on what we actually spend?</li>
+<li>What happens if we spend less than the minimum?</li>
+<li>Does the minimum change if the guest count changes?</li>
 </ul>
 </section>
 <section class="card-sec"><h2>Published examples</h2>
 <p>${venueLink(listings, "sea-0407")}. ${venueLink(listings, "pdx-0301")}. ${venueLink(listings, "sfo-0926")}.</p>
 </section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>Minimums are classified from venue-published pricing text. Each brand or independent venue contributes its lowest classified minimum. Brands are grouped by website domain. A median needs at least ${MIN_VENUES_FOR_RANGE} brands. Only venues that publish a classified minimum are included. This is not a random sample of US venues, and a starting price is not a quote.</p>
+</section>
+${faqSection(faqs)}
 <section><h2>Related pages</h2>${hubList([
     { href: "/pricing", label: "Published prices" },
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/event-space-hourly-rental-cost", label: "Event space hourly rental cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
@@ -923,7 +1350,7 @@ function minimumGuide(guide, listings, stats) {
     { href: "/occasions", label: "Occasion guides" },
     { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
   ])}</section>`;
-  return articleShell({ guide, description, body });
+  return articleShell({ guide, description, body, faqs });
 }
 
 function percentile(nums, p) {
@@ -1147,6 +1574,8 @@ function capacityGuide(guide, listings, extras = {}) {
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     { href: "/guides/private-room-vs-restaurant-buyout", label: "Private room vs restaurant buyout" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
+    { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
     { href: "/private-rooms-10-20/portland", label: "Portland rooms for 10–20 guests" },
     { href: "/private-rooms-20-40/chicago", label: "Chicago rooms for 20–40 guests" },
     { href: "/pricing", label: "Published prices" },
@@ -1282,7 +1711,7 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     ? `Among venue brands or independent venues that publish a classified food and beverage minimum, the median starting price is ${money(priceStats.minimum.median)} (n=${fmt(priceStats.minimum.n)}${priceStats.minimum.n < 20 ? ", a small sample" : ""}). A row is reported only when at least ${MIN_VENUES_FOR_RANGE} brands contribute.`
     : `Too few venue brands publish a classified food and beverage minimum to report a starting-price median. A row needs at least ${MIN_VENUES_FOR_RANGE} brands.`;
   const body = `<p>This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a capacity of 20 to 40 (figures as of ${esc(stats.dataDate)}). Those rooms are the first place to look for a party of about 20. A venue-level maximum is not enough: the private room can be smaller than the building.</p>
-<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>, <a href="/guides/kids-birthday-party-venue-cost">kids' birthday party venue cost</a>, and <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>
+<p>Use a published room name and the capacity printed next to it. Unnamed rooms, listing-site numbers, and capacities inferred from speed, time, or floor area are left out. This page is the national list of rooms that publish 20 to 40. The metro view of rooms sized for about 20, with seated and standing medians, is <a href="/guides/private-dining-room-for-20-guests">private dining room for 20 guests by metro</a>. For cost, see <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>, <a href="/guides/kids-birthday-party-venue-cost">kids' birthday party venue cost</a>, and <a href="/guides/event-space-hourly-rental-cost">event space hourly rental cost</a>.</p>
 <section class="card-sec"><h2>Rooms that publish 20 to 40 by metro</h2>
 <p>A metro appears only when it has at least 10 qualifying rooms. The median is the middle published capacity of those rooms, using seated capacity when the venue printed one and otherwise the room maximum.</p>
 <div class="table-scroll"><table>
@@ -1325,12 +1754,170 @@ function twentyGuestRoomGuide(guide, listings, extras = {}) {
     .join("")}</section>
 <section><h2>Related pages</h2>${hubList([
     { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/private-dining-room-for-20-guests", label: "Private dining room for 20 guests by metro" },
     { href: "/guides/kids-birthday-party-venue-cost", label: "Kids' birthday party venue cost" },
     { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
     { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     ...hubLinks,
     ...cityLinks.slice(0, 4),
     { href: "/guides/party-venues-that-allow-outside-food", label: "Party venues that allow outside food" },
+    { href: "/guides", label: "All planning guides" },
+  ])}</section>`;
+  return articleShell({ guide, description, body, faqs });
+}
+
+function roomsForTwentyGuide(guide, listings, extras = {}) {
+  const stats = roomsForTwentyStats(listings, extras.spaces || [], extras);
+  const description =
+    "See by metro what a private room for about 20 guests looks like, with seated and standing medians and published minimums from venue websites.";
+  const faqs = [
+    {
+      q: "How many named rooms in this directory are sized for about 20 guests?",
+      a: `This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a seated capacity of ${stats.roomMin} to ${stats.roomMax}, or a room maximum in that range when seated capacity is blank. ${fmt(stats.seatedRooms)} of those rooms use a seated count and ${fmt(stats.maxRooms)} use an unlabeled room maximum.`,
+    },
+    {
+      q: "What is the median seated capacity of those rooms?",
+      a: stats.medianSeated != null
+        ? `Among rooms that publish a seated count in that range, the national median seated capacity is ${formatCapacity(stats.medianSeated)} (n=${fmt(stats.seatedRooms)} rooms). A metro median is shown only when at least ${stats.minRoomsForMedian} seated counts are available.`
+        : "Too few rooms publish a seated count in that range to report a national seated median.",
+    },
+    {
+      q: "How do standing counts compare with seated counts for these rooms?",
+      a:
+        stats.bothRooms
+          ? `Among qualifying rooms that publish both a seated and a standing count, the median seated capacity is ${formatCapacity(stats.medianBothSeated)} and the median standing capacity is ${formatCapacity(stats.medianBothStanding)} (n=${fmt(stats.bothRooms)} rooms at ${fmt(stats.bothVenues)} venues). Use the seated number for a dinner for 20.`
+          : "Too few qualifying rooms publish both a seated and a standing count to compare the two.",
+    },
+    {
+      q: "Do venues with a room for about 20 publish a food and beverage minimum?",
+      a: stats.qualifyingMinimum.range
+        ? `Among venues that have a qualifying room, ${fmt(stats.qualifyingMinimum.n)} brands publish a classified food and beverage minimum, with a median starting price of ${money(stats.qualifyingMinimum.median)}. A metro median for those venues is shown only when at least ${stats.minBrandsForMinimum} brands contribute. Most metros do not meet that threshold.`
+        : `Too few brands among venues with a qualifying room publish a classified food and beverage minimum to report a median. A metro median needs at least ${stats.minBrandsForMinimum} brands.`,
+    },
+    {
+      q: "How is this page different from the private room for 20 guests guide?",
+      a: "The private room for 20 guests guide lists named rooms that publish a capacity of 20 to 40, nationally. This page is the by-metro view of rooms sized for about 20, roughly 16 to 30, and it adds seated versus standing medians and published minimums.",
+    },
+    {
+      q: "Should I book a room whose published seated count is exactly 20?",
+      a: "Ask the venue to confirm the seated count for your table plan. A buffet, cake table, or AV cart can reduce the number of chairs that fit.",
+    },
+  ];
+  const metroRows = stats.metros
+    .map((row) => {
+      const seatedCell =
+        row.rooms === 0
+          ? "No qualifying rooms"
+          : row.seated.enough
+            ? formatCapacity(row.seated.median)
+            : "too few rooms";
+      const standingCell =
+        row.rooms === 0
+          ? "No qualifying rooms"
+          : row.standing.enough
+            ? `${formatCapacity(row.standing.median)} (n=${fmt(row.standing.n)})`
+            : row.standing.n
+              ? `too few rooms (n=${fmt(row.standing.n)})`
+              : "too few rooms";
+      let minimumCell = "not enough published minimums";
+      if (row.qualifyingMinimum.range) {
+        minimumCell = `${money(row.qualifyingMinimum.median)} (n=${fmt(row.qualifyingMinimum.n)} brands with a 16–30 room)`;
+      } else if (row.metroMinimum.range) {
+        minimumCell = `not enough among these venues (n=${fmt(row.qualifyingMinimum.n)}); metro-wide ${money(row.metroMinimum.median)} (n=${fmt(row.metroMinimum.n)}, all venues)`;
+      } else if (row.qualifyingMinimum.n || row.metroMinimum.n) {
+        minimumCell = `not enough published minimums (n=${fmt(row.qualifyingMinimum.n)} among these venues; n=${fmt(row.metroMinimum.n)} metro-wide)`;
+      }
+      return `<tr><th scope="row"><a href="${esc(row.path)}">${esc(row.label)}</a></th><td>${fmt(row.rooms)}</td><td>${fmt(row.venues)}</td><td>${esc(seatedCell)}</td><td>${esc(standingCell)}</td><td>${esc(minimumCell)}</td></tr>`;
+    })
+    .join("");
+  const exampleBlocks = stats.examplesByMetro
+    .map((metro) => {
+      if (!metro.examples.length) {
+        return `<h3>${esc(metro.label)}</h3><p>No example venue page is listed for this metro.</p>`;
+      }
+      const items = metro.examples
+        .map((row) => {
+          const capacityText =
+            row.kind === "seated"
+              ? `${fmt(row.seated)} seated`
+              : `${fmt(row.capacity)} published room capacity`;
+          const standingText = row.standing != null ? `, ${fmt(row.standing)} standing` : "";
+          return `<li><a href="/venues/${esc(row.listing.id)}">${esc(row.listing.name)}</a> in ${esc(row.listing.city)} lists ${esc(row.space.name)} at ${capacityText}${standingText}.</li>`;
+        })
+        .join("");
+      return `<h3><a href="${esc(metro.path)}">${esc(metro.label)}</a></h3><ul>${items}</ul>`;
+    })
+    .join("");
+  const metroMinimumRows = stats.metrosWithMetroMinimum
+    .map(
+      (row) =>
+        `<tr><th scope="row"><a href="${esc(row.path)}">${esc(row.label)}</a></th><td>${fmt(row.metroMinimum.n)}</td><td>${money(row.metroMinimum.median)}</td></tr>`,
+    )
+    .join("");
+  const body = `<p>This directory has ${fmt(stats.rooms)} named rooms at ${fmt(stats.venues)} venues whose own website publishes a seated capacity of ${stats.roomMin} to ${stats.roomMax}, or a published room capacity in that range when seated capacity is blank (figures as of ${esc(stats.dataDate)}). ${fmt(stats.seatedRooms)} of those rooms use a seated count, with a national median seated capacity of ${formatCapacity(stats.medianSeated)}; ${fmt(stats.maxRooms)} qualify only on an unlabeled room maximum.</p>
+<p>The <a href="/guides/private-room-for-20-guests">private room for 20 guests</a> guide lists named rooms that publish a capacity of 20 to 40, nationally. This page is the by-metro view of rooms sized for about 20, roughly 16 to 30, and it adds seated versus standing medians and published minimums.</p>
+<section class="card-sec"><h2>Rooms sized for about 20 guests, by metro</h2>
+<p>Every metro is listed. A seated or standing median is shown only when that metro has at least ${stats.minRoomsForMedian} rooms with that published number; otherwise the cell says "too few rooms." Seated medians use seated counts only. Standing medians use standing counts only, and the standing cell includes n. A food and beverage minimum median is shown only when at least ${stats.minBrandsForMinimum} brands contribute.</p>
+<p class="note table-hint">On a narrow screen, scroll the table sideways to see standing capacity and minimums.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Rooms</th><th scope="col">Venues</th><th scope="col">Median seated</th><th scope="col">Median standing</th><th scope="col">Published minimum</th></tr></thead>
+<tbody>${metroRows}</tbody>
+</table></div>
+</section>
+<section class="card-sec"><h2>Seated versus standing for a party of 20</h2>
+<p>${
+    stats.bothRooms
+      ? `Among qualifying rooms that publish both numbers, the median seated capacity is ${formatCapacity(stats.medianBothSeated)} and the median standing capacity is ${formatCapacity(stats.medianBothStanding)} (n=${fmt(stats.bothRooms)} rooms at ${fmt(stats.bothVenues)} venues). A dinner for 20 should use the seated number. The standing number is a reception count, not a dinner count.`
+      : "Use the seated number for a dinner. Standing counts are for a reception."
+  } ${fmt(stats.standingRooms)} qualifying rooms publish a standing capacity; the median of those standing counts is ${
+    stats.medianStanding != null ? formatCapacity(stats.medianStanding) : "not reported"
+  }. See <a href="/guides/seated-vs-standing-capacity">seated vs standing capacity</a> for ratios by room size.</p>
+<p>If the venue printed only a room maximum, this guide treats that number as a published room capacity, not as a seated count. Ask whether 20 guests can sit down to eat.</p>
+</section>
+<section class="card-sec"><h2>Published food and beverage minimums</h2>
+<p>${
+    stats.qualifyingMinimum.range
+      ? `Among venues that have at least one qualifying room, ${fmt(stats.qualifyingMinimum.n)} brands publish a classified food and beverage minimum. The median starting price is ${money(stats.qualifyingMinimum.median)}; the middle half runs from ${money(stats.qualifyingMinimum.q1)} to ${money(stats.qualifyingMinimum.q3)}.`
+      : `Only ${fmt(stats.qualifyingMinimum.n)} brands among venues with a qualifying room publish a classified food and beverage minimum, which is below the ${stats.minBrandsForMinimum}-brand threshold for a national median of that subset.`
+  } No metro has ${stats.minBrandsForMinimum} or more brands with both a qualifying room and a classified minimum, so the metro table does not report a minimum median for rooms sized for about 20. ${
+    stats.seatedOnlyMinimumBrands
+      ? `If the set is limited to rooms with a seated count of ${stats.roomMin} to ${stats.roomMax}, ${fmt(stats.seatedOnlyMinimumBrands)} brands publish a classified minimum.`
+      : ""
+  }</p>
+${
+  metroMinimumRows
+    ? `<p>Where a metro has at least ${stats.minBrandsForMinimum} brands that publish a classified minimum, the table below shows that metro-wide median. These rows cover all venues in the metro that publish a minimum, not only venues with a 16–30 room.</p>
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Metro</th><th scope="col">Brands (n)</th><th scope="col">Median minimum, all venues in the metro</th></tr></thead>
+<tbody>${metroMinimumRows}</tbody></table></div>`
+    : "<p>No metro currently has enough published minimums to report a metro-wide median.</p>"
+}
+<p>A minimum is a spending floor, not a room size. See <a href="/guides/food-and-beverage-minimums-explained">food and beverage minimums explained</a> and <a href="/guides/private-dining-cost-for-20-guests">private dining cost for 20 guests</a>.</p>
+</section>
+<section class="card-sec"><h2>Example venues by metro</h2>
+<p>Each metro with qualifying rooms lists up to ${fmt(3)} venues whose pages are in the directory, with the published room name and capacity. Rooms that publish a seated count are listed first. Open the venue page, then confirm the room with the venue.</p>
+${exampleBlocks}
+</section>
+<section class="card-sec"><h2>How to use these numbers when shortlisting</h2>
+<ul>
+<li>Does the named room publish a seated count, or only a room maximum?</li>
+<li>Is the seated count at least 20 for our table plan, including a cake table or AV cart?</li>
+<li>If we will stand for part of the event, what standing count does the venue publish for the same room?</li>
+<li>Is the room exclusive, or is it a reserved area in the main dining room?</li>
+<li>Does the venue publish a food and beverage minimum, a room fee, or a per-person menu for 20 guests?</li>
+<li>Does the metro median describe rooms like ours, or is our date a weekend with a different minimum?</li>
+</ul>
+</section>
+<section class="card-sec"><h2>Method and limits</h2>
+<p>A room qualifies when it has a published name, comes from the venue's own site, and belongs to a venue in this directory. The room qualifies on a published seated capacity of ${stats.roomMin} to ${stats.roomMax}. If seated capacity is blank, the room may qualify on a published maximum of ${stats.roomMin} to ${stats.roomMax}; those rooms are counted and described as published room capacities, not seated counts. If a seated count is published and falls outside ${stats.roomMin} to ${stats.roomMax}, the room does not qualify on the maximum. Listing-site capacities and venue-level maximums are not used. Each brand counts once for a minimum, using the lowest classified amount and grouping by website domain. Counts were computed from venue pages checked through ${esc(stats.dataDate)}. This is not a random sample of US venues, and a published capacity is not a promise that the room is free on your date.</p>
+</section>
+${faqSection(faqs)}
+<section><h2>Related pages</h2>${hubList([
+    { href: "/guides/private-room-for-20-guests", label: "Private room for 20 guests" },
+    { href: "/guides/private-dining-cost-for-20-guests", label: "Private dining cost for 20 guests" },
+    { href: "/guides/seated-vs-standing-capacity", label: "Seated vs standing capacity" },
+    { href: "/guides/food-and-beverage-minimums-explained", label: "Food and beverage minimums" },
+    { href: "/guides/questions-to-ask-before-booking-a-party-venue", label: "Questions to ask before booking" },
     { href: "/guides", label: "All planning guides" },
   ])}</section>`;
   return articleShell({ guide, description, body, faqs });
