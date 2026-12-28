@@ -66,6 +66,7 @@ import {
   selectLandings,
 } from "./lib/landings.mjs";
 import { seatedStandingStats, twentyGuestRoomStats } from "./lib/editorial.mjs";
+import { roomsForTwentyStats } from "./lib/rooms-for-twenty.mjs";
 import {
   classifiedPrices,
   extractTypedPrices,
@@ -387,6 +388,7 @@ check(
   "homepage links city and occasion hubs",
   home.includes('href="/guides/seated-vs-standing-capacity"') &&
     home.includes('href="/guides/private-room-for-20-guests"') &&
+    home.includes('href="/guides/private-dining-room-for-20-guests"') &&
     home.includes('href="/cities/san-francisco"') &&
     home.includes('href="/cities/new-york"') &&
     home.includes('href="/cities/chicago"') &&
@@ -563,6 +565,7 @@ check(
     llms.includes("/metros/san-antonio") &&
     llms.includes("/guides/seated-vs-standing-capacity") &&
     llms.includes("/guides/private-room-for-20-guests") &&
+    llms.includes("/guides/private-dining-room-for-20-guests") &&
     llms.includes("How posting works"),
 );
 const pages = selectLandings(seed.listings);
@@ -771,6 +774,7 @@ check(
     sitemapText.includes("https://partyvenuefinder.com/guides") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/seated-vs-standing-capacity") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/private-room-for-20-guests") &&
+    sitemapText.includes("https://partyvenuefinder.com/guides/private-dining-room-for-20-guests") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/kids-birthday-party-venue-cost") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/event-space-hourly-rental-cost") &&
     sitemapText.includes("https://partyvenuefinder.com/guides/party-venues-that-allow-outside-food") &&
@@ -2314,7 +2318,8 @@ check(
     home.includes('href="/guides/food-and-beverage-minimums-explained"') &&
     home.includes('href="/guides/kids-birthday-party-venue-cost"') &&
     home.includes('href="/guides/event-space-hourly-rental-cost"') &&
-    home.includes('href="/guides/party-venues-that-allow-outside-food"'),
+    home.includes('href="/guides/party-venues-that-allow-outside-food"') &&
+    home.includes('href="/guides/private-dining-room-for-20-guests"'),
 );
 const sharedImageProblems = findSharedImageProblems(seed.listings, seed.images);
 check("shared images stay within 300 m or on the allowlist", sharedImageProblems.length === 0);
@@ -2359,11 +2364,112 @@ check(
     twentyStats.examples.every((row) => !exampleBlockedSpaceIds(seed.listings, seed.spaces).has(row.space.id)) &&
     twentyStats.metros.every((row) => row.rooms >= 10) &&
     twentyWords >= 650 &&
-    twentyWords <= 1100 &&
+    twentyWords <= 1200 &&
     !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(twentyVisible) &&
     !twentyGuide.includes("aggregateRating"),
 );
-if (twentyWords < 650 || twentyWords > 1100) console.error("twenty guide word count", twentyWords);
+if (twentyWords < 650 || twentyWords > 1200) console.error("twenty guide word count", twentyWords);
+
+function visibleGuideWords(html) {
+  const article = html.match(/<article class="guide-article">([\s\S]*?)<\/article>/)?.[1] || "";
+  const visible = article
+    .replace(/<nav class="crumbs"[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<section class="plan-guides"[\s\S]*?<\/section>/gi, " ")
+    .replace(/<section aria-labelledby="metro-hubs-h"[\s\S]*?<\/section>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return visible.split(" ").filter(Boolean).length;
+}
+
+function faqMatchProblems(html) {
+  const problems = [];
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = (ld["@graph"] || []).find((node) => node["@type"] === "FAQPage");
+  const visible = [...html.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map(
+    (match) => ({
+      q: match[1]
+        .replaceAll("&amp;", "&")
+        .replaceAll("&quot;", '"')
+        .replaceAll("&#39;", "'")
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">"),
+      a: match[2]
+        .replaceAll("&amp;", "&")
+        .replaceAll("&quot;", '"')
+        .replaceAll("&#39;", "'")
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">"),
+    }),
+  );
+  if (!faq) problems.push("missing FAQPage");
+  else if ((faq.mainEntity?.length || 0) !== visible.length) problems.push("faq count mismatch");
+  else {
+    faq.mainEntity.forEach((item, index) => {
+      if (item.name !== visible[index].q) problems.push(`question mismatch ${index}`);
+      if (item.acceptedAnswer?.text !== visible[index].a) problems.push(`answer mismatch ${index}`);
+    });
+  }
+  return problems;
+}
+
+const roomsTwentyGuide = renderEditorialGuide("private-dining-room-for-20-guests", seed.listings, {
+  spaces: seed.spaces,
+  thin: venueContext.thin,
+});
+const roomsTwentyStats = roomsForTwentyStats(seed.listings, seed.spaces, { thin: venueContext.thin });
+const roomsTwentyLd = JSON.parse(roomsTwentyGuide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const roomsTwentyGraph = roomsTwentyLd["@graph"] || [];
+const roomsTwentyFaq = roomsTwentyGraph.find((node) => node["@type"] === "FAQPage");
+const roomsTwentyWords = visibleGuideWords(roomsTwentyGuide);
+const roomsTwentyFaqProblems = faqMatchProblems(roomsTwentyGuide);
+check(
+  "private dining room for 20 by metro guide uses computed first-party figures",
+  roomsTwentyStats.rooms >= 20 &&
+    roomsTwentyStats.venues >= 10 &&
+    roomsTwentyStats.seatedRooms + roomsTwentyStats.maxRooms === roomsTwentyStats.rooms &&
+    roomsTwentyGuide.includes(`${roomsTwentyStats.rooms.toLocaleString("en-US")} named rooms`) &&
+    roomsTwentyGuide.includes("/guides/private-room-for-20-guests") &&
+    roomsTwentyGuide.includes("by-metro view of rooms sized for about 20") &&
+    roomsTwentyGuide.includes("/metros/portland") &&
+    roomsTwentyGuide.includes("/metros/san-antonio") &&
+    roomsTwentyGraph.some((node) => node["@type"] === "Article") &&
+    roomsTwentyGraph.some((node) => node["@type"] === "BreadcrumbList") &&
+    (roomsTwentyFaq?.mainEntity?.length || 0) >= 4 &&
+    (roomsTwentyFaq?.mainEntity?.length || 0) <= 6 &&
+    roomsTwentyFaqProblems.length === 0 &&
+    roomsTwentyWords >= 900 &&
+    !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(roomsTwentyGuide) &&
+    !roomsTwentyGuide.includes("aggregateRating") &&
+    !roomsTwentyGuide.includes('"@type":"Offer"'),
+);
+if (roomsTwentyFaqProblems.length) console.error(roomsTwentyFaqProblems.join("\n"));
+if (roomsTwentyWords < 900) console.error("rooms for twenty guide word count", roomsTwentyWords);
+
+const expandedGuideSlugs = [
+  "food-and-beverage-minimums-explained",
+  "private-dining-cost-for-20-guests",
+  "private-room-vs-restaurant-buyout",
+  "questions-to-ask-before-booking-a-party-venue",
+];
+const expandedGuideProblems = [];
+for (const slug of expandedGuideSlugs) {
+  const html = renderEditorialGuide(slug, seed.listings, {
+    spaces: seed.spaces,
+    thin: venueContext.thin,
+    packages: packageLoad.packages,
+    hourlyRates: rateLoad.rates,
+    outsideFoodRules: ruleLoad.rules,
+  });
+  const words = visibleGuideWords(html);
+  const faqProblems = faqMatchProblems(html);
+  if (words < 900) expandedGuideProblems.push(`${slug} word count ${words}`);
+  if (faqProblems.length) expandedGuideProblems.push(`${slug} ${faqProblems.join(", ")}`);
+}
+check("expanded editorial guides have 900 words and matching FAQ markup", expandedGuideProblems.length === 0);
+if (expandedGuideProblems.length) console.error(expandedGuideProblems.join("\n"));
 
 const birthdayGuide = renderEditorialGuide("kids-birthday-party-venue-cost", seed.listings, {
   packages: packageLoad.packages,

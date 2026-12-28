@@ -766,6 +766,7 @@ export function collectSitemapEntries({
     ["/guides/food-and-beverage-minimums-explained", TEMPLATE_LASTMOD.editorial],
     ["/guides/seated-vs-standing-capacity", "2026-12-23"],
     ["/guides/private-room-for-20-guests", "2026-12-24"],
+    ["/guides/private-dining-room-for-20-guests", "2026-12-27"],
     ["/guides/kids-birthday-party-venue-cost", "2026-12-25"],
     ["/guides/event-space-hourly-rental-cost", "2026-12-26"],
     ["/guides/party-venues-that-allow-outside-food", "2026-12-26"],
