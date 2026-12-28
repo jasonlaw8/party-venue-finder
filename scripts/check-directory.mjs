@@ -109,6 +109,13 @@ import {
   outsideFoodStats,
   rulesByVenue,
 } from "./lib/outside-food-rules.mjs";
+import {
+  defaultAllowlistPath,
+  isRichVenue,
+  loadImpressionAllowlist,
+  orderIndexableFirst,
+  richVenueIdSet,
+} from "./lib/rich-venue.mjs";
 import { parseCsv } from "./lib/csv.mjs";
 import { renderApplyDoc, renderSeedFiles } from "./lib/sql.mjs";
 
@@ -572,11 +579,44 @@ const pages = selectLandings(seed.listings);
 const landingIndex = indexLandings(pages);
 const capacityHubs = selectCapacityHubs(seed.listings);
 const categoryHubs = selectCategoryHubs(seed.listings);
-const noindexHubs = classifyHubs(pages, capacityHubs, categoryHubs);
-for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
-  page.indexable = !noindexHubs.has(page.path);
+const allowlist = loadImpressionAllowlist(defaultAllowlistPath(root));
+const richIds = richVenueIdSet(seed.listings, (id) => ({
+  spaces: spaces.get(id) || [],
+  images: images.get(id) || [],
+  packages: packagesById.get(id) || [],
+  hourlyRates: ratesById.get(id) || [],
+  outsideFoodRules: rulesById.get(id) || [],
+}));
+const venueIndex = prepareVenueContext(
+  seed.listings,
+  new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length])),
+  new Map([...images].map(([id, rows]) => [id, rows.length])),
+  [],
+  new Set(),
+  spaces,
+  { richIds, allowlistVenueIds: allowlist.venueIds },
+);
+for (const listing of seed.listings) {
+  listing.indexable = venueIndex.indexableIds.has(listing.id);
 }
 const hubs = mergeCityHubs(cityHubs(pages), [...capacityHubs, ...categoryHubs]);
+const redirectDestinations = (JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8")).redirects || [])
+  .map((row) => row.destination)
+  .filter((dest) => dest && !/^\/venues\/[a-z]{3}-\d{4}$/.test(dest));
+const noindexHubs = classifyHubs(pages, capacityHubs, categoryHubs, {
+  indexableVenueIds: venueIndex.indexableIds,
+  allowlistPaths: allowlist.pathSet,
+  keepIndexablePaths: redirectDestinations,
+  cityHubs: hubs,
+  listings: seed.listings,
+});
+for (const page of [...pages, ...capacityHubs, ...categoryHubs]) {
+  page.indexable = !noindexHubs.has(page.path);
+  page.venues = orderIndexableFirst(page.venues, (venue) => venueIndex.indexableIds.has(venue.id));
+}
+for (const hub of hubs) {
+  hub.indexable = !noindexHubs.has(`/cities/${hub.slug}`);
+}
 check(
   "minimum venue threshold",
   pages.length > 0 && pages.every((item) => item.venues.length >= MIN_VENUES),
@@ -729,8 +769,9 @@ const venueContext = prepareVenueContext(
   new Map([...spaces].map(([id, rows]) => [id, publicSpaces(rows).length])),
   new Map([...images].map(([id, rows]) => [id, rows.length])),
   [...pages, ...capacityHubs, ...categoryHubs].filter((page) => page.indexable !== false),
-  new Set(hubs.map((hub) => hub.slug)),
+  new Set(hubs.filter((hub) => hub.indexable !== false).map((hub) => hub.slug)),
   spaces,
+  { richIds, allowlistVenueIds: allowlist.venueIds },
 );
 const collectedSitemaps = collectSitemapEntries({
   listings: seed.listings,
@@ -738,7 +779,7 @@ const collectedSitemaps = collectSitemapEntries({
   hubs,
   capacityHubs,
   categoryHubs,
-  thin: venueContext.thin,
+  thin: venueContext.noindex,
   noindexHubs,
 });
 const lastmodState = loadLastmodState(path.join(root, "data/lastmod.json"));
@@ -762,7 +803,7 @@ const allowedLastmods = new Set([
   ...seed.listings.map((listing) => listing.date_checked).filter(Boolean),
 ]);
 const venueLastmodOk = seed.listings.every((listing) => {
-  if (venueContext.thin.has(listing.id)) return true;
+  if (venueContext.noindex.has(listing.id)) return true;
   const entry = [...metroEntries.values()].flat().find((row) => row.loc.endsWith(`/venues/${listing.id}`));
   const stored = lastmodState.pages[`/venues/${listing.id}`];
   return Boolean(entry?.lastmod) && (!stored || entry.lastmod === stored.date || entry.lastmod === LASTMOD_REVISION);
@@ -804,7 +845,7 @@ check(
   "thin pages stay out of the sitemap",
   thinSample &&
     !sitemapLocs.includes(`https://partyvenuefinder.com/venues/${thinSample}`) &&
-    [...venueContext.thin].every(
+    [...venueContext.noindex].every(
       (id) => !sitemapLocs.includes(`https://partyvenuefinder.com/venues/${id}`),
     ),
 );
@@ -1047,8 +1088,10 @@ for (const listing of seed.listings) {
   if (/A published listing shows \d/.test(html) || /nominatim\.openstreetmap\.org\/ui\/search/i.test(html))
     labelHits.push(`unconfirmed listing copy ${listing.id}`);
   const thinPage = venueContext.thin.has(listing.id);
+  const noindexPage = venueContext.noindex.has(listing.id);
   if (thinPage && !robots.includes("noindex")) labelHits.push(`indexable thin ${listing.id}`);
-  if (!thinPage && robots.includes("noindex")) labelHits.push(`noindex rich ${listing.id}`);
+  if (noindexPage && !robots.includes("noindex")) labelHits.push(`indexable sparse ${listing.id}`);
+  if (!noindexPage && robots.includes("noindex")) labelHits.push(`noindex rich ${listing.id}`);
   const related = html.match(/<h2>Related venues<\/h2>/);
   const relatedCount = related ? (html.split('href="/venues/').length - 1) : 0;
   if (!related || relatedCount < 4 || relatedCount > 6) labelHits.push(`related ${listing.id} ${relatedCount}`);
@@ -1065,7 +1108,7 @@ for (const [id, label] of METROS) {
     id,
     seed.listings.filter((row) => row.metro === id),
     metroCityLinks(pages, id, [...capacityHubs, ...categoryHubs]),
-    { pages, capacityHubs, categoryHubs, thin: venueContext.thin, listings: seed.listings },
+    { pages, capacityHubs, categoryHubs, thin: venueContext.noindex, listings: seed.listings },
   );
   recordHead(html, `metro ${label}`);
   note(label, html);
@@ -1278,6 +1321,42 @@ check(
   [...noindexHubs].every(
     (pathName) => !sitemapLocs.includes(`https://partyvenuefinder.com${pathName}`),
   ),
+);
+check(
+  "allowlisted impression urls that were indexable stay indexable",
+  [...allowlist.pathSet].every((urlPath) => {
+    const file =
+      urlPath === "/"
+        ? path.join(root, "public/index.html")
+        : path.join(root, "public", urlPath.slice(1), "index.html");
+    if (!fs.existsSync(file)) return true;
+    const robots = fs.readFileSync(file, "utf8").match(/<meta name="robots" content="([^"]*)"/)?.[1] || "";
+    const baselineThinVenue =
+      urlPath.startsWith("/venues/") && venueContext.thin.has(urlPath.slice("/venues/".length));
+    if (baselineThinVenue) return true;
+    if (urlPath.startsWith("/venues/") && !venueContext.thin.has(urlPath.slice("/venues/".length))) {
+      return !robots.includes("noindex") && sitemapLocs.includes(`https://partyvenuefinder.com${urlPath}`);
+    }
+    return true;
+  }),
+);
+check(
+  "non-rich venues that are not allowlisted stay noindex",
+  seed.listings.every((listing) => {
+    if (venueContext.thin.has(listing.id)) return true;
+    if (allowlist.venueIds.has(listing.id)) return true;
+    if (
+      isRichVenue(listing, {
+        spaces: spaces.get(listing.id) || [],
+        images: images.get(listing.id) || [],
+        packages: packagesById.get(listing.id) || [],
+        hourlyRates: ratesById.get(listing.id) || [],
+        outsideFoodRules: rulesById.get(listing.id) || [],
+      })
+    )
+      return true;
+    return venueContext.noindex.has(listing.id);
+  }),
 );
 check(
   "generated landings and hubs meet the venue threshold",
