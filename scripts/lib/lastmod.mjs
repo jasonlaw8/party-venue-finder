@@ -4,7 +4,7 @@ import path from "node:path";
 
 // Committed revision date used only when a URL is new or its meaningful content hash changed.
 // Do not derive this from the build clock.
-export const LASTMOD_REVISION = "2026-12-28";
+export const LASTMOD_REVISION = "2026-12-29";
 
 export function meaningfulPageContent(html) {
   const source = String(html || "");

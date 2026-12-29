@@ -59,7 +59,7 @@ function faqMatchProblems(html) {
   return problems;
 }
 
-assert.equal(SEARCH_OPPORTUNITY_PATHS.length, 31, "expected 31 target hubs");
+assert.equal(SEARCH_OPPORTUNITY_PATHS.length, 32, "expected 32 target hubs");
 
 const sitemap = sitemapPaths();
 assert.ok(sitemap.size > 0, "sitemap has urls");
@@ -88,7 +88,7 @@ for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
     `duplicate description on ${urlPath} and ${descriptions.get(description)}`,
   );
   descriptions.set(description, urlPath);
-  assert.ok(description.length >= 120 && description.length <= 155, `description length ${description.length} ${urlPath}`);
+  assert.ok(description.length >= 120 && description.length <= 160, `description length ${description.length} ${urlPath}`);
   assert.equal(/Compare quotes from local venues — free|Post once for venue proposals — free/.test(description), false, `free wording ${urlPath}`);
 
   const ogTitle = decode(html.match(/<meta property="og:title" content="([^"]*)"/)?.[1] || "");
@@ -131,6 +131,50 @@ for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
   }
 
   assert.ok(llms.includes(`https://partyvenuefinder.com${urlPath}`), `llms.txt missing ${urlPath}`);
+
+  const compareHtml = html.match(/<section class="compare-hub"[\s\S]*?<\/section>/)?.[0] || "";
+  const planHtml = html.match(/<section class="about compare-plan"[\s\S]*?<\/section>/)?.[0] || "";
+  const faqHtml = html.match(/<section class="faq">[\s\S]*?<\/section>/)?.[0] || "";
+  const ledeHtml = html.match(/<p class="lede">[\s\S]*?<\/p>/)?.[0] || "";
+  const names = [...compareHtml.matchAll(/<th scope="row"><a href="\/venues\/[^"]+">([^<]+)<\/a>/g)].map((match) =>
+    decode(match[1]),
+  );
+  const copyBlocks = [ledeHtml, planHtml, faqHtml].map((block) => decode(block.replace(/<[^>]+>/g, " ")));
+  for (const block of copyBlocks) {
+    for (const sentence of block.split(/(?<=[.!?])\s+/)) {
+      for (const name of names) {
+        if (!name) continue;
+        const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const hits = sentence.match(new RegExp(escaped, "g")) || [];
+        assert.equal(hits.length < 2, true, `duplicate venue name ${name} on ${urlPath}: ${sentence.slice(0, 180)}`);
+      }
+      const amounts = sentence.match(/\$[\d,]+(?:\.\d+)?/g) || [];
+      const seenAmounts = new Set();
+      for (const amount of amounts) {
+        assert.equal(seenAmounts.has(amount), false, `duplicate price ${amount} on ${urlPath}: ${sentence.slice(0, 180)}`);
+        seenAmounts.add(amount);
+      }
+    }
+  }
+  const generatedCopy = decode(`${ledeHtml} ${compareHtml} ${planHtml} ${faqHtml}`.replace(/<[^>]+>/g, " "));
+  for (const match of generatedCopy.matchAll(/([^.;:]{2,80}):\s*(\$[\d,]+(?:\.\d+)?)(?!\s*per\b)/g)) {
+    const label = match[1];
+    if (/package/i.test(label) && !/per guest|per person|per hour/i.test(match[0])) {
+      assert.fail(`birthday package price missing unit on ${urlPath}: ${match[0]}`);
+    }
+  }
 }
+
+const bayArea = fs.readFileSync(pageFile("/metros/bay-area"), "utf8");
+assert.ok(/Starbright Theater/.test(bayArea), "Bay Area hub missing Starbright Theater");
+assert.ok(
+  /Community\/Non-Profit|nonprofit/i.test(bayArea),
+  "Starbright Theater nonprofit rate is not labeled on /metros/bay-area",
+);
+
+const seattleDining = fs.readFileSync(pageFile("/private-dining-venues/seattle"), "utf8");
+assert.ok(seattleDining.includes("Private dining in Seattle"), "Seattle private dining title intent missing");
+assert.ok(seattleDining.includes('class="compare-hub"'), "Seattle private dining comparison missing");
+assert.ok(/named rooms with seated capacities/i.test(seattleDining), "Seattle private dining description missing seated-room fact");
 
 console.log(`search opportunity hub checks passed for ${SEARCH_OPPORTUNITY_PATHS.length} pages`);

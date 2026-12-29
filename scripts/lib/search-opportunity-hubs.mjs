@@ -60,6 +60,7 @@ export const SEARCH_OPPORTUNITY_PATHS = [
   "/holiday-party-venues/san-marcos",
   "/baby-bridal-shower-venues/seattle",
   "/private-dining-venues/los-angeles",
+  "/private-dining-venues/seattle",
   "/metros/bay-area",
 ];
 
@@ -590,6 +591,25 @@ const TARGETS = {
       { href: "/metros/los-angeles", label: "Los Angeles metro venues" },
     ],
   },
+  "/private-dining-venues/seattle": {
+    place: "Seattle",
+    metro: "seattle",
+    intent: "Private dining in Seattle",
+    occasion: "private dining",
+    formOccasion: "Private dining",
+    title: "Private dining in Seattle: Named rooms and capacities",
+    guides: [
+      { href: "/guides/private-dining-room-for-20-guests", label: "private dining room for 20 guests" },
+      { href: "/guides/private-dining-cost-for-20-guests", label: "private dining cost for 20 guests" },
+      { href: "/guides/food-and-beverage-minimums-explained", label: "food and beverage minimums" },
+    ],
+    related: [
+      { href: "/event-spaces/seattle", label: "Seattle event spaces" },
+      { href: "/cities/seattle", label: "Seattle party venues" },
+      { href: "/holiday-party-venues/seattle", label: "Seattle holiday party venues" },
+      { href: "/baby-bridal-shower-venues/seattle", label: "Seattle shower venues" },
+    ],
+  },
   "/metros/bay-area": {
     place: "Bay Area",
     metro: "bay_area",
@@ -732,6 +752,10 @@ const DESCRIPTION_COPY = {
     lead: "Los Angeles private dining and group bookings.",
     tail: "Compare named rooms and food-and-beverage minimums.",
   },
+  "/private-dining-venues/seattle": {
+    lead: "Private dining in Seattle.",
+    tail: "Compare named rooms and seated counts before you post.",
+  },
   "/metros/bay-area": {
     lead: "Bay Area party venues across the metro.",
     tail: "Compare named rooms, hourly rates, and food rules.",
@@ -810,15 +834,31 @@ function capacityLabel(room, listing) {
   return bits.join(", ") || "Capacity not published on the venue site";
 }
 
+function rateAudienceLabel(row) {
+  const quote = String(row?.quote || "").replace(/\s+/g, " ").trim();
+  const community = quote.match(/Community\/Non-Profit(?: Rental Rates)?/i);
+  if (community) return community[0];
+  if (row?.audience === "nonprofit") return "Nonprofit rate";
+  if (row?.audience === "member") return "Member rate";
+  if (row?.audience === "resident") return "Resident rate";
+  return "";
+}
+
 function hourlyBit(rates) {
   if (!rates.length) return "";
-  const publicRates = rates.filter((row) => !row.audience || row.audience === "public");
+  const publicRates = rates.filter(
+    (row) => !row.audience || row.audience === "public" || row.audience === "nonresident",
+  );
   const pool = publicRates.length ? publicRates : rates;
   const amounts = pool.map((row) => row.rate_usd_per_hour).filter((n) => n != null);
   if (!amounts.length) return "";
   const low = Math.min(...amounts);
   const starting = pool.some((row) => row.rate_note === "starting_at") || amounts.some((n) => n !== low);
-  return starting ? `from ${money(low)} per hour` : `${money(low)} per hour`;
+  const amount = starting ? `from ${money(low)} per hour` : `${money(low)} per hour`;
+  if (publicRates.length) return amount;
+  const labeled = pool.find((row) => row.rate_usd_per_hour === low) || pool[0];
+  const label = rateAudienceLabel(labeled);
+  return label ? `${label}: ${amount}` : amount;
 }
 
 function packageBit(packages) {
@@ -826,8 +866,44 @@ function packageBit(packages) {
   const row = packages[0];
   const price = row.price == null ? "" : money(row.price);
   if (!price) return row.package_name || "Birthday package published";
-  const unit = row.basis === "per_guest" ? " per guest" : "";
+  const unit = row.basis === "per_guest" ? " per guest" : " per package";
   return `${row.package_name}: ${price}${unit}`;
+}
+
+function publishedPriceBits(row) {
+  const bits = [];
+  const hourly = hourlyBit(row.rates);
+  for (const price of row.prices) {
+    if (hourly && /\bper hour\b/i.test(price)) continue;
+    bits.push(price);
+  }
+  if (hourly) bits.push(hourly);
+  const pack = packageBit(row.packages);
+  if (pack) bits.push(pack);
+  const seen = new Set();
+  return bits.filter((bit) => {
+    const key = String(bit || "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function uniqueLabels(items) {
+  const seen = new Set();
+  const out = [];
+  for (const item of items) {
+    const key = String(item || "")
+      .trim()
+      .toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
 }
 
 function ruleBits(rules) {
@@ -932,11 +1008,28 @@ export function selectComparisonRows(pathName, venues, data = loadOpportunityDat
   const pool = indexable.length >= 5 ? indexable : [...indexable, ...rest];
   const picked = [];
   const seen = new Set();
+  const seenNames = new Set();
   for (const row of pool) {
     if (seen.has(row.listing.id)) continue;
+    const nameKey = String(row.listing.name || "")
+      .trim()
+      .toLowerCase();
+    if (nameKey && seenNames.has(nameKey)) continue;
     seen.add(row.listing.id);
+    if (nameKey) seenNames.add(nameKey);
     picked.push(row);
     if (picked.length >= 8) break;
+  }
+  if (picked.length >= 5 && !picked.some((row) => smallerRoom(row))) {
+    const smaller = pool.find((row) => {
+      const nameKey = String(row.listing.name || "")
+        .trim()
+        .toLowerCase();
+      return smallerRoom(row) && !seen.has(row.listing.id) && !(nameKey && seenNames.has(nameKey));
+    });
+    if (smaller) {
+      picked[picked.length - 1] = smaller;
+    }
   }
   return picked;
 }
@@ -990,12 +1083,8 @@ function factSentence(row) {
   const bits = [];
   if (roomName) bits.push(`${name} publishes ${roomName} at ${cap}`);
   else bits.push(`${name} publishes ${cap}`);
-  if (row.prices[0]) bits.push(row.prices[0].toLowerCase());
-  const hourly = hourlyBit(row.rates);
-  if (hourly) bits.push(hourly);
+  for (const price of publishedPriceBits(row)) bits.push(price.toLowerCase());
   if (row.rules[0]) bits.push(ruleSentence(row.rules[0]).replace(/\.$/, "").toLowerCase());
-  const pack = packageBit(row.packages);
-  if (pack) bits.push(pack);
   return bits.join("; ");
 }
 
@@ -1038,7 +1127,7 @@ function shortFact(row) {
           : listingCapacityOk(row.listing) && row.listing.max_seated_capacity != null
             ? `${fmt(row.listing.max_seated_capacity)} seated`
             : "";
-  const price = row.prices[0] || hourlyBit(row.rates) || packageBit(row.packages);
+  const price = publishedPriceBits(row)[0] || "";
   return [row.listing.name, room, cap, price].filter(Boolean).join(", ");
 }
 
@@ -1068,10 +1157,12 @@ function planningParagraphs(pathName, target, rows) {
     : `These detailed options are the ${target.place} venues that published a named room, typed price, hourly rate, food rule, or birthday package.`;
   const small = rows.filter((row) => smallerRoom(row) || roomFits(row, 8) && !roomFits(row, 21));
   const large = rows.filter((row) => roomFits(row, 21));
-  const smallNames = (small.length ? small : rows).slice(0, 3).map((row) => row.listing.name);
-  const largeNames = (large.length ? large : rows).slice(0, 3).map((row) => row.listing.name);
+  const smallNames = uniqueLabels(small.map((row) => row.listing.name)).slice(0, 3);
+  const largeNames = uniqueLabels((large.length ? large : rows).map((row) => row.listing.name)).slice(0, 3);
   const occasion = target.occasion;
-  const smallLine = `For a smaller ${occasion} of 8–20, start with ${joinNames(smallNames)}. Ask whether the published figure is seated or standing, whether the room can be held as private, and whether a smaller group still meets any minimum.`;
+  const smallLine = smallNames.length
+    ? `For a smaller ${occasion} of 8–20, start with ${joinNames(smallNames)}. Ask whether the published figure is seated or standing, whether the room can be held as private, and whether a smaller group still meets any minimum.`
+    : `None of the rooms compared here publish a seated count of 20 or fewer. For a smaller ${occasion} of 8–20, ask whether a larger published room can be used and whether a minimum still applies.`;
   const largeLine = `For a larger ${occasion} of 21–40, compare ${joinNames(largeNames)}. A large unlabeled maximum does not prove a private room of that size, and a maximum below the guest count does not fit. Ask the venue to confirm seated capacity for speeches or a meal.`;
   const gapBits = [];
   if (!rows.some((row) => row.prices.length || row.rates.length)) {
@@ -1086,7 +1177,72 @@ function planningParagraphs(pathName, target, rows) {
   if (pathName.includes("restaurant-private-rooms") || pathName.includes("private-dining")) {
     gapBits.push("A restaurant listing is not proof of a private room. Ask which named room is private and whether a buyout is required.");
   }
+  if (pathName === "/private-dining-venues/seattle") {
+    const hotelLine = seattleHotelDiningLine();
+    if (hotelLine) gapBits.push(hotelLine);
+  }
   return [hoodText, smallLine, largeLine, ...gapBits];
+}
+
+function seattleHotelDiningLine() {
+  const data = loadOpportunityData();
+  const hotels = data.listings.filter(
+    (listing) =>
+      listing.metro === "seattle" &&
+      listing.city === "Seattle" &&
+      listing.category === "hotel_event_space",
+  );
+  const notes = [];
+  for (const listing of hotels) {
+    const spaces = namedSpaces(publicSpaces(data.spacesById.get(listing.id) || [])).filter(
+      (space) => space.source_type === "venue_site",
+    );
+    const dining = spaces.filter((space) => {
+      const source = String(space.source_url || "");
+      const name = cleanRoomName(space.name);
+      return Boolean(name) && (/private-dining/i.test(source) || /private dining/i.test(name));
+    });
+    if (!dining.length) continue;
+    const room = dining
+      .map((space, index) => {
+        const fit =
+          space.seated_capacity != null
+            ? space.seated_capacity
+            : space.standing_capacity != null
+              ? space.standing_capacity
+              : space.max_capacity;
+        const band = fit != null && fit >= 8 && fit <= 40 ? 20 : fit != null && fit <= 80 ? 8 : 0;
+        return { space, index, score: roomScore(space) + band };
+      })
+      .sort((a, b) => b.score - a.score || a.index - b.index)[0].space;
+    const roomName = cleanRoomName(room.name);
+    if (!roomName) continue;
+    notes.push({
+      listing,
+      room,
+      text: `${listing.name} publishes ${roomName} at ${capacityLabel(room, listing)}`,
+      seated: room.seated_capacity,
+    });
+  }
+  notes.sort((a, b) => {
+    const aFit = a.seated != null && a.seated >= 8 && a.seated <= 40 ? 1 : 0;
+    const bFit = b.seated != null && b.seated >= 8 && b.seated <= 40 ? 1 : 0;
+    return bFit - aFit || (a.seated || 99) - (b.seated || 99) || a.listing.name.localeCompare(b.listing.name);
+  });
+  const picked = notes.slice(0, 3).map((note) => note.text);
+  if (!picked.length) return "";
+  return `Hotel private dining is listed separately from this restaurant and bar guide. ${picked.join(". ")}. Ask each hotel whether the room is held as private dining and whether the published figure is seated.`;
+}
+
+function seattleNamedSeatedVenueCount(venues, data = loadOpportunityData()) {
+  let count = 0;
+  for (const listing of venues || []) {
+    const spaces = namedSpaces(publicSpaces(data.spacesById.get(listing.id) || [])).filter(
+      (space) => space.source_type === "venue_site" && cleanRoomName(space.name) && space.seated_capacity != null,
+    );
+    if (spaces.length) count += 1;
+  }
+  return count;
 }
 
 function comparisonFaqs(pathName, target, rows) {
@@ -1105,12 +1261,17 @@ function comparisonFaqs(pathName, target, rows) {
       a: `${factSentence(a)}. Other listings on this page may not publish a named room. Ask each venue to confirm the current layout.`,
     });
   }
-  const small = rows.find((row) => smallerRoom(row)) || a;
+  const small = rows.find((row) => smallerRoom(row));
   const large = rows.find((row) => roomFits(row, 21)) || b || a;
   if (small) {
     faqs.push({
       q: `Where can a group of 8–20 look first for ${indefinite(target.occasion)} in ${target.place}?`,
       a: `${small.listing.name} is one published option: ${capacityLabel(small.room, small.listing)}. Ask whether that figure is seated, whether the room is private, and whether a smaller party still meets any minimum.`,
+    });
+  } else if (a) {
+    faqs.push({
+      q: `Where can a group of 8–20 look first for ${indefinite(target.occasion)} in ${target.place}?`,
+      a: `None of the rooms compared here publish a seated count of 20 or fewer. ${a.listing.name} publishes ${capacityLabel(a.room, a.listing)}. Ask whether a smaller party can use that room and whether a minimum still applies.`,
     });
   }
   if (large) {
@@ -1122,11 +1283,7 @@ function comparisonFaqs(pathName, target, rows) {
   const priced = rows.find((row) => row.prices.length || row.rates.length || row.packages.length);
   const ruled = rows.find((row) => row.rules.length);
   if (priced) {
-    const bits = [
-      priced.prices[0],
-      hourlyBit(priced.rates),
-      packageBit(priced.packages),
-    ].filter(Boolean);
+    const bits = publishedPriceBits(priced);
     faqs.push({
       q: `Which ${target.place} venue publishes a price, hourly rate, or package?`,
       a: `${priced.listing.name} publishes ${bits.join("; ")}. Ask whether tax, service, and the room fee sit on top of that figure.`,
@@ -1175,11 +1332,21 @@ export function opportunityBundle(pathName, venues) {
   if (!pathName.startsWith("/metros/") && !related.some((link) => link.href === metroHref)) {
     related.unshift(metroLink);
   }
+  let descriptionLead = copy.lead;
+  if (pathName === "/private-dining-venues/seattle") {
+    const seatedVenues = seattleNamedSeatedVenueCount(venues);
+    if (seatedVenues > 0) {
+      descriptionLead = `Private dining in Seattle. ${fmt(seatedVenues)} venues publish named rooms with seated capacities.`;
+    }
+  }
   return {
     target,
     rows,
     title: target.title,
-    description: describeRows({ ...target, ...copy, descriptionLead: copy.lead, descriptionTail: copy.tail }, rows),
+    description: describeRows(
+      { ...target, ...copy, descriptionLead, descriptionTail: copy.tail },
+      rows,
+    ),
     planning: planningParagraphs(pathName, target, rows),
     faqs: comparisonFaqs(pathName, target, rows),
     guides: target.guides,
@@ -1192,12 +1359,7 @@ export function opportunityBundle(pathName, venues) {
 }
 
 function priceCell(row) {
-  const bits = [
-    ...row.prices.slice(0, 2),
-    hourlyBit(row.rates),
-    packageBit(row.packages),
-    ...ruleBits(row.rules),
-  ].filter(Boolean);
+  const bits = [...publishedPriceBits(row), ...ruleBits(row.rules)].filter(Boolean);
   return bits.length ? bits.join(" · ") : "Price and food rules not published";
 }
 
