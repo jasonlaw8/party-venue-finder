@@ -55,6 +55,42 @@
 - [San Antonio](https://partyvenuefinder.com/metros/san-antonio) — 204 venues
 - [Sitemap](https://partyvenuefinder.com/sitemap.xml)
 
+## Local hubs with published room details
+
+These hubs compare named venue rooms, typed prices, hourly rates, outside-food rules, and birthday packages copied from venue sites.
+
+- [Irvine event spaces](https://partyvenuefinder.com/event-spaces/irvine) — Irvine event space hub with first-party room and price details
+- [Seattle event spaces](https://partyvenuefinder.com/event-spaces/seattle) — Seattle event space hub with first-party room and price details
+- [San Diego event spaces](https://partyvenuefinder.com/event-spaces/san-diego) — San Diego event space hub with first-party room and price details
+- [Burlingame event spaces](https://partyvenuefinder.com/event-spaces/burlingame) — Burlingame event space hub with first-party room and price details
+- [Sacramento event venues](https://partyvenuefinder.com/metros/sacramento) — Sacramento event hub with first-party room and price details
+- [Seattle party venues](https://partyvenuefinder.com/cities/seattle) — Seattle party hub with first-party room and price details
+- [Menlo Park event spaces](https://partyvenuefinder.com/event-spaces/menlo-park) — Menlo Park team meeting or event hub with first-party room and price details
+- [West Hollywood event spaces](https://partyvenuefinder.com/event-spaces/west-hollywood) — West Hollywood event space hub with first-party room and price details
+- [Costa Mesa event spaces](https://partyvenuefinder.com/event-spaces/costa-mesa) — Costa Mesa event space hub with first-party room and price details
+- [Portland event spaces](https://partyvenuefinder.com/event-spaces/portland) — Portland event space hub with first-party room and price details
+- [Burbank event spaces](https://partyvenuefinder.com/event-spaces/burbank) — Burbank banquet or event hub with first-party room and price details
+- [Pasadena event spaces](https://partyvenuefinder.com/event-spaces/pasadena) — Pasadena event space hub with first-party room and price details
+- [Los Angeles graduation party venues](https://partyvenuefinder.com/graduation-party-venues/los-angeles) — Los Angeles graduation party hub with first-party room and price details
+- [San Jose holiday party venues](https://partyvenuefinder.com/holiday-party-venues/san-jose) — San Jose holiday party hub with first-party room and price details
+- [Pasadena party venues](https://partyvenuefinder.com/cities/pasadena) — Pasadena party hub with first-party room and price details
+- [Tacoma event spaces](https://partyvenuefinder.com/event-spaces/tacoma) — Tacoma event space hub with first-party room and price details
+- [Walnut Creek event spaces](https://partyvenuefinder.com/event-spaces/walnut-creek) — Walnut Creek banquet or meeting hub with first-party room and price details
+- [Chula Vista event spaces](https://partyvenuefinder.com/event-spaces/chula-vista) — Chula Vista event or wedding hub with first-party room and price details
+- [Manhattan Beach event venues](https://partyvenuefinder.com/event-spaces/manhattan-beach) — Manhattan Beach event space hub with first-party room and price details
+- [Oceanside event spaces](https://partyvenuefinder.com/event-spaces/oceanside) — Oceanside conference or event hub with first-party room and price details
+- [Tacoma party venues](https://partyvenuefinder.com/cities/tacoma) — Tacoma party hub with first-party room and price details
+- [Bellevue event spaces](https://partyvenuefinder.com/cities/bellevue) — Bellevue party hub with first-party room and price details
+- [Portland rehearsal dinner venues](https://partyvenuefinder.com/rehearsal-dinner-venues/portland) — Portland rehearsal dinner hub with first-party room and price details
+- [Los Angeles birthday party venues](https://partyvenuefinder.com/birthday-party-venues/los-angeles) — Los Angeles birthday party hub with first-party room and price details
+- [Berkeley restaurants with private rooms](https://partyvenuefinder.com/restaurant-private-rooms/berkeley) — Berkeley private dining hub with first-party room and price details
+- [Seattle holiday party venues](https://partyvenuefinder.com/holiday-party-venues/seattle) — Seattle holiday party hub with first-party room and price details
+- [Torrance event spaces](https://partyvenuefinder.com/event-spaces/torrance) — Torrance event or family reunion hub with first-party room and price details
+- [San Marcos holiday party venues](https://partyvenuefinder.com/holiday-party-venues/san-marcos) — San Marcos holiday party hub with first-party room and price details
+- [Seattle bridal and baby shower venues](https://partyvenuefinder.com/baby-bridal-shower-venues/seattle) — Seattle shower hub with first-party room and price details
+- [Los Angeles private dining](https://partyvenuefinder.com/private-dining-venues/los-angeles) — Los Angeles private dining hub with first-party room and price details
+- [Bay Area party venues](https://partyvenuefinder.com/metros/bay-area) — Bay Area party hub with first-party room and price details
+
 ## Key occasion guides
 
 The largest published occasion guide in each metro, when at least six venues match.
