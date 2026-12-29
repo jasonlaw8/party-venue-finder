@@ -693,6 +693,31 @@ p {
   font-size: 15px;
   color: var(--muted);
 }
+.compare-hub {
+  margin: 8px 0 28px;
+}
+.compare-hub h2 {
+  margin-bottom: 10px;
+}
+.compare-hub p {
+  color: var(--muted);
+}
+.compare-hub table {
+  min-width: 640px;
+}
+.compare-hub th[scope="row"] .note {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.compare-hub td,
+.compare-hub th {
+  white-space: normal;
+  vertical-align: top;
+}
+.compare-plan p a {
+  font-weight: 600;
+}
 
 /* FAQ */
 .faq h2 {

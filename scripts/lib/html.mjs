@@ -1,5 +1,11 @@
 import { isCompetitorUrl, publicSpaces } from "./clean.mjs";
 import { renderMetroHubChips, renderPlanningGuidesBlock } from "./discovery-links.mjs";
+import {
+  isSearchOpportunityHub,
+  opportunityBundle,
+  renderOpportunityComparison,
+  renderOpportunityPlanning,
+} from "./search-opportunity-hubs.mjs";
 import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import { defaultPartyOption, venueFacts } from "./landings.mjs";
 import {
@@ -592,34 +598,39 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
     .join("");
   const facts = venueFacts(listings, label);
   const fallbackDescription = `${listings.length.toLocaleString("en-US")} restaurants, bars, and event spaces in ${label} for parties of 8–40. Compare quotes from local venues — free.`;
-  const description = metroGuideDescription(metroId, fallbackDescription);
+  const opportunity = isSearchOpportunityHub(`/metros/${slug}`)
+    ? opportunityBundle(`/metros/${slug}`, listings)
+    : null;
+  const description = opportunity ? opportunity.description : metroGuideDescription(metroId, fallbackDescription);
   const h1 = metroGuideH1(metroId, `Event venues in ${label}`);
-  const planning = metroPlanning(metroId);
+  const planning = opportunity ? [] : metroPlanning(metroId);
   const featured = metroFeaturedVenues(metroId, listings, related.thin || new Set());
   const occasionLinks = metroOccasionLinks(metroId, related.pages || []);
   const categoryLinks = metroCategoryLinks(metroId, [
     ...(related.categoryHubs || []),
     ...(related.capacityHubs || []),
   ]);
-  const faqs = [
-    {
-      q: `How many venues are listed in ${label}?`,
-      a: `${fmt(listings.length)} restaurants, bars, and event spaces in ${label} are in the Party Venue Finder directory.`,
-    },
-    {
-      q: `How does posting a party in ${label} work?`,
-      a: "Post the occasion, city, date, guest count, and budget once. Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
-    },
-    ...metroFaqs(metroId),
-    {
-      q: `What guest counts do these ${label} venues publish?`,
-      a: facts.capacity,
-    },
-    {
-      q: `Does this page confirm that a date is open?`,
-      a: "No. Party Venue Finder has not verified availability. Capacities and prices on this page are only what the venues published on their own sites.",
-    },
-  ];
+  const faqs = opportunity
+    ? opportunity.faqs
+    : [
+        {
+          q: `How many venues are listed in ${label}?`,
+          a: `${fmt(listings.length)} restaurants, bars, and event spaces in ${label} are in the Party Venue Finder directory.`,
+        },
+        {
+          q: `How does posting a party in ${label} work?`,
+          a: "Post the occasion, city, date, guest count, and budget once. Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
+        },
+        ...metroFaqs(metroId),
+        {
+          q: `What guest counts do these ${label} venues publish?`,
+          a: facts.capacity,
+        },
+        {
+          q: `Does this page confirm that a date is open?`,
+          a: "No. Party Venue Finder has not verified availability. Capacities and prices on this page are only what the venues published on their own sites.",
+        },
+      ];
   const jsonLdText = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -656,7 +667,7 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
   const main = `<section class="page-hero"><div class="wrap">
 ${crumbs([{ href: "/", label: "Home" }, { href: "/venues", label: "Venues" }, { label }])}
 <h1>${esc(h1)}</h1>
-<p class="lede">${esc(description)} Venues are joining. Contact venues directly too. Availability and prices are not confirmed on this page.</p>
+<p class="lede">${esc(opportunity ? opportunity.lede : `${description} Venues are joining. Contact venues directly too. Availability and prices are not confirmed on this page.`)}</p>
 ${renderPostPartyCta()}
 </div></section>
 <div class="wrap layout">
@@ -669,6 +680,8 @@ ${renderPostPartyCta()}
       : null,
     { value: "8–40", label: "guest range this site is built around" },
   ])}</section>
+${opportunity ? renderOpportunityComparison(opportunity) : ""}
+${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 <p>Cities include ${esc(top.join(", "))}. <a href="/venues?metro=${esc(metroId)}">Filter ${esc(label)} venues</a> · <a href="/cities">City guides</a> · <a href="/occasions">Occasion guides</a></p>
 ${
   planning.length
@@ -704,12 +717,12 @@ ${
 <aside class="side">${renderPartyForm()}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(metroGuideTitle(metroId, `${label} party venues for 8–40 guests`)),
-    description: clampDescription(description),
+    title: brandTitle(opportunity ? opportunity.title : metroGuideTitle(metroId, `${label} party venues for 8–40 guests`)),
+    description: opportunity ? opportunity.description : clampDescription(description),
     canonical,
     jsonLdText,
     active: "/venues",
-    sticky: stickyCta(`Planning a party in ${label}?`, "Free · venues are joining"),
+    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a party in ${label}?`, "Free · venues are joining"),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });

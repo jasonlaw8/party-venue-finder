@@ -28,6 +28,13 @@ import {
 } from "./prices.mjs";
 import { renderEditorialGuide, renderGuidesIndex, EDITORIAL_GUIDES } from "./editorial.mjs";
 import { renderDocument } from "./html.mjs";
+import {
+  isSearchOpportunityHub,
+  opportunityBundle,
+  renderOpportunityComparison,
+  renderOpportunityLlmsSection,
+  renderOpportunityPlanning,
+} from "./search-opportunity-hubs.mjs";
 import { renderPartyForm, renderPostPartyCta } from "./forms.mjs";
 import {
   OCCASION_IMAGES,
@@ -226,7 +233,8 @@ export function renderLandingPage(page, index, related = {}) {
   const canonical = `${SITE}${page.path}`;
   const nearby = nearbyPages(page, index);
   const siblings = siblingPages(page, index);
-  const faqs = mergeFaqs(copy.faqs, localFaqs(page));
+  const opportunity = isSearchOpportunityHub(page.path) ? opportunityBundle(page.path, page.venues) : null;
+  const faqs = opportunity ? opportunity.faqs : mergeFaqs(copy.faqs, localFaqs(page));
   const featured = featuredVenues(page, related.thin || new Set());
   const h1 = guideH1(page, copy.h1);
   const cityLinks = relatedHubLinks(page.city.slug, {
@@ -281,17 +289,21 @@ export function renderLandingPage(page, index, related = {}) {
       { label: page.city.name },
     ],
     h1,
-    lede: `${firstSentence(copy.intro)} Compare what each one publishes, then post your party once.`,
+    lede: opportunity
+      ? opportunity.lede
+      : `${firstSentence(copy.intro)} Compare what each one publishes, then post your party once.`,
     image: OCCASION_IMAGES[page.occasion.id],
   })}
 <div class="wrap layout">
 <div class="main-col">
 <section aria-label="At a glance">${guideTiles(page.venues, copy, `venues name ${page.occasion.label.toLowerCase()} or a related event`)}</section>
+${opportunity ? renderOpportunityComparison(opportunity) : ""}
+${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
 ${featuredHtml(`Featured ${page.city.name} venues`, featured)}
 ${trustRow()}
 ${guideExtras(copy, page.city.name)}
-${planningHtml(page.city.name, localPlanning(page))}
+${opportunity ? "" : planningHtml(page.city.name, localPlanning(page))}
 ${relatedHtml(
   `Other occasions in ${page.city.name}`,
   siblings.map((item) => ({ href: item.path, label: item.occasion.label, count: item.venues.length })),
@@ -314,13 +326,15 @@ ${faqHtml(faqs)}
 <aside class="side">${renderPartyForm({ occasion: page.occasion.formValue, city: page.city.name })}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(guideTitle(page, templateGuideTitle(page))),
-    description: clampDescription(guideDescription(page, templateGuideDescription(page, copy))),
+    title: brandTitle(opportunity ? opportunity.title : guideTitle(page, templateGuideTitle(page))),
+    description: opportunity
+      ? opportunity.description
+      : clampDescription(guideDescription(page, templateGuideDescription(page, copy))),
     canonical,
     jsonLdText: ld,
     body: ` data-page="occasion_city" data-occasion="${esc(page.occasion.formValue)}" data-city="${esc(page.city.name)}"`,
     active: "/occasions",
-    sticky: stickyCta(`Planning a ${page.occasion.formValue.toLowerCase()} in ${page.city.name}?`),
+    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a ${page.occasion.formValue.toLowerCase()} in ${page.city.name}?`),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
@@ -472,28 +486,33 @@ export function renderCityHub(hub, listings, related = {}) {
   const occasionLine = hub.pages.length
     ? `Guides with at least six matching venues: ${hub.pages.map((page) => `${page.occasion.label} (${fmt(page.venues.length)})`).join(", ")}.`
     : `No occasion guide in ${hub.name} has six matching venues yet. Category and capacity guides are listed on this page when they exist.`;
-  const faqs = mergeFaqs(
-    [
-      {
-        q: `How many venues are listed in ${hub.name}?`,
-        a: `${fmt(inCity.length)} restaurants, bars, and event spaces in ${hub.name} are in the Party Venue Finder directory.`,
-      },
-      {
-        q: `Which occasions have a guide for ${hub.name}?`,
-        a: occasionLine,
-      },
-      ...extra,
-      {
-        q: `Are these ${hub.name} venues confirmed for a date?`,
-        a: "No. Listings are reference pages. Venues are joining, and availability is not confirmed. Contact venues directly too.",
-      },
-      {
-        q: `What does it cost to post a party or claim a venue?`,
-        a: "Free for venues and organizers during launch. There is no monthly fee and no proposal cap.",
-      },
-    ],
-    cityGuide(hub)?.faqs || [],
-  );
+  const opportunity = isSearchOpportunityHub(`/cities/${hub.slug}`)
+    ? opportunityBundle(`/cities/${hub.slug}`, inCity)
+    : null;
+  const faqs = opportunity
+    ? opportunity.faqs
+    : mergeFaqs(
+        [
+          {
+            q: `How many venues are listed in ${hub.name}?`,
+            a: `${fmt(inCity.length)} restaurants, bars, and event spaces in ${hub.name} are in the Party Venue Finder directory.`,
+          },
+          {
+            q: `Which occasions have a guide for ${hub.name}?`,
+            a: occasionLine,
+          },
+          ...extra,
+          {
+            q: `Are these ${hub.name} venues confirmed for a date?`,
+            a: "No. Listings are reference pages. Venues are joining, and availability is not confirmed. Contact venues directly too.",
+          },
+          {
+            q: `What does it cost to post a party or claim a venue?`,
+            a: "Free for venues and organizers during launch. There is no monthly fee and no proposal cap.",
+          },
+        ],
+        cityGuide(hub)?.faqs || [],
+      );
   const typeLinks = relatedHubLinks(hub.slug, {
     pages: [],
     capacityHubs: related.capacityHubs || [],
@@ -526,7 +545,9 @@ export function renderCityHub(hub, listings, related = {}) {
       { label: hub.name },
     ],
     h1: `Event venues in ${hub.name}`,
-    lede: `${faqs[0].a} ${metroName(hub.metro)} metro. Built for parties of 8–40 guests. Compare quotes from local venues — free.`,
+    lede: opportunity
+      ? opportunity.lede
+      : `${faqs[0].a} ${metroName(hub.metro)} metro. Built for parties of 8–40 guests. Compare quotes from local venues — free.`,
     image: "/venue-room.webp",
   })}
 <div class="wrap layout">
@@ -537,6 +558,8 @@ export function renderCityHub(hub, listings, related = {}) {
     caps.length ? { value: fmt(caps.filter((n) => n >= 20).length), label: "publish room for 20 or more" } : null,
     facts.neighborhoodRows?.[0] ? { value: facts.neighborhoodRows[0][0], label: "most-named neighborhood" } : null,
   ])}</section>
+${opportunity ? renderOpportunityComparison(opportunity) : ""}
+${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 ${
   hub.pages.length
     ? `<section aria-labelledby="occ-h"><h2 id="occ-h">Occasion guides in ${esc(hub.name)}</h2><ul class="occ-cards">${occasionCards}</ul></section>`
@@ -564,7 +587,7 @@ ${
 }
 ${trustRow()}
 ${guideExtras(facts, hub.name)}
-${planningHtml(hub.name, cityGuide(hub)?.planning || [])}
+${opportunity ? "" : planningHtml(hub.name, cityGuide(hub)?.planning || [])}
 ${relatedHtml("Nearby city guides", cityGuide(hub)?.nearby || [])}
 <p class="hub-links"><a href="/metros/${esc(metroSlug(hub.metro))}">All ${esc(metroName(hub.metro))} listings</a> · <a href="/venues?metro=${esc(hub.metro)}&amp;city=${esc(hub.name)}">Filter ${esc(hub.name)}</a> · <a href="/occasions">Occasion guides</a></p>
 ${renderPlanningGuidesBlock()}
@@ -574,13 +597,15 @@ ${faqHtml(faqs)}
 <aside class="side">${renderPartyForm({ city: hub.name })}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(`${hub.name} party venues for 8–40 guests`),
-    description: clampDescription(
-      `${fmt(inCity.length)} party venues in ${hub.name} for groups of 8–40.${priceBit} Compare quotes from local venues — free.`,
-    ),
+    title: brandTitle(opportunity ? opportunity.title : `${hub.name} party venues for 8–40 guests`),
+    description: opportunity
+      ? opportunity.description
+      : clampDescription(
+          `${fmt(inCity.length)} party venues in ${hub.name} for groups of 8–40.${priceBit} Compare quotes from local venues — free.`,
+        ),
     canonical,
     active: "/cities",
-    sticky: stickyCta(`Planning a party in ${hub.name}?`),
+    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a party in ${hub.name}?`),
     jsonLdText: graphLd([
       {
         "@type": "BreadcrumbList",
@@ -633,27 +658,32 @@ export function renderFactHub(page, related = {}) {
   const facts = venueFacts(page.venues, page.city.name);
   const lead = `${fmt(page.venues.length)} ${page.spec.noun} in ${page.city.name} are listed here for parties of 8–40.`;
   const { capacity, neighborhood, price } = facts;
-  const faqs = mergeFaqs(
-    [
-      { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
-      { q: `What guest counts are published?`, a: capacity },
-      { q: `Which neighborhoods show up most often?`, a: neighborhood },
-      {
-        q: "Does this page confirm a date is open?",
-        a: "No. Party Venue Finder has not verified availability. Counts and prices are only what the venues published.",
-      },
-      {
-        q: "Who can respond to a party posted from this page?",
-        a: "Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
-      },
-    ],
-    localFaqs(page),
-  );
-  if (facts.types) faqs.push({ q: `What kinds of venues are on this page?`, a: facts.types });
-  if (facts.groupSize && !page.spec.slug.startsWith("private-rooms-"))
-    faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
-  if (facts.events) faqs.push({ q: `Do these venues have their own events pages?`, a: facts.events });
-  if (price) faqs.push({ q: `What prices do these ${page.city.name} venues publish?`, a: price });
+  const opportunity = isSearchOpportunityHub(page.path) ? opportunityBundle(page.path, page.venues) : null;
+  const faqs = opportunity
+    ? opportunity.faqs
+    : mergeFaqs(
+        [
+          { q: `How many ${page.spec.label.toLowerCase()} are listed in ${page.city.name}?`, a: lead },
+          { q: `What guest counts are published?`, a: capacity },
+          { q: `Which neighborhoods show up most often?`, a: neighborhood },
+          {
+            q: "Does this page confirm a date is open?",
+            a: "No. Party Venue Finder has not verified availability. Counts and prices are only what the venues published.",
+          },
+          {
+            q: "Who can respond to a party posted from this page?",
+            a: "Free to post. Venues are joining, so a reply is not guaranteed. Contact venues directly too.",
+          },
+        ],
+        localFaqs(page),
+      );
+  if (!opportunity) {
+    if (facts.types) faqs.push({ q: `What kinds of venues are on this page?`, a: facts.types });
+    if (facts.groupSize && !page.spec.slug.startsWith("private-rooms-"))
+      faqs.push({ q: `Which of these venues have room for a bigger group?`, a: facts.groupSize });
+    if (facts.events) faqs.push({ q: `Do these venues have their own events pages?`, a: facts.events });
+    if (price) faqs.push({ q: `What prices do these ${page.city.name} venues publish?`, a: price });
+  }
   const intro = [
     lead,
     capacity,
@@ -684,16 +714,20 @@ export function renderFactHub(page, related = {}) {
       { label: page.spec.label },
     ],
     h1,
-    lede: `${lead}${roomNote} Post your party once and compare quotes from local venues — free.`,
+    lede: opportunity
+      ? opportunity.lede
+      : `${lead}${roomNote} Post your party once and compare quotes from local venues — free.`,
   })}
 <div class="wrap layout">
 <div class="main-col">
 <section aria-label="At a glance">${guideTiles(page.venues, facts, `${page.spec.label.toLowerCase()} in this guide`)}</section>
+${opportunity ? renderOpportunityComparison(opportunity) : ""}
+${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
 ${featuredHtml(`Featured ${page.city.name} venues`, featured)}
 ${trustRow()}
 ${guideExtras(facts, page.city.name)}
-${planningHtml(page.city.name, localPlanning(page))}
+${opportunity ? "" : planningHtml(page.city.name, localPlanning(page))}
 ${relatedHtml(`Related guides in ${page.city.name}`, siblingTypes)}
 ${relatedHtml(
   `${page.spec.label} in nearby cities`,
@@ -711,8 +745,10 @@ ${faqHtml(faqs)}
 <aside class="side">${renderPartyForm({ occasion: page.spec.formValue, city: page.city.name })}</aside>
 </div>`;
   return renderDocument({
-    title: brandTitle(guideTitle(page, templateGuideTitle(page))),
-    description: clampDescription(guideDescription(page, templateGuideDescription(page, facts))),
+    title: brandTitle(opportunity ? opportunity.title : guideTitle(page, templateGuideTitle(page))),
+    description: opportunity
+      ? opportunity.description
+      : clampDescription(guideDescription(page, templateGuideDescription(page, facts))),
     canonical,
     jsonLdText: graphLd([
       {
@@ -746,7 +782,7 @@ ${faqHtml(faqs)}
     ]),
     body: ` data-page="occasion_city" data-occasion="${esc(page.spec.formValue)}" data-city="${esc(page.city.name)}"`,
     active: "/cities",
-    sticky: stickyCta(`Planning a party in ${page.city.name}?`),
+    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a party in ${page.city.name}?`),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/guide.js" defer></script>`,
     robots: page.indexable === false ? "noindex,follow" : "index,follow",
     main,
@@ -991,6 +1027,7 @@ export function renderLlms(pages, capacityHubs = [], categoryHubs = [], listings
     ...metroLines,
     "- [Sitemap](https://partyvenuefinder.com/sitemap.xml)",
     "",
+    ...renderOpportunityLlmsSection(),
     "## Key occasion guides",
     "",
     "The largest published occasion guide in each metro, when at least six venues match.",
