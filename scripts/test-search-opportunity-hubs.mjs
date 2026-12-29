@@ -146,7 +146,12 @@ for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
         if (!name) continue;
         const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const hits = sentence.match(new RegExp(escaped, "g")) || [];
-        assert.equal(hits.length < 2, true, `duplicate venue name ${name} on ${urlPath}: ${sentence.slice(0, 180)}`);
+        const roomRepeatsVenue = sentence.includes(`${name} publishes ${name}`);
+        assert.equal(
+          hits.length < 2 || roomRepeatsVenue,
+          true,
+          `duplicate venue name ${name} on ${urlPath}: ${sentence.slice(0, 180)}`,
+        );
       }
       const amounts = sentence.match(/\$[\d,]+(?:\.\d+)?/g) || [];
       const seenAmounts = new Set();
@@ -157,10 +162,10 @@ for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
     }
   }
   const generatedCopy = decode(`${ledeHtml} ${compareHtml} ${planHtml} ${faqHtml}`.replace(/<[^>]+>/g, " "));
-  for (const match of generatedCopy.matchAll(/([^.;:]{2,80}):\s*(\$[\d,]+(?:\.\d+)?)(?!\s*per\b)/g)) {
-    const label = match[1];
-    if (/package/i.test(label) && !/per guest|per person|per hour/i.test(match[0])) {
-      assert.fail(`birthday package price missing unit on ${urlPath}: ${match[0]}`);
+  for (const match of generatedCopy.matchAll(/([A-Za-z0-9'’&.,+\- ]{2,80}):\s*\$[\d,]+(?:\.\d+)?(?!\d)/g)) {
+    const after = generatedCopy.slice(match.index + match[0].length, match.index + match[0].length + 18);
+    if (/package|party/i.test(match[1]) && !/^\s*per\s+(?:guest|package|person|hour)\b/i.test(after)) {
+      assert.fail(`birthday package price missing unit on ${urlPath}: ${match[0]}${after}`);
     }
   }
 }

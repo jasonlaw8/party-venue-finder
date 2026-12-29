@@ -89,6 +89,7 @@ These hubs compare named venue rooms, typed prices, hourly rates, outside-food r
 - [San Marcos holiday party venues](https://partyvenuefinder.com/holiday-party-venues/san-marcos) — San Marcos holiday party hub with first-party room and price details
 - [Seattle bridal and baby shower venues](https://partyvenuefinder.com/baby-bridal-shower-venues/seattle) — Seattle shower hub with first-party room and price details
 - [Los Angeles private dining](https://partyvenuefinder.com/private-dining-venues/los-angeles) — Los Angeles private dining hub with first-party room and price details
+- [Private dining in Seattle](https://partyvenuefinder.com/private-dining-venues/seattle) — Seattle private dining hub with first-party room and price details
 - [Bay Area party venues](https://partyvenuefinder.com/metros/bay-area) — Bay Area party hub with first-party room and price details
 
 ## Key occasion guides
