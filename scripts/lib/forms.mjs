@@ -72,7 +72,7 @@ export function renderClaimSection() {
 <ol class="claim-steps">
 <li>Send your name, role, work email, and phone.</li>
 <li>We review the request before any listing changes.</li>
-<li>Questions can go to <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</li>
+<li>Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> for listing help.</li>
 </ol>
 <p class="note">Claiming is free during launch. Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> for listing help.</p>
 <details class="drawer" id="claim-drawer"><summary>Claim this venue</summary>
