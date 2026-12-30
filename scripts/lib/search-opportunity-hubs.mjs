@@ -853,8 +853,14 @@ function hourlyBit(rates) {
   const amounts = pool.map((row) => row.rate_usd_per_hour).filter((n) => n != null);
   if (!amounts.length) return "";
   const low = Math.min(...amounts);
-  const starting = pool.some((row) => row.rate_note === "starting_at") || amounts.some((n) => n !== low);
-  const amount = starting ? `from ${money(low)} per hour` : `${money(low)} per hour`;
+  const high = Math.max(...amounts);
+  const startingAt = pool.some((row) => row.rate_note === "starting_at");
+  // Distinct exact rates are a closed range. "from $min" is only for a published starting price.
+  const amount = startingAt
+    ? `from ${money(low)} per hour`
+    : low !== high
+      ? `${money(low)}–${money(high)} per hour`
+      : `${money(low)} per hour`;
   if (publicRates.length) return amount;
   const labeled = pool.find((row) => row.rate_usd_per_hour === low) || pool[0];
   const label = rateAudienceLabel(labeled);
