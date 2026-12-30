@@ -853,12 +853,29 @@ function hourlyBit(rates) {
   const amounts = pool.map((row) => row.rate_usd_per_hour).filter((n) => n != null);
   if (!amounts.length) return "";
   const low = Math.min(...amounts);
-  const starting = pool.some((row) => row.rate_note === "starting_at") || amounts.some((n) => n !== low);
-  const amount = starting ? `from ${money(low)} per hour` : `${money(low)} per hour`;
+  const high = Math.max(...amounts);
+  const startingAt = pool.some((row) => row.rate_note === "starting_at");
+  // Distinct exact rates are a closed range. "from $min" is only for a published starting price.
+  const amount = startingAt
+    ? `from ${money(low)} per hour`
+    : low !== high
+      ? `${money(low)}–${money(high)} per hour`
+      : `${money(low)} per hour`;
   if (publicRates.length) return amount;
   const labeled = pool.find((row) => row.rate_usd_per_hour === low) || pool[0];
   const label = rateAudienceLabel(labeled);
   return label ? `${label}: ${amount}` : amount;
+}
+
+function typedHourlyRangeLabel(prices) {
+  for (const price of prices || []) {
+    const match = String(price).match(/\$([\d,]+)–\$([\d,]+)\s+per hour/i);
+    if (!match) continue;
+    const low = Number(match[1].replaceAll(",", ""));
+    const high = Number(match[2].replaceAll(",", ""));
+    if (Number.isFinite(low) && Number.isFinite(high) && low !== high) return price;
+  }
+  return "";
 }
 
 function packageBit(packages) {
@@ -872,7 +889,10 @@ function packageBit(packages) {
 
 function publishedPriceBits(row) {
   const bits = [];
-  const hourly = hourlyBit(row.rates);
+  let hourly = hourlyBit(row.rates);
+  const typedRange = typedHourlyRangeLabel(row.prices);
+  // Keep a first-party typed range when the hourly-rate summary collapsed it to "from $min".
+  if (typedRange && /(?:^|: )from \$[\d,]+ per hour$/i.test(hourly)) hourly = typedRange;
   for (const price of row.prices) {
     if (hourly && /\bper hour\b/i.test(price)) continue;
     bits.push(price);
