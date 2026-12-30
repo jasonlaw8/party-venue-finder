@@ -430,6 +430,73 @@ p {
   color: var(--muted);
   flex: 1 1 220px;
 }
+.claim-link {
+  margin: 0;
+  font-size: 14px;
+}
+.claim-link a {
+  font-weight: 650;
+}
+.post-party-again {
+  margin: 0;
+  font-size: 15px;
+}
+.guest-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.guest-chip {
+  min-height: 40px;
+  min-width: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.party-optional {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px 12px;
+}
+.party-optional summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 12px 0;
+}
+.party-optional label {
+  margin-top: 8px;
+}
+.party-summary {
+  margin: 0;
+  font-weight: 650;
+}
+.claim-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.claim-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.claim-confirm[hidden],
+#claim-form[hidden] {
+  display: none !important;
+}
+.claim-confirm h3 {
+  margin: 0;
+  font-size: 18px;
+}
 
 /* Two-column layout */
 .layout {

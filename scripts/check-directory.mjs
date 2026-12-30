@@ -447,7 +447,7 @@ const page = renderVenuePage(
 );
 check(
   "claim link",
-  page.includes("Own this venue? Claim &amp; reply to party requests") &&
+  page.includes("Claim this listing — free") &&
     page.includes("Post your party — free") &&
     page.includes('id="claim-form"') &&
     !page.includes("Booking tools") &&
