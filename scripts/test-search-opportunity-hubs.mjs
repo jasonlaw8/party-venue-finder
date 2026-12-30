@@ -196,8 +196,22 @@ function parseMoney(raw) {
   return Number(String(raw || "").replaceAll(",", ""));
 }
 
+function publicHourlyRates(listing) {
+  const rows = ratesById.get(listing.id) || [];
+  const publicRates = rows.filter(
+    (row) => !row.audience || row.audience === "public" || row.audience === "nonresident",
+  );
+  return publicRates.length ? publicRates : rows;
+}
+
+function hasStartingHourlyRate(listing) {
+  return publicHourlyRates(listing).some((row) => row.rate_note === "starting_at");
+}
+
 function typedHourlyRange(listing) {
+  if (hasStartingHourlyRate(listing)) return null;
   for (const line of venuePriceLines(listing)) {
+    if (/^from \$/i.test(line)) return null;
     const match = String(line).match(/\$([\d,]+)–\$([\d,]+)\s+per hour/i);
     if (!match) continue;
     const low = parseMoney(match[1]);
@@ -208,11 +222,7 @@ function typedHourlyRange(listing) {
 }
 
 function exactHourlyRateRange(listing) {
-  const rows = ratesById.get(listing.id) || [];
-  const publicRates = rows.filter(
-    (row) => !row.audience || row.audience === "public" || row.audience === "nonresident",
-  );
-  const pool = publicRates.length ? publicRates : rows;
+  const pool = publicHourlyRates(listing);
   if (!pool.length || pool.some((row) => row.rate_note === "starting_at")) return null;
   const amounts = pool.map((row) => row.rate_usd_per_hour).filter((n) => n != null);
   if (!amounts.length) return null;
@@ -266,17 +276,28 @@ function assertHourlyRangeVisible(listing, surface, text, urlPath, range) {
   }
 }
 
+function assertStartingHourlyStaysOpen(listing, surface, text, urlPath) {
+  if (!hasStartingHourlyRate(listing)) return;
+  assert.equal(
+    /\$[\d,]+–\$[\d,]+\s+per hour/i.test(text),
+    false,
+    `${listing.name} ${surface} on ${urlPath} turned open-ended starting hourly prices into a closed range: ${text.slice(0, 220)}`,
+  );
+}
+
 for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
   const html = fs.readFileSync(pageFile(urlPath), "utf8");
   for (const row of comparisonRows(html)) {
     const listing = listingById.get(row.id) || listingByName.get(row.name.trim().toLowerCase());
     if (!listing) continue;
     assertHourlyRangeVisible(listing, "comparison row", row.text, urlPath, firstPartyHourlyRange(listing));
+    assertStartingHourlyStaysOpen(listing, "comparison row", row.text, urlPath);
   }
   for (const card of venueCards(html)) {
     const listing = listingById.get(card.id);
     if (!listing) continue;
     assertHourlyRangeVisible(listing, "venue card", card.text, urlPath, typedHourlyRange(listing));
+    assertStartingHourlyStaysOpen(listing, "venue card", card.text, urlPath);
   }
 }
 
@@ -298,6 +319,33 @@ assert.ok(
   /\$750–\$850 per hour/.test(bStarCard.text),
   `B Star venue card on /metros/bay-area should show $750–$850 per hour: ${bStarCard.text}`,
 );
+
+const sanDiego = fs.readFileSync(pageFile("/event-spaces/san-diego"), "utf8");
+const sanDiegoRows = comparisonRows(sanDiego);
+for (const venueId of ["san-0387", "san-0388"]) {
+  const row = sanDiegoRows.find((item) => item.id === venueId);
+  assert.ok(row, `${venueId} comparison row missing on /event-spaces/san-diego`);
+  assert.ok(
+    /from \$1,000 per hour/i.test(row.text),
+    `${venueId} comparison row on /event-spaces/san-diego should keep from $1,000 per hour: ${row.text}`,
+  );
+  assert.equal(
+    /\$1,000–\$2,000 per hour/.test(row.text),
+    false,
+    `${venueId} comparison row on /event-spaces/san-diego turned starting prices into a closed range: ${row.text}`,
+  );
+  const card = venueCards(sanDiego).find((item) => item.id === venueId);
+  assert.ok(card, `${venueId} venue card missing on /event-spaces/san-diego`);
+  assert.equal(
+    /\$1,000–\$2,000 per hour/.test(card.text),
+    false,
+    `${venueId} venue card on /event-spaces/san-diego turned starting prices into a closed range: ${card.text}`,
+  );
+  assert.ok(
+    /from \$1,000 per hour/i.test(card.text),
+    `${venueId} venue card on /event-spaces/san-diego should keep from $1,000 per hour: ${card.text}`,
+  );
+}
 
 const seattleDining = fs.readFileSync(pageFile("/private-dining-venues/seattle"), "utf8");
 assert.ok(seattleDining.includes("Private dining in Seattle"), "Seattle private dining title intent missing");

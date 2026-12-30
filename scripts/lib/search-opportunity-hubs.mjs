@@ -867,17 +867,6 @@ function hourlyBit(rates) {
   return label ? `${label}: ${amount}` : amount;
 }
 
-function typedHourlyRangeLabel(prices) {
-  for (const price of prices || []) {
-    const match = String(price).match(/\$([\d,]+)–\$([\d,]+)\s+per hour/i);
-    if (!match) continue;
-    const low = Number(match[1].replaceAll(",", ""));
-    const high = Number(match[2].replaceAll(",", ""));
-    if (Number.isFinite(low) && Number.isFinite(high) && low !== high) return price;
-  }
-  return "";
-}
-
 function packageBit(packages) {
   if (!packages.length) return "";
   const row = packages[0];
@@ -889,10 +878,7 @@ function packageBit(packages) {
 
 function publishedPriceBits(row) {
   const bits = [];
-  let hourly = hourlyBit(row.rates);
-  const typedRange = typedHourlyRangeLabel(row.prices);
-  // Keep a first-party typed range when the hourly-rate summary collapsed it to "from $min".
-  if (typedRange && /(?:^|: )from \$[\d,]+ per hour$/i.test(hourly)) hourly = typedRange;
+  const hourly = hourlyBit(row.rates);
   for (const price of row.prices) {
     if (hourly && /\bper hour\b/i.test(price)) continue;
     bits.push(price);

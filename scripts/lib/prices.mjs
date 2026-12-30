@@ -376,6 +376,15 @@ export function formatTypedAmount(row) {
   return "";
 }
 
+function hourlyAmountIsStarting(row) {
+  const segment = String(row?.segment || "");
+  const raw = String(row?.raw || "");
+  const index = raw ? segment.indexOf(raw) : -1;
+  const left = index >= 0 ? segment.slice(Math.max(0, index - 28), index) : String(row?.context || "");
+  if (/\branges?\s+from\s*$/i.test(left)) return false;
+  return /\b(?:starting at|starts at|start at|from)\s*$/i.test(left);
+}
+
 export function venuePriceLines(venue) {
   const lines = [];
   for (const type of PRICE_TYPES) {
@@ -394,7 +403,9 @@ export function venuePriceLines(venue) {
     } else if (type === "per_person") {
       lines.push(low === high ? `${money(low)} per person` : `${money(low)}–${money(high)} per person`);
     } else if (type === "per_hour") {
-      lines.push(low === high ? `${money(low)} per hour` : `${money(low)}–${money(high)} per hour`);
+      // Open-ended starting prices stay "from $min". A closed range would invent a maximum.
+      if (rows.some(hourlyAmountIsStarting)) lines.push(`from ${money(low)} per hour`);
+      else lines.push(low === high ? `${money(low)} per hour` : `${money(low)}–${money(high)} per hour`);
     }
   }
   return lines;
