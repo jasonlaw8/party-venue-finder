@@ -35,7 +35,7 @@ import {
   renderOpportunityLlmsSection,
   renderOpportunityPlanning,
 } from "./search-opportunity-hubs.mjs";
-import { renderPartyForm, renderPostPartyCta } from "./forms.mjs";
+import { renderPartyForm, renderPostPartyAgain, renderPostPartyCta } from "./forms.mjs";
 import {
   OCCASION_IMAGES,
   TYPE_GROUPS,
@@ -198,12 +198,12 @@ function trustRow() {
   return `<ul class="trust"><li>${icon("doc")}<span><strong>Published by the venue.</strong> Capacities and typed prices come from each venue’s own site, with the date checked.</span></li><li>${icon("info")}<span><strong>Not a quote.</strong> Only amounts with a clear unit or label are shown, such as per person, per hour, or a food and beverage minimum.</span></li><li>${icon("shield")}<span><strong>Venues are joining.</strong> Free to post. Contact venues directly too.</span></li></ul>`;
 }
 
-function hero({ crumbItems, h1, lede, image, extra = "" }) {
+function hero({ crumbItems, h1, lede, image, extra = "", cta = {} }) {
   return `<section class="page-hero${image ? " has-img" : ""}"><div class="wrap hero-grid">
 <div class="hero-text">${crumbs(crumbItems)}
 <h1>${esc(h1)}</h1>
 ${lede ? `<p class="lede">${esc(lede)}</p>` : ""}
-${renderPostPartyCta()}
+${renderPostPartyCta(cta)}
 ${extra}
 </div>
 ${image ? `<img class="hero-img" src="${esc(image)}" alt="" width="700" height="440" fetchpriority="high">` : ""}
@@ -293,6 +293,7 @@ export function renderLandingPage(page, index, related = {}) {
       ? opportunity.lede
       : `${firstSentence(copy.intro)} Compare what each one publishes, then post your party once.`,
     image: OCCASION_IMAGES[page.occasion.id],
+    cta: { city: page.city.name },
   })}
 <div class="wrap layout">
 <div class="main-col">
@@ -301,6 +302,7 @@ ${opportunity ? renderOpportunityComparison(opportunity) : ""}
 ${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
 ${featuredHtml(`Featured ${page.city.name} venues`, featured)}
+${renderPostPartyAgain({ city: page.city.name })}
 ${trustRow()}
 ${guideExtras(copy, page.city.name)}
 ${opportunity ? "" : planningHtml(page.city.name, localPlanning(page))}
@@ -549,6 +551,7 @@ export function renderCityHub(hub, listings, related = {}) {
       ? opportunity.lede
       : `${faqs[0].a} ${metroName(hub.metro)} metro. Built for parties of 8–40 guests. Compare quotes from local venues — free.`,
     image: "/venue-room.webp",
+    cta: { city: hub.name },
   })}
 <div class="wrap layout">
 <div class="main-col">
@@ -585,6 +588,7 @@ ${
         .join("")}</ul></section>`
     : ""
 }
+${renderPostPartyAgain({ city: hub.name })}
 ${trustRow()}
 ${guideExtras(facts, hub.name)}
 ${opportunity ? "" : planningHtml(hub.name, cityGuide(hub)?.planning || [])}
@@ -717,6 +721,7 @@ export function renderFactHub(page, related = {}) {
     lede: opportunity
       ? opportunity.lede
       : `${lead}${roomNote} Post your party once and compare quotes from local venues — free.`,
+    cta: { city: page.city.name },
   })}
 <div class="wrap layout">
 <div class="main-col">
@@ -725,6 +730,7 @@ ${opportunity ? renderOpportunityComparison(opportunity) : ""}
 ${opportunity ? renderOpportunityPlanning(opportunity) : ""}
 ${filterableList(page.venues, `${fmt(page.venues.length)} matching venues`)}
 ${featuredHtml(`Featured ${page.city.name} venues`, featured)}
+${renderPostPartyAgain({ city: page.city.name })}
 ${trustRow()}
 ${guideExtras(facts, page.city.name)}
 ${opportunity ? "" : planningHtml(page.city.name, localPlanning(page))}
@@ -827,10 +833,14 @@ export function renderForVenuesPage() {
 <section aria-labelledby="how-v"><h2 id="how-v">How it works for venues</h2>
 <ol class="steps">
 <li>${icon("search")}<strong>Find your listing</strong><span>Search the <a href="/venues">public directory</a> and open your venue page.</span></li>
-<li>${icon("shield")}<strong>Claim it</strong><span>Use “Own this venue?” on the page. A reviewer checks that you run it. Need help? Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</span></li>
+<li>${icon("shield")}<strong>Claim it</strong><span>Use “Claim this listing — free” on the page. A reviewer checks that you run it. Need help? Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a>.</span></li>
 <li>${icon("send")}<strong>Get matching briefs</strong><span>After a venue is verified, it can hear from organizers whose city, group size and occasion fit.</span></li>
 <li>${icon("compare")}<strong>Send a proposal</strong><span>Quote your room, minimums and terms. The organizer compares and chooses.</span></li>
 </ol>
+</section>
+<section aria-labelledby="after-claim">
+<h2 id="after-claim">After you submit a claim</h2>
+<p>The claim stays pending while it is reviewed. The public listing stays visible. Claiming does not send party briefs, hide the page, or charge a fee. Email <a href="${SUPPORT_MAILTO}">${SUPPORT_EMAIL}</a> with changes or questions.</p>
 </section>
 <section class="cards-2">
 <div class="card-sec"><h2>Free during launch</h2><p>No monthly fee, no per-request fee and no proposal cap for venues or organizers.</p></div>
@@ -922,7 +932,7 @@ ${typedPriceTable(row.byCategory, "Category")}
     ]),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     active: "/pricing",
-    sticky: stickyCta("Want real quotes?", "Free · venues are joining"),
+    sticky: stickyCta("Want real quotes?", "No account needed"),
     main: `${hero({
       crumbItems: [{ href: "/", label: "Home" }, { label: "Pricing" }],
       h1: "What party venues publish as prices",

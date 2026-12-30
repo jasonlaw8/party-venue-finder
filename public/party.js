@@ -4,13 +4,21 @@ const status = document.querySelector("#party-status");
 const match = window.PVFPartyMatch;
 if (form) {
   let started = false;
+  let submitting = false;
   form.addEventListener("focusin", () => {
     if (started) return;
     started = true;
     if (typeof window.pvfEvent === "function") window.pvfEvent("post_party_started");
   });
+  for (const button of form.querySelectorAll("[data-guest-count]")) {
+    button.addEventListener("click", () => {
+      const guests = form.querySelector('[name="guests"]');
+      if (guests) guests.value = button.getAttribute("data-guest-count") || "";
+    });
+  }
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitting || form.hidden) return;
     const data = new FormData(form);
     const guests = Number(data.get("guests"));
     if (!Number.isInteger(guests) || guests < 1) {
@@ -25,7 +33,8 @@ if (form) {
       budget: String(data.get("budget") || ""),
     };
     status.textContent = "Sending…";
-    form.querySelector("button").disabled = true;
+    submitting = true;
+    form.querySelector("button[type='submit']").disabled = true;
     try {
       const response = await fetch("/api/v1/party-posts", {
         method: "POST",
@@ -52,13 +61,31 @@ if (form) {
       }
       form.reset();
       form.hidden = true;
+      hideStickyBar();
       await showConfirmation(brief, guests);
     } catch (error) {
-      status.textContent = error.message;
+      status.textContent = partyErrorMessage(error);
     } finally {
-      form.querySelector("button").disabled = false;
+      submitting = false;
+      const submit = form.querySelector("button[type='submit']");
+      if (submit && !form.hidden) submit.disabled = false;
     }
   });
+}
+
+function partyErrorMessage(error) {
+  const message = String(error?.message || "");
+  if (!message || /failed to fetch|networkerror|load failed|network request failed/i.test(message)) {
+    return "We could not reach the server. Check your connection and try again. Your details are still in the form. The party could not be posted.";
+  }
+  return message;
+}
+
+function hideStickyBar() {
+  const bar = document.querySelector("#sticky-cta");
+  if (!bar) return;
+  bar.classList.add("off");
+  bar.hidden = true;
 }
 
 async function showConfirmation(brief, guests) {
@@ -72,6 +99,11 @@ async function showConfirmation(brief, guests) {
   title.id = "party-confirm-title";
   title.textContent = "Your request was saved";
   panel.append(title);
+
+  const summary = document.createElement("p");
+  summary.className = "party-summary";
+  summary.textContent = `${brief.occasion} in ${brief.city} for ${guests} guests.`;
+  panel.append(summary);
 
   const saved = document.createElement("p");
   saved.textContent =
@@ -216,7 +248,10 @@ async function lookupVenues(cityInput, guests) {
   const bar = document.querySelector("#sticky-cta");
   const box = document.querySelector("#post-party");
   if (!bar || !box || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(([entry]) => bar.classList.toggle("off", entry.isIntersecting), {
+  new IntersectionObserver(([entry]) => {
+    if (bar.hidden) return;
+    bar.classList.toggle("off", entry.isIntersecting);
+  }, {
     rootMargin: "0px 0px -20% 0px",
   }).observe(box);
   bar.querySelector("a")?.addEventListener("click", () => {

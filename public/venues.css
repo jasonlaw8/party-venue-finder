@@ -168,6 +168,9 @@
   padding: 16px;
   background: white;
 }
+.claim-link {
+  margin: 0;
+}
 .own-venue {
   margin: 0 0 8px;
   font-size: 16px;

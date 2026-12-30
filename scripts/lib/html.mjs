@@ -6,7 +6,7 @@ import {
   renderOpportunityComparison,
   renderOpportunityPlanning,
 } from "./search-opportunity-hubs.mjs";
-import { renderClaimSection, renderPartyForm, renderPostPartyCta } from "./forms.mjs";
+import { renderClaimLink, renderClaimSection, renderPartyForm, renderPostPartyAgain, renderPostPartyCta } from "./forms.mjs";
 import { defaultPartyOption, venueFacts } from "./landings.mjs";
 import {
   metroFaqs,
@@ -176,6 +176,8 @@ export function renderDocument({
     ? `<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">`
     : "";
   const ctaHref = main.includes('id="post-party"') ? "#post-party" : "/#brief";
+  const stickyHtml =
+    sticky && !main.includes('id="post-party"') ? sticky.replaceAll('href="#post-party"', 'href="/#brief"') : sticky;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -211,7 +213,7 @@ ${shellHeader({ active, ctaHref })}
 ${main}
 </main>
 ${shellFooter()}
-${sticky}
+${stickyHtml}
 <script src="/analytics.js" defer></script>
 ${extra}
 </body>
@@ -380,7 +382,8 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
 <p class="v-meta">${place ? `<span>${icon("pin")}${esc(place)}</span>` : ""}<span>${icon("users")}${esc(capacityLabel(listing))}</span>${
     price ? `<span>${icon("dollar")}${esc(price)}</span>` : ""
   }</p>
-${renderPostPartyCta()}
+${renderClaimLink()}
+${renderPostPartyCta({ venueName: listing.name, city: listing.city })}
 <p class="note">Availability is not confirmed.</p>
 </header>
 ${photos ? `<section class="photos" aria-labelledby="photos-h"><h2 id="photos-h" class="wrap sr-only">Photos from the venue’s site</h2>${gallery}</section>` : gallery}
@@ -405,6 +408,7 @@ ${
     : ""
 }
 ${links.length ? `<section><h2>Contact and links</h2><ul class="link-list">${links.join("")}</ul></section>` : ""}
+${renderClaimSection(listing)}
 ${
   (context.guides || []).length
     ? `<section><h2>Related guides in ${esc(listing.city)}</h2>${chipLinks((context.guides || []).map((guide) => ({ href: guide.href, label: guide.label })))}</section>`
@@ -429,13 +433,13 @@ ${
     : ""
 }
 <p class="note">Details checked ${esc(listing.date_checked || "on an unknown date")}.</p>
-${renderClaimSection(listing)}
 </div>
 <aside class="side">
 ${renderPartyForm({
   occasion: defaultPartyOption(listing),
   city: listing.city,
   listingId: listing.id,
+  venueName: listing.name,
 })}
 </aside>
 </div>
@@ -461,7 +465,7 @@ ${renderPartyForm({
     active: "/venues",
     sticky: stickyCta(
       publishedMaxText(listing) ? `Planning for up to ${publishedMaxText(listing)}?` : "Planning a party here?",
-      "Free · venues are joining",
+      "No account needed",
     ),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script><script src="/venues/venue.js" defer></script>`,
     main,
@@ -538,6 +542,10 @@ function metroCityHubSlugs(metroId, related = {}) {
     if (hub.city?.metro === metroId && hub.city.slug) slugs.add(hub.city.slug);
   }
   return slugs;
+}
+
+function metroPrefillCity(label, listings) {
+  return listings.some((listing) => listing.city === label) ? label : "";
 }
 
 function metroHubVenueIds(related = {}) {
@@ -668,7 +676,7 @@ export function renderMetroPage(metroId, listings, cityLinks = [], related = {})
 ${crumbs([{ href: "/", label: "Home" }, { href: "/venues", label: "Venues" }, { label }])}
 <h1>${esc(h1)}</h1>
 <p class="lede">${esc(opportunity ? opportunity.lede : `${description} Venues are joining. Contact venues directly too. Availability and prices are not confirmed on this page.`)}</p>
-${renderPostPartyCta()}
+${renderPostPartyCta({ city: label })}
 </div></section>
 <div class="wrap layout">
 <div class="main-col">
@@ -713,8 +721,9 @@ ${
     ? `<section><h2>More listings by city</h2><p>These venues have fewer published details. Browse them by city.</p><ul class="metro-list">${summaryItems}</ul></section>`
     : ""
 }
+${renderPostPartyAgain({ city: label })}
 </div>
-<aside class="side">${renderPartyForm()}</aside>
+<aside class="side">${renderPartyForm({ city: metroPrefillCity(label, listings) })}</aside>
 </div>`;
   return renderDocument({
     title: brandTitle(opportunity ? opportunity.title : metroGuideTitle(metroId, `${label} party venues for 8–40 guests`)),
@@ -722,7 +731,7 @@ ${
     canonical,
     jsonLdText,
     active: "/venues",
-    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a party in ${label}?`, "Free · venues are joining"),
+    sticky: stickyCta(opportunity ? opportunity.sticky : `Planning a party in ${label}?`, "No account needed"),
     extra: `<script src="/party-match.js" defer></script><script src="/party.js" defer></script>`,
     main,
   });
