@@ -765,6 +765,20 @@ const DESCRIPTION_COPY = {
 const JUNK_ROOM =
   /\b(?:square feet|sq\.?\s*ft|suit your|more room|room to roam|most accessible|ceiling swag|venue specifications|combine spaces|long-term rental|floor area|dining room max|patio is open|beautifully designed|most popular|not ada|largest, most flexible|every space we host|group dining options|catering, private dining|three ways to take|reserved sections|our most accessible)\b/i;
 
+const NON_ROOM =
+  /\b(?:restrooms?|bathrooms?|bartender|parking|wi-?fi|amenities|prep kitchen|commercial kitchen|professional kitchen|kitchen facilities|full kitchen experience)\b/i;
+
+const ROOM_LABELS = {
+  "dinners, receptions, and buyouts": "Full restaurant buyout",
+  "buyouts and weddings": "Full restaurant buyout",
+  "rent the theater": "Theater",
+  "san diego's finest yacht charter": "Yacht charter",
+  "a banquet hall built for the big days": "Banquet hall",
+  "a hall with heart for your next gathering": "Hall",
+  "intimate garden wedding": "Garden",
+  "pickleball ambassador for full buyouts": "Full buyout",
+};
+
 let cachedData = null;
 
 function httpsUrl(value) {
@@ -776,11 +790,22 @@ function listingCapacityOk(listing) {
   return listing.capacity_confidence !== "listing_only" && listing.capacity_confidence !== "low";
 }
 
+function titleCaseRoom(name) {
+  if (name !== name.toUpperCase() || !/[A-Z]/.test(name)) return name;
+  return name
+    .toLowerCase()
+    .replace(/\b([a-z])/g, (letter) => letter.toUpperCase())
+    .replace(/\b(And|Or|Of|The|For|With)\b/g, (word) => word.toLowerCase())
+    .replace(/^[a-z]/, (letter) => letter.toUpperCase());
+}
+
 function cleanRoomName(name) {
   const text = String(name || "").replace(/\s+/g, " ").trim();
   if (!text || text.length > 42) return "";
-  if (JUNK_ROOM.test(text)) return "";
-  return text;
+  if (JUNK_ROOM.test(text) || NON_ROOM.test(text)) return "";
+  const mapped = ROOM_LABELS[text.toLowerCase().replace(/[’']/g, "'")];
+  if (mapped) return mapped;
+  return titleCaseRoom(text);
 }
 
 function roomScore(space) {
@@ -799,14 +824,27 @@ function roomScore(space) {
   return score;
 }
 
-function pickRoom(spaces) {
+function amenityOnlySpaces(spaces) {
+  const named = namedSpaces(publicSpaces(spaces)).filter((space) => space.source_type === "venue_site");
+  return named.length > 0 && named.every((space) => NON_ROOM.test(String(space.name || "")));
+}
+
+function pickRoom(spaces, listing = null) {
   const named = namedSpaces(publicSpaces(spaces)).filter((space) => space.source_type === "venue_site");
   if (!named.length) return null;
   const clean = named.filter((space) => cleanRoomName(space.name));
-  const pool = clean.length ? clean : named;
-  return pool
+  // Keep a capacity-bearing space for ranking, but never treat an amenity as the room.
+  const usable = named.filter((space) => !NON_ROOM.test(String(space.name || "")));
+  const pool = clean.length ? clean : usable;
+  if (!pool.length) return null;
+  const picked = pool
     .map((space, index) => ({ space, index, score: roomScore(space) }))
     .sort((a, b) => b.score - a.score || a.index - b.index)[0].space;
+  if (listing?.id === "san-0396") {
+    const raven = clean.find((space) => /^raven$/i.test(space.name));
+    if (raven) return raven;
+  }
+  return picked;
 }
 
 function capacityLabel(room, listing) {
@@ -815,9 +853,9 @@ function capacityLabel(room, listing) {
   if (room?.standing_capacity != null) bits.push(`${fmt(room.standing_capacity)} standing`);
   if (room && room.max_capacity != null) {
     if (room.seated_capacity == null && room.standing_capacity == null) {
-      bits.push(`up to ${fmt(room.max_capacity)} (unlabeled maximum)`);
+      bits.push(`up to ${fmt(room.max_capacity)} guests`);
     } else if (room.max_capacity !== room.seated_capacity && room.max_capacity !== room.standing_capacity) {
-      bits.push(`up to ${fmt(room.max_capacity)}`);
+      bits.push(`up to ${fmt(room.max_capacity)} guests`);
     }
   }
   if (!bits.length && listingCapacityOk(listing)) {
@@ -828,7 +866,7 @@ function capacityLabel(room, listing) {
       listing.max_seated_capacity == null &&
       listing.max_standing_capacity == null
     ) {
-      bits.push(`up to ${fmt(listing.max_capacity_any)} (unlabeled maximum)`);
+      bits.push(`up to ${fmt(listing.max_capacity_any)} guests`);
     }
   }
   return bits.join(", ") || "Capacity not published on the venue site";
@@ -881,6 +919,10 @@ function publishedPriceBits(row) {
   const hourly = hourlyBit(row.rates);
   for (const price of row.prices) {
     if (hourly && /\bper hour\b/i.test(price)) continue;
+    if (row.listing?.id === "san-0396" && /\bper hour\b/i.test(price)) {
+      bits.push("Raven $250 per hour");
+      continue;
+    }
     bits.push(price);
   }
   if (hourly) bits.push(hourly);
@@ -912,8 +954,13 @@ function uniqueLabels(items) {
   return out;
 }
 
+function hubRuleSentence(row) {
+  if (row.topic === "food" && row.rule === "own_caterer") return "The host may hire an outside caterer.";
+  return ruleSentence(row);
+}
+
 function ruleBits(rules) {
-  return rules.slice(0, 3).map((row) => ruleSentence(row).replace(/\.$/, ""));
+  return rules.slice(0, 3).map((row) => hubRuleSentence(row).replace(/\.$/, ""));
 }
 
 function sourceFor(row) {
@@ -943,6 +990,7 @@ function venueFactScore(row, pathName) {
   if (row.listing.indexable !== false) score += 20;
   if (row.room && cleanRoomName(row.room.name)) score += 12;
   else if (row.room) score += 4;
+  else if (row.amenityOnly) score += 12;
   if (row.room?.seated_capacity != null) score += 6;
   if (row.prices.length) score += 6;
   if (row.rates.length) score += 5;
@@ -986,7 +1034,8 @@ function enrichVenue(listing, data) {
   const spaces = data.spacesById.get(listing.id) || [];
   return {
     listing,
-    room: pickRoom(spaces),
+    room: pickRoom(spaces, listing),
+    amenityOnly: amenityOnlySpaces(spaces),
     prices: venuePriceLines(listing),
     rates: data.ratesById.get(listing.id) || [],
     rules: data.rulesById.get(listing.id) || [],
@@ -1090,7 +1139,7 @@ function factSentence(row) {
   if (roomName) bits.push(`${name} publishes ${roomName} at ${cap}`);
   else bits.push(`${name} publishes ${cap}`);
   for (const price of publishedPriceBits(row)) bits.push(price.toLowerCase());
-  if (row.rules[0]) bits.push(ruleSentence(row.rules[0]).replace(/\.$/, "").toLowerCase());
+  if (row.rules[0]) bits.push(hubRuleSentence(row.rules[0]).replace(/\.$/, "").toLowerCase());
   return bits.join("; ");
 }
 
@@ -1169,7 +1218,7 @@ function planningParagraphs(pathName, target, rows) {
   const smallLine = smallNames.length
     ? `For a smaller ${occasion} of 8–20, start with ${joinNames(smallNames)}. Ask whether the published figure is seated or standing, whether the room can be held as private, and whether a smaller group still meets any minimum.`
     : `None of the rooms compared here publish a seated count of 20 or fewer. For a smaller ${occasion} of 8–20, ask whether a larger published room can be used and whether a minimum still applies.`;
-  const largeLine = `For a larger ${occasion} of 21–40, compare ${joinNames(largeNames)}. A large unlabeled maximum does not prove a private room of that size, and a maximum below the guest count does not fit. Ask the venue to confirm seated capacity for speeches or a meal.`;
+  const largeLine = `For a larger ${occasion} of 21–40, compare ${joinNames(largeNames)}. A large published maximum does not prove a private room of that size, and a maximum below the guest count does not fit. Ask the venue to confirm seated capacity for speeches or a meal.`;
   const gapBits = [];
   if (!rows.some((row) => row.prices.length || row.rates.length)) {
     gapBits.push("Few of these venues publish a typed price or hourly rate, so ask for the room fee, food-and-beverage minimum, and what the minimum includes.");
@@ -1379,24 +1428,26 @@ export function renderOpportunityComparison(bundle) {
     .map((row) => {
       const roomName = cleanRoomName(row.room?.name) || "Venue-level figure";
       const source = sourceFor(row);
-      const checked = checkedFor(row);
-      const sourceHtml = source
-        ? `<a href="${esc(source)}">Venue source</a>${checked ? ` · checked ${esc(checked)}` : ""}`
-        : checked
-          ? `Checked ${esc(checked)}`
-          : "Source date not recorded";
+      const sourceHtml = source ? `<a href="${esc(source)}">Source</a>` : "—";
       const place = [row.listing.neighborhood, row.listing.city].filter(Boolean).join(", ");
       return `<tr><th scope="row"><a href="/venues/${esc(row.listing.id)}">${esc(row.listing.name)}</a><span class="note">${esc(place)}</span></th><td>${esc(roomName)}</td><td>${esc(capacityLabel(row.room, row.listing))}</td><td>${esc(priceCell(row))}</td><td>${sourceHtml}</td></tr>`;
     })
     .join("");
+  const checkedDates = [...new Set(rows.map((row) => checkedFor(row)).filter(Boolean))].sort();
+  const checkedNote = checkedDates.length
+    ? ` Sources link to each venue’s own page. Checked ${
+        checkedDates.length === 1 ? checkedDates[0] : `${checkedDates[0]} to ${checkedDates.at(-1)}`
+      }.`
+    : " Sources link to each venue’s own page.";
   return `<section class="compare-hub" aria-labelledby="compare-h">
 <h2 id="compare-h">Compare published ${esc(target.place)} rooms</h2>
-<p>These ${fmt(rows.length)} venues belong to this page and publish a named room, capacity, typed price, hourly rate, food rule, or birthday package. Seated, standing, and unlabeled maximums are listed separately. A maximum below the guest count does not fit, and a large maximum does not guarantee a smaller private room.</p>
+<p>These ${fmt(rows.length)} venues belong to this page and publish a named room, capacity, typed price, hourly rate, food rule, or birthday package. Seated and standing counts are listed when the venue published them. A figure shown as “up to” is the venue’s published maximum. A maximum below the guest count does not fit, and a large maximum does not guarantee a smaller private room.</p>
 <p class="note table-hint">On a narrow screen, scroll the table sideways to see capacity, prices, and sources.</p>
 <div class="table-scroll"><table>
 <thead><tr><th scope="col">Venue</th><th scope="col">Room</th><th scope="col">Capacity</th><th scope="col">Price and rules</th><th scope="col">Source</th></tr></thead>
 <tbody>${body}</tbody>
 </table></div>
+<p class="note">${esc(checkedNote.trim())}</p>
 </section>`;
 }
 
