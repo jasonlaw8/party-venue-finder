@@ -34,7 +34,15 @@ import {
   findSharedImageProblems,
   HIDDEN_LISTING_IDS,
 } from "./lib/seed-guards.mjs";
-import { applyStoredLastmods, loadLastmodState, LASTMOD_REVISION } from "./lib/lastmod.mjs";
+import {
+  applyStoredLastmods,
+  collectExistingPageHashes,
+  loadLastmodState,
+  LASTMOD_REVISION,
+  LASTMOD_TIME_ZONE,
+  pathFromLoc,
+  refreshLastmodState,
+} from "./lib/lastmod.mjs";
 import {
   buildCityIndex,
   exampleBlockedSpaceIds,
@@ -802,11 +810,26 @@ const allowedLastmods = new Set([
   ...Object.values(lastmodState.pages).map((row) => row.date).filter(Boolean),
   ...seed.listings.map((listing) => listing.date_checked).filter(Boolean),
 ]);
+const sitemapEntries = [...staticEntries, ...[...metroEntries.values()].flat()];
+const sitemapPaths = sitemapEntries.map((entry) => pathFromLoc(entry.loc));
+const sitemapHashes = collectExistingPageHashes(path.join(root, "public"), sitemapPaths);
+const laterLastmodState = refreshLastmodState(lastmodState, sitemapHashes, "2099-01-01");
 const venueLastmodOk = seed.listings.every((listing) => {
   if (venueContext.noindex.has(listing.id)) return true;
   const entry = [...metroEntries.values()].flat().find((row) => row.loc.endsWith(`/venues/${listing.id}`));
   const stored = lastmodState.pages[`/venues/${listing.id}`];
-  return Boolean(entry?.lastmod) && (!stored || entry.lastmod === stored.date || entry.lastmod === LASTMOD_REVISION);
+  return Boolean(entry?.lastmod) && Boolean(stored?.date) && entry.lastmod === stored.date;
+});
+const lastmodStableWhenHashUnchanged = sitemapEntries.every((entry) => {
+  const urlPath = pathFromLoc(entry.loc);
+  const stored = lastmodState.pages[urlPath];
+  const hash = sitemapHashes.get(urlPath);
+  return (
+    Boolean(stored?.hash) &&
+    stored.hash === hash &&
+    entry.lastmod === stored.date &&
+    laterLastmodState.pages[urlPath]?.date === stored.date
+  );
 });
 check(
   "sitemap guides",
@@ -829,9 +852,12 @@ check(
   "honest sitemap lastmod",
   !/new Date\(/.test(seoSource) &&
     !/new Date\(/.test(fs.readFileSync(path.join(root, "scripts/lib/lastmod.mjs"), "utf8")) &&
+    fs.readFileSync(path.join(root, "scripts/lib/lastmod.mjs"), "utf8").includes(LASTMOD_TIME_ZONE) &&
     sitemapLastmods.length > 0 &&
     sitemapLastmods.every((date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && allowedLastmods.has(date)) &&
     venueLastmodOk &&
+    lastmodStableWhenHashUnchanged &&
+    laterLastmodState.changed === false &&
     sitemaps.files.every((file) => {
       const dates = [...file.body.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((match) => match[1]);
       const max = dates.slice().sort().at(-1);
@@ -2692,9 +2718,10 @@ check(
 check(
   "stored lastmod state covers current sitemap urls",
   fs.existsSync(path.join(root, "data/lastmod.json")) &&
-    [...staticEntries, ...[...metroEntries.values()].flat()].every((entry) => {
-      const urlPath = entry.loc.replace("https://partyvenuefinder.com", "") || "/";
-      return Boolean(lastmodState.pages[urlPath]?.hash);
+    sitemapEntries.every((entry) => {
+      const urlPath = pathFromLoc(entry.loc);
+      const stored = lastmodState.pages[urlPath];
+      return Boolean(stored?.hash) && stored.hash === sitemapHashes.get(urlPath) && entry.lastmod === stored.date;
     }),
 );
 
