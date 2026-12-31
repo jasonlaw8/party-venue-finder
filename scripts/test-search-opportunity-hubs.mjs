@@ -352,4 +352,63 @@ assert.ok(seattleDining.includes("Private dining in Seattle"), "Seattle private 
 assert.ok(seattleDining.includes('class="compare-hub"'), "Seattle private dining comparison missing");
 assert.ok(/named rooms with seated capacities/i.test(seattleDining), "Seattle private dining description missing seated-room fact");
 
+for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
+  const html = fs.readFileSync(pageFile(urlPath), "utf8");
+  const compareHtml = html.match(/<section class="compare-hub"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.equal(/unlabeled maximum/i.test(html), false, `unlabeled maximum wording on ${urlPath}`);
+  assert.equal(/does not say/i.test(compareHtml), false, `research-note food rule on ${urlPath}`);
+  assert.equal(/Venue source · checked/i.test(compareHtml), false, `repeated source date on ${urlPath}`);
+  assert.equal(
+    /Two gender-neutral restrooms|Bartender|commercial kitchen|Professional Kitchen Facilities/i.test(compareHtml),
+    false,
+    `non-room label in comparison table on ${urlPath}`,
+  );
+  assert.equal(
+    /DINNERS, RECEPTIONS, AND BUYOUTS/.test(compareHtml),
+    false,
+    `unclear room heading on ${urlPath}`,
+  );
+}
+
+const bayAreaCompare = bayArea.match(/<section class="compare-hub"[\s\S]*?<\/section>/)?.[0] || "";
+assert.ok(/Cafenated Coffee Co\./.test(bayAreaCompare), "Cafenated missing from Bay Area comparison");
+assert.equal(
+  /Two gender-neutral restrooms/.test(bayAreaCompare),
+  false,
+  "Cafenated comparison row still uses a restroom as the room name",
+);
+assert.ok(/from \$350 per hour/i.test(bayAreaCompare), "Cafenated hourly starting price missing from Bay Area comparison");
+assert.ok(/up to 60 guests/.test(bayAreaCompare), "B Star capacity should read up to 60 guests");
+assert.ok(bayAreaCompare.includes(">Source</a>"), "Bay Area source links should stay compact");
+
+const bayCruise = sanDiegoRows.find((row) => row.id === "san-0396");
+assert.ok(bayCruise, "San Diego Bay Cruises comparison row missing");
+assert.ok(/Raven/.test(bayCruise.text), `San Diego Bay Cruises row should name Raven: ${bayCruise.text}`);
+assert.ok(/\$250 per hour/.test(bayCruise.text), `San Diego Bay Cruises row should keep the $250 hourly rate: ${bayCruise.text}`);
+assert.equal(
+  /Bella Luna/.test(bayCruise.text),
+  false,
+  `San Diego Bay Cruises row still pairs Bella Luna with the Raven rate: ${bayCruise.text}`,
+);
+
+assert.ok(
+  /DINNERS, RECEPTIONS, AND BUYOUTS/.test(seattleDining) === false,
+  "Seattle private dining still shows the 2120 heading as a room name",
+);
+assert.ok(
+  /Full restaurant buyout/.test(seattleDining),
+  "Seattle private dining should label the 2120 buyout in visitor-facing words",
+);
+
+function venueDescription(id) {
+  const html = fs.readFileSync(pageFile(`/venues/${id}`), "utf8");
+  return decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || "");
+}
+
+assert.match(venueDescription("den-0053"), /from \$400 per hour/);
+assert.match(venueDescription("dca-0181"), /from \$400 per hour/);
+assert.match(venueDescription("dca-0265"), /from \$275 per hour/);
+assert.match(venueDescription("san-0399"), /Published prices start from \$150 per hour/);
+assert.equal(/Published prices include from/.test(venueDescription("san-0399")), false);
+
 console.log(`search opportunity hub checks passed for ${SEARCH_OPPORTUNITY_PATHS.length} pages`);

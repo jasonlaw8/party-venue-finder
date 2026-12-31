@@ -145,7 +145,7 @@ export function venueOverview(listing, spaces = [], priceLines = null) {
   if (cap != null) sentences.push(`The venue publishes capacity up to ${fmt(cap)} guests.`);
   const prices = priceLines || venuePriceLines(listing);
   if (prices.length) {
-    sentences.push(`Published prices include ${prices.slice(0, 2).join("; ")}.`);
+    sentences.push(publishedPriceSentence(prices));
   }
   if (listing.occasion_tags.length) {
     const labels = listing.occasion_tags.slice(0, 6).map(occasionPhrase);
@@ -363,6 +363,15 @@ export function venueDescriptionLists(listing, spaces = []) {
   return lists;
 }
 
+export function publishedPriceSentence(prices) {
+  const shown = (prices || []).slice(0, 2).filter(Boolean);
+  if (!shown.length) return "";
+  if (shown.every((line) => /^from\s+\$/i.test(line))) {
+    return `Published prices start ${shown.join("; ")}.`;
+  }
+  return `Published prices include ${shown.join("; ")}.`;
+}
+
 function clampVenueDescription(text, listing, spaces = []) {
   const address = formattedAddress(listing);
   const pads = [
@@ -371,7 +380,15 @@ function clampVenueDescription(text, listing, spaces = []) {
     `${categoryLabel(listing.category) || "Venue"} listing in ${listing.city}.`,
     "Availability is not confirmed.",
   ].filter(Boolean);
-  return fitCompleteDescription(text, pads, venueDescriptionLists(listing, spaces));
+  const fitted = fitCompleteDescription(text, pads, venueDescriptionLists(listing, spaces));
+  const priceSentence = splitSentences(text).find((sentence) => /^Published prices /i.test(sentence));
+  if (!priceSentence || fitted.includes(priceSentence.replace(/\.$/, ""))) return fitted;
+  // Restore a dropped starting price. Do not reinsert a closed hourly range that the
+  // venue page lists as separate room rates.
+  if (!/\bfrom \$/i.test(priceSentence)) return fitted;
+  const lead = splitSentences(text)[0] || "";
+  const compact = fitCompleteDescription(`${lead} ${priceSentence}`, pads, []);
+  return /Published prices /i.test(compact) ? compact : fitted;
 }
 
 export function isThinListing(listing, counts = {}) {
