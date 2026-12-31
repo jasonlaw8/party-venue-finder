@@ -56,7 +56,14 @@ import {
   rulesByVenue,
 } from "./lib/outside-food-rules.mjs";
 import { findDuplicateListingWarnings, findSharedImageProblems, HIDDEN_LISTING_IDS } from "./lib/seed-guards.mjs";
-import { applyStoredLastmods, loadLastmodState } from "./lib/lastmod.mjs";
+import {
+  applyStoredLastmods,
+  collectExistingPageHashes,
+  loadLastmodState,
+  pathFromLoc,
+  refreshLastmodState,
+  serializeLastmodState,
+} from "./lib/lastmod.mjs";
 import {
   defaultAllowlistPath,
   loadImpressionAllowlist,
@@ -327,7 +334,19 @@ const collected = collectSitemapEntries({
   thin: venueContext.noindex,
   noindexHubs,
 });
-const lastmodState = loadLastmodState(path.join(root, "data/lastmod.json"));
+const lastmodPath = path.join(root, "data/lastmod.json");
+const previousLastmodState = loadLastmodState(lastmodPath);
+const sitemapPaths = [
+  ...collected.staticEntries,
+  ...[...collected.metroEntries.values()].flat(),
+].map((entry) => pathFromLoc(entry.loc));
+const lastmodHashes = collectExistingPageHashes(publicDir, [
+  ...new Set([...Object.keys(previousLastmodState.pages), ...sitemapPaths]),
+]);
+const lastmodState = refreshLastmodState(previousLastmodState, lastmodHashes);
+if (lastmodState.changed) {
+  fs.writeFileSync(lastmodPath, serializeLastmodState(lastmodState));
+}
 const { staticEntries, metroEntries } = applyStoredLastmods({
   publicDir,
   staticEntries: collected.staticEntries,

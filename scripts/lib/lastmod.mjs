@@ -2,9 +2,21 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-// Committed revision date used only when a URL is new or its meaningful content hash changed.
-// Do not derive this from the build clock.
-export const LASTMOD_REVISION = "2026-12-31";
+// Sitemap lastmod dates use the America/Los_Angeles calendar day of a content change.
+// lastmod moves only when a URL is new or its meaningful content hash changed.
+export const LASTMOD_TIME_ZONE = "America/Los_Angeles";
+export const LASTMOD_REVISION = "2026-12-30";
+
+export function pacificCalendarDate(instant = Date.now()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: LASTMOD_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(instant);
+  const value = (type) => parts.find((part) => part.type === type)?.value || "";
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
 
 export function meaningfulPageContent(html) {
   const source = String(html || "");
@@ -50,6 +62,10 @@ export function loadLastmodState(file) {
   };
 }
 
+export function serializeLastmodState(state) {
+  return `${JSON.stringify({ revision: state.revision, pages: state.pages }, null, 2)}\n`;
+}
+
 export function lastmodForHash(urlPath, hash, state) {
   const stored = state.pages[urlPath];
   if (stored && stored.hash === hash && stored.date) return stored.date;
@@ -64,6 +80,47 @@ export function collectPageHashes(publicDir, urlPaths) {
     hashes.set(urlPath, pageContentHash(fs.readFileSync(file, "utf8")));
   }
   return hashes;
+}
+
+export function collectExistingPageHashes(publicDir, urlPaths) {
+  const hashes = new Map();
+  for (const urlPath of urlPaths) {
+    const file = publicFileForPath(publicDir, urlPath);
+    if (!file) continue;
+    hashes.set(urlPath, pageContentHash(fs.readFileSync(file, "utf8")));
+  }
+  return hashes;
+}
+
+export function refreshLastmodState(state, hashes, date = pacificCalendarDate()) {
+  const pages = {};
+  let changed = false;
+  const seen = new Set();
+  for (const urlPath of Object.keys(state.pages || {})) {
+    const stored = state.pages[urlPath];
+    const hash = hashes.get(urlPath);
+    seen.add(urlPath);
+    if (!hash) {
+      pages[urlPath] = stored;
+      continue;
+    }
+    if (stored?.hash === hash && stored.date) {
+      pages[urlPath] = { hash, date: stored.date };
+      continue;
+    }
+    pages[urlPath] = { hash, date };
+    changed = true;
+  }
+  for (const [urlPath, hash] of hashes) {
+    if (seen.has(urlPath)) continue;
+    pages[urlPath] = { hash, date };
+    changed = true;
+  }
+  return {
+    revision: changed ? date : state.revision || LASTMOD_REVISION,
+    pages,
+    changed,
+  };
 }
 
 export function pathFromLoc(loc) {
