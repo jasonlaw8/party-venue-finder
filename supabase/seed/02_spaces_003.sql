@@ -2065,6 +2065,11 @@ insert into pvf.listing_spaces (
   ('sp-lax-02738', 'lax-1455', 'Full Dining Room', true, 100, 150, 150, '100 Seated / 150 Standing', 'high', 'venue_site', 'https://graciasmadre.com/pages/private-events', date '2026-12-06'),
   ('sp-lax-02739', 'lax-1455', 'Full Buyout', true, 200, 300, 300, '200 Seated / 300 Standing', 'high', 'venue_site', 'https://graciasmadre.com/pages/private-events', date '2026-12-06'),
   ('sp-lax-02741', 'lax-1463', 'Patio', true, 32, null, 32, 'Seated: 32', 'high', 'venue_site', 'https://www.saltiegirl.com/los-angeles-events/', date '2026-12-06'),
+  ('sp-lax-0401-01', 'lax-0401', 'Bowling lanes', true, null, null, null, 'With 28 bowling lanes, our family-friendly entertainment location offers bowling, an action-packed arcade, a comfortable lounge area, and a lively sports bar', 'medium', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista', date '2027-01-01'),
+  ('sp-lax-1145-01', 'lax-1145', 'Ballroom', true, 250, null, 250, 'With capacity for up to 250 guests, the reception space is designed to keep the evening intimate and connected.', 'high', 'venue_site', 'https://rosewadeevents.com/orange-county-wedding-event-reception-packages-the-vintage-rose/', date '2027-01-01'),
+  ('sp-lax-1145-02', 'lax-1145', 'Chapel', true, null, null, null, null, 'medium', 'venue_site', 'https://rosewadeevents.com/chapel/', date '2027-01-01'),
+  ('sp-lax-1145-03', 'lax-1145', 'Speakeasy Cocktail Room', true, null, null, null, null, 'medium', 'venue_site', 'https://rosewadeevents.com/the-speakeasy/', date '2027-01-01'),
+  ('sp-lax-1145-04', 'lax-1145', 'The Suites', true, null, null, null, null, 'medium', 'venue_site', 'https://rosewadeevents.com/the-suites/', date '2027-01-01'),
   ('sp-mco-00001', 'mco-0002', 'The Barbara-lee', true, null, null, null, null, 'high', 'venue_site', 'https://www.stjohnsrivershipco.com/', date '2026-12-21'),
   ('sp-mco-00002', 'mco-0003', 'Royal Palm Ballroom', true, null, null, null, null, 'medium', 'venue_site', 'https://holidayinnorlando.com/local-events/', date '2026-12-21'),
   ('sp-mco-00003', 'mco-0003', 'Oleander Meeting Room', true, null, null, null, null, 'medium', 'venue_site', 'https://holidayinnorlando.com/local-events/', date '2026-12-21'),
@@ -2403,13 +2408,7 @@ insert into pvf.listing_spaces (
   ('sp-mco-00357', 'mco-0228', '(name not published)', false, 80, null, 200, 'Seated up to 80', 'high', 'venue_site', 'https://www.heathrowccevents.com/spaces', date '2026-12-21'),
   ('sp-mco-00358', 'mco-0229', '(name not published)', false, 80, null, 200, 'Seated up to 80', 'high', 'venue_site', 'https://www.heathrowccevents.com/spaces', date '2026-12-21'),
   ('sp-mco-00359', 'mco-0231', 'Boardroom', true, null, null, null, null, 'medium', 'venue_site', 'https://serendipitylabs.com/meetings-events/', date '2026-12-21'),
-  ('sp-mco-00360', 'mco-0231', 'Small Meeting Room', true, null, null, null, null, 'medium', 'venue_site', 'https://serendipitylabs.com/meetings-events/', date '2026-12-21'),
-  ('sp-mco-00361', 'mco-0231', 'Training / Ideation Studio', true, null, null, null, null, 'medium', 'venue_site', 'https://serendipitylabs.com/meetings-events/', date '2026-12-21'),
-  ('sp-mco-00362', 'mco-0232', 'CAP Village', true, null, null, null, null, 'medium', 'venue_site', 'https://caribbeanamericanpassport.com/', date '2026-12-21'),
-  ('sp-mco-00363', 'mco-0234', 'Buena Vista I & II', true, null, null, 200, 'Up to 200 guests', 'high', 'venue_site', 'https://www.buenavistasuites.com/corporate-event-venues-orlando', date '2026-12-21'),
-  ('sp-mco-00364', 'mco-0234', 'Executive Boardroom', true, null, null, 12, 'Up to 12 guests', 'high', 'venue_site', 'https://www.buenavistasuites.com/corporate-event-venues-orlando', date '2026-12-21'),
-  ('sp-mco-00365', 'mco-0235', 'The Blossom Room', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21'),
-  ('sp-mco-00366', 'mco-0235', 'The Grove', true, null, null, null, null, 'medium', 'venue_site', 'https://www.wyndhamhotels.com/hotels/orlando-florida?brand_id=DI', date '2026-12-21')
+  ('sp-mco-00360', 'mco-0231', 'Small Meeting Room', true, null, null, null, null, 'medium', 'venue_site', 'https://serendipitylabs.com/meetings-events/', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

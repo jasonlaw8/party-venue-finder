@@ -2,6 +2,11 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
+  ('pdx-0468', 'https://static1.squarespace.com/static/5b6b6a2796e76f897a5da3f4/68a39643ad30ed1886e0a3e2/68a39643ad30ed1886e0a3e5/1790115078324/Location_Secondary_Slabtown.jpg?format=1500w', 'https://www.afuriramen.com/locations/slabtown', 'og_image', date '2026-12-05'),
+  ('pdx-0469', 'https://www.alamirportland.com/_next/image?url=%2Fimages%2Falmaza-mezze.jpg&w=3840&q=75', 'https://www.alamirportland.com/catering', 'events_page', date '2026-12-05'),
+  ('pdx-0469', 'https://www.alamirportland.com/_next/image?url=%2Fimages%2Flamb-shank.jpg&w=3840&q=75', 'https://www.alamirportland.com/catering', 'events_page', date '2026-12-05'),
+  ('pdx-0469', 'https://www.alamirportland.com/images/mezze-trio.jpg', 'https://www.alamirportland.com/', 'og_image', date '2026-12-05'),
+  ('pdx-0470', 'https://static.wixstatic.com/media/11062b_b20b19f87d50460a9515f0bb0636224bf000.jpg/v1/fill/w_147,h_83,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/11062b_b20b19f87d50460a9515f0bb0636224bf000.jpg', 'https://www.allansmexicanrestaurant.com/catering', 'events_page', date '2026-12-05'),
   ('pdx-0470', 'https://static.wixstatic.com/media/23fd2a2be53141ed810f4d3dcdcd01fa.png/v1/fill/w_20,h_20,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/23fd2a2be53141ed810f4d3dcdcd01fa.png', 'https://www.allansmexicanrestaurant.com/catering', 'events_page', date '2026-12-05'),
   ('pdx-0470', 'https://static.wixstatic.com/media/c837a6_b39fee213349476083359dfcece65f32~mv2.jpg/v1/fill/w_147,h_98,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/c837a6_b39fee213349476083359dfcece65f32~mv2.jpg', 'https://www.allansmexicanrestaurant.com/catering', 'events_page', date '2026-12-05'),
   ('pdx-0471', 'https://www.amalfisrestaurant.com/assets/img/meta/menu.jpg', 'https://www.amalfisrestaurant.com/', 'og_image', date '2026-12-05'),
@@ -2207,12 +2212,7 @@ insert into pvf.listing_images (
   ('san-0261', 'https://allegro-sd.com/wp-content/uploads/2025/06/IMG_9791.jpg', 'https://allegro-sd.com/private-events/', 'events_page', date '2026-12-06'),
   ('san-0263', 'https://aolani.cc/wp-content/uploads/2024/03/aolani-company-event.jpg', 'https://aolani.cc/corporate-events/', 'events_page', date '2026-12-06'),
   ('san-0263', 'https://aolani.cc/wp-content/uploads/2024/03/celebrating-on-a-yacht.jpg', 'https://aolani.cc/corporate-events/', 'events_page', date '2026-12-06'),
-  ('san-0263', 'https://aolani.cc/wp-content/uploads/2026/06/people-walking-on-tradeshow-floor.jpg', 'https://aolani.cc/corporate-events/', 'events_page', date '2026-12-06'),
-  ('san-0264', 'https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/22/4dee60f7b611e69be41f05b290f6c6/:original', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
-  ('san-0264', 'https://static.spotapps.co/assets/admin/hybrid_approach/holiday_party/website_fine_dinning.jpg', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
-  ('san-0264', 'https://static.spotapps.co/website_images/ab_websites/15295_website/title_decoration.png', 'https://astisandiego.com/san-diego-gaslamp-asti-ristorante-group-dining', 'events_page', date '2026-12-06'),
-  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/birthday-parties-for-kids/', 'events_page', date '2026-12-06'),
-  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/music-parties/', 'events_page', date '2026-12-06')
+  ('san-0263', 'https://aolani.cc/wp-content/uploads/2026/06/people-walking-on-tradeshow-floor.jpg', 'https://aolani.cc/corporate-events/', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

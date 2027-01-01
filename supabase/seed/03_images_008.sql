@@ -2,6 +2,12 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
+  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/2931fa61-db90-428d-8600-c5377cf64923/Oddfellows+5-22-23-18.jpeg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
+  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/7deca731-f7da-4c82-9ed1-a66b4214f8bd/Oddfellows+Feb+23-39.jpg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
+  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/b58eecc4-3e99-4718-9038-b6194cb5a34d/20180730-IMG_0214.jpg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
+  ('sea-0903', 'https://outsiderbbq.com/images/catering-van.jpg', 'https://outsiderbbq.com/catering/', 'events_page', date '2026-12-05'),
+  ('sea-0903', 'https://outsiderbbq.com/images/dining-room.jpg', 'https://outsiderbbq.com/private-events/', 'events_page', date '2026-12-05'),
+  ('sea-0903', 'https://outsiderbbq.com/images/tray-classic.jpg', 'https://outsiderbbq.com/catering/', 'events_page', date '2026-12-05'),
   ('sea-0903', 'https://outsiderbbq.com/images/tray-wide.jpg', 'https://outsiderbbq.com/', 'og_image', date '2026-12-05'),
   ('sea-0911', 'https://images.getbento.com/accounts/1b1afb8a607e1c5e006785e8d69cd7e4/media/images/13506PK-Vertical-RGB-Gold_1_1.png', 'https://www.palacekitchen.com/private-events/', 'events_page', date '2026-12-05'),
   ('sea-0911', 'https://images.getbento.com/accounts/1b1afb8a607e1c5e006785e8d69cd7e4/media/images/13506PK-Vertical-RGB-Gold_1_1.png?w=1200&fit=fill&auto=compress,format&cs=origin&h=600&bg=EDEDF1&pad=100', 'https://www.palacekitchen.com/', 'og_image', date '2026-12-05'),
@@ -540,9 +546,9 @@ insert into pvf.listing_images (
   ('sfo-0090', 'https://img1.wsimg.com/isteam/ip/dcb62767-c1cf-4c86-91bf-5e9d43b00492/BREAKFAST%20with%20SANTA%20Poster%20%26%20Promo.png/:/cr=t:24.37%25,l:9.55%25,w:89.29%25,h:30.44%25/rs=w:515,h:234,cg:true,m', 'https://tildenmerrygoround.org/party-information', 'events_page', date '2026-12-05'),
   ('sfo-0090', 'https://img1.wsimg.com/isteam/ip/dcb62767-c1cf-4c86-91bf-5e9d43b00492/DALL%C2%B7E%202025-03-04%2018.52.25%20-%20A%20high-quality%20d.webp/:/cr=t:10%25,l:0%25,w:100%25,h:50%25/rs=w:600,h:300,cg:true', 'https://tildenmerrygoround.org/party-information', 'events_page', date '2026-12-05'),
   ('sfo-0090', 'https://img1.wsimg.com/isteam/ip/dcb62767-c1cf-4c86-91bf-5e9d43b00492/DALL%C2%B7E%202025-03-04%2018.52.33%20-%20A%20high-quality%20d.webp/:/cr=t:8.26%25,l:0%25,w:100%25,h:50%25/rs=w:600,h:300,cg:true', 'https://tildenmerrygoround.org/party-information', 'events_page', date '2026-12-05'),
-  ('sfo-0091', 'https://artstudio.berkeley.edu/wp-content/uploads/2025/06/Art-Studio-gold.png', 'https://eventservices.berkeley.edu/event-space-availability/', 'events_page', date '2026-12-05'),
-  ('sfo-0091', 'https://creativelab.berkeley.edu/wp-content/uploads/2025/06/Creative-Lab-gold.png', 'https://eventservices.berkeley.edu/event-space-availability/', 'events_page', date '2026-12-05'),
-  ('sfo-0091', 'https://eventservices.berkeley.edu/wp-content/uploads/2025/07/catering-vertical4.jpg', 'https://eventservices.berkeley.edu/catering/', 'events_page', date '2026-12-05'),
+  ('sfo-0091', 'https://eventservices.berkeley.edu/wp-content/uploads/2017/05/West_Crescent.jpg', 'https://eventservices.berkeley.edu/venues/outdoor-venues/west-crescent/', 'events_page', date '2027-01-01'),
+  ('sfo-0091', 'https://eventservices.berkeley.edu/wp-content/uploads/2021/06/Anna-head-884A9900.jpg', 'https://eventservices.berkeley.edu/venues/indoor-venues/', 'events_page', date '2027-01-01'),
+  ('sfo-0091', 'https://eventservices.berkeley.edu/wp-content/uploads/2022/12/Pauley924.jpg', 'https://eventservices.berkeley.edu/venues/', 'events_page', date '2027-01-01'),
   ('sfo-0092', 'https://urbanadamah.org/wp-content/uploads/2018/11/Homepage-banner-1.png', 'https://urbanadamah.org/', 'og_image', date '2026-12-05'),
   ('sfo-0092', 'https://urbanadamah.org/wp-content/uploads/2020/01/3-300x222.jpg', 'https://urbanadamah.org/youth-families/field-trips-group-visits/', 'events_page', date '2026-12-05'),
   ('sfo-0092', 'https://urbanadamah.org/wp-content/uploads/2020/01/9-copy-300x190.jpg', 'https://urbanadamah.org/youth-families/field-trips-group-visits/', 'events_page', date '2026-12-05'),
@@ -716,6 +722,8 @@ insert into pvf.listing_images (
   ('sfo-0180', 'https://storage.googleapis.com/proudcity/colmaca/2025/01/Quest-For-Cool-Crowned-Q-822x1024.png', 'https://www.colma.ca.gov/ghostrun/', 'events_page', date '2026-12-05'),
   ('sfo-0180', 'https://storage.googleapis.com/proudcity/colmaca/2026/11/ghost-run-save-the-date-8.5-x-4-in-1de77058.jpg', 'https://www.colma.ca.gov/ghostrun/', 'events_page', date '2026-12-05'),
   ('sfo-0181', 'https://blackbeardiner.com/wp-content/uploads/2024/07/store-image-211.jpg', 'https://blackbeardiner.com/location/colma/', 'og_image', date '2026-12-05'),
+  ('sfo-0182', 'https://images.ctfassets.net/6gvyj3hhelpa/3y3RD5cHnU9tgY2yPEnaBA/d81110b5808130b612470354fb3bea0e/11_ARCADE_163.jpg', 'https://www.luckystrikeent.com/location/lucky-strike-cupertino', 'events_page', date '2027-01-01'),
+  ('sfo-0182', 'https://images.ctfassets.net/6gvyj3hhelpa/4HJHBImXJylngjfr6444An/145b9e087498f0fadee2357bf1a90175/family-bowling.jpg', 'https://www.luckystrikeent.com/location/lucky-strike-cupertino', 'events_page', date '2027-01-01'),
   ('sfo-0184', 'https://www.playdeepcliff.com/images/slideshows/sub_banner_1.jpg', 'https://www.playdeepcliff.com/lessons/classes-camps', 'events_page', date '2026-12-05'),
   ('sfo-0184', 'https://www.playdeepcliff.com/images/slideshows/sub_banner_1.jpg', 'https://www.playdeepcliff.com/outings-events/golf-outings', 'events_page', date '2026-12-05'),
   ('sfo-0184', 'https://www.playdeepcliff.com/modules/mod_gtranslate/tmpl/lang/blank.png', 'https://www.playdeepcliff.com/lessons/classes-camps', 'events_page', date '2026-12-05'),
@@ -2117,14 +2125,7 @@ insert into pvf.listing_images (
   ('sfo-0920', 'https://static.wixstatic.com/media/0c7dfc_34063b1626414baeac0cb5eee7a5f284~mv2.jpg/v1/fill/w_60,h_80,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/0c7dfc_34063b1626414baeac0cb5eee7a5f284~mv2.jpg', 'https://www.bernalheightspizzeria.com/events', 'events_page', date '2026-12-05'),
   ('sfo-0920', 'https://static.wixstatic.com/media/0c7dfc_6f2740f046c6470baf8a36985a0afe4f~mv2.jpg/v1/fill/w_61,h_81,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/0c7dfc_6f2740f046c6470baf8a36985a0afe4f~mv2.jpg', 'https://www.bernalheightspizzeria.com/events', 'events_page', date '2026-12-05'),
   ('sfo-0922', 'https://images.squarespace-cdn.com/content/v1/6689c36c4afcd30b4b37d2bb/30bb08bc-bcb1-4886-b828-922416432af5/Screenshot+2026-04-15+at+5.43.09%E2%80%AFPM.png', 'https://www.biscuitsandblues.com/events', 'events_page', date '2026-12-05'),
-  ('sfo-0922', 'https://images.squarespace-cdn.com/content/v1/6689c36c4afcd30b4b37d2bb/e6aae565-585e-40c8-9676-e876d5655085/image6287657.png?format=1500w', 'https://www.biscuitsandblues.com/events', 'events_page', date '2026-12-05'),
-  ('sfo-0922', 'https://images.squarespace-cdn.com/content/v1/6689c36c4afcd30b4b37d2bb/f9b628aa-752c-40f6-919f-40e6329d9765/30+YEARS+%281%29.png', 'https://www.biscuitsandblues.com/events', 'events_page', date '2026-12-05'),
-  ('sfo-0922', 'https://static1.squarespace.com/static/6689c36c4afcd30b4b37d2bb/t/6689c76639b73f540268981a/1720305510142/image6287657.png?format=1500w', 'https://www.biscuitsandblues.com/', 'og_image', date '2026-12-05'),
-  ('sfo-0923', 'https://bixrestaurant.com/wp-content/uploads/2019/10/parties.jpeg', 'https://bixrestaurant.com/events/', 'events_page', date '2026-12-05'),
-  ('sfo-0924', 'https://static.spotapps.co/website_images/ab_websites/177496_website_v1/catering.jpg', 'https://blackwoodsf.com/', 'og_image', date '2026-12-05'),
-  ('sfo-0925', 'https://www.argonauthotel.com/wp-content/uploads/2019/11/Blue-Mermaid-hero.jpg', 'https://www.argonauthotel.com/fishermans-wharf-seafood-restaurants/', 'og_image', date '2026-12-05'),
-  ('sfo-0926', 'https://static.wixstatic.com/media/929983_5241f41ddd334ba99f68e4927e461bfd~mv2.png/v1/fill/w_192,h_51,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/929983_5241f41ddd334ba99f68e4927e461bfd~mv2.png', 'https://www.blueplatesf.com/events-too', 'events_page', date '2026-12-05'),
-  ('sfo-0926', 'https://static.wixstatic.com/media/929983_7ed69579575143d4989dc212ddd15c46~mv2.jpg/v1/fill/w_2500,h_1406,al_c/929983_7ed69579575143d4989dc212ddd15c46~mv2.jpg', 'https://www.blueplatesf.com/', 'og_image', date '2026-12-05')
+  ('sfo-0922', 'https://images.squarespace-cdn.com/content/v1/6689c36c4afcd30b4b37d2bb/e6aae565-585e-40c8-9676-e876d5655085/image6287657.png?format=1500w', 'https://www.biscuitsandblues.com/events', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

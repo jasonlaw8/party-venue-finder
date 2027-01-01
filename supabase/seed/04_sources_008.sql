@@ -2,6 +2,9 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-san-00776', 'san-0188', 'openstreetmap', 'https://www.openstreetmap.org/way/31844394', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
+  ('src-san-00777', 'san-0188', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sky+Zone+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-san-00778', 'san-0189', 'venue_site', 'https://thelomaclub.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-san-00779', 'san-0189', 'venue_site', 'https://www.thelomaclub.com/events-calendar', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-san-00780', 'san-0189', 'openstreetmap', 'https://www.openstreetmap.org/relation/12652834', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-san-00781', 'san-0189', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Loma+Club+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
@@ -2519,10 +2522,7 @@ insert into pvf.listing_sources (
   ('src-sea-00244', 'sea-0058', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sum+Yee+Kae+Seafood+Restaurant+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-00245', 'sea-0059', 'venue_site', 'https://www.wildginger.net/locations-bellevue', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-00246', 'sea-0059', 'venue_site', 'https://www.wildginger.net/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sea-00247', 'sea-0059', 'openstreetmap', 'https://www.openstreetmap.org/node/1206853622', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
-  ('src-sea-00248', 'sea-0059', 'eventective_listing', 'https://www.eventective.com/seattle-wa/wild-ginger-45291.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sea-00249', 'sea-0059', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Wild+Ginger+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-00250', 'sea-0060', 'venue_site', 'https://zeekspizza.com/location/bellevue/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
+  ('src-sea-00247', 'sea-0059', 'openstreetmap', 'https://www.openstreetmap.org/node/1206853622', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

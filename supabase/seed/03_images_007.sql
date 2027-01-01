@@ -2,6 +2,11 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
+  ('san-0264', 'https://cdn.spotapps.co/spothopper/image/fetch/f_auto,q_auto:best,c_fit,h_1200/http://static.spotapps.co/spots/22/4dee60f7b611e69be41f05b290f6c6/:original', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
+  ('san-0264', 'https://static.spotapps.co/assets/admin/hybrid_approach/holiday_party/website_fine_dinning.jpg', 'https://astisandiego.com/?source=pop_up&spot_id=15295&destination=reservations&promotion=reservations', 'events_page', date '2026-12-06'),
+  ('san-0264', 'https://static.spotapps.co/website_images/ab_websites/15295_website/title_decoration.png', 'https://astisandiego.com/san-diego-gaslamp-asti-ristorante-group-dining', 'events_page', date '2026-12-06'),
+  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/birthday-parties-for-kids/', 'events_page', date '2026-12-06'),
+  ('san-0265', 'https://www.bachtorock.com/wp-content/themes/bach2rock/images/gplay-btn.png', 'https://www.bachtorock.com/pq/music-parties/', 'events_page', date '2026-12-06'),
   ('san-0271', 'https://symphony.cdn.tambourine.com/belmont-park/media/belmont-buyoutbelmont-6526ea01d3319.jpg', 'https://www.belmontpark.com/event-venues-san-diego-ca', 'events_page', date '2026-12-06'),
   ('san-0271', 'https://symphony.cdn.tambourine.com/belmont-park/media/belmontpark-celebrate-teambuilding-64e3aa40b53d4.jpeg', 'https://www.belmontpark.com/event-venues-san-diego-ca', 'events_page', date '2026-12-06'),
   ('san-0271', 'https://symphony.cdn.tambourine.com/belmont-park/media/ct-rental-lounge-ocean-view-659de7c96c58e.jpeg', 'https://www.belmontpark.com/event-venues-san-diego-ca', 'events_page', date '2026-12-06'),
@@ -2179,13 +2184,7 @@ insert into pvf.listing_images (
   ('sea-0898', 'https://images.squarespace-cdn.com/content/v1/684ddede80e0142db4220697/8a4e3cb1-a3b1-4a43-9e2e-43ab71b8f4d6/dining_1.jpg', 'https://www.nueseattle.com/private-events', 'events_page', date '2026-12-05'),
   ('sea-0898', 'https://images.squarespace-cdn.com/content/v1/684ddede80e0142db4220697/b372d3cc-d92a-40a2-821f-6b28f11fd499/Triptage_1.jpg', 'https://www.nueseattle.com/catering', 'events_page', date '2026-12-05'),
   ('sea-0898', 'https://images.squarespace-cdn.com/content/v1/684ddede80e0142db4220697/daf50324-8d0f-45e3-bd03-65aa606d0ea2/na.jpg', 'https://www.nueseattle.com/private-events', 'events_page', date '2026-12-05'),
-  ('sea-0898', 'https://static1.squarespace.com/static/684ddede80e0142db4220697/t/6a4d60ddc3edcf77b0621ccd/1783455965919/nue+red.png?format=1500w', 'https://www.nueseattle.com/', 'og_image', date '2026-12-05'),
-  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/2931fa61-db90-428d-8600-c5377cf64923/Oddfellows+5-22-23-18.jpeg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
-  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/7deca731-f7da-4c82-9ed1-a66b4214f8bd/Oddfellows+Feb+23-39.jpg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
-  ('sea-0899', 'https://images.squarespace-cdn.com/content/v1/662ef7f46bed720b04a9ace5/b58eecc4-3e99-4718-9038-b6194cb5a34d/20180730-IMG_0214.jpg', 'https://www.oddfellowscafe.com/private-parties', 'events_page', date '2026-12-05'),
-  ('sea-0903', 'https://outsiderbbq.com/images/catering-van.jpg', 'https://outsiderbbq.com/catering/', 'events_page', date '2026-12-05'),
-  ('sea-0903', 'https://outsiderbbq.com/images/dining-room.jpg', 'https://outsiderbbq.com/private-events/', 'events_page', date '2026-12-05'),
-  ('sea-0903', 'https://outsiderbbq.com/images/tray-classic.jpg', 'https://outsiderbbq.com/catering/', 'events_page', date '2026-12-05')
+  ('sea-0898', 'https://static1.squarespace.com/static/684ddede80e0142db4220697/t/6a4d60ddc3edcf77b0621ccd/1783455965919/nue+red.png?format=1500w', 'https://www.nueseattle.com/', 'og_image', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

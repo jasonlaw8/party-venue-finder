@@ -72,7 +72,7 @@ for (const name of sitemapFiles) {
     sitemapLastmods.set(urlPath, match[2]);
   }
 }
-assert.equal(new Set(sitemapPaths).size, 3983);
+assert.equal(new Set(sitemapPaths).size, 3989);
 
 const hashes = collectExistingPageHashes(publicDir, [
   ...new Set([...Object.keys(lastmodState.pages), ...sitemapPaths]),

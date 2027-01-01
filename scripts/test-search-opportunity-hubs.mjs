@@ -351,6 +351,15 @@ const seattleDining = fs.readFileSync(pageFile("/private-dining-venues/seattle")
 assert.ok(seattleDining.includes("Private dining in Seattle"), "Seattle private dining title intent missing");
 assert.ok(seattleDining.includes('class="compare-hub"'), "Seattle private dining comparison missing");
 assert.ok(/named rooms with seated capacities/i.test(seattleDining), "Seattle private dining description missing seated-room fact");
+assert.equal(
+  /for a private dining/i.test(seattleDining),
+  false,
+  "Seattle private dining FAQ still says for a private dining",
+);
+assert.ok(
+  /for private dining in Seattle\?/.test(seattleDining),
+  "Seattle private dining FAQ should say for private dining in Seattle",
+);
 
 for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
   const html = fs.readFileSync(pageFile(urlPath), "utf8");
@@ -372,6 +381,12 @@ for (const urlPath of SEARCH_OPPORTUNITY_PATHS) {
 
 const bayAreaCompare = bayArea.match(/<section class="compare-hub"[\s\S]*?<\/section>/)?.[0] || "";
 assert.ok(/Cafenated Coffee Co\./.test(bayAreaCompare), "Cafenated missing from Bay Area comparison");
+assert.equal(
+  /Venue-level figure/.test(bayAreaCompare),
+  false,
+  "Bay Area comparison still uses the Venue-level figure placeholder",
+);
+assert.ok(/Whole venue/.test(bayAreaCompare), "Bay Area comparison should label venue-level rows Whole venue");
 assert.equal(
   /Two gender-neutral restrooms/.test(bayAreaCompare),
   false,

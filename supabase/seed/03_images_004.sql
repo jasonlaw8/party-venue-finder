@@ -2,6 +2,8 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
+  ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2026/11/Buttons.png', 'https://www.laconservancy.org/tours-events/', 'events_page', date '2026-12-06'),
+  ('lax-0618', 'https://d1u1wt6xlk1ysg.cloudfront.net/api/file/L2yMO9QFSe6MvR013vvH/convert?w=400&compress=true&fit=max', 'https://www.theicala.org/en/get-involved/corporate', 'events_page', date '2026-12-06'),
   ('lax-0618', 'https://d1u1wt6xlk1ysg.cloudfront.net/api/file/rS5GuumwRyGPSLL7qCr4/convert?w=400&compress=true&fit=max', 'https://www.theicala.org/en/get-involved/corporate', 'events_page', date '2026-12-06'),
   ('lax-0618', 'https://d1u1wt6xlk1ysg.cloudfront.net/assets/ui/search-84edef3145accce69a50e3c11d34671361448fd7dae1980eef5b2fb56cbc1116.png', 'https://www.theicala.org/en/get-involved/corporate', 'events_page', date '2026-12-06'),
   ('lax-0621', 'https://www.janm.org/sites/default/files/styles/popup_image/public/2026-08/janm-barracks-gallery-rendering.png?h=c71d0c67&itok=QPrDrfIf', 'https://www.janm.org/visit/groups', 'events_page', date '2026-12-06'),
@@ -635,6 +637,9 @@ insert into pvf.listing_images (
   ('lax-1144', 'https://villaoc.com/wp-content/uploads/2019/03/coupletoast-1.jpg', 'https://villaoc.com/special-events-celebrations-gallery/', 'events_page', date '2026-12-06'),
   ('lax-1144', 'https://villaoc.com/wp-content/uploads/2019/03/DanJennifer_The_Villa-258.51150224_large-1024x682-1-1024x682.jpg', 'https://villaoc.com/special-events-celebrations-gallery/', 'events_page', date '2026-12-06'),
   ('lax-1144', 'https://villaoc.com/wp-content/uploads/2019/10/qtq80-xVHElQ-1024x671.jpeg', 'https://villaoc.com/special-events-celebrations-gallery/', 'events_page', date '2026-12-06'),
+  ('lax-1145', 'https://rosewadeevents.com/wp-content/uploads/2023/09/TheVintageRoseCocktailParty1-1024x682.jpg', 'https://rosewadeevents.com/the-speakeasy/', 'events_page', date '2027-01-01'),
+  ('lax-1145', 'https://rosewadeevents.com/wp-content/uploads/2023/09/thevintageroseorangecountywedding-1024x1024.jpg', 'https://rosewadeevents.com/ballroom/', 'events_page', date '2027-01-01'),
+  ('lax-1145', 'https://rosewadeevents.com/wp-content/uploads/2024/11/SpeakeasyPubVenueTheVintageRoseOrangeCounty-1024x682.jpg', 'https://rosewadeevents.com/', 'events_page', date '2027-01-01'),
   ('lax-1148', 'https://images.bwhhotels.com/is/image/BWHPROD/22765213?$TH$', 'https://www.bestwestern.com/en-us/groups-events', 'events_page', date '2026-12-06'),
   ('lax-1148', 'https://images.bwhhotels.com/is/image/BWHPROD/35045021?$TH$', 'https://www.bestwestern.com/en-us/groups-events', 'events_page', date '2026-12-06'),
   ('lax-1148', 'https://images.bwhhotels.com/is/image/BWHPROD/colleagues-presenting-charts-during-a-business-meeting-around-a-conference-table?qlt=85&ts=1792702517734&dpr=off', 'https://www.bestwestern.com/en-us/groups-events', 'events_page', date '2026-12-06'),
@@ -2237,12 +2242,7 @@ insert into pvf.listing_images (
   ('msp-0132', 'https://images.squarespace-cdn.com/content/v1/5e3f934def4feb2a8357c145/cbf98e94-2322-400b-8e5b-5fbc4d57c8ce/Screenshot+2025-03-05+at+9.37.07%E2%80%AFAM.png', 'https://www.gntag.com/events', 'events_page', date '2026-12-21'),
   ('msp-0135', 'https://www.maplegrovemn.gov/ImageRepository/Document?documentID=11814', 'https://www.maplegrovemn.gov/352/Banquet-room-rentals', 'events_page', date '2026-12-21'),
   ('msp-0137', 'https://images.squarespace-cdn.com/content/v1/65a191b8e5937d04d957db99/1db991c2-7672-41cd-b7fe-55612d438c9e/banners+industries.png', 'https://www.icedgeconsulting.com/', 'events_page', date '2026-12-21'),
-  ('msp-0137', 'https://images.squarespace-cdn.com/content/v1/65a191b8e5937d04d957db99/8b1963d5-6777-4db4-b540-329c6701c28e/home-vision-mission.jpg', 'https://www.icedgeconsulting.com/', 'events_page', date '2026-12-21'),
-  ('msp-0137', 'https://images.squarespace-cdn.com/content/v1/65a191b8e5937d04d957db99/bcc4ba63-c931-45b5-a00e-00f41ebcd436/Untitled+design+%281%29.png', 'https://www.icedgeconsulting.com/', 'events_page', date '2026-12-21'),
-  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-1.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
-  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-2.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
-  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-3b.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
-  ('msp-0139', 'https://picklexmn.com/images/gallery/hero/homepage-hero.webp', 'https://www.picklexmn.com/', 'og_image', date '2026-12-21')
+  ('msp-0137', 'https://images.squarespace-cdn.com/content/v1/65a191b8e5937d04d957db99/8b1963d5-6777-4db4-b540-329c6701c28e/home-vision-mission.jpg', 'https://www.icedgeconsulting.com/', 'events_page', date '2026-12-21')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

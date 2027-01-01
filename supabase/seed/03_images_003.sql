@@ -2000,6 +2000,8 @@ insert into pvf.listing_images (
   ('lax-0395', 'https://www.districtwine.com/airo-assets/images/pages/events/hero', 'https://www.districtwine.com/events', 'events_page', date '2026-12-06'),
   ('lax-0395', 'https://www.districtwine.com/airo-assets/images/pages/events/private-dining', 'https://www.districtwine.com/events', 'events_page', date '2026-12-06'),
   ('lax-0396', 'https://static.spotapps.co/website_images/ab_websites/268851_website_v1/soc_share.jpg', 'https://zarapecocinacantina.com/', 'og_image', date '2026-12-06'),
+  ('lax-0401', 'https://images.ctfassets.net/6gvyj3hhelpa/2w0YSSp0OcbljowSOvuoMf/7da13535d3cf261dbf60844cb05f06f8/3-lucky-strike-general-hero-arcade-feature.jpg', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista', 'events_page', date '2027-01-01'),
+  ('lax-0401', 'https://images.ctfassets.net/6gvyj3hhelpa/7MMIfU62gRKnzSpUBq9HRW/f4f391effd3cb7bfb60fb4a4cfc56463/2-lucky-strike-general-hero-center-feature.jpg', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista', 'events_page', date '2027-01-01'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/event-lawn-wedding-ceremony.jpg', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/Table-Settting-2.png?w=1024', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),
   ('lax-0407', 'https://www.angelesnational.com/wp-content/uploads/sites/5946/2016/07/Table-Settting.png?w=1024', 'https://www.angelesnational.com/weddings-banquets/', 'events_page', date '2026-12-06'),
@@ -2233,9 +2235,7 @@ insert into pvf.listing_images (
   ('lax-0616', 'https://images.squarespace-cdn.com/content/v1/627afaab0ba60d47e4e906f0/a23ac22a-546b-45d1-8210-8a9310edda98/DSC00221.jpg', 'https://www.ingredientstudios.com/events', 'events_page', date '2026-12-06'),
   ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2013/05/P1200887-scaled.jpg', 'https://www.laconservancy.org/learn/historic-places/innes-house/', 'og_image', date '2026-12-06'),
   ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2023/07/900-×-900-px-Featured-Image-Block-5-600x600.png', 'https://www.laconservancy.org/tours-events/', 'events_page', date '2026-12-06'),
-  ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2023/07/Ebell_Mike-Hume-750x400.png', 'https://www.laconservancy.org/learn/historic-sites-for-special-events/', 'events_page', date '2026-12-06'),
-  ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2026/11/Buttons.png', 'https://www.laconservancy.org/tours-events/', 'events_page', date '2026-12-06'),
-  ('lax-0618', 'https://d1u1wt6xlk1ysg.cloudfront.net/api/file/L2yMO9QFSe6MvR013vvH/convert?w=400&compress=true&fit=max', 'https://www.theicala.org/en/get-involved/corporate', 'events_page', date '2026-12-06')
+  ('lax-0617', 'https://www.laconservancy.org/wp-content/uploads/2023/07/Ebell_Mike-Hume-750x400.png', 'https://www.laconservancy.org/learn/historic-sites-for-special-events/', 'events_page', date '2026-12-06')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

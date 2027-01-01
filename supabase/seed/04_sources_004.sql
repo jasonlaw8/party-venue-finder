@@ -733,6 +733,7 @@ insert into pvf.listing_sources (
   ('src-lax-04007', 'lax-0964', 'partyslate_listing', 'https://www.partyslate.com/venues/genghis-cohen', 'discovery,address', date '2026-12-06'),
   ('src-lax-04008', 'lax-0964', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Genghis+Cohen+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-04009', 'lax-0965', 'venue_site', 'https://www.gjelina.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-0401-parties', 'lax-0401', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista/parties', 'events_page,spaces', date '2027-01-01'),
   ('src-lax-04010', 'lax-0965', 'venue_site', 'https://www.gjelina.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-04011', 'lax-0965', 'openstreetmap', 'https://www.openstreetmap.org/node/3855955434', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-04012', 'lax-0965', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Gjelina+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
@@ -2486,8 +2487,7 @@ insert into pvf.listing_sources (
   ('src-lax-05956', 'lax-1433', 'venue_site', 'https://mxobywesavila.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-05958', 'lax-1433', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/mxo-by-wes-avila-779964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05959', 'lax-1433', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=MXO+by+Wes+Avila+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-05960', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-05961', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/queer-history-at-work/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
+  ('src-lax-05960', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

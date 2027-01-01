@@ -27,6 +27,13 @@ import {
   rulesByVenue,
 } from "./outside-food-rules.mjs";
 
+function occasionPhrase(occasion) {
+  const text = String(occasion || "").trim();
+  // "private dining" is a mass noun, so "a private dining" is ungrammatical.
+  if (/^private dining$/i.test(text)) return text;
+  return indefinite(text);
+}
+
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
 export const SEARCH_OPPORTUNITY_PATHS = [
@@ -1320,18 +1327,18 @@ function comparisonFaqs(pathName, target, rows) {
   const large = rows.find((row) => roomFits(row, 21)) || b || a;
   if (small) {
     faqs.push({
-      q: `Where can a group of 8–20 look first for ${indefinite(target.occasion)} in ${target.place}?`,
+      q: `Where can a group of 8–20 look first for ${occasionPhrase(target.occasion)} in ${target.place}?`,
       a: `${small.listing.name} is one published option: ${capacityLabel(small.room, small.listing)}. Ask whether that figure is seated, whether the room is private, and whether a smaller party still meets any minimum.`,
     });
   } else if (a) {
     faqs.push({
-      q: `Where can a group of 8–20 look first for ${indefinite(target.occasion)} in ${target.place}?`,
+      q: `Where can a group of 8–20 look first for ${occasionPhrase(target.occasion)} in ${target.place}?`,
       a: `None of the rooms compared here publish a seated count of 20 or fewer. ${a.listing.name} publishes ${capacityLabel(a.room, a.listing)}. Ask whether a smaller party can use that room and whether a minimum still applies.`,
     });
   }
   if (large) {
     faqs.push({
-      q: `What should a group of 21–40 confirm for ${indefinite(target.occasion)} in ${target.place}?`,
+      q: `What should a group of 21–40 confirm for ${occasionPhrase(target.occasion)} in ${target.place}?`,
       a: `${large.listing.name} publishes ${capacityLabel(large.room, large.listing)}. Confirm seated capacity for the actual layout. A large maximum does not guarantee a smaller private room.`,
     });
   }
@@ -1359,7 +1366,7 @@ function comparisonFaqs(pathName, target, rows) {
     a: "No. Party Venue Finder has not verified availability. Capacities, prices, and rules are only what the venues published on their own sites.",
   });
   faqs.push({
-    q: `How do I request proposals for ${indefinite(target.occasion)} in ${target.place}?`,
+    q: `How do I request proposals for ${occasionPhrase(target.occasion)} in ${target.place}?`,
     a: `Post the occasion, city, date, guest count, and budget once. Posting is free. Venues are joining, so a reply is not guaranteed. Contact venues directly too.`,
   });
   const seen = new Set();
@@ -1426,7 +1433,7 @@ export function renderOpportunityComparison(bundle) {
   }
   const body = rows
     .map((row) => {
-      const roomName = cleanRoomName(row.room?.name) || "Venue-level figure";
+      const roomName = cleanRoomName(row.room?.name) || "Whole venue";
       const source = sourceFor(row);
       const sourceHtml = source ? `<a href="${esc(source)}">Source</a>` : "—";
       const place = [row.listing.neighborhood, row.listing.city].filter(Boolean).join(", ");
@@ -1455,7 +1462,7 @@ export function renderOpportunityPlanning(bundle) {
   if (!bundle) return "";
   const { target, planning, guides, related } = bundle;
   return `<section class="about compare-plan" aria-labelledby="plan-h"><h2 id="plan-h">Planning a party in ${esc(target.place)}</h2>
-<p>This section is written for ${esc(indefinite(target.occasion))}.</p>
+<p>This section is written for ${esc(occasionPhrase(target.occasion))}.</p>
 ${planning.map((line) => `<p>${esc(line)}</p>`).join("")}
 <p>Read ${linkHtml(guides)} before you compare proposals. Nearby hubs: ${linkHtml(related)}.</p>
 </section>`;
