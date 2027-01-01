@@ -3,6 +3,13 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
+  ('sp-phl-00089', 'phl-0043', 'Party Area', true, null, null, null, null, 'medium', 'venue_site', 'https://www.theriverdeck.com/packages', date '2026-12-21'),
+  ('sp-phl-00090', 'phl-0043', 'Tent Area', true, null, null, null, null, 'medium', 'venue_site', 'https://www.theriverdeck.com/packages', date '2026-12-21'),
+  ('sp-phl-00091', 'phl-0044', 'Event Hall', true, null, null, null, null, 'medium', 'venue_site', 'https://ukrainianleague.com/events/', date '2026-12-21'),
+  ('sp-phl-00092', 'phl-0045', 'Fruits De Mer', true, null, null, null, null, 'high', 'venue_site', 'https://parc-restaurant.com/', date '2026-12-21'),
+  ('sp-phl-00093', 'phl-0047', '(name not published)', false, null, null, 130, 'Up to 130 guests', 'high', 'venue_site', 'https://www.dlrvenues.com/', date '2026-12-21'),
+  ('sp-phl-00095', 'phl-0052', '(name not published)', false, 50, null, 50, 'Seated up to 50', 'high', 'venue_site', 'https://jacksfirehouse.com/private-dining', date '2026-12-21'),
+  ('sp-phl-00097', 'phl-0055', 'The Grand Salle', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00098', 'phl-0055', 'Theater', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00099', 'phl-0055', 'Orchestra', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
   ('sp-phl-00100', 'phl-0055', 'The Stage', true, null, null, null, null, 'medium', 'venue_site', 'https://specialevents.livenation.com/', date '2026-12-21'),
@@ -2414,14 +2421,7 @@ insert into pvf.listing_spaces (
   ('sp-sat-00195', 'sat-0118', 'Main Lobby and West Hobby', true, null, null, null, null, 'medium', 'venue_site', 'https://www.sahbgcc.com/Events-News', date '2026-12-21'),
   ('sp-sat-00196', 'sat-0118', 'Pre-Function Spaces', true, null, null, null, null, 'medium', 'venue_site', 'https://www.sahbgcc.com/Events-News', date '2026-12-21'),
   ('sp-sat-00197', 'sat-0118', 'Exhibit Halls', true, null, null, null, null, 'medium', 'venue_site', 'https://www.sahbgcc.com/Events-News', date '2026-12-21'),
-  ('sp-sat-00198', 'sat-0119', 'Agave Club', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21'),
-  ('sp-sat-00199', 'sat-0119', 'Arena Floor', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21'),
-  ('sp-sat-00200', 'sat-0119', 'H-E-B Fan Zone', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21'),
-  ('sp-sat-00201', 'sat-0119', 'La Gloria & Burgerteca', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21'),
-  ('sp-sat-00202', 'sat-0120', '(name not published)', false, 220, null, 220, 'Seated up to 220', 'high', 'venue_site', 'https://arcisgolf.com/clubs/canyon-springs-golf-club/private-events', date '2026-12-21'),
-  ('sp-sat-00203', 'sat-0123', 'Eyes Over Texas', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21'),
-  ('sp-sat-00204', 'sat-0123', 'Flags Over Texas', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21'),
-  ('sp-sat-00205', 'sat-0123', 'Plaza', true, null, null, null, null, 'medium', 'venue_site', 'https://www.toweroftheamericas.com/private-events/', date '2026-12-21')
+  ('sp-sat-00198', 'sat-0119', 'Agave Club', true, null, null, null, null, 'medium', 'venue_site', 'https://www.frostbankcenter.com/events', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

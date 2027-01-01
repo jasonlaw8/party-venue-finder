@@ -2,6 +2,12 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sfo-03599', 'sfo-0897', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/park-central-hotel-sf-676399.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sfo-03600', 'sfo-0897', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Park+Central+Hotel+SF+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-03601', 'sfo-0898', 'venue_site', 'https://www.theorchardgardenhotel.com/roots-restaurant', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-03602', 'sfo-0898', 'venue_site', 'https://www.theorchardgardenhotel.com/meetings-events-san-francisco', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sfo-03603', 'sfo-0898', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/roots-restaurant-at-the-orchard-garden-hotel-501746.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sfo-03604', 'sfo-0898', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Roots+Restaurant+at+The+Orchard+Garden+Hotel+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-03605', 'sfo-0899', 'venue_site', 'https://www.properhotel.com/san-francisco/meetings-events/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-03606', 'sfo-0899', 'venue_site', 'https://www.properhotel.com/san-francisco/meetings-events/?namastay=true&findReservation=true', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-03607', 'sfo-0899', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/san-francisco-proper-hotel-724153.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),

@@ -2,6 +2,9 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-phl-00248', 'phl-0135', 'venue_site', 'https://www.lccphila.org/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
+  ('src-phl-00249', 'phl-0136', 'venue_site', 'https://www.powerplantproductions.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
+  ('src-phl-00250', 'phl-0136', 'venue_site', 'https://www.powerplantproductions.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-phl-00251', 'phl-0137', 'venue_site', 'https://www.loewshotels.com/philadelphia-hotel', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00252', 'phl-0137', 'venue_site', 'https://www.loewshotels.com/meetings', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-phl-00253', 'phl-0138', 'venue_site', 'https://www.theturkishbrew.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -2499,10 +2502,7 @@ insert into pvf.listing_sources (
   ('src-san-00772', 'san-0187', 'eventective_listing', 'https://www.eventective.com/san-diego-ca/queen-bee-s-640068.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-san-00773', 'san-0187', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Queen+Bee%27s+Art+and+Cultural+Center+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-san-00774', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-san-00775', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-san-00776', 'san-0188', 'openstreetmap', 'https://www.openstreetmap.org/way/31844394', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
-  ('src-san-00777', 'san-0188', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sky+Zone+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-san-00778', 'san-0189', 'venue_site', 'https://thelomaclub.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
+  ('src-san-00775', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

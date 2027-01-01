@@ -2,6 +2,9 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sea-03026', 'sea-0725', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Staybridge+Suites+Seattle+-+Fremont+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-03027', 'sea-0726', 'venue_site', 'https://www.sunsetbaylodgeballard.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sea-03029', 'sea-0726', 'eventective_listing', 'https://www.eventective.com/seattle-wa/sunset-bay-lodge-at-the-ballard-elks-726453.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-03030', 'sea-0726', 'partyslate_listing', 'https://www.partyslate.com/venues/sunset-bay-lodge-at-the-ballard-elks', 'discovery,address', date '2026-12-05'),
   ('src-sea-03031', 'sea-0726', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sunset+Bay+Lodge+at+the+Ballard+Elks+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-03032', 'sea-0727', 'venue_site', 'https://www.sonesta.com/royal-sonesta/wa/seattle/alexis-royal-sonesta-hotel-seattle/?utm_source=google&utm_medium=organic&utm_campaign=gmb', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -2514,6 +2517,8 @@ insert into pvf.listing_sources (
   ('src-sfo-00902', 'sfo-0224', 'venue_site', 'https://amandineproject.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00903', 'sfo-0224', 'openstreetmap', 'https://www.openstreetmap.org/node/9057648524', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sfo-00904', 'sfo-0224', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Amandine+Los+Altos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-0091-pauley', 'sfo-0091', 'venue_site', 'https://eventservices.berkeley.edu/venues/indoor-venues/mlk-building/', 'spaces,capacity', date '2027-01-01'),
+  ('src-sfo-0091-venues', 'sfo-0091', 'venue_site', 'https://eventservices.berkeley.edu/venues/', 'events_page,spaces,capacity', date '2027-01-01'),
   ('src-sfo-00910', 'sfo-0226', 'venue_site', 'http://www.chefchu.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00911', 'sfo-0226', 'eventective_listing', 'https://www.eventective.com/los-altos-ca/chef-chu-s-536163.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-00912', 'sfo-0226', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Chef+Chu%27s+Los+Altos', 'neighborhood,city_fallback', date '2026-12-05'),
@@ -2596,13 +2601,7 @@ insert into pvf.listing_sources (
   ('src-sfo-00989', 'sfo-0246', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Nordahl+Hall+Sons+of+Norway+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-00990', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00991', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/private-events1', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-00992', 'sfo-0247', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/second-story-776764.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-00993', 'sfo-0247', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Second+Story+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-00994', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-00995', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-00996', 'sfo-0248', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/the-cats-758992.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-00997', 'sfo-0248', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Cats+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-00998', 'sfo-0249', 'venue_site', 'https://www.andalemexican.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
+  ('src-sfo-00992', 'sfo-0247', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/second-story-776764.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

@@ -2,6 +2,11 @@
 insert into pvf.listing_images (
   listing_id, image_url, source_page_url, kind, date_checked
 ) values
+  ('msp-0137', 'https://images.squarespace-cdn.com/content/v1/65a191b8e5937d04d957db99/bcc4ba63-c931-45b5-a00e-00f41ebcd436/Untitled+design+%281%29.png', 'https://www.icedgeconsulting.com/', 'events_page', date '2026-12-21'),
+  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-1.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
+  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-2.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
+  ('msp-0138', 'https://thebackninegolf.com/assets/img/views/main/components/how_b9_works/how-b9-works-slide-3b.jpg', 'https://thebackninegolf.com/local/minneapolis-mn-minnetonka/', 'events_page', date '2026-12-21'),
+  ('msp-0139', 'https://picklexmn.com/images/gallery/hero/homepage-hero.webp', 'https://www.picklexmn.com/', 'og_image', date '2026-12-21'),
   ('msp-0139', 'https://www.picklexmn.com/_next/image?url=%2Fimages%2Fgallery%2Frooms%2Fevent-space-1.webp&w=3840&q=75', 'https://www.picklexmn.com/events#private', 'events_page', date '2026-12-21'),
   ('msp-0141', 'https://www.mplsclub.org/images/dynamic/getImage.gif?ID=100075', 'https://www.mplsclub.org/private-events', 'events_page', date '2026-12-21'),
   ('msp-0141', 'https://www.mplsclub.org/images/dynamic/getImage.gif?ID=100076', 'https://www.mplsclub.org/private-events', 'events_page', date '2026-12-21'),
@@ -2250,12 +2255,7 @@ insert into pvf.listing_images (
   ('pdx-0467', 'https://static1.squarespace.com/static/574dcebcb09f9563a86c1191/t/602185527a38f8045607bc91/1625244135304/yellowcube.png?format=1500w', 'https://afuri.us/', 'og_image', date '2026-12-05'),
   ('pdx-0468', 'https://images.squarespace-cdn.com/content/v1/5b6b6a2796e76f897a5da3f4/59c91044-10d6-49ef-81c7-e39ba0bbda62/ARD-Catering-Buyout-126-Web-Size.jpg', 'https://www.afuriramen.com/pdx-catering', 'events_page', date '2026-12-05'),
   ('pdx-0468', 'https://images.squarespace-cdn.com/content/v1/5b6b6a2796e76f897a5da3f4/6dd7cac0-b379-4538-86ff-d3d2ea95566f/ARD-Catering-Buyout-078-Web-Size.jpg', 'https://www.afuriramen.com/pdx-catering', 'events_page', date '2026-12-05'),
-  ('pdx-0468', 'https://images.squarespace-cdn.com/content/v1/5b6b6a2796e76f897a5da3f4/a3561088-c16c-45b6-b07a-46760db69d30/ARD-Catering-Buyout-046-Web-Size.jpg', 'https://www.afuriramen.com/pdx-catering', 'events_page', date '2026-12-05'),
-  ('pdx-0468', 'https://static1.squarespace.com/static/5b6b6a2796e76f897a5da3f4/68a39643ad30ed1886e0a3e2/68a39643ad30ed1886e0a3e5/1790115078324/Location_Secondary_Slabtown.jpg?format=1500w', 'https://www.afuriramen.com/locations/slabtown', 'og_image', date '2026-12-05'),
-  ('pdx-0469', 'https://www.alamirportland.com/_next/image?url=%2Fimages%2Falmaza-mezze.jpg&w=3840&q=75', 'https://www.alamirportland.com/catering', 'events_page', date '2026-12-05'),
-  ('pdx-0469', 'https://www.alamirportland.com/_next/image?url=%2Fimages%2Flamb-shank.jpg&w=3840&q=75', 'https://www.alamirportland.com/catering', 'events_page', date '2026-12-05'),
-  ('pdx-0469', 'https://www.alamirportland.com/images/mezze-trio.jpg', 'https://www.alamirportland.com/', 'og_image', date '2026-12-05'),
-  ('pdx-0470', 'https://static.wixstatic.com/media/11062b_b20b19f87d50460a9515f0bb0636224bf000.jpg/v1/fill/w_147,h_83,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/11062b_b20b19f87d50460a9515f0bb0636224bf000.jpg', 'https://www.allansmexicanrestaurant.com/catering', 'events_page', date '2026-12-05')
+  ('pdx-0468', 'https://images.squarespace-cdn.com/content/v1/5b6b6a2796e76f897a5da3f4/a3561088-c16c-45b6-b07a-46760db69d30/ARD-Catering-Buyout-046-Web-Size.jpg', 'https://www.afuriramen.com/pdx-catering', 'events_page', date '2026-12-05')
 on conflict (listing_id, image_url, source_page_url) do update set
   kind = excluded.kind,
   date_checked = excluded.date_checked;

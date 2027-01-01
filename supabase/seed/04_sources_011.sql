@@ -2,6 +2,12 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sfo-00993', 'sfo-0247', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Second+Story+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-00994', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-00995', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sfo-00996', 'sfo-0248', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/the-cats-758992.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sfo-00997', 'sfo-0248', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=The+Cats+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-00998', 'sfo-0249', 'venue_site', 'https://www.andalemexican.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00999', 'sfo-0249', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/%C3%A1ndale-mexican-restaurant-756489.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-01000', 'sfo-0249', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=%C3%81ndale+Mexican+Restaurant+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-01001', 'sfo-0250', 'venue_site', 'https://www.hotellosgatos.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -799,6 +805,7 @@ insert into pvf.listing_sources (
   ('src-sfo-01817', 'sfo-0456', 'venue_site', 'https://www.cityofpaloalto.org/gov/depts/csd/parks/preserves/baylands.asp', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-01818', 'sfo-0456', 'venue_site', 'https://www.paloalto.gov/Departments/Community-Services/Facility-Rentals', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-01819', 'sfo-0456', 'openstreetmap', 'https://www.openstreetmap.org/way/28745328', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sfo-0182-parties', 'sfo-0182', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-cupertino/parties', 'events_page,spaces', date '2027-01-01'),
   ('src-sfo-01820', 'sfo-0456', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Lucy+Evans+Baylands+Nature+Interpretive+Center+Palo+Alto', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-01821', 'sfo-0457', 'venue_site', 'https://macpark.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-01822', 'sfo-0457', 'eventective_listing', 'https://www.eventective.com/palo-alto-ca/macarthur-park-palo-alto-37189.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
@@ -2541,13 +2548,7 @@ insert into pvf.listing_sources (
   ('src-sfo-03595', 'sfo-0896', 'venue_site', 'https://www.missionrockresort.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-03596', 'sfo-0896', 'openstreetmap', 'https://www.openstreetmap.org/way/266673467', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sfo-03597', 'sfo-0896', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Mission+Rock+Resort+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-03598', 'sfo-0897', 'venue_site', 'https://www.hyatt.com/hyatt-regency/en-US/sford-hyatt-regency-san-francisco-downtown-soma', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-03599', 'sfo-0897', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/park-central-hotel-sf-676399.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-03600', 'sfo-0897', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Park+Central+Hotel+SF+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-03601', 'sfo-0898', 'venue_site', 'https://www.theorchardgardenhotel.com/roots-restaurant', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-03602', 'sfo-0898', 'venue_site', 'https://www.theorchardgardenhotel.com/meetings-events-san-francisco', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-03603', 'sfo-0898', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/roots-restaurant-at-the-orchard-garden-hotel-501746.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-03604', 'sfo-0898', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Roots+Restaurant+at+The+Orchard+Garden+Hotel+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05')
+  ('src-sfo-03598', 'sfo-0897', 'venue_site', 'https://www.hyatt.com/hyatt-regency/en-US/sford-hyatt-regency-san-francisco-downtown-soma', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

@@ -2,6 +2,9 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sea-00248', 'sea-0059', 'eventective_listing', 'https://www.eventective.com/seattle-wa/wild-ginger-45291.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sea-00249', 'sea-0059', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Wild+Ginger+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-00250', 'sea-0060', 'venue_site', 'https://zeekspizza.com/location/bellevue/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-00251', 'sea-0060', 'venue_site', 'https://zeekspizza.com/private-parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sea-00252', 'sea-0060', 'openstreetmap', 'https://www.openstreetmap.org/node/3921539282', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sea-00253', 'sea-0060', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Zeeks+Pizza+-+Bellevue+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
@@ -2557,10 +2560,7 @@ insert into pvf.listing_sources (
   ('src-sea-03021', 'sea-0724', 'eventective_listing', 'https://www.eventective.com/seattle-wa/springhill-suites-seattle-downtown-south-lake-union-15237.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-03022', 'sea-0724', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=SpringHill+Suites+Seattle+Downtown%2FSouth+Lake+Union+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-03023', 'sea-0725', 'venue_site', 'https://www.ihg.com/staybridge/hotels/us/en/seattle/seasb/hoteldetail', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-03025', 'sea-0725', 'eventective_listing', 'https://www.eventective.com/seattle-wa/staybridge-suites-seattle-fremont-770248.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sea-03026', 'sea-0725', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Staybridge+Suites+Seattle+-+Fremont+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-03027', 'sea-0726', 'venue_site', 'https://www.sunsetbaylodgeballard.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-03029', 'sea-0726', 'eventective_listing', 'https://www.eventective.com/seattle-wa/sunset-bay-lodge-at-the-ballard-elks-726453.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
+  ('src-sea-03025', 'sea-0725', 'eventective_listing', 'https://www.eventective.com/seattle-wa/staybridge-suites-seattle-fremont-770248.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,
