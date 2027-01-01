@@ -2,6 +2,11 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-san-00771', 'san-0187', 'openstreetmap', 'https://www.openstreetmap.org/way/959159202', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
+  ('src-san-00772', 'san-0187', 'eventective_listing', 'https://www.eventective.com/san-diego-ca/queen-bee-s-640068.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
+  ('src-san-00773', 'san-0187', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Queen+Bee%27s+Art+and+Cultural+Center+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-san-00774', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-san-00775', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-san-00776', 'san-0188', 'openstreetmap', 'https://www.openstreetmap.org/way/31844394', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-san-00777', 'san-0188', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sky+Zone+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-san-00778', 'san-0189', 'venue_site', 'https://thelomaclub.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -228,6 +233,7 @@ insert into pvf.listing_sources (
   ('src-san-01007', 'san-0243', 'venue_site', 'https://www.drinknewtopia.com/tasting-room/scripps-ranch/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-san-01008', 'san-0243', 'openstreetmap', 'https://www.openstreetmap.org/node/13878422219', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-san-01009', 'san-0243', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Newtopia+Cyder+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-san-0101-20270101', 'san-0101', 'venue_site', 'https://avocadohouse.love/', 'description', date '2027-01-01'),
   ('src-san-01010', 'san-0244', 'venue_site', 'https://oggis.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-san-01011', 'san-0244', 'venue_site', 'https://www.oggis.com/catering/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-san-01012', 'san-0244', 'openstreetmap', 'https://www.openstreetmap.org/way/31816397', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
@@ -1039,7 +1045,7 @@ insert into pvf.listing_sources (
   ('src-san-01915', 'san-0456', 'eventective_listing', 'https://www.eventective.com/san-diego-ca/tower-beach-club-724216.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-san-01916', 'san-0456', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Tower+Beach+Club+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-san-01917', 'san-0457', 'venue_site', 'https://triton-charters.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-san-01918', 'san-0457', 'venue_site', 'https://triton-charters.com/yacht-rental-san-diego/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-san-01918', 'san-0457', 'venue_site', 'https://triton-charters.com/yacht-rental-san-diego/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2027-01-01'),
   ('src-san-01919', 'san-0457', 'eventective_listing', 'https://www.eventective.com/san-diego-ca/triton-charters-742714.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-san-01920', 'san-0457', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Triton+Charters+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-san-01921', 'san-0458', 'venue_site', 'https://www.invitedclubs.com/clubs/university-club-san-diego/host-event', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2516,13 +2522,7 @@ insert into pvf.listing_sources (
   ('src-sea-00238', 'sea-0057', 'venue_site', 'https://suitebellevue.com/downtown-bellevue-bellevue-suite-restaurant-and-lounge-parties', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sea-00239', 'sea-0057', 'openstreetmap', 'https://www.openstreetmap.org/node/3926527632', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sea-00240', 'sea-0057', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Suite+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-00241', 'sea-0058', 'venue_site', 'https://sumyeekae.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-00242', 'sea-0058', 'venue_site', 'https://sumyeekae.com/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sea-00243', 'sea-0058', 'openstreetmap', 'https://www.openstreetmap.org/way/1478964894', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
-  ('src-sea-00244', 'sea-0058', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sum+Yee+Kae+Seafood+Restaurant+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-00245', 'sea-0059', 'venue_site', 'https://www.wildginger.net/locations-bellevue', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-00246', 'sea-0059', 'venue_site', 'https://www.wildginger.net/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sea-00247', 'sea-0059', 'openstreetmap', 'https://www.openstreetmap.org/node/1206853622', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05')
+  ('src-sea-00241', 'sea-0058', 'venue_site', 'https://sumyeekae.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

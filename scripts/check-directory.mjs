@@ -166,7 +166,7 @@ check(
     ruleLoad.dropped.length === 0 &&
     ruleLoad.rules.every((row) => seed.listings.some((listing) => listing.id === row.venue_id)),
 );
-check("16383 spaces", seed.spaces.length === 16383);
+check("16384 spaces", seed.spaces.length === 16384);
 check(
   "logo images removed",
   seed.images.length === 19015 && seed.images.every((row) => !isLogoImage(row.image_url)),
@@ -197,7 +197,7 @@ check(
   ),
 );
 check("9572 organizations", seed.organizations.length === 9572);
-check("30703 sources", seed.sources.length === 30703);
+check("30717 sources", seed.sources.length === 30717);
 check(
   "missing websites included",
   seed.listings.filter((row) => row.website_url == null).length >= 25,

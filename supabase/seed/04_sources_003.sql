@@ -1561,6 +1561,7 @@ insert into pvf.listing_sources (
   ('src-lax-02137', 'lax-0513', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Burton+House+Beverly+Hills+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02138', 'lax-0514', 'venue_site', 'https://serendipitylabs.com/us/ca/los-angeles-downtown/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-02139', 'lax-0514', 'venue_site', 'https://serendipitylabs.com/us/ca/los-angeles-downtown/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
+  ('src-lax-0214-20270101', 'lax-0214', 'venue_site', 'https://metropolbanquet.com/', 'description', date '2027-01-01'),
   ('src-lax-02140', 'lax-0514', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/business-meeting-venue-in-los-angeles-downtown-695008.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-02141', 'lax-0514', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Business+Meeting+Venue+in+Los+Angeles+Downtown+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02142', 'lax-0515', 'venue_site', 'https://www.instagram.com/bybloswestwoodla/?hl=en', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2004,6 +2005,7 @@ insert into pvf.listing_sources (
   ('src-lax-02646', 'lax-0636', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/la-cuevita-bar-774403.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-02647', 'lax-0636', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=La+Cuevita+Bar+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02648', 'lax-0637', 'venue_site', 'https://www.lacuisine.co/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-0265-20270101', 'lax-0265', 'venue_site', 'https://www.ranchosanjoaquin.com/', 'description', date '2027-01-01'),
   ('src-lax-02650', 'lax-0637', 'eventective_listing', 'https://www.eventective.com/venice-ca/la-cuisine-739732.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-02651', 'lax-0637', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=La+Cuisine+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-02652', 'lax-0638', 'venue_site', 'https://laincubator.org/la-kretz-innovation-campus/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -2473,8 +2475,7 @@ insert into pvf.listing_sources (
   ('src-lax-03179', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/location/los-angeles/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03180', 'lax-0765', 'venue_site', 'https://stksteakhouse.com/en-us/private-events/los-angeles/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-03181', 'lax-0765', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stk-los-angeles-670359.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-03182', 'lax-0765', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=STK+Los+Angeles+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-03183', 'lax-0766', 'venue_site', 'https://www.stradellacourtmansion.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
+  ('src-lax-03182', 'lax-0765', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=STK+Los+Angeles+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

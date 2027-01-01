@@ -2,6 +2,10 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-pdx-00381', 'pdx-0098', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Hale%27s+Restaurant+Hillsboro', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-pdx-00382', 'pdx-0099', 'venue_site', 'https://thehappypandaco.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-pdx-00383', 'pdx-0099', 'venue_site', 'https://thehappypandaco.com/chinese-catering-beaverton-or/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-pdx-00384', 'pdx-0099', 'openstreetmap', 'https://www.openstreetmap.org/node/2297522138', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-pdx-00385', 'pdx-0099', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Happy+Panda+Hillsboro', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-pdx-00386', 'pdx-0100', 'venue_site', 'https://www.hydhubpdx.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-pdx-00387', 'pdx-0100', 'venue_site', 'https://www.hydhubpdx.com/catering.html', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
@@ -2354,6 +2358,7 @@ insert into pvf.listing_sources (
   ('src-pdx-02765', 'pdx-0703', 'venue_site', 'https://www.oswegogrill.com/groupdining', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-pdx-02766', 'pdx-0703', 'openstreetmap', 'https://www.openstreetmap.org/way/473249704', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-pdx-02767', 'pdx-0703', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Oswego+Grill+Wilsonville', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-pdx-0350-20270101', 'pdx-0350', 'venue_site', 'https://www.pcs.org/rent/rent-the-armory', 'description', date '2027-01-01'),
   ('src-phl-00001', 'phl-0001', 'venue_site', 'https://yourlegacycenter.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00002', 'phl-0002', 'venue_site', 'https://artsballroom.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00003', 'phl-0003', 'venue_site', 'https://www.desmondweddings.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
@@ -2590,12 +2595,7 @@ insert into pvf.listing_sources (
   ('src-phl-00239', 'phl-0130', 'venue_site', 'https://constitutioncenter.org/museum/facility-rentals-form', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-phl-00240', 'phl-0131', 'venue_site', 'https://www.platformthirty.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00241', 'phl-0132', 'venue_site', 'https://www.mccormickandschmicks.com/location/mccormick-schmicks-seafood-steaks-philadelphia-pa/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-phl-00242', 'phl-0132', 'venue_site', 'https://www.mccormickandschmicks.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
-  ('src-phl-00243', 'phl-0133', 'venue_site', 'https://thecurtisatrium.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-phl-00244', 'phl-0133', 'venue_site', 'https://thecurtisatrium.com/contact/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
-  ('src-phl-00245', 'phl-0134', 'venue_site', 'https://jeniceeventcenter.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
-  ('src-phl-00246', 'phl-0134', 'venue_site', 'https://jeniceeventcenter.com/booking/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
-  ('src-phl-00247', 'phl-0135', 'venue_site', 'https://www.lccphila.org/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21')
+  ('src-phl-00242', 'phl-0132', 'venue_site', 'https://www.mccormickandschmicks.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

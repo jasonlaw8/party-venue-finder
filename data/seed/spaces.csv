@@ -13808,7 +13808,6 @@ sp-sea-01000,sea-0623,Music Studio,true,,,,,listing_name_only,eventective_listin
 sp-sea-01001,sea-0623,Podcasting,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-01002,sea-0623,Production Area,true,,,,,listing_name_only,eventective_listing,,2026-12-05
 sp-sea-01003,sea-0624,(name not published),false,,,12,"For clay events, we can accommodate between 5–12 participants. Risograph events can accommodate 5–10 participants. All private events require a minimum of 5 participants.",medium,venue_site,https://www.reclaimclay.com/private-events,2026-12-05
-sp-sea-01004,sea-0625,Bar staff + event coordinator,true,35,75,75,35 seated,high,venue_site,https://richrichseattle.com/contact/bookings-events/,2026-12-05
 sp-sea-01015,sea-0635,(name not published),false,,,27,"We can accommodate up to 27 guests including yourself. The boat is spacious, warm and comfortable in any weather.",medium,venue_site,https://www.seattlefunboat.com/party-basics.html,2026-12-05
 sp-sea-01018,sea-0640,SIFF Cinema Downtown,true,,,570,"With 570 premium seats, state of the art A/V capabilities, and stylish lobby, SIFF Cinema Downtown is a historic venue as one of only two operating cinemas in the world with the capability of screenin",high,venue_site,https://www.siff.net/cinema/venue-rentals,2026-12-05
 sp-sea-01019,sea-0640,SIFF Cinema Uptown,true,480,,480,"The three screen historic venue originally opened its doors in 1926, with a grand neon marquee on the exterior and neon-lined lobby, its auditoriums seat 480, 270, and 172 and has 3D capabilities.",high,venue_site,https://www.siff.net/cinema/venue-rentals,2026-12-05
@@ -17070,3 +17069,5 @@ sp-lax-1145-01,lax-1145,Ballroom,true,250,,250,"With capacity for up to 250 gues
 sp-lax-1145-02,lax-1145,Chapel,true,,,,,medium,venue_site,https://rosewadeevents.com/chapel/,2027-01-01
 sp-lax-1145-03,lax-1145,Speakeasy Cocktail Room,true,,,,,medium,venue_site,https://rosewadeevents.com/the-speakeasy/,2027-01-01
 sp-lax-1145-04,lax-1145,The Suites,true,,,,,medium,venue_site,https://rosewadeevents.com/the-suites/,2027-01-01
+sp-sea-0112-ballroom,sea-0112,Grand Ballroom,true,800,,800,The space comfortably accommodates banquets of up to 800 guests,high,venue_site,https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/book-meeting-space,2027-01-01
+sp-sea-0112-boardroom,sea-0112,Executive Boardroom,true,,,24,Executive Boardroom for meetings up to 24 people,high,venue_site,https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/about-the-conference-center,2027-01-01

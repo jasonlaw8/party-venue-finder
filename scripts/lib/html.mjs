@@ -42,6 +42,7 @@ import {
   venueOverview,
 } from "./seo.mjs";
 import { venuePriceLines } from "./prices.mjs";
+import { gscVenueSeo } from "./gsc-venue-seo.mjs";
 import { filterRepeatedPriceLines, renderPackageSection } from "./birthday-packages.mjs";
 import { filterRepeatedHourlyPriceLines, renderHourlyRateSection } from "./hourly-rates.mjs";
 import { renderOutsideFoodSection } from "./outside-food-rules.mjs";
@@ -378,7 +379,7 @@ export function renderVenuePage(listing, spaces, images, sources, context = {}) 
 <div class="wrap">${crumbs(crumbItems)}</div>
 <header class="wrap v-head">
 <p class="pill t-${kind}">${icon(kind)}${esc(categoryLabel(listing.category))}</p>
-<h1>${esc(listing.name)}</h1>
+<h1>${esc(gscVenueSeo(listing)?.h1 || listing.name)}</h1>
 <p class="v-meta">${place ? `<span>${icon("pin")}${esc(place)}</span>` : ""}<span>${icon("users")}${esc(capacityLabel(listing))}</span>${
     price ? `<span>${icon("dollar")}${esc(price)}</span>` : ""
   }</p>

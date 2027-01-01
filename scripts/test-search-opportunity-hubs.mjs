@@ -427,3 +427,10 @@ assert.match(venueDescription("san-0399"), /Published prices start from \$150 pe
 assert.equal(/Published prices include from/.test(venueDescription("san-0399")), false);
 
 console.log(`search opportunity hub checks passed for ${SEARCH_OPPORTUNITY_PATHS.length} pages`);
+
+const tritonRow = sanDiegoRows.find((row) => row.id === "san-0457");
+assert.ok(tritonRow, "Triton Charters comparison row missing");
+assert.ok(/A 75-Foot Catamaran/.test(tritonRow.text), "Triton row should show its 75-foot catamaran: " + tritonRow.text);
+assert.ok(/up to 100 guests/.test(tritonRow.text), "Triton row should show 100 guests: " + tritonRow.text);
+assert.equal(/Aquata/.test(tritonRow.text), false, "Triton row still shows Aquata");
+assert.ok(tritonRow.text.includes("from $1,120 per hour"), "Triton row should show 2027 rates: " + tritonRow.text);

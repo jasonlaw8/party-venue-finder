@@ -2,6 +2,12 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sea-00242', 'sea-0058', 'venue_site', 'https://sumyeekae.com/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sea-00243', 'sea-0058', 'openstreetmap', 'https://www.openstreetmap.org/way/1478964894', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sea-00244', 'sea-0058', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Sum+Yee+Kae+Seafood+Restaurant+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-00245', 'sea-0059', 'venue_site', 'https://www.wildginger.net/locations-bellevue', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sea-00246', 'sea-0059', 'venue_site', 'https://www.wildginger.net/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sea-00247', 'sea-0059', 'openstreetmap', 'https://www.openstreetmap.org/node/1206853622', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sea-00248', 'sea-0059', 'eventective_listing', 'https://www.eventective.com/seattle-wa/wild-ginger-45291.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-00249', 'sea-0059', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Wild+Ginger+Bellevue', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-00250', 'sea-0060', 'venue_site', 'https://zeekspizza.com/location/bellevue/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -814,6 +820,7 @@ insert into pvf.listing_sources (
   ('src-sea-01117', 'sea-0271', 'partyslate_listing', 'https://www.partyslate.com/venues/hyatt-house-seattle-redmond', 'discovery,address', date '2026-12-05'),
   ('src-sea-01118', 'sea-0271', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Hyatt+House+Seattle%2FRedmond+Redmond', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-01119', 'sea-0272', 'venue_site', 'https://www.marriott.com/en-us/hotels/seamc-seattle-marriott-redmond/overview/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sea-0112-20270101', 'sea-0112', 'venue_site', 'https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/about-the-conference-center', 'spaces,capacity', date '2027-01-01'),
   ('src-sea-01121', 'sea-0272', 'eventective_listing', 'https://www.eventective.com/redmond-wa/seattle-marriott-redmond-50361.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-01122', 'sea-0272', 'partyslate_listing', 'https://www.partyslate.com/venues/seattle-marriott-redmond', 'discovery,address', date '2026-12-05'),
   ('src-sea-01123', 'sea-0272', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Seattle+Marriott+Redmond+Redmond', 'neighborhood,city_fallback', date '2026-12-05'),
@@ -907,6 +914,7 @@ insert into pvf.listing_sources (
   ('src-sea-01217', 'sea-0295', 'venue_site', 'https://www.bindaasrenton.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-01218', 'sea-0295', 'venue_site', 'https://bindaasrenton.com/party', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sea-01219', 'sea-0295', 'openstreetmap', 'https://www.openstreetmap.org/node/6136490217', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sea-0122-20270101', 'sea-0122', 'venue_site', 'https://www.lombardisitalian.com/private-dining-catering', 'description', date '2027-01-01'),
   ('src-sea-01220', 'sea-0295', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Bindaas+Renton', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-01221', 'sea-0296', 'venue_site', 'https://www.blossomrenton.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-01222', 'sea-0296', 'venue_site', 'https://www.blossomrenton.com/blossomspace', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
@@ -2554,13 +2562,7 @@ insert into pvf.listing_sources (
   ('src-sea-03014', 'sea-0722', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Silver+Cloud+Hotel+Seattle+Stadium+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-03015', 'sea-0723', 'venue_site', 'https://www.silvercloud.com/seattlelakeunion/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-03016', 'sea-0723', 'venue_site', 'https://www.silvercloud.com/seattlelakeunion/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sea-03017', 'sea-0723', 'eventective_listing', 'https://www.eventective.com/seattle-wa/silver-cloud-inn-387881.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sea-03018', 'sea-0723', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Silver+Cloud+Inn+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-03019', 'sea-0724', 'venue_site', 'https://www.marriott.com/en-us/hotels/seadt-springhill-suites-seattle-downtown-south-lake-union/overview/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-03021', 'sea-0724', 'eventective_listing', 'https://www.eventective.com/seattle-wa/springhill-suites-seattle-downtown-south-lake-union-15237.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sea-03022', 'sea-0724', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=SpringHill+Suites+Seattle+Downtown%2FSouth+Lake+Union+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sea-03023', 'sea-0725', 'venue_site', 'https://www.ihg.com/staybridge/hotels/us/en/seattle/seasb/hoteldetail', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sea-03025', 'sea-0725', 'eventective_listing', 'https://www.eventective.com/seattle-wa/staybridge-suites-seattle-fremont-770248.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
+  ('src-sea-03017', 'sea-0723', 'eventective_listing', 'https://www.eventective.com/seattle-wa/silver-cloud-inn-387881.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

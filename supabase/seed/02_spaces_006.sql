@@ -861,7 +861,6 @@ insert into pvf.listing_spaces (
   ('sp-sea-01001', 'sea-0623', 'Podcasting', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sea-01002', 'sea-0623', 'Production Area', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sea-01003', 'sea-0624', '(name not published)', false, null, null, 12, 'For clay events, we can accommodate between 5–12 participants. Risograph events can accommodate 5–10 participants. All private events require a minimum of 5 participants.', 'medium', 'venue_site', 'https://www.reclaimclay.com/private-events', date '2026-12-05'),
-  ('sp-sea-01004', 'sea-0625', 'Bar staff + event coordinator', true, 35, 75, 75, '35 seated', 'high', 'venue_site', 'https://richrichseattle.com/contact/bookings-events/', date '2026-12-05'),
   ('sp-sea-01015', 'sea-0635', '(name not published)', false, null, null, 27, 'We can accommodate up to 27 guests including yourself. The boat is spacious, warm and comfortable in any weather.', 'medium', 'venue_site', 'https://www.seattlefunboat.com/party-basics.html', date '2026-12-05'),
   ('sp-sea-01018', 'sea-0640', 'SIFF Cinema Downtown', true, null, null, 570, 'With 570 premium seats, state of the art A/V capabilities, and stylish lobby, SIFF Cinema Downtown is a historic venue as one of only two operating cinemas in the world with the capability of screenin', 'high', 'venue_site', 'https://www.siff.net/cinema/venue-rentals', date '2026-12-05'),
   ('sp-sea-01019', 'sea-0640', 'SIFF Cinema Uptown', true, 480, null, 480, 'The three screen historic venue originally opened its doors in 1926, with a grand neon marquee on the exterior and neon-lined lobby, its auditoriums seat 480, 270, and 172 and has 3D capabilities.', 'high', 'venue_site', 'https://www.siff.net/cinema/venue-rentals', date '2026-12-05'),
@@ -937,6 +936,8 @@ insert into pvf.listing_spaces (
   ('sp-sea-01117', 'sea-0678', 'Boardroom (1808', true, null, null, 12, 'Located on the 18th floor, this 323 sq ft boardroom features sweeping downtown views and elegant furnishings for up to 12 guests.', 'high', 'venue_site', 'https://www.warwickhotels.com/warwick-seattle/meetings-and-events/weddings', date '2026-12-05'),
   ('sp-sea-01118', 'sea-0678', 'Emerald Suite (1908', true, null, null, 30, 'Perched on the 19th floor, the 517 sq ft Emerald Suite offers stunning skyline views and is ideal for hospitality events or intimate gatherings of up to 30.', 'high', 'venue_site', 'https://www.warwickhotels.com/warwick-seattle/meetings-and-events/weddings', date '2026-12-05'),
   ('sp-sea-01119', 'sea-0679', '206 Zulu', true, 200, 735, 735, 'With a capacity of 735 standing and 200 seated, the Ballroom is an ideal setting for public or private performances, music shows, parties, lectures, or could be used for larger music and dance classes', 'high', 'venue_site', 'https://washingtonhall.org/event-spaces/', date '2026-12-05'),
+  ('sp-sea-0112-ballroom', 'sea-0112', 'Grand Ballroom', true, 800, null, 800, 'The space comfortably accommodates banquets of up to 800 guests', 'high', 'venue_site', 'https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/book-meeting-space', date '2027-01-01'),
+  ('sp-sea-0112-boardroom', 'sea-0112', 'Executive Boardroom', true, null, null, 24, 'Executive Boardroom for meetings up to 24 people', 'high', 'venue_site', 'https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/about-the-conference-center', date '2027-01-01'),
   ('sp-sea-01120', 'sea-0680', 'Destiny', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sea-01121', 'sea-0680', 'Emerald Star', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sea-01122', 'sea-0680', 'Olympic Star', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
@@ -2207,9 +2208,7 @@ insert into pvf.listing_spaces (
   ('sp-sfo-00870', 'sfo-0615', 'Board Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00871', 'sfo-0615', 'Chart Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
   ('sp-sfo-00872', 'sfo-0615', 'Northwest Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-sfo-00873', 'sfo-0615', 'Starting Line Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-sfo-00874', 'sfo-0615', 'Ward Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
-  ('sp-sfo-00875', 'sfo-0618', 'mirus gallery', true, null, null, 350, 'Reception for up to 350 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05')
+  ('sp-sfo-00873', 'sfo-0615', 'Starting Line Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   name = excluded.name,

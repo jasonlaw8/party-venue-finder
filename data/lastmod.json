@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-31",
+  "revision": "2027-01-01",
   "pages": {
     "/venues/atl-0001": {
       "hash": "433107617563c522cb7060e0c000017a7f965fc6c44d45c2456fd1a546a54b26",
@@ -1898,16 +1898,16 @@
       "date": "2026-12-29"
     },
     "/venues/sfo-0458": {
-      "hash": "b0bb7d98614ebd5fc4cc515665f22acb1215df3ecce2a6b9b32553896c32b60c",
-      "date": "2026-12-30"
+      "hash": "f4cf2178200e509fb89d3b6b551c696a6d264871fd0bc6e77947bc3e13f406bf",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0460": {
       "hash": "01bdbe623d3b08655023e052a532975d8c15305ab68d4b7309a9083fce1f349f",
       "date": "2026-12-29"
     },
     "/venues/sfo-0461": {
-      "hash": "8a0a7896c719233e28ebee2dcbe1c7b3316f12920aa737e01a56307ac129e384",
-      "date": "2026-12-29"
+      "hash": "12a862734aa4590ae5e73255a906897ef7ce5287023ed54709c7e5ee2de632fb",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0464": {
       "hash": "269386eec012420fc2ebba22a112e33d357e0e4aaa1dab91a47e338c071321c8",
@@ -1922,16 +1922,16 @@
       "date": "2026-12-29"
     },
     "/venues/sfo-0472": {
-      "hash": "b857056e1653aa4f73b449eb93e8160c173a337b4fb3f3022b0185ffe3596ec6",
-      "date": "2026-12-29"
+      "hash": "fff4c00c7ac47b3a9c83871824d2c17cf9f81a604f79b5dde43bb5ded32e2849",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0475": {
       "hash": "4db51d820b1ba75aa03b7868c36e506e466349293dcaf60a7efe1940138530f0",
       "date": "2026-12-29"
     },
     "/venues/sfo-0477": {
-      "hash": "3cd7c4d63ea751660d87415a48877db6b46e3697910f90cf7ee257b3baff83d5",
-      "date": "2026-12-29"
+      "hash": "d6aff1d7b787bff825cb9e7d96a224081fb776780824495c9817800f3d659c0a",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0478": {
       "hash": "f3f2cf285e6f65b08c0791d2261f39332ba98a70121cdbeb810160db2b53bac5",
@@ -1942,8 +1942,8 @@
       "date": "2026-12-29"
     },
     "/venues/sfo-0484": {
-      "hash": "2246a403b4933f0d51d0dcc8e30c1af7cb37256d7e8c7c22c6c29c0b78028488",
-      "date": "2026-12-29"
+      "hash": "e6a5956c94fed9eb5a6ae6fedad8ee80fc9ac1d9e031ff6a2d10a0524265d63e",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0485": {
       "hash": "8fb68df5280b562508f78b0cbf66f409f4b17ab4ef47755e3da995d1de4fd9bb",
@@ -1958,8 +1958,8 @@
       "date": "2026-12-29"
     },
     "/venues/sfo-0490": {
-      "hash": "919db11b9a5208a1d6032d074c345b7480ab416c90e5b1ee9975fa865d823610",
-      "date": "2026-12-29"
+      "hash": "28e35d139fe5bf60d3a7694832a8741add04758b41b3369d302eb45cce5fcb4d",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0491": {
       "hash": "b3a923aae66fe14f3c83a19b044ac8f13a580f6f828fdd02e6b45978c218aee8",
@@ -2238,8 +2238,8 @@
       "date": "2026-12-29"
     },
     "/venues/sfo-0622": {
-      "hash": "4ed9caeb5a19f7324fe75e06f215063aeb96010b86cd445dcc629b119fcf62ac",
-      "date": "2026-12-29"
+      "hash": "09eb6e8cca5b23bef9a1dddca0dad79cdad2116fcbda872fed9bef1123890420",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0623": {
       "hash": "2c77c919a20cac648728a2bd72dd15808d49cefee5410ef97bb679433e45ba09",
@@ -8982,8 +8982,8 @@
       "date": "2026-12-29"
     },
     "/venues/lax-0214": {
-      "hash": "e347266d4e107d3c701bc94772ad8d5c21f9f482282c0e894c112ed5f5c0bcd6",
-      "date": "2026-12-29"
+      "hash": "1e1644f1e21dda640356e4cc266e17c2879f4d29ad849ebbcd9aa8d598a91509",
+      "date": "2027-01-01"
     },
     "/venues/lax-0215": {
       "hash": "b6461ccd9408612bf7ed5621bbc15c8572f8a31e15c421f20450c826c0788a00",
@@ -9066,8 +9066,8 @@
       "date": "2026-12-29"
     },
     "/venues/lax-0265": {
-      "hash": "4058915ec823f8db67c74b5d5a9e204077687b5f607ffdff98ef91b17619dfff",
-      "date": "2026-12-29"
+      "hash": "8a3f4f9a454b96d8903e7287aa1caffc24287304c6e2d4b5285a7f06999f0e8a",
+      "date": "2027-01-01"
     },
     "/venues/lax-0266": {
       "hash": "8a5343770e0bb1e66d488892cf20ed1fd48ab69dd9071d96b0ffc018702a09ad",
@@ -11050,8 +11050,8 @@
       "date": "2026-12-29"
     },
     "/venues/lax-1442": {
-      "hash": "4c7c83066b26956468fd65eff26d9b1ab318ff683a1dfc24473de3cb98a27f61",
-      "date": "2026-12-29"
+      "hash": "83f40fa051914e11629bee48e42459dffc245529a80e08b406155f2678a89f4c",
+      "date": "2027-01-01"
     },
     "/venues/lax-1443": {
       "hash": "9cbc511e7f29904dbf568734783c0ee5fbe16d8198340e03698396a3108d4151",
@@ -17298,8 +17298,8 @@
       "date": "2026-12-29"
     },
     "/venues/pdx-0350": {
-      "hash": "23956a0b47b3262b342bd302c2d32ce3cf57aabaaac32b5ce5bd5dc0b8c2b881",
-      "date": "2026-12-29"
+      "hash": "d821794023bbf9453231216db3e7df40d22e03785f6818153efb4b6571eb30eb",
+      "date": "2027-01-01"
     },
     "/venues/pdx-0353": {
       "hash": "987ff5498270671c2638d02b652a43c9e6e215a3da76aeb24b48b94dfb09e79d",
@@ -19786,8 +19786,8 @@
       "date": "2026-12-29"
     },
     "/venues/san-0457": {
-      "hash": "9f6fe4b3df072b93fd73b02779cb1a1fa9443fc6e09f3b80b13fa316191428cb",
-      "date": "2026-12-29"
+      "hash": "ffdc3369c3dfa94418142b70344a968c4aa748d7344b5d416a72bf9bd0a18ddb",
+      "date": "2027-01-01"
     },
     "/venues/san-0458": {
       "hash": "e5ce538cd6092982427c181769881bd3c4b90cd45e8338315646555fcddaa3cb",
@@ -20438,8 +20438,8 @@
       "date": "2026-12-29"
     },
     "/venues/sea-0122": {
-      "hash": "5cb39314f9d924b1863193671579a26d8dfbc2051fb4d353d3ac0a0ea67d0b84",
-      "date": "2026-12-29"
+      "hash": "44561adcafb21baae6242313ee0f6293de4f37ab46b8287e9a3f29e54775e0ac",
+      "date": "2027-01-01"
     },
     "/venues/sea-0123": {
       "hash": "24b270df47eceb668619bde43219f8050e7f6acfb8ba315c8cdf3ef0ebca4a89",
@@ -21362,8 +21362,8 @@
       "date": "2026-12-29"
     },
     "/venues/sea-0625": {
-      "hash": "774587e3a6e8eb985858ebbf6e6a8ab1feee8a7689e15942a95b4f330bbcd21b",
-      "date": "2026-12-29"
+      "hash": "f706d62240a666f0680ef3be3ddc361e17aae41b5bada7771fdde6f22b62909a",
+      "date": "2027-01-01"
     },
     "/venues/sea-0628": {
       "hash": "96d84c7bca85d9cbb9da59ad2638e478b08e604fe6a6501e112897300937960c",
@@ -21534,8 +21534,8 @@
       "date": "2026-12-29"
     },
     "/venues/sea-0684": {
-      "hash": "5d93b401f0382207d1396f47e7cdca6c04e33cfd709af781ec88ebe3bcb39fca",
-      "date": "2026-12-29"
+      "hash": "dbe842211f2b21f1151857a91ab5e0d04d175eeeaa4f9d7123484f9980cabee9",
+      "date": "2027-01-01"
     },
     "/venues/sea-0686": {
       "hash": "ea103fc163468fbe48c44b4efbd62cffdd3c3e1e043bcb4c21168c18f1903efe",
@@ -22434,40 +22434,40 @@
       "date": "2026-12-29"
     },
     "/pricing": {
-      "hash": "6c9d405ff825c1575f9c2aafdf5ae2c1bfbace2689a7578e365ebbdadd7564a7",
-      "date": "2026-12-29"
+      "hash": "88f389fc1b72435b18918fd65f733209d17e203ab634460bb67ba031c111456c",
+      "date": "2027-01-01"
     },
     "/guides": {
       "hash": "27c921c7db28fd3ef5ad860c8d40bc9f30c299d20323189434e244a6befb47c4",
       "date": "2026-12-27"
     },
     "/guides/private-dining-cost-for-20-guests": {
-      "hash": "2ae87a0cab6d5d60a3ead72f4598e681ce1de44ad71fe49e6461a933eb980921",
-      "date": "2026-12-27"
+      "hash": "d8397675cedec6aaf6ebdb70febceb7301b5e4144b72a53e0446e78b2ca5c395",
+      "date": "2027-01-01"
     },
     "/guides/private-room-vs-restaurant-buyout": {
-      "hash": "47d2d5a8fafca9397799fc3738ee9354459d086c51dab008b60fa5d3cbaa77a6",
-      "date": "2026-12-31"
+      "hash": "5113c0caae282adce3e1dd6b0543df90ed95e0cbf086d61b2079cb1f9a8a1289",
+      "date": "2027-01-01"
     },
     "/guides/questions-to-ask-before-booking-a-party-venue": {
-      "hash": "ed4608babb78a9a5fc276b4077a4cfc19a2b021635c84af671618c1a5f0f4232",
-      "date": "2026-12-31"
+      "hash": "93829b9b38810fd3411d4183e3c04fc36dc2ff2b5e96301239abe8253377a86d",
+      "date": "2027-01-01"
     },
     "/guides/food-and-beverage-minimums-explained": {
-      "hash": "2d3ad389764096559998ba84b520b0d51fa02c5e7bb6d832734ca081b4b56809",
-      "date": "2026-12-27"
+      "hash": "161baddcb1170d4072a0f332798425850297d784eba78f3ac9855b1b87869978",
+      "date": "2027-01-01"
     },
     "/guides/seated-vs-standing-capacity": {
-      "hash": "df4d1b372ab7c3129e120841765c26819018360b9742e02550c3b38978c69caa",
-      "date": "2026-12-31"
+      "hash": "27f391b79f27fe0cdca23f81578dda0a1e7bd93edd5037529acd4ce6e196c787",
+      "date": "2027-01-01"
     },
     "/guides/private-room-for-20-guests": {
-      "hash": "8690f852870449fe6916648db5f7a5962e307382333e28c6fd86d5c36a0467fe",
-      "date": "2026-12-31"
+      "hash": "8c1e3524c20e6c28bc1dbb9d28f2f7820ae814183e5610596262d2efe1cef2f0",
+      "date": "2027-01-01"
     },
     "/guides/private-dining-room-for-20-guests": {
-      "hash": "de2e2eb84448b9b0fe04080389282aab6767024b91a3c2df98b76145fbe10eab",
-      "date": "2026-12-28"
+      "hash": "c3e922360f760c5d2ba143d4a0f328424588bbc5276640e1957e2fab66435cf3",
+      "date": "2027-01-01"
     },
     "/guides/kids-birthday-party-venue-cost": {
       "hash": "cfdbf222c26b830bbebef84c083c50b14e1ed9f6dbdec90649e38640ac084ed4",
@@ -22486,12 +22486,12 @@
       "date": "2026-12-29"
     },
     "/metros/bay-area": {
-      "hash": "1354f5fa9b40a634cb1fa4ab686f2c97226e23aa1bb3644f374f4bd4751804ad",
-      "date": "2026-12-31"
+      "hash": "4b39e8e0dc32cc46145f10be60179f3dd741d9b1cf8d074d0d0803a1b40efaa0",
+      "date": "2027-01-01"
     },
     "/metros/seattle": {
-      "hash": "e599abc97a5919d0fac6670b2b00399e67d0e252502d2e018bcd08ef3f4c5e1b",
-      "date": "2026-12-29"
+      "hash": "ab2fd57dc0af850dec5f944348227e770e2eaebf746e60ba5dc1df281ac22469",
+      "date": "2027-01-01"
     },
     "/metros/los-angeles": {
       "hash": "be2c73895ac7324b7bfc330453c080fc3ff4667caf2f1f866d3ef7343efe0863",
@@ -23178,12 +23178,12 @@
       "date": "2026-12-29"
     },
     "/birthday-party-venues/san-diego": {
-      "hash": "959782bc5aa42cd8d3341f0f2dde71aadc7c6521faad70c63c5ca8e33e489f11",
-      "date": "2026-12-30"
+      "hash": "3f8993d9faf89baeec65da2d9f0b837640d7d5e4cff193d9a7c1e69e1a3057d8",
+      "date": "2027-01-01"
     },
     "/team-offsite-venues/san-diego": {
-      "hash": "be5533a51372ce0a762e1e020cbe1a8ecb666e885ee4647576ffc5e946560736",
-      "date": "2026-12-30"
+      "hash": "342eeb8678fcf481fade1bbbc27d1264323a2882b15b4291541dff7f37876ddc",
+      "date": "2027-01-01"
     },
     "/holiday-party-venues/san-diego": {
       "hash": "02665cfecdab980b35abafecda20420ce7e87044632cf122c4a43a5c5bd13e02",
@@ -23202,8 +23202,8 @@
       "date": "2026-12-30"
     },
     "/anniversary-party-venues/san-diego": {
-      "hash": "fee5c23c5d40815eb510f7f3695edf16da8121e26fc95c87b0c9230abd8bab59",
-      "date": "2026-12-30"
+      "hash": "52aa75d584673100e9db2bdc390b0a101df2951fc70c6a4d52695f625039d13e",
+      "date": "2027-01-01"
     },
     "/private-dining-venues/san-diego": {
       "hash": "27f1b63efaa2a2795f401e62bc9b597376893f94e25e66f275190e5cd6e41a69",
@@ -24454,8 +24454,8 @@
       "date": "2026-12-31"
     },
     "/cities/palo-alto": {
-      "hash": "7cecf1156616c3e1ef19752fbebdf7ec33f505db60c6a41567ae8485e5219484",
-      "date": "2026-12-29"
+      "hash": "64671dc02e83def45252a4066ebc3a0714a98a54f290694225f81392d6a8a459",
+      "date": "2027-01-01"
     },
     "/cities/san-mateo": {
       "hash": "3d6baa25c10982be9b3c87c456d553834585c219c57c9a3dfbf8a6f05b6dbdf4",
@@ -24622,8 +24622,8 @@
       "date": "2026-12-29"
     },
     "/cities/san-diego": {
-      "hash": "fc1063c99047f3b9d417c44c561a0fe1815b35a92b01700319edd686a5279eca",
-      "date": "2026-12-30"
+      "hash": "9d6c66de207806a205b91ed084a1b76396e8d611af78f39172dea5c043a98f05",
+      "date": "2027-01-01"
     },
     "/cities/carlsbad": {
       "hash": "8559853a3f423fd6f87111fcbe08272605b943fbcd14861bfe47cd5db8d89b05",
@@ -24722,8 +24722,8 @@
       "date": "2026-12-29"
     },
     "/cities/everett": {
-      "hash": "67bb6fb835b2e7722e1ab179458b299c528f01206ada4ad7fcfec4e09ccee606",
-      "date": "2026-12-29"
+      "hash": "2ac0e08ce0eb4bfdc7c47eed64baf8fe0d905d0dca48a71ecaaf3619bb0644c1",
+      "date": "2027-01-01"
     },
     "/cities/federal-way": {
       "hash": "fb52d9fb0492a819a2085313d712e2ee6b5e567ef299608031d2fc20c0c0cc74",
@@ -25778,8 +25778,8 @@
       "date": "2026-12-29"
     },
     "/event-spaces/san-diego": {
-      "hash": "5254b8e719bfa222aa43ddf130181419797bd02ee09c55e6ba92e084781b7eba",
-      "date": "2026-12-31"
+      "hash": "c9d85160ed3cd174d20ac8ddafbf4e187fa2b61352936e400fd27fc6c5d9f57f",
+      "date": "2027-01-01"
     },
     "/event-spaces/san-marcos": {
       "hash": "ac910c3d1adf112644bf6711b4ab20fae17245f09fcb4bc984ea4c5e40c748e2",
@@ -25830,8 +25830,8 @@
       "date": "2026-12-29"
     },
     "/event-spaces/everett": {
-      "hash": "2aab8d65dcd0aa7fc49c9795165f00ea0618e1c4ada1b11cb2a7836cca7311fe",
-      "date": "2026-12-29"
+      "hash": "e2f0c5217df463c0f74fd1930661df334ab0e51bfa1ad41f82e525dae8940b75",
+      "date": "2027-01-01"
     },
     "/event-spaces/issaquah": {
       "hash": "c30455f8c504ad85dc68bf5b6b336c6fbc83e0b964c26c9deb5c503368cb908f",
@@ -25970,8 +25970,8 @@
       "date": "2026-12-29"
     },
     "/event-spaces/palo-alto": {
-      "hash": "ad3da93484b8ab15a9274b260f26e58c3680e101693436cabc4943b258b6bfd2",
-      "date": "2026-12-30"
+      "hash": "5fe8233883b4ae93704fd590b586c708b931431ce344527a7b0f5a573f81cd7e",
+      "date": "2027-01-01"
     },
     "/event-spaces/redwood-city": {
       "hash": "2f1f1dd1a00bde99cbe814488904832ea25e595829f0200bf5257c7d1b2d0b72",
@@ -27654,20 +27654,24 @@
       "date": "2026-12-31"
     },
     "/venues/lax-0401": {
-      "hash": "f3de480529db71e0f161bae08dea531d83bd3bda39d3153ed50acc0dbc90c27c",
-      "date": "2026-12-31"
+      "hash": "d08e978bd47c602bb8665bf2f32357db0ff569c2528972e8bcb80f4327e22c72",
+      "date": "2027-01-01"
     },
     "/venues/lax-1145": {
-      "hash": "0c49e3dee0ffe1806a4d4cb1f804bf39d7c573bebff237fd1eaa489ca78a0809",
-      "date": "2026-12-31"
+      "hash": "cd83830db398e3446414184efda763c1b98ef1e1583579f5e65de8ab88e8bd74",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0091": {
-      "hash": "ff05d48149bb8819bf91b4f97de103d8a0031778a4233bc187ed9c3029158d34",
-      "date": "2026-12-31"
+      "hash": "fcb8162e22e7c6d886a5c62b3c643f9bf3d0ed05c9f13b487296aa2688f4ed81",
+      "date": "2027-01-01"
     },
     "/venues/sfo-0182": {
-      "hash": "b38f5a12905c8110246d4702c14045d59fd64516a8f21ebd99dffced21ecdfca",
-      "date": "2026-12-31"
+      "hash": "9c6a0259c20ee3b479ed964ca23ee3e5935793dc3b081bc2ce5c0ec5094240cc",
+      "date": "2027-01-01"
+    },
+    "/venues/sea-0112": {
+      "hash": "6e5b070d8ad6e818f4f695e501fda382b00b2561867f0f1d2d21f77b37c7ed8c",
+      "date": "2027-01-01"
     }
   }
 }
