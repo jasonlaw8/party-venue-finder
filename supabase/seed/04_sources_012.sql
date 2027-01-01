@@ -2,6 +2,15 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sfo-03590', 'sfo-0894', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Marines+Memorial+Club+%26+Hotel+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-03591', 'sfo-0895', 'venue_site', 'https://missionlodge169.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-03592', 'sfo-0895', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/mission-lodge-masonic-hall-association-753384.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sfo-03593', 'sfo-0895', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Mission+Lodge+Masonic+Hall+Association+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-03594', 'sfo-0896', 'venue_site', 'https://www.missionrockresort.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-03595', 'sfo-0896', 'venue_site', 'https://www.missionrockresort.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sfo-03596', 'sfo-0896', 'openstreetmap', 'https://www.openstreetmap.org/way/266673467', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sfo-03597', 'sfo-0896', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Mission+Rock+Resort+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-03598', 'sfo-0897', 'venue_site', 'https://www.hyatt.com/hyatt-regency/en-US/sford-hyatt-regency-san-francisco-downtown-soma', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-03599', 'sfo-0897', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/park-central-hotel-sf-676399.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-03600', 'sfo-0897', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Park+Central+Hotel+SF+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-03601', 'sfo-0898', 'venue_site', 'https://www.theorchardgardenhotel.com/roots-restaurant', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -2056,6 +2065,7 @@ insert into pvf.listing_sources (
   ('src-sfo-05700', 'sfo-1422', 'venue_site', 'https://www.flemingssteakhouse.com/events-and-catering', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-05701', 'sfo-1422', 'eventective_listing', 'https://www.eventective.com/walnut-creek-ca/fleming-s-prime-steakhouse-wine-bar-walnut-creek-779555.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-05702', 'sfo-1422', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Fleming%E2%80%99s+Prime+Steakhouse+%26+Wine+Bar+-+Walnut+Creek+Walnut+Creek', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-0622-20270101', 'sfo-0622', 'venue_site', 'https://www.grandnightclub.com/private-events', 'description', date '2027-01-01'),
   ('src-tpa-00001', 'tpa-0001', 'venue_site', 'https://districteventvenue.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-tpa-00002', 'tpa-0001', 'venue_site', 'https://districteventvenue.com/blog/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-tpa-00003', 'tpa-0002', 'venue_site', 'https://www.therosecourttampa.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),

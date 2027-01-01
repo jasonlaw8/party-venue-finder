@@ -2,6 +2,15 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sfo-00984', 'sfo-0245', 'venue_site', 'https://www.numulosgatos.org/tours', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sfo-00985', 'sfo-0245', 'openstreetmap', 'https://www.openstreetmap.org/node/4066353807', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sfo-00986', 'sfo-0245', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=New+Museum+of+Los+Gatos+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-00987', 'sfo-0246', 'venue_site', 'http://nordahlhall.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-00988', 'sfo-0246', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/nordahl-hall-sons-of-norway-639604.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sfo-00989', 'sfo-0246', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Nordahl+Hall+Sons+of+Norway+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-00990', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-00991', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/private-events1', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
+  ('src-sfo-00992', 'sfo-0247', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/second-story-776764.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-00993', 'sfo-0247', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Second+Story+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-00994', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00995', 'sfo-0248', 'venue_site', 'https://www.thecatslosgatos.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
@@ -805,12 +814,13 @@ insert into pvf.listing_sources (
   ('src-sfo-01817', 'sfo-0456', 'venue_site', 'https://www.cityofpaloalto.org/gov/depts/csd/parks/preserves/baylands.asp', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-01818', 'sfo-0456', 'venue_site', 'https://www.paloalto.gov/Departments/Community-Services/Facility-Rentals', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-01819', 'sfo-0456', 'openstreetmap', 'https://www.openstreetmap.org/way/28745328', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
+  ('src-sfo-0182-20270101', 'sfo-0182', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-cupertino', 'description', date '2027-01-01'),
   ('src-sfo-0182-parties', 'sfo-0182', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-cupertino/parties', 'events_page,spaces', date '2027-01-01'),
   ('src-sfo-01820', 'sfo-0456', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Lucy+Evans+Baylands+Nature+Interpretive+Center+Palo+Alto', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-01821', 'sfo-0457', 'venue_site', 'https://macpark.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-01822', 'sfo-0457', 'eventective_listing', 'https://www.eventective.com/palo-alto-ca/macarthur-park-palo-alto-37189.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-01823', 'sfo-0457', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=MacArthur+Park+Palo+Alto+Palo+Alto', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-01824', 'sfo-0458', 'venue_site', 'https://www.moah.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sfo-01824', 'sfo-0458', 'venue_site', 'https://www.moah.org/', 'website,phone,email,hours,og_image,booking_software', date '2027-01-01'),
   ('src-sfo-01826', 'sfo-0458', 'openstreetmap', 'https://www.openstreetmap.org/way/132666336', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sfo-01827', 'sfo-0458', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Museum+of+American+Heritage+Palo+Alto', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-01828', 'sfo-0459', 'venue_site', 'https://nodefoundation.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -2539,16 +2549,7 @@ insert into pvf.listing_sources (
   ('src-sfo-03586', 'sfo-0893', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Kimpton+Alton+Hotel+San+Francisco+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sfo-03587', 'sfo-0894', 'venue_site', 'https://marinesmemorial.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-03588', 'sfo-0894', 'venue_site', 'https://marinesmemorial.org/meetings-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-03589', 'sfo-0894', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/marines-memorial-club-hotel-24637.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-03590', 'sfo-0894', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Marines+Memorial+Club+%26+Hotel+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-03591', 'sfo-0895', 'venue_site', 'https://missionlodge169.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-03592', 'sfo-0895', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/mission-lodge-masonic-hall-association-753384.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-03593', 'sfo-0895', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Mission+Lodge+Masonic+Hall+Association+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-03594', 'sfo-0896', 'venue_site', 'https://www.missionrockresort.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-03595', 'sfo-0896', 'venue_site', 'https://www.missionrockresort.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-03596', 'sfo-0896', 'openstreetmap', 'https://www.openstreetmap.org/way/266673467', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
-  ('src-sfo-03597', 'sfo-0896', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Mission+Rock+Resort+San+Francisco', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-03598', 'sfo-0897', 'venue_site', 'https://www.hyatt.com/hyatt-regency/en-US/sford-hyatt-regency-san-francisco-downtown-soma', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
+  ('src-sfo-03589', 'sfo-0894', 'eventective_listing', 'https://www.eventective.com/san-francisco-ca/marines-memorial-club-hotel-24637.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

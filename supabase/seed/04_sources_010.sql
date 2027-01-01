@@ -2,6 +2,12 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-sea-03018', 'sea-0723', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Silver+Cloud+Inn+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-03019', 'sea-0724', 'venue_site', 'https://www.marriott.com/en-us/hotels/seadt-springhill-suites-seattle-downtown-south-lake-union/overview/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sea-03021', 'sea-0724', 'eventective_listing', 'https://www.eventective.com/seattle-wa/springhill-suites-seattle-downtown-south-lake-union-15237.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
+  ('src-sea-03022', 'sea-0724', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=SpringHill+Suites+Seattle+Downtown%2FSouth+Lake+Union+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-03023', 'sea-0725', 'venue_site', 'https://www.ihg.com/staybridge/hotels/us/en/seattle/seasb/hoteldetail', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
+  ('src-sea-03025', 'sea-0725', 'eventective_listing', 'https://www.eventective.com/seattle-wa/staybridge-suites-seattle-fremont-770248.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-03026', 'sea-0725', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Staybridge+Suites+Seattle+-+Fremont+Seattle', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-sea-03027', 'sea-0726', 'venue_site', 'https://www.sunsetbaylodgeballard.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sea-03029', 'sea-0726', 'eventective_listing', 'https://www.eventective.com/seattle-wa/sunset-bay-lodge-at-the-ballard-elks-726453.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
@@ -1634,6 +1640,8 @@ insert into pvf.listing_sources (
   ('src-sea-04709', 'sea-1138', 'venue_site', 'https://tsillancellars.com/events/private-events-at-woodin-creek/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sea-04710', 'sea-1138', 'eventective_listing', 'https://www.eventective.com/woodinville-wa/tsillan-cellars-woodinville-748535.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sea-04711', 'sea-1138', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Tsillan+Cellars+Woodinville+Woodinville', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sea-0625-20270101', 'sea-0625', 'venue_site', 'https://richrichseattle.com/contact/bookings-events/', 'description', date '2027-01-01'),
+  ('src-sea-0684-20270101', 'sea-0684', 'venue_site', 'https://withinsodo.com/milestone-social', 'description', date '2027-01-01'),
   ('src-sfo-00004', 'sfo-0002', 'venue_site', 'https://www.luckystrikeent.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00005', 'sfo-0002', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-alameda/booking/rfp?email=', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
   ('src-sfo-00006', 'sfo-0002', 'web_search', 'web search result (see events_page_url)', 'discovery', date '2026-12-05'),
@@ -2517,6 +2525,7 @@ insert into pvf.listing_sources (
   ('src-sfo-00902', 'sfo-0224', 'venue_site', 'https://amandineproject.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-sfo-00903', 'sfo-0224', 'openstreetmap', 'https://www.openstreetmap.org/node/9057648524', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
   ('src-sfo-00904', 'sfo-0224', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Amandine+Los+Altos', 'neighborhood,city_fallback', date '2026-12-05'),
+  ('src-sfo-0091-20270101', 'sfo-0091', 'venue_site', 'https://eventservices.berkeley.edu/venues/', 'description', date '2027-01-01'),
   ('src-sfo-0091-pauley', 'sfo-0091', 'venue_site', 'https://eventservices.berkeley.edu/venues/indoor-venues/mlk-building/', 'spaces,capacity', date '2027-01-01'),
   ('src-sfo-0091-venues', 'sfo-0091', 'venue_site', 'https://eventservices.berkeley.edu/venues/', 'events_page,spaces,capacity', date '2027-01-01'),
   ('src-sfo-00910', 'sfo-0226', 'venue_site', 'http://www.chefchu.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
@@ -2592,16 +2601,7 @@ insert into pvf.listing_sources (
   ('src-sfo-00980', 'sfo-0244', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/nestldown-726947.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
   ('src-sfo-00981', 'sfo-0244', 'partyslate_listing', 'https://www.partyslate.com/venues/nestldown', 'discovery,address', date '2026-12-05'),
   ('src-sfo-00982', 'sfo-0244', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Nestldown+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-00983', 'sfo-0245', 'venue_site', 'https://www.numulosgatos.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-00984', 'sfo-0245', 'venue_site', 'https://www.numulosgatos.org/tours', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-00985', 'sfo-0245', 'openstreetmap', 'https://www.openstreetmap.org/node/4066353807', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
-  ('src-sfo-00986', 'sfo-0245', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=New+Museum+of+Los+Gatos+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-00987', 'sfo-0246', 'venue_site', 'http://nordahlhall.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-00988', 'sfo-0246', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/nordahl-hall-sons-of-norway-639604.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05'),
-  ('src-sfo-00989', 'sfo-0246', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Nordahl+Hall+Sons+of+Norway+Los+Gatos', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-sfo-00990', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-sfo-00991', 'sfo-0247', 'venue_site', 'https://www.secondstorylg.com/private-events1', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-sfo-00992', 'sfo-0247', 'eventective_listing', 'https://www.eventective.com/los-gatos-ca/second-story-776764.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-05')
+  ('src-sfo-00983', 'sfo-0245', 'venue_site', 'https://www.numulosgatos.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

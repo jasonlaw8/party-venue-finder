@@ -2,6 +2,8 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-lax-05959', 'lax-1433', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=MXO+by+Wes+Avila+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-05960', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-05961', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/queer-history-at-work/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-05962', 'lax-1434', 'openstreetmap', 'https://www.openstreetmap.org/node/9080893920', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-05963', 'lax-1434', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=ONE+Gallery%2C+West+Hollywood+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
@@ -119,8 +121,10 @@ insert into pvf.listing_sources (
   ('src-lax-06096', 'lax-1466', 'venue_site', 'https://lezinque.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-06097', 'lax-1466', 'openstreetmap', 'https://www.openstreetmap.org/node/5077444022', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-lax-06098', 'lax-1466', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Zinque+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
+  ('src-lax-1145-20270101', 'lax-1145', 'venue_site', 'https://rosewadeevents.com/f-a-q/', 'description', date '2027-01-01'),
   ('src-lax-1145-faq', 'lax-1145', 'venue_site', 'https://rosewadeevents.com/f-a-q/', 'capacity,events_page', date '2027-01-01'),
   ('src-lax-1145-rose', 'lax-1145', 'venue_site', 'https://rosewadeevents.com/the-vintage-rose/', 'events_page,spaces', date '2027-01-01'),
+  ('src-lax-1442-20270101', 'lax-1442', 'venue_site', 'https://www.thesunrosehotel.com/dine-drink/dialog/', 'description', date '2027-01-01'),
   ('src-mco-00001', 'mco-0001', 'venue_site', 'http://www.galleryjvenue.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-mco-00002', 'mco-0002', 'venue_site', 'https://www.stjohnsrivershipco.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-mco-00003', 'mco-0002', 'venue_site', 'https://www.stjohnsrivershipco.com/calendar/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
@@ -2644,11 +2648,7 @@ insert into pvf.listing_sources (
   ('src-pdx-00377', 'pdx-0097', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=El+Chino+Town+Hillsboro', 'neighborhood,city_fallback', date '2026-12-05'),
   ('src-pdx-00378', 'pdx-0098', 'venue_site', 'https://haleshillsboro.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
   ('src-pdx-00379', 'pdx-0098', 'venue_site', 'https://www.haleshillsboro.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-pdx-00380', 'pdx-0098', 'openstreetmap', 'https://www.openstreetmap.org/node/4057399738', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05'),
-  ('src-pdx-00381', 'pdx-0098', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Hale%27s+Restaurant+Hillsboro', 'neighborhood,city_fallback', date '2026-12-05'),
-  ('src-pdx-00382', 'pdx-0099', 'venue_site', 'https://thehappypandaco.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-05'),
-  ('src-pdx-00383', 'pdx-0099', 'venue_site', 'https://thehappypandaco.com/chinese-catering-beaverton-or/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-05'),
-  ('src-pdx-00384', 'pdx-0099', 'openstreetmap', 'https://www.openstreetmap.org/node/2297522138', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05')
+  ('src-pdx-00380', 'pdx-0098', 'openstreetmap', 'https://www.openstreetmap.org/node/4057399738', 'name,category,address,lat_lng,hours(osm)', date '2026-12-05')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

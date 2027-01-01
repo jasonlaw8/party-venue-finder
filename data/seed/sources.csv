@@ -4499,7 +4499,7 @@ src-sfo-01820,sfo-0456,nominatim,https://nominatim.openstreetmap.org/ui/search.h
 src-sfo-01821,sfo-0457,venue_site,https://macpark.com/,"website,phone,email,hours,og_image,booking_software",2026-12-05
 src-sfo-01822,sfo-0457,eventective_listing,https://www.eventective.com/palo-alto-ca/macarthur-park-palo-alto-37189.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-05
 src-sfo-01823,sfo-0457,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=MacArthur+Park+Palo+Alto+Palo+Alto,"neighborhood,city_fallback",2026-12-05
-src-sfo-01824,sfo-0458,venue_site,https://www.moah.org/,"website,phone,email,hours,og_image,booking_software",2026-12-05
+src-sfo-01824,sfo-0458,venue_site,https://www.moah.org/,"website,phone,email,hours,og_image,booking_software",2027-01-01
 src-sfo-01826,sfo-0458,openstreetmap,https://www.openstreetmap.org/way/132666336,"name,category,address,lat_lng,hours(osm)",2026-12-05
 src-sfo-01827,sfo-0458,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Museum+of+American+Heritage+Palo+Alto,"neighborhood,city_fallback",2026-12-05
 src-sfo-01828,sfo-0459,venue_site,https://nodefoundation.com,"website,phone,email,hours,og_image,booking_software",2026-12-05
@@ -19848,7 +19848,7 @@ src-san-01913,san-0456,venue_site,https://towerbeachclub.com,"website,phone,emai
 src-san-01915,san-0456,eventective_listing,https://www.eventective.com/san-diego-ca/tower-beach-club-724216.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-01916,san-0456,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Tower+Beach+Club+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-01917,san-0457,venue_site,https://triton-charters.com/,"website,phone,email,hours,og_image,booking_software",2026-12-06
-src-san-01918,san-0457,venue_site,https://triton-charters.com/yacht-rental-san-diego/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2026-12-06
+src-san-01918,san-0457,venue_site,https://triton-charters.com/yacht-rental-san-diego/,"events_page,spaces,capacity,pricing,age,accessibility,occasion_tags",2027-01-01
 src-san-01919,san-0457,eventective_listing,https://www.eventective.com/san-diego-ca/triton-charters-742714.html,"discovery,address,lat_lng,listing_capacity,space_names,listing_price_range",2026-12-06
 src-san-01920,san-0457,nominatim,https://nominatim.openstreetmap.org/ui/search.html?q=Triton+Charters+San+Diego,"neighborhood,city_fallback",2026-12-06
 src-san-01921,san-0458,venue_site,https://www.invitedclubs.com/clubs/university-club-san-diego/host-event,"website,phone,email,hours,og_image,booking_software",2026-12-06
@@ -30702,3 +30702,17 @@ src-sfo-0182-parties,sfo-0182,venue_site,https://www.luckystrikeent.com/location
 src-lax-0401-parties,lax-0401,venue_site,https://www.luckystrikeent.com/location/lucky-strike-mar-vista/parties,"events_page,spaces",2027-01-01
 src-lax-1145-faq,lax-1145,venue_site,https://rosewadeevents.com/f-a-q/,"capacity,events_page",2027-01-01
 src-lax-1145-rose,lax-1145,venue_site,https://rosewadeevents.com/the-vintage-rose/,"events_page,spaces",2027-01-01
+src-lax-0214-20270101,lax-0214,venue_site,https://metropolbanquet.com/,description,2027-01-01
+src-lax-0265-20270101,lax-0265,venue_site,https://www.ranchosanjoaquin.com/,description,2027-01-01
+src-lax-0401-20270101,lax-0401,venue_site,https://www.luckystrikeent.com/location/lucky-strike-mar-vista,description,2027-01-01
+src-lax-1145-20270101,lax-1145,venue_site,https://rosewadeevents.com/f-a-q/,description,2027-01-01
+src-lax-1442-20270101,lax-1442,venue_site,https://www.thesunrosehotel.com/dine-drink/dialog/,description,2027-01-01
+src-pdx-0350-20270101,pdx-0350,venue_site,https://www.pcs.org/rent/rent-the-armory,description,2027-01-01
+src-san-0101-20270101,san-0101,venue_site,https://avocadohouse.love/,description,2027-01-01
+src-sea-0112-20270101,sea-0112,venue_site,https://www.angelofthewindsarena.com/edward-d-hansen-conference-center/about-the-conference-center,"spaces,capacity",2027-01-01
+src-sea-0122-20270101,sea-0122,venue_site,https://www.lombardisitalian.com/private-dining-catering,description,2027-01-01
+src-sea-0625-20270101,sea-0625,venue_site,https://richrichseattle.com/contact/bookings-events/,description,2027-01-01
+src-sea-0684-20270101,sea-0684,venue_site,https://withinsodo.com/milestone-social,description,2027-01-01
+src-sfo-0091-20270101,sfo-0091,venue_site,https://eventservices.berkeley.edu/venues/,description,2027-01-01
+src-sfo-0182-20270101,sfo-0182,venue_site,https://www.luckystrikeent.com/location/lucky-strike-cupertino,description,2027-01-01
+src-sfo-0622-20270101,sfo-0622,venue_site,https://www.grandnightclub.com/private-events,description,2027-01-01

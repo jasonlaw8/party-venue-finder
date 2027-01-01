@@ -847,6 +847,11 @@ function pickRoom(spaces, listing = null) {
   const picked = pool
     .map((space, index) => ({ space, index, score: roomScore(space) }))
     .sort((a, b) => b.score - a.score || a.index - b.index)[0].space;
+  if (listing?.id === "san-0457") {
+    // The published hourly charter rates are for the Triton catamaran, not Aquata.
+    const catamaran = clean.find((space) => space.name === "A 75-Foot Catamaran");
+    if (catamaran) return catamaran;
+  }
   if (listing?.id === "san-0396") {
     const raven = clean.find((space) => /^raven$/i.test(space.name));
     if (raven) return raven;

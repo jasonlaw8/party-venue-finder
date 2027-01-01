@@ -2,6 +2,11 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-phl-00243', 'phl-0133', 'venue_site', 'https://thecurtisatrium.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
+  ('src-phl-00244', 'phl-0133', 'venue_site', 'https://thecurtisatrium.com/contact/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
+  ('src-phl-00245', 'phl-0134', 'venue_site', 'https://jeniceeventcenter.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
+  ('src-phl-00246', 'phl-0134', 'venue_site', 'https://jeniceeventcenter.com/booking/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
+  ('src-phl-00247', 'phl-0135', 'venue_site', 'https://www.lccphila.org/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00248', 'phl-0135', 'venue_site', 'https://www.lccphila.org/events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
   ('src-phl-00249', 'phl-0136', 'venue_site', 'https://www.powerplantproductions.com/', 'website,phone,email,og_image,booking_software,category', date '2026-12-21'),
   ('src-phl-00250', 'phl-0136', 'venue_site', 'https://www.powerplantproductions.com/events', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-21'),
@@ -2497,12 +2502,7 @@ insert into pvf.listing_sources (
   ('src-san-00767', 'san-0186', 'openstreetmap', 'https://www.openstreetmap.org/node/14200585749', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
   ('src-san-00768', 'san-0186', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Clairemont+Pins+%26+Pixels+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-san-00769', 'san-0187', 'venue_site', 'https://www.queenbeessd.com', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-san-00770', 'san-0187', 'venue_site', 'https://www.queenbeessd.com/booking', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
-  ('src-san-00771', 'san-0187', 'openstreetmap', 'https://www.openstreetmap.org/way/959159202', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
-  ('src-san-00772', 'san-0187', 'eventective_listing', 'https://www.eventective.com/san-diego-ca/queen-bee-s-640068.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-san-00773', 'san-0187', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Queen+Bee%27s+Art+and+Cultural+Center+San+Diego', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-san-00774', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-san-00775', 'san-0188', 'venue_site', 'https://www.skyzone.com/san-diego-miramar-ca/parties/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
+  ('src-san-00770', 'san-0187', 'venue_site', 'https://www.queenbeessd.com/booking', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

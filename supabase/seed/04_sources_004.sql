@@ -2,6 +2,7 @@
 insert into pvf.listing_sources (
   id, listing_id, source_type, url, fields_supported, date_checked
 ) values
+  ('src-lax-03183', 'lax-0766', 'venue_site', 'https://www.stradellacourtmansion.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
   ('src-lax-03185', 'lax-0766', 'eventective_listing', 'https://www.eventective.com/los-angeles-ca/stradella-court-mansion-613091.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-03186', 'lax-0766', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Stradella+Court+Mansion+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-03187', 'lax-0767', 'venue_site', 'https://www.firecrackerworks.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
@@ -733,6 +734,7 @@ insert into pvf.listing_sources (
   ('src-lax-04007', 'lax-0964', 'partyslate_listing', 'https://www.partyslate.com/venues/genghis-cohen', 'discovery,address', date '2026-12-06'),
   ('src-lax-04008', 'lax-0964', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Genghis+Cohen+Los+Angeles', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-04009', 'lax-0965', 'venue_site', 'https://www.gjelina.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
+  ('src-lax-0401-20270101', 'lax-0401', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista', 'description', date '2027-01-01'),
   ('src-lax-0401-parties', 'lax-0401', 'venue_site', 'https://www.luckystrikeent.com/location/lucky-strike-mar-vista/parties', 'events_page,spaces', date '2027-01-01'),
   ('src-lax-04010', 'lax-0965', 'venue_site', 'https://www.gjelina.com/private-events/', 'events_page,spaces,capacity,pricing,age,accessibility,occasion_tags', date '2026-12-06'),
   ('src-lax-04011', 'lax-0965', 'openstreetmap', 'https://www.openstreetmap.org/node/3855955434', 'name,category,address,lat_lng,hours(osm)', date '2026-12-06'),
@@ -2485,9 +2487,7 @@ insert into pvf.listing_sources (
   ('src-lax-05954', 'lax-1432', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/le-parc-at-melrose-1105.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
   ('src-lax-05955', 'lax-1432', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=Le+Parc+at+Melrose+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
   ('src-lax-05956', 'lax-1433', 'venue_site', 'https://mxobywesavila.com/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06'),
-  ('src-lax-05958', 'lax-1433', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/mxo-by-wes-avila-779964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06'),
-  ('src-lax-05959', 'lax-1433', 'nominatim', 'https://nominatim.openstreetmap.org/ui/search.html?q=MXO+by+Wes+Avila+West+Hollywood', 'neighborhood,city_fallback', date '2026-12-06'),
-  ('src-lax-05960', 'lax-1434', 'venue_site', 'https://www.oneinstitute.org/', 'website,phone,email,hours,og_image,booking_software', date '2026-12-06')
+  ('src-lax-05958', 'lax-1433', 'eventective_listing', 'https://www.eventective.com/west-hollywood-ca/mxo-by-wes-avila-779964.html', 'discovery,address,lat_lng,listing_capacity,space_names,listing_price_range', date '2026-12-06')
 on conflict (id) do update set
   listing_id = excluded.listing_id,
   source_type = excluded.source_type,

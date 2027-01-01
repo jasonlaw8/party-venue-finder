@@ -3,6 +3,8 @@ insert into pvf.listing_spaces (
   id, listing_id, name, name_published, seated_capacity, standing_capacity,
   max_capacity, capacity_evidence, confidence, source_type, source_url, date_checked
 ) values
+  ('sp-sfo-00874', 'sfo-0615', 'Ward Room', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),
+  ('sp-sfo-00875', 'sfo-0618', 'mirus gallery', true, null, null, 350, 'Reception for up to 350 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
   ('sp-sfo-00876', 'sfo-0618', '(name not published)', false, null, null, 200, 'Reception for up to 200 people', 'medium', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
   ('sp-sfo-00880', 'sfo-0618', 'Café & Art Bar', true, null, null, 200, 'Reception for up to 200 people', 'high', 'venue_site', 'https://www.templesf.com/private-events', date '2026-12-05'),
   ('sp-sfo-00881', 'sfo-0619', 'Entire Venue', true, null, null, null, null, 'listing_name_only', 'eventective_listing', null, date '2026-12-05'),

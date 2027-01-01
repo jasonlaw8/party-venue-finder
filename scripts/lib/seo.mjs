@@ -2,6 +2,7 @@ import { isLogoImage, publicSpaces } from "./clean.mjs";
 import { categoryLabel, esc, fmt, METROS, metroSlug, SITE } from "./format.mjs";
 import { citySlug, MIN_VENUES, publishedCapacity } from "./landings.mjs";
 import { hasTypedPrice, venuePriceLines } from "./prices.mjs";
+import { gscVenueSeo } from "./gsc-venue-seo.mjs";
 
 export const TITLE_SUFFIX = " | PartyVenueFinder.com";
 
@@ -502,7 +503,12 @@ export function assignVenueTitles(listings, spacesById = new Map()) {
   for (const listing of listings) {
     titles.set(listing.id, shortenedVenueTitle(listing, spacesById.get(listing.id) || []));
   }
-  return disambiguateTitles(listings, titles, spacesById);
+  disambiguateTitles(listings, titles, spacesById);
+  for (const listing of listings) {
+    const seo = gscVenueSeo(listing);
+    if (seo) titles.set(listing.id, brandTitle(seo.title));
+  }
+  return titles;
 }
 
 export function assignVenueDescriptions(listings, spacesById = new Map()) {
@@ -517,7 +523,12 @@ export function assignVenueDescriptions(listings, spacesById = new Map()) {
       ),
     );
   }
-  return disambiguateDescriptions(listings, drafts, spacesById);
+  disambiguateDescriptions(listings, drafts, spacesById);
+  for (const listing of listings) {
+    const seo = gscVenueSeo(listing);
+    if (seo) drafts.set(listing.id, seo.description);
+  }
+  return drafts;
 }
 
 export function relatedVenues(listing, peers) {
