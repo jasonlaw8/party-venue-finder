@@ -2154,21 +2154,26 @@ check(
     capacityGuide.includes(`n=${capacityStats.rooms.toLocaleString("en-US")} rooms`) &&
     capacityGuide.includes("venue-published seated and standing capacities") &&
     !capacityGuide.includes("venue-published prices") &&
-    capacityGuide.includes('"dateModified":"2026-12-23"') &&
+    capacityGuide.includes('"dateModified":"2027-01-01"') &&
+    capacityGuide.includes("1 January 2027") &&
+    capacityGuide.includes("Planning a gathering of 8–40 guests") &&
+    capacityGuide.includes("Published rooms sized for 8–16 and 17–40") &&
+    capacityGuide.includes("/#brief") &&
     capacityGraph.some((node) => node["@type"] === "Article") &&
     capacityGraph.some((node) => node["@type"] === "BreadcrumbList") &&
     (capacityFaq?.mainEntity?.length || 0) >= 4 &&
-    (capacityFaq?.mainEntity?.length || 0) <= 5 &&
+    (capacityFaq?.mainEntity?.length || 0) <= 8 &&
+    faqMatchProblems(capacityGuide).length === 0 &&
     capacityGuide.includes("<h1>How many guests fit seated vs standing?</h1>") &&
     capacityStats.examples.length >= 6 &&
     capacityStats.examples.length <= 8 &&
     capacityStats.examples.every((row) => capacityGuide.includes(`/venues/${row.listing.id}`)) &&
     capacityStats.examples.every((row) => !exampleBlockedSpaceIds(seed.listings, seed.spaces).has(row.space.id)) &&
-    guideWords >= 700 &&
-    guideWords <= 1000 &&
+    guideWords >= 1300 &&
+    guideWords <= 1600 &&
     !/\b(?:indexable|noindex|seed|listing data tier)\b/i.test(visibleGuide),
 );
-if (guideWords < 700 || guideWords > 1000) console.error("guide word count", guideWords);
+if (guideWords < 1300 || guideWords > 1600) console.error("guide word count", guideWords);
 
 check(
   "speed, time, and area units are not treated as guest capacity",

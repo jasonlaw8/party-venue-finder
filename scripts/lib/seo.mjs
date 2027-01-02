@@ -816,7 +816,7 @@ export function collectSitemapEntries({
     ["/guides/private-room-vs-restaurant-buyout", TEMPLATE_LASTMOD.editorial],
     ["/guides/questions-to-ask-before-booking-a-party-venue", TEMPLATE_LASTMOD.editorial],
     ["/guides/food-and-beverage-minimums-explained", TEMPLATE_LASTMOD.editorial],
-    ["/guides/seated-vs-standing-capacity", "2026-12-23"],
+    ["/guides/seated-vs-standing-capacity", "2027-01-01"],
     ["/guides/private-room-for-20-guests", "2026-12-24"],
     ["/guides/private-dining-room-for-20-guests", "2026-12-27"],
     ["/guides/kids-birthday-party-venue-cost", "2026-12-25"],

@@ -32,7 +32,7 @@ export const EDITORIAL_GUIDES = [
     path: "/guides/seated-vs-standing-capacity",
     title: "Seated vs standing capacity: how big a room do you need?",
     h1: "How many guests fit seated vs standing?",
-    dateModified: "2026-12-23",
+    dateModified: "2027-01-01",
     note: "By Party Venue Finder. Figures below are computed from venue-published seated and standing capacities in this directory.",
   },
   {
